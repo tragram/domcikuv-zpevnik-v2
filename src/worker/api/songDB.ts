@@ -1,4 +1,5 @@
 import { eq, not } from "drizzle-orm";
+import type { Context } from "hono";
 import { illustrationPrompt, songIllustration } from "src/lib/db/schema";
 import { z } from "zod";
 import {
@@ -6,11 +7,12 @@ import {
   retrieveSingleSong,
   retrieveSongs,
 } from "../helpers/song-helpers";
-import { failJSend, successJSend, zValidatorJSend } from "./responses";
-import { buildApp } from "./utils";
+import { cachedSnapshot, SnapshotDataset } from "../helpers/snapshot-cache";
+import { failJSend, successJSend, successJSendRaw, zValidatorJSend } from "./responses";
+import { AppEnv, buildApp } from "./utils";
 import { externalRoutes } from "./external";
 import { retrieveVersionSummaries } from "../helpers/song-versions/queries";
-import { IllustrationPromptApi, SongDataApi } from "./api-types";
+import { IllustrationPromptApi, SongbookDataApi, SongDataApi } from "./api-types";
 
 const initialDBVersion = "v0";
 const catalogVersion = (version: string | null) => `${version ?? initialDBVersion}:source-display`;
@@ -48,18 +50,40 @@ export type BasicSongIllustrationDB = {
 export type AllIllustrationPromptsResponseData = BasicIllustrationPromptDB[];
 export type BasicSongIllustrationResponseData = BasicSongIllustrationDB[];
 
+const snapshot = (
+  c: Context<AppEnv>,
+  dataset: SnapshotDataset,
+  build: () => Promise<unknown>,
+  variant?: string,
+) =>
+  cachedSnapshot({
+    kv: c.env.KV,
+    db: c.var.db,
+    dataset,
+    variant,
+    build,
+    waitUntil: (promise) => c.executionCtx.waitUntil(promise),
+  });
+
+// Serve the snapshot string as-is: parsing ~2 MB of JSON just to re-serialize
+// it would eat the free plan's CPU budget.
+async function fullCatalogResponse(
+  c: Context<AppEnv>,
+  songDBVersion: string,
+  lastUpdateAt: string,
+) {
+  // songDBVersion is a KV setting, so it selects the snapshot alongside the DB watermark.
+  const songsJson = await snapshot(c, "catalog", () => retrieveSongs(c.var.db), songDBVersion);
+  const rest = JSON.stringify({ songDBVersion, lastUpdateAt, isIncremental: false });
+  return successJSendRaw<SongDBResponseData>(c, `{"songs":${songsJson},${rest.slice(1)}`);
+}
+
 export const songDBRoutes = buildApp()
   .route("/external", externalRoutes)
   .get("/", async (c) => {
     const lastUpdateAt = new Date().toISOString();
-    const songs = await retrieveSongs(c.var.db);
     const songDBVersion = catalogVersion(await c.env.KV.get("songDB-version"));
-    return successJSend(c, {
-      songs,
-      songDBVersion,
-      lastUpdateAt,
-      isIncremental: false,
-    } as SongDBResponseData);
+    return fullCatalogResponse(c, songDBVersion, lastUpdateAt);
   })
   .get(
     "/incremental",
@@ -68,19 +92,16 @@ export const songDBRoutes = buildApp()
       const nextUpdateAt = new Date().toISOString();
       const { lastUpdateAt, songDBVersion } = c.req.valid("query");
       const currentDBVersion = catalogVersion(await c.env.KV.get("songDB-version"));
-      const isIncremental = songDBVersion === currentDBVersion;
+      if (songDBVersion !== currentDBVersion)
+        return fullCatalogResponse(c, currentDBVersion, nextUpdateAt);
 
-      const songs = await retrieveSongs(
-        c.var.db,
-        isIncremental ? lastUpdateAt : undefined,
-        isIncremental,
-      );
+      const songs = await retrieveSongs(c.var.db, lastUpdateAt, true);
 
       return successJSend(c, {
         songs,
         songDBVersion: currentDBVersion,
         lastUpdateAt: nextUpdateAt,
-        isIncremental,
+        isIncremental: true,
       } as SongDBResponseData);
     },
   )
@@ -97,10 +118,9 @@ export const songDBRoutes = buildApp()
     if (!foundSong) return failJSend(c, "Song not found", 404);
     return successJSend(c, foundSong);
   })
-  .get("/songbooks", async (c) => {
-    const songbooks = await getSongbooks(c.var.db);
-    return successJSend(c, songbooks);
-  })
+  .get("/songbooks", async (c) =>
+    successJSendRaw<SongbookDataApi[]>(c, await snapshot(c, "songbooks", () => getSongbooks(c.var.db))),
+  )
   .get("/versions/:songId", zValidatorJSend("query", z.object({ shownVersionId: z.string().optional() })), async (c) => {
     const versions = await retrieveVersionSummaries(
       c.var.db,

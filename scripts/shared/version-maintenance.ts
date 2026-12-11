@@ -4,11 +4,13 @@ import type { AppDatabase } from "../../src/worker/api/utils";
 
 // Only for explicit database reset/restore scripts. Runtime writes keep all
 // history guards enabled. Restore the exact installed triggers even on failure.
+// Cache watermark triggers (*_bumps_*) stay on: restored data must invalidate
+// the KV snapshots of public datasets.
 export async function withVersionMaintenance<T>(db: AppDatabase, work: () => Promise<T>) {
   const triggers = await db.select({
     name: sql<string>`name`,
     definition: sql<string>`sql`,
-  }).from(sql`sqlite_master`).where(sql`type = 'trigger' and tbl_name in ('song_version', 'song_revision')`);
+  }).from(sql`sqlite_master`).where(sql`type = 'trigger' and tbl_name in ('song_version', 'song_revision') and name not glob '*_bumps_*'`);
   try {
     for (const trigger of triggers)
       await db.run(sql.raw(`DROP TRIGGER "${trigger.name.replaceAll('"', '""')}"`));

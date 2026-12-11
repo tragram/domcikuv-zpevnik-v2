@@ -49,7 +49,7 @@ async function main() {
     tables: {},
   };
   // Ephemeral state — not worth backing up.
-  const EXCLUDED_TABLES = ["session", "syncSession"];
+  const EXCLUDED_TABLES = ["session", "syncSession", "cacheWatermark"];
 
   // The schema module also exports relations; keep only the actual tables.
   const tables = (Object.entries(schema) as [string, unknown][]).filter(

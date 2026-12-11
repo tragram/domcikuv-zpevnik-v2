@@ -93,6 +93,44 @@ Routes are mounted under `/api`:
 | `/illustrations/*`| `api/admin/illustrations.ts`   | AI illustration generation, gated by `adminOrTrustedMiddleware`; also the Queue consumer entry point |
 | `/session/*`      | `api/sessions.ts`              | HTTP bridge into the `SessionSync` Durable Object (WebSocket upgrade + REST snapshot) |
 
+### Public dataset snapshots (D1 read budget)
+
+The Workers Free plan caps D1 at 5M rows read/day, and rows read is the
+metric closest to its limit. The two public datasets every visitor loads are
+therefore served from KV snapshots (`helpers/snapshot-cache.ts`):
+
+| Dataset     | Endpoints                                              | Rebuild cost | Snapshot hit |
+|-------------|--------------------------------------------------------|--------------|--------------|
+| `catalog`   | `GET /songs`, and `/songs/incremental` when the client's `songDBVersion` is stale | ~4.3k rows | 1 row |
+| `songbooks` | `GET /songs/songbooks`                                 | ~760 rows    | 1 row |
+
+- **Key:** `snapshot:<dataset>:<variant>:<version>`. `version` comes from the
+  `cache_watermark` table; the catalog's `variant` is the KV `songDB-version`,
+  so "reset songDB version" also forces a new snapshot.
+- **Invalidation lives in the database, not in route code.** SQLite triggers
+  (`drizzle/0017_cache_watermarks.sql`) bump a dataset's watermark in the same
+  statement as every write it depends on, so no write path (routes,
+  better-auth, cascades, scripts) can forget it:
+  - `catalog`: any insert/update/delete on `song`, `song_version`,
+    `song_submission`, `song_import`, `song_illustration` (`song_revision` is
+    only written by `song_version` triggers).
+  - `songbooks`: favorites added/removed by public users; a user's name,
+    nickname, image or `is_favorites_public` changing; public users
+    inserted/deleted. Pins, key/capo and `last_login` do not count.
+- Keys are immutable: a change produces a new key, old ones expire after 7
+  days. Watermarks only grow, and a lost row restarts at the current epoch ms,
+  so a key is never reused for different data.
+- Snapshots are stored and served as JSON strings (`successJSendRaw`) — parsing
+  the ~2 MB catalog per request would exceed the free plan's CPU budget.
+- If the watermark can't be read (e.g. the worker deployed before migration
+  0017), the dataset is served uncached. If D1 is down, these endpoints fail
+  as before; returning clients keep working from their IndexedDB cache.
+
+**When changing this:** a new table or column that `retrieveSongs()` or
+`getSongbooks()` reads needs a matching trigger in a new migration (Drizzle
+can't express triggers; see §7). After a D1 Time Travel restore, press
+"reset songDB version", since the watermark rolls back with the data.
+
 Authorization is layered as **middleware**, not scattered checks:
 `trustedUserMiddleware` / `adminOrTrustedMiddleware` (`api/utils.ts`,
 `api/admin/admin.ts`) gate whole route groups; individual handlers still
@@ -200,6 +238,9 @@ matching browser-side client used by the login/signup/profile routes.
    │      (better-auth tables)
    │
    └──< syncSession (history of "listen-along" sessions, written by the DO)
+
+ cacheWatermark (one row per cached public dataset; maintained by triggers,
+                 excluded from backups — see "Public dataset snapshots")
 
  song ──< songVersion ──> songImport (optional external-source lineage)
    │  \
@@ -356,6 +397,16 @@ manual review server → push pipeline for backfilling YouTube ids),
 - **DB migrations**: Drizzle Kit generates SQL under `drizzle/`; applied via
   `wrangler d1 migrations apply` (local or remote) rather than
   `drizzle-kit push`, so schema changes are reviewable, ordered files.
+- **Triggers exist only in migrations.** Drizzle's schema can't describe
+  SQLite triggers, so the revision-history guards (`0008`, `0012`) and the
+  cache watermarks (`0017`) are hand-written SQL appended to migrations. The
+  database is correct only when built by replaying `drizzle/`; never build or
+  sync it with `drizzle-kit push`, which would silently drop them.
+  Maintenance scripts that disable version triggers
+  (`scripts/shared/version-maintenance.ts`) keep the `*_bumps_*` cache
+  triggers enabled.
+- Migrations are applied by hand (`pnpm run db:migrate:remote`), separately
+  from the Git-triggered deploy.
 
 ---
 

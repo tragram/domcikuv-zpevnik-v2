@@ -352,18 +352,25 @@ export const findSongWithAllData = async (db: AppDatabase, songId: string) => {
 };
 
 export async function getSongbooks(db: AppDatabase) {
+  // D1 bills rows read. CROSS JOIN pins the few public users as the outer loop
+  // (index lookups into favorites instead of scanning every favorite), and
+  // sorting in JS skips the temp B-tree, which D1 also counts: ~2x fewer rows.
   const result = await db
     .select({
       userId: user.id,
       userName: user.name,
       userNickname: user.nickname,
       userImage: user.image,
+      favoriteId: userFavoriteSongs.id,
       songId: userFavoriteSongs.songId,
     })
     .from(user)
-    .innerJoin(userFavoriteSongs, eq(user.id, userFavoriteSongs.userId))
-    .where(eq(user.isFavoritesPublic, true))
-    .orderBy(user.name, userFavoriteSongs.id);
+    .crossJoin(userFavoriteSongs)
+    .where(and(eq(user.isFavoritesPublic, true), eq(user.id, userFavoriteSongs.userId)));
+  // Mirrors the former `ORDER BY user.name, favorites.id` (binary collation).
+  result.sort((a, b) =>
+    a.userName < b.userName ? -1 : a.userName > b.userName ? 1 : a.favoriteId - b.favoriteId,
+  );
 
   const userSongbooks = new Map<string, SongbookDataApi>();
 

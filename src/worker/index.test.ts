@@ -13,14 +13,25 @@ vi.mock("./helpers/song-helpers", async (importOriginal) => ({
   retrieveSongs: async () => [],
   getSongbooks: async () => [],
 }));
+vi.mock("./helpers/snapshot-cache", () => ({
+  cachedSnapshot: async ({ dataset }: { dataset: string }) => dataset === "catalog" ? `[{"id":"song"}]` : `[]`,
+}));
 
 beforeEach(() => vi.clearAllMocks());
 
 it("serves public catalog reads without looking up the visitor's session", async () => {
   const env = { DB: {}, KV: { get: async () => null } };
   const init = { headers: { cookie: "better-auth.session_token=example" } };
-  expect((await route.request("/api/songs", init, env)).status).toBe(200);
+  const full = await route.request("/api/songs", init, env);
+  expect(full.status).toBe(200);
+  expect(full.headers.get("content-type")).toContain("application/json");
+  expect(await full.json()).toEqual({
+    status: "success",
+    data: { songs: [{ id: "song" }], songDBVersion: "v0:source-display", lastUpdateAt: expect.any(String), isIncremental: false },
+  });
   expect((await route.request("/api/songs/incremental?songDBVersion=v0:source-display&lastUpdateAt=2026-01-01", init, env)).status).toBe(200);
+  const stale = await route.request("/api/songs/incremental?songDBVersion=old&lastUpdateAt=2026-01-01", init, env);
+  expect(((await stale.json()) as { data: unknown }).data).toMatchObject({ songs: [{ id: "song" }], isIncremental: false });
   expect((await route.request("/api/songs/songbooks", init, env)).status).toBe(200);
   expect(getSession).not.toHaveBeenCalled();
 });

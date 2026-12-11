@@ -41,7 +41,7 @@ function selectOnlyPublishedVersion(db: AppDatabase, songId: string, versionId: 
     gt(songVersion.revision, 1),
     expectedRevision === undefined ? undefined : eq(songVersion.revision, expectedRevision),
   ));
-  return db.update(song).set({ currentVersionId: versionId }).where(and(
+  return db.update(song).set({ currentVersionId: versionId, updatedAt: new Date() }).where(and(
     officialCondition(songId, null),
     exists(reviewedVersion),
     notExists(otherPublishedVersion),

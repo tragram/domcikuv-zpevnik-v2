@@ -19,6 +19,12 @@ export const successJSend = <T>(
   );
 };
 
+/** `successJSend` for `data` that is already serialized JSON (e.g. cached). */
+export const successJSendRaw = <T>(c: Context, dataJson: string) =>
+  c.body(`{"status":"success","data":${dataJson}}`, 200, {
+    "Content-Type": "application/json",
+  }) as unknown as ReturnType<typeof successJSend<T>>;
+
 export const failJSend = (
   c: Context,
   message: string,
