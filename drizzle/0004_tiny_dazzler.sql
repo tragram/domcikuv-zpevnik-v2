@@ -1,0 +1,1 @@
+ALTER TABLE `sync_session` ADD `version_id` text REFERENCES song_version(id);

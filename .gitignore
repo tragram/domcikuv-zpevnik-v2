@@ -45,11 +45,11 @@ scripts/__pycache__/*
 
 src/web/routeTree.gen.ts
 
-/*.sql
-
+# SQL dumps are local data, but migrations are source code: without the
+# exception, new ones are silently left out of commits (and CI then fails).
+# src/lib/db/migrations.test.ts guards this.
 *.sql
-!/drizzle/0008_sturdy_morgan_stark.sql
-!/drizzle/0009_living_snowbird.sql
+!/drizzle/*.sql
 
 .claude/
 
@@ -58,11 +58,3 @@ src/web/routeTree.gen.ts
 # rollup-plugin-visualizer output (ANALYZE=1 pnpm build)
 bundle-stats.html
 bundle-stats.json
-
-!/drizzle/0010_delete_consumed_versions.sql
-!/drizzle/0011_preserve_imported_sources.sql
-!/drizzle/0012_unique_import_copies.sql
-!/drizzle/0013_remove_song_hidden.sql
-!/drizzle/0014_clear_unrevised_import_official.sql
-!/drizzle/0015_reduce_catalog_reads.sql
-!/drizzle/0016_index_session_activity.sql

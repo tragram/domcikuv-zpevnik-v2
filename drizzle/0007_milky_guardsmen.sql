@@ -1,0 +1,1 @@
+ALTER TABLE `song_version` ADD `youtube_id` text;

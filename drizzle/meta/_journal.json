@@ -6,28 +6,7 @@
       "idx": 0,
       "version": "6",
       "when": 1770545118894,
-      "tag": "0000_melted_doctor_octopus",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "6",
-      "when": 1771010157215,
-      "tag": "0001_oval_iron_patriot",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "6",
-      "when": 1771162840088,
-      "tag": "0002_puzzling_roulette",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "6",
-      "when": 1773258078987,
-      "tag": "0003_concerned_abomination",
+      "tag": "0000_cute_red_hulk",
       "breakpoints": true
     },
     {
@@ -35,6 +14,13 @@
       "version": "6",
       "when": 1776025080808,
       "tag": "0004_tiny_dazzler",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1776025080809,
+      "tag": "0005_lowercase_ids",
       "breakpoints": true
     },
     {
