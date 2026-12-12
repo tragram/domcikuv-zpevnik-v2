@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { Context, Next } from "hono";
 import { user } from "src/lib/db/schema";
 import { buildApp } from "../utils";
+import { autofillSettingsRoutes } from "./autofill";
 import { illustrationPromptRoutes } from "./illustration-prompts";
 import { illustrationRoutes } from "./illustrations";
 import { songRoutes } from "./songs";
@@ -77,6 +78,7 @@ const adminApp = buildApp()
   .route("/songs", songRoutes)
   .route("/illustrations", illustrationRoutes)
   .route("/prompts", illustrationPromptRoutes)
+  .route("/autofill", autofillSettingsRoutes)
   .route("/users", userRoutes);
 
 export default adminApp;

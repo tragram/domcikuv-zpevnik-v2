@@ -12,7 +12,10 @@ import {
   getSongVersionsByUser,
 } from "../helpers/song-helpers";
 import { failJSend, successJSend, zValidatorJSend } from "./responses";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import OpenAI from "openai";
+import { autofillProvider } from "src/lib/contracts/autofill";
+import { getAutofillSettings } from "./admin/autofill";
 import { trustedUserMiddleware } from "./utils";
 import { EditorSubmissionResponse } from "src/lib/contracts/api-types";
 import { setSongbookEntry } from "../helpers/favorite-helpers";
@@ -22,38 +25,7 @@ import {
   editorUpdateSchema,
 } from "src/lib/contracts/editor-schema";
 
-const editorApp = buildApp()
-  .post(
-    "/autofill",
-    trustedUserMiddleware,
-    zValidatorJSend("json", autofillChordproSchema),
-    async (c) => {
-      const { chordpro } = c.req.valid("json");
-      const apiKey = c.env.OPENAI_API_KEY;
-
-      if (!apiKey) {
-        return failJSend(
-          c,
-          "Server configuration error",
-          500,
-          "MISSING_API_KEY",
-        );
-      }
-
-      const client = new OpenAI({ apiKey });
-
-      const response = await client.responses.create({
-        model: "gpt-5.6-terra",
-        service_tier: "flex",
-        text: {
-          format: { type: "text" },
-          verbosity: "low",
-        },
-        reasoning: {
-          effort: "none",
-          summary: null,
-        },
-        instructions: `You are given a song in ChordPro format.
+const AUTOFILL_INSTRUCTIONS = `You are given a song in ChordPro format.
 
 Your task is to complete missing chord annotations while preserving exact structure and formatting.
 
@@ -135,11 +107,58 @@ bonso[F]ir, mademoi[G]selle [Ami]Paris.
 
 {chorus}
 \`\`\`
-        `,
-        input: chordpro,
-      });
+`;
 
-      const filledChordpro = response.output_text;
+const editorApp = buildApp()
+  .post(
+    "/autofill",
+    trustedUserMiddleware,
+    zValidatorJSend("json", autofillChordproSchema),
+    async (c) => {
+      const { chordpro } = c.req.valid("json");
+      const { model } = await getAutofillSettings(c.env.KV);
+      const provider = autofillProvider(model);
+      const apiKey =
+        provider === "google" ? c.env.GOOGLE_API_KEY : c.env.OPENAI_API_KEY;
+
+      if (!apiKey) {
+        return failJSend(
+          c,
+          "Server configuration error",
+          500,
+          "MISSING_API_KEY",
+        );
+      }
+
+      let output: string | undefined;
+      if (provider === "google") {
+        const ai = new GoogleGenAI({ apiKey });
+        const response = await ai.models.generateContent({
+          model,
+          contents: chordpro,
+          config: {
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            systemInstruction: AUTOFILL_INSTRUCTIONS,
+          },
+        });
+        output = response.text;
+      } else {
+        const client = new OpenAI({ apiKey });
+        const response = await client.responses.create({
+          model,
+          service_tier: "flex",
+          text: { format: { type: "text" }, verbosity: "low" },
+          reasoning: { effort: "none", summary: null },
+          instructions: AUTOFILL_INSTRUCTIONS,
+          input: chordpro,
+        });
+        output = response.output_text;
+      }
+
+      // Models sometimes wrap the result in a markdown code fence.
+      const filledChordpro = output
+        ?.trim()
+        .replace(/^```[^\n]*\n([\s\S]*?)\n```$/, "$1");
 
       if (!filledChordpro) {
         return failJSend(

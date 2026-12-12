@@ -15,6 +15,7 @@ import {
   SidebarTrigger,
 } from "~/components/ui/sidebar";
 import { AdminSidebar } from "./components/admin-sidebar";
+import { AutofillSettingsDialog } from "./components/autofill-settings-dialog";
 import { IllustrationsTable } from "./components/illustrations-table/illustrations-table";
 import SongsTable from "./components/songs-table";
 import { UsersTable } from "./components/users-table";
@@ -73,6 +74,7 @@ export default function AdminDashboard({ adminApi }: AdminDashboardProps) {
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
+          <AutofillSettingsDialog adminApi={adminApi} />
         </header>
         <div className="flex-1 p-2 md:p-4 overflow-auto">
           {activeTab === "songs" && <SongsTable adminApi={adminApi} />}

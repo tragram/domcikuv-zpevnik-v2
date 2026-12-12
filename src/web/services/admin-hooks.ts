@@ -13,6 +13,7 @@ import type {
   PromptGenerateSchema,
   SongIllustrationApi,
 } from "src/lib/contracts/api-types";
+import type { AutofillSettings } from "src/lib/contracts/autofill";
 import {
   DEFAULT_ILLUSTRATION_MODELS,
   IMAGE_MODELS_API,
@@ -660,6 +661,25 @@ export const useSaveIllustrationDefaults = (adminApi: AdminApi) => {
       makeApiRequest(() => adminApi.illustrations.defaults.$put({ json: defaults })),
     onSuccess: (defaults) => {
       queryClient.setQueryData(illustrationDefaultsQueryKey, defaults);
+    },
+  });
+};
+
+const autofillSettingsQueryKey = ["autofillSettings"];
+
+export const useAutofillSettings = (adminApi: AdminApi) =>
+  useQuery({
+    queryKey: autofillSettingsQueryKey,
+    queryFn: () => makeApiRequest(() => adminApi.autofill.$get()),
+  });
+
+export const useSaveAutofillSettings = (adminApi: AdminApi) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (settings: AutofillSettings) =>
+      makeApiRequest(() => adminApi.autofill.$put({ json: settings })),
+    onSuccess: (settings) => {
+      queryClient.setQueryData(autofillSettingsQueryKey, settings);
     },
   });
 };
