@@ -5,8 +5,6 @@
 {range: a1-h2}
 {language: czech}
 {startMelody: a}
-{illustrationId: buty-nad_stadem_koni_gpt-4o-mini_v1_flux.1-dev}
-{promptId: buty-nad_stadem_koni_gpt-4o-mini_v1}
 
 {start_of_verse}
 [D]Nad stádem [A]koní,
