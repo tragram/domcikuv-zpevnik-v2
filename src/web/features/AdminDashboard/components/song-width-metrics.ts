@@ -1,4 +1,4 @@
-import { formatChordpro } from "~/lib/formatChordpro";
+import { formatChordpro } from "src/lib/formatChordpro";
 import { formatChord } from "~/features/SongView/utils/chordNotation";
 
 export const LAYOUT_PRESSURE_BASE_FONT_SIZE = 16;

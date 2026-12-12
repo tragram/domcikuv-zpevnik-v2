@@ -28,12 +28,12 @@ import {
   useIllustrationOptions,
 } from "../../../../services/admin-hooks";
 import useLocalStorageState from "use-local-storage-state";
-import { ApiException } from "~/services/api-service";
+import { ApiException } from "src/lib/contracts/jsend";
 import {
   AvailableSummaryModel,
   SummaryPromptVersion,
 } from "src/lib/contracts/image-generation";
-import type { IllustrationPromptApi } from "src/worker/api/api-types";
+import type { IllustrationPromptApi } from "src/lib/contracts/api-types";
 
 type PromptTab = "ai" | "manual" | "saved";
 

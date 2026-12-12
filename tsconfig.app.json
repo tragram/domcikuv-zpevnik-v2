@@ -22,8 +22,7 @@
     "types": ["dom-chromium-installation-events", "web-app-manifest"],
     "paths": {
       "src/*": ["./src/*"],
-      "~/*": ["./src/web/*"],
-      "~/lib": ["./src/lib/*"]
+      "~/*": ["./src/web/*"]
     }
   },
   "include": ["./src/web", "./src/lib"]

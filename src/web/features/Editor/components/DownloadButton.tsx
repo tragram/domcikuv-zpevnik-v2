@@ -1,7 +1,7 @@
 import { Button } from "~/components/ui/button";
 import { Download } from "lucide-react";
 import { useEffect, useCallback } from "react";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { EditorState } from "~/types/types";
 
 type DownloadButtonProps = {

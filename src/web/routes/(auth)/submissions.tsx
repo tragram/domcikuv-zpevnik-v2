@@ -5,10 +5,10 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "~/components/ui/button";
 import SongVersionStatusBadge from "~/components/SongVersionStatusBadge";
-import { makeApiRequest } from "~/services/api-service";
+import { makeApiRequest } from "src/lib/contracts/jsend";
 import { refreshSongVersions, versionAction } from "~/services/version-service";
 import { versionLabel } from "src/lib/version-label";
-import type { SongVersionApi } from "src/worker/api/api-types";
+import type { SongVersionApi } from "src/lib/contracts/api-types";
 import { SongRevisionHistory } from "~/components/SongRevisionHistory";
 import { useIsOnline } from "~/hooks/use-is-online";
 

@@ -1,7 +1,7 @@
 import type { EditorSubmitSchemaInput } from "src/lib/contracts/editor-schema";
-import type { YoutubeSearchResult } from "src/worker/api/youtube";
-import client from "~/../worker/api-client";
-import { makeApiRequest } from "./api-service";
+import type { YoutubeSearchResult } from "src/lib/youtube";
+import client from "src/worker/api-client";
+import { makeApiRequest } from "src/lib/contracts/jsend";
 
 export const autofillChordpro = async (
   currentChordPro: string,

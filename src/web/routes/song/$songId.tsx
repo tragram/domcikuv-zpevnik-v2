@@ -2,7 +2,7 @@ import { assetLoadError } from "~/lib/asset-load-error";
 import { CustomError } from "~/components/CustomError";
 import { useQuery } from "@tanstack/react-query";
 import { singleSongQueryOptions } from "~/services/song-service";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useUserData } from "src/web/hooks/use-user-data";
 import { z } from "zod/mini";

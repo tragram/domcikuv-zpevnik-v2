@@ -23,7 +23,7 @@ import { convertToChordPro } from "src/lib/chords2chordpro";
 import { cn } from "~/lib/utils";
 import { holdAppReload } from "~/services/app-updates";
 import { autofillChordpro } from "~/services/editor-service";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { EditorState } from "~/types/types";
 import "../SongView/SongView.css";
 import { transposeDraft } from "./transpose-draft";

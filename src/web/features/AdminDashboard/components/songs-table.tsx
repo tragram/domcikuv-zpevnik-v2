@@ -1,4 +1,4 @@
-import { ApiException } from "~/services/api-service";
+import { ApiException } from "src/lib/contracts/jsend";
 import { VersionActionButton } from "~/components/VersionActionButton";
 import { useQueryClient } from "@tanstack/react-query";
 import { useIsOnline } from "~/hooks/use-is-online";
@@ -34,7 +34,7 @@ import React, { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { SongDataDB, SongVersionWithSubmission as SongVersionDB } from "src/lib/db/schema";
 import { SONG_SOURCES } from "src/lib/contracts/song-sources";
-import type { SongVersionAdminApi } from "src/worker/api/api-types";
+import type { SongVersionAdminApi } from "src/lib/contracts/api-types";
 import useLocalStorageState from "use-local-storage-state";
 import ReactDiffViewer from "react-diff-viewer-continued";
 import { useTheme } from "next-themes";
@@ -65,7 +65,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
-import { AdminApi } from "~/../worker/api-client";
+import { AdminApi } from "src/worker/api-client";
 import ConfirmationDialog from "../../../components/dialogs/confirmation-dialog";
 import DeletePrompt from "../../../components/dialogs/delete-prompt";
 import {
@@ -87,7 +87,7 @@ import { ImportedSourceBadge } from "./imported-source-badge";
 import { Pagination } from "./shared/pagination";
 import { StatsBar } from "./stats-bar";
 import { ToggleCheckbox } from "./toggle-checkbox";
-import { formatChordpro } from "~/lib/formatChordpro";
+import { formatChordpro } from "src/lib/formatChordpro";
 import { parseYoutubeId } from "src/lib/youtube";
 import YoutubeField from "~/features/Editor/components/YoutubeField";
 import { SongMaxWidth } from "./song-max-width";

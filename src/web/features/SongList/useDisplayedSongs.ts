@@ -5,7 +5,7 @@ import { useMemo } from "react";
 
 import { useFilterSettingsStore } from "~/features/SongView/hooks/filterSettingsStore";
 import { to_ascii } from "src/lib/song-ids";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import type { SongDB, SortSettings } from "~/types/types";
 import { songbookEntriesQueryOptions, type UserData } from "~/hooks/use-user-data";
 import { useQueryStore } from "./searchStore";

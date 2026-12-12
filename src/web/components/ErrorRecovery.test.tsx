@@ -2,7 +2,7 @@
 import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { clearPersistedCache } from "src/lib/query-client";
+import { clearPersistedCache } from "src/web/lib/query-client";
 import { getEditorBackupKey, getEditorStateKey } from "~/features/Editor/editor-storage";
 import { getIsOnline, useIsOnline } from "~/hooks/use-is-online";
 import { retryAppLoad, useAppUpdate } from "~/services/app-updates";
@@ -12,7 +12,7 @@ import { NotFound } from "./NotFound";
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ to, children }: { to: string; children: ReactNode }) => <a href={to}>{children}</a>,
 }));
-vi.mock("src/lib/query-client", () => ({ clearPersistedCache: vi.fn() }));
+vi.mock("src/web/lib/query-client", () => ({ clearPersistedCache: vi.fn() }));
 vi.mock("~/hooks/use-is-online", () => ({ getIsOnline: vi.fn(), useIsOnline: vi.fn() }));
 vi.mock("~/services/app-updates", async (importOriginal) => ({
   ...await importOriginal<typeof import("~/services/app-updates")>(),

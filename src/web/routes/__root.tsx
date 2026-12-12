@@ -1,7 +1,7 @@
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
-import { cacheRestored } from "src/lib/query-client";
+import { cacheRestored } from "src/web/lib/query-client";
 import { CustomError } from "~/components/CustomError";
 import { NotFound } from "~/components/NotFound";
 import { songsQueryOptions } from "~/hooks/use-songDB";

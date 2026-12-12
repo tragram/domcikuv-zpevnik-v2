@@ -1,7 +1,7 @@
 import { Link, type ErrorComponentProps } from "@tanstack/react-router";
 import { House, RefreshCcw } from "lucide-react";
 import { useEffect, useState } from "react";
-import { clearPersistedCache } from "src/lib/query-client";
+import { clearPersistedCache } from "src/web/lib/query-client";
 import { getIsOnline, useIsOnline } from "~/hooks/use-is-online";
 import { resetAppAssets, retryAppLoad, updateLabels, useAppUpdate } from "~/services/app-updates";
 import ConfirmationDialog from "./dialogs/confirmation-dialog";

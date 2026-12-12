@@ -2,8 +2,8 @@ import { versionNumbers } from "./numbering";
 import { importVersionIdsWithSheetChanges } from "./revisions";
 import { and, desc, eq, isNull, or } from "drizzle-orm";
 import { song, songVersion } from "src/lib/db/schema";
-import type { SongVersionSummaryApi } from "../../api/api-types";
-import type { AppDatabase } from "../../api/utils";
+import type { SongVersionSummaryApi } from "src/lib/contracts/api-types";
+import type { AppDatabase } from "src/lib/db/database";
 
 /** Lightweight history; fetch a version's sheet only when the viewer opens it. */
 export async function retrieveVersionSummaries(

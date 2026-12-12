@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { Context, Next } from "hono";
-import { user } from "../../../lib/db/schema";
+import { user } from "src/lib/db/schema";
 import { buildApp } from "../utils";
 import { illustrationPromptRoutes } from "./illustration-prompts";
 import { illustrationRoutes } from "./illustrations";

@@ -1,4 +1,4 @@
-import type { SongData } from "~/types/songData";
+import type { SongData } from "src/lib/songData";
 import type { EditorState } from "~/types/types";
 import { publicationOptions, versionEditPolicy } from "src/lib/song-version-policy";
 

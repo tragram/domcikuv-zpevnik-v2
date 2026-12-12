@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import memoizeOne from "memoize-one";
-import type { SongDataApi } from "src/worker/api/api-types";
+import type { SongDataApi } from "src/lib/contracts/api-types";
 import type { Songbook } from "~/types/types";
 import {
   buildSongDB,

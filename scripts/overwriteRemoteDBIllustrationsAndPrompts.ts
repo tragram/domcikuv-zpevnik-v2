@@ -2,7 +2,7 @@ import { D1Helper } from "@nerdfolio/drizzle-d1-helpers";
 import { song, songIllustration, illustrationPrompt } from "../src/lib/db/schema/song.schema";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL, URL } from "node:url";
-import type { AppDatabase } from "../src/worker/api/utils";
+import type { AppDatabase } from "../src/lib/db/database";
 import { eq, isNotNull } from "drizzle-orm";
 
 const DB_NAME = "zpevnik";

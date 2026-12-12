@@ -3,7 +3,7 @@ import { DatabaseSync } from "node:sqlite";
 import { drizzle } from "drizzle-orm/sqlite-proxy";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as schema from "src/lib/db/schema";
-import type { AppDatabase } from "../api/utils";
+import type { AppDatabase } from "src/lib/db/database";
 import { songIllustrationFixture, versionHistoryFixture } from "./song-versions/history.test-fixture";
 import { cachedSnapshot, SnapshotDataset } from "./snapshot-cache";
 

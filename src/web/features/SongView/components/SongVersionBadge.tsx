@@ -10,7 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover
 import { Separator } from "~/components/ui/separator";
 import { useSongbookEntry, type UserData } from "~/hooks/use-user-data";
 import { useSaveSongbookVersion } from "~/hooks/use-save-songbook-version";
-import type { SongData } from "~/types/songData";
+import type { SongData } from "src/lib/songData";
 import type { FeedStatus } from "../hooks/useSessionSync";
 import { getVersionDetails, type VersionSelection } from "../utils/versionDetails";
 import { SONG_SOURCES_PRETTY } from "src/lib/contracts/song-sources";

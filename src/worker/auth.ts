@@ -1,7 +1,7 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { AppDatabase } from "../../worker/api/utils";
-import { account, session, user, verification } from "../db/schema";
+import { AppDatabase } from "src/lib/db/database";
+import { account, session, user, verification } from "src/lib/db/schema";
 
 export const auth = (env: Env, db: AppDatabase) => {
   const baseURL = import.meta.env.DEV ? env.VITE_BASE_URL : env.PROD_BASE_URL;

@@ -1,7 +1,7 @@
 import type {
   IllustrationCreateSchema,
   IllustrationGenerateSchema,
-} from "src/worker/api/api-types";
+} from "src/lib/contracts/api-types";
 import {
   AvailableImageModel,
   AvailableSummaryModel,

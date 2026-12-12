@@ -1,6 +1,6 @@
 import React from "react";
 import { cn } from "~/lib/utils";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 
 interface BackgroundImageProps {
   songData: SongData;

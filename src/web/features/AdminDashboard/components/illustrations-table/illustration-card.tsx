@@ -32,8 +32,8 @@ import {
 } from "../../../../services/admin-hooks";
 import DeletePrompt from "~/components/dialogs/delete-prompt";
 import type { IllustrationSong } from "~/services/illustration-service";
-import type { IllustrationModifySchema } from "src/worker/api/api-types";
-import { ApiException } from "~/services/api-service";
+import type { IllustrationModifySchema } from "src/lib/contracts/api-types";
+import { ApiException } from "src/lib/contracts/jsend";
 
 interface IllustrationCardProps {
   song: IllustrationSong;

@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
 import client from "src/worker/api-client";
-import { makeApiRequest } from "~/services/api-service";
+import { makeApiRequest } from "src/lib/contracts/jsend";
 import { favoritesQueryOptions } from "./use-user-data";
 
 export function useSaveSongbookVersion(songId: string, userId?: string) {

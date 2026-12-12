@@ -1,7 +1,7 @@
 /// <reference types="../../worker-configuration.d.ts" />
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
-import { auth } from "../lib/auth/server";
+import { auth } from "./auth";
 import adminApp, { adminOrTrustedMiddleware } from "./api/admin/admin";
 import {
   coreGenerateIllustration,
@@ -20,7 +20,7 @@ import { z } from "zod";
 import { errorJSend, failJSend } from "./api/responses";
 export { SessionSync } from "./durable-objects/SessionSync";
 import * as schema from "src/lib/db/schema";
-import { IllustrationGenerateSchema } from "./api/api-types"; // Or wherever your schema type lives
+import { IllustrationGenerateSchema } from "src/lib/contracts/api-types"; // Or wherever your schema type lives
 
 const app = buildApp();
 

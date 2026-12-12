@@ -1,6 +1,6 @@
 import { getTableColumns, sql } from "drizzle-orm";
 import { songContentFields, songVersion } from "../../src/lib/db/schema";
-import type { AppDatabase } from "../../src/worker/api/utils";
+import type { AppDatabase } from "../../src/lib/db/database";
 
 // Only for explicit database reset/restore scripts. Runtime writes keep all
 // history guards enabled. Restore the exact installed triggers even on failure.

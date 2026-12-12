@@ -33,11 +33,33 @@ export default tseslint.config(
       ]
     },
   },
+  // ─── Layer boundaries ──────────────────────────────────────────────────────
+  // src/lib    shared kernel: DB schema, contracts (API/session schemas and
+  //            types), music/song domain logic. Depends on neither side.
+  // src/web    browser SPA. May reach the worker only through the typed
+  //            Hono RPC client (src/worker/api-client).
+  // src/worker Cloudflare Worker. Never depends on the web app.
+  // Cross-area imports use the `src/...` alias; `~/` is for web-internal ones.
   {
-    // Web/worker boundary: client code may only value-import the typed API
-    // client from the worker. Shared schemas/constants/types belong in src/lib
-    // (see src/lib/contracts). Type-only imports are fine — they're erased at
-    // build time and never pull server code into the bundle.
+    files: ["src/lib/**/*.ts"],
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["**/web/**", "**/worker/**", "~/*"],
+              message:
+                "src/lib is shared by the web app, the worker and scripts, so it must not import from either side. Move the needed code into src/lib.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    // Even type-only imports are banned: they couple the UI to the worker's
+    // internal file layout. Request/response types belong in src/lib/contracts.
     files: ["src/web/**/*.{ts,tsx}"],
     rules: {
       "@typescript-eslint/no-restricted-imports": [
@@ -46,9 +68,12 @@ export default tseslint.config(
           patterns: [
             {
               group: ["**/worker/**", "!**/worker/api-client"],
-              allowTypeImports: true,
               message:
-                "Client code must not value-import worker modules (server SDKs end up in the bundle). Use `import type`, the api-client, or move the shared code to src/lib/contracts.",
+                "Web code may import from the worker only via src/worker/api-client. Shared schemas and types belong in src/lib/contracts.",
+            },
+            {
+              group: ["~/..*", "../**/worker/**"],
+              message: "Import other areas via the `src/...` alias.",
             },
           ],
         },
@@ -56,9 +81,6 @@ export default tseslint.config(
     },
   },
   {
-    // Mirror rule for the server: worker code must not depend on web app
-    // modules (they can pull in browser-only code and create tangled
-    // dependencies). Shared logic belongs in src/lib.
     files: ["src/worker/**/*.ts"],
     rules: {
       "@typescript-eslint/no-restricted-imports": [
@@ -66,10 +88,13 @@ export default tseslint.config(
         {
           patterns: [
             {
-              group: ["**/web/**"],
-              allowTypeImports: true,
+              group: ["**/web/**", "~/*"],
               message:
-                "Worker code must not value-import web modules. Use `import type` or move the shared code to src/lib.",
+                "Worker code must not import web modules. Move shared code to src/lib.",
+            },
+            {
+              group: ["../**/lib/**"],
+              message: "Import src/lib via the `src/lib/...` alias.",
             },
           ],
         },

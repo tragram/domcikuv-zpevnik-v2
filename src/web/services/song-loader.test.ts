@@ -1,12 +1,12 @@
 import { QueryClient } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { SongDataApi } from "src/worker/api/api-types";
-import { SongData } from "~/types/songData";
+import type { SongDataApi } from "src/lib/contracts/api-types";
+import { SongData } from "src/lib/songData";
 import { findOrFetchSong } from "./song-service";
 import songLoader from "./song-loader";
 import { getSessionUserId } from "~/hooks/use-user-data";
 import { getIsOnline } from "~/hooks/use-is-online";
-import { ApiException } from "./api-service";
+import { ApiException } from "src/lib/contracts/jsend";
 
 vi.mock("~/hooks/use-songDB", () => ({
   songsQueryOptions: () => ({ queryKey: ["songs"] }),

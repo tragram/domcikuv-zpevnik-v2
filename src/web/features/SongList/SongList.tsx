@@ -22,7 +22,7 @@ import { refreshAll, refreshSongDB } from "~/hooks/use-songDB";
 import { useScrollDirection } from "~/hooks/use-scroll-direction";
 import { UserData } from "~/hooks/use-user-data";
 import { cn } from "~/lib/utils";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { SongDB } from "~/types/types";
 import { useFilterSettingsStore } from "../SongView/hooks/filterSettingsStore";
 import SongRow from "./SongRow";

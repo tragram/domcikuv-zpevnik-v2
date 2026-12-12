@@ -1,6 +1,6 @@
 import React from "react";
 import { cn } from "~/lib/utils";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { EditorState } from "~/types/types";
 import SongHeading from "../SongView/components/SongHeading";
 import { useViewSettingsStore } from "../SongView/hooks/viewSettingsStore";

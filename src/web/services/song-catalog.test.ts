@@ -1,9 +1,9 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { queryClient } from "src/lib/query-client";
+import { queryClient } from "src/web/lib/query-client";
 import { QueryClient } from "@tanstack/react-query";
 import { songsQueryOptions } from "~/hooks/use-songDB";
 import { fetchSongs } from "./song-service";
-import type { SongDataApi } from "src/worker/api/api-types";
+import type { SongDataApi } from "src/lib/contracts/api-types";
 
 afterEach(() => {
   queryClient.clear();

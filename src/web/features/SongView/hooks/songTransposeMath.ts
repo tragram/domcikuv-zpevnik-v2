@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
-import { Key, Note } from "~/types/musicTypes";
-import { SongData } from "~/types/songData";
+import { Key, Note } from "src/lib/musicTypes";
+import { SongData } from "src/lib/songData";
 import { guessKey } from "../utils/songRendering";
 
 /** Wrap any integer into the 0..11 pitch-class range. */

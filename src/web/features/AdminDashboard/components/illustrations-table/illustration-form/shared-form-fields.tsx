@@ -1,6 +1,6 @@
 import { useRouteContext } from "@tanstack/react-router";
 import { useId, type ReactNode } from "react";
-import type { IllustrationPromptApi } from "src/worker/api/api-types";
+import type { IllustrationPromptApi } from "src/lib/contracts/api-types";
 import { Label } from "~/components/ui/label";
 import { Input } from "~/components/ui/input";
 import { Switch } from "~/components/ui/switch";

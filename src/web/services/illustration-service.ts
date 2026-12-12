@@ -9,10 +9,10 @@ import type {
   IllustrationPromptCreateSchema,
   SongDataAdminApi,
   SongIllustrationApi,
-} from "src/worker/api/api-types";
-import type { PopulatedSongDB } from "src/worker/helpers/song-helpers";
-import { SongData } from "~/types/songData";
-import { makeApiRequest } from "./api-service";
+} from "src/lib/contracts/api-types";
+import type { PopulatedSongDB } from "src/lib/contracts/api-types";
+import { SongData } from "src/lib/songData";
+import { makeApiRequest } from "src/lib/contracts/jsend";
 import { parseDBDates } from "./song-service";
 
 export const fetchIllustrationPrompt = async (

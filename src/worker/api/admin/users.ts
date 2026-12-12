@@ -1,18 +1,8 @@
 import { buildApp } from "../utils";
-import { auth } from "src/lib/auth/server";
+import { auth } from "src/worker/auth";
 
-import {
-  getUsers,
-  getUser,
-  updateUser,
-  deleteUser,
-  updateUserSchema,
-  userSearchSchema,
-  createUser,
-  createUserSchema,
-  setUserPassword,
-  setUserPasswordSchema,
-} from "../../helpers/user-helpers";
+import { getUsers, getUser, updateUser, deleteUser, createUser, setUserPassword } from "../../helpers/user-helpers";
+import { updateUserSchema, userSearchSchema, createUserSchema, setUserPasswordSchema } from "src/lib/contracts/users";
 import {
   failJSend,
   itemNotFoundFail,

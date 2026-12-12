@@ -2,9 +2,9 @@ import { QueryClient } from "@tanstack/react-query";
 import { RouteIds, useLoaderDeps, useParams } from "@tanstack/react-router";
 import { publicSongbooksQueryOptions, songsQueryOptions } from "~/hooks/use-songDB";
 import type { routeTree } from "~/routeTree.gen";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { findOrFetchSong, getCachedSongVersion } from "./song-service";
-import { ApiException } from "./api-service";
+import { ApiException } from "src/lib/contracts/jsend";
 import {
   favoritesQueryOptions,
   getSessionUserId,
@@ -15,7 +15,7 @@ import { SongbookOverride } from "~/features/SongView/hooks/songTransposeMath";
 import PendingComponent from "~/components/PendingComponent";
 import { getIsOnline, useIsOnline } from "~/hooks/use-is-online";
 import { selectSongVersion, type VersionSelection } from "src/lib/song-selection";
-import type { SongbookEntryApi, SongDataApi } from "src/worker/api/api-types";
+import type { SongbookEntryApi, SongDataApi } from "src/lib/contracts/api-types";
 import type { Songbook } from "~/types/types";
 
 // Online navigation revalidates the sheet; offline cached sheets open immediately.

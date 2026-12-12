@@ -19,8 +19,7 @@
     "noUncheckedSideEffectImports": true,
     "paths": {
       "src/*": ["./src/*"],
-      "~/*": ["./src/web/*"],
-      "~/lib": ["./src/lib/*"]
+      "~/*": ["./src/web/*"]
     }
   },
   "include": ["vite.config.ts", "drizzle.config.ts"]

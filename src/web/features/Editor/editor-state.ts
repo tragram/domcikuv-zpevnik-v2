@@ -1,4 +1,4 @@
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import type { EditorState } from "~/types/types";
 
 export function editorStateFromSong(song = SongData.empty(), versionId?: string): EditorState {

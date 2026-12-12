@@ -22,7 +22,7 @@ import { DropdownMenuItem, DropdownMenuSeparator } from "~/components/ui/dropdow
 import { useToggleFavorite } from "~/components/FavoriteButton";
 import { useSongDB } from "~/hooks/use-songDB";
 import { youtubeWatchUrl } from "src/lib/youtube";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import ShareSongButton from "../components/ShareSongButton";
 import { SetNicknameDialog } from "../components/SetNicknameDialog";
 import { YoutubeMiniPlayer } from "../components/YoutubeMiniPlayer";

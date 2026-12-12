@@ -28,7 +28,7 @@ import {
   generateSongIllustration,
   submitSongVersion,
 } from "~/services/editor-service";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { EditorState } from "~/types/types";
 import DownloadButton from "./components/DownloadButton";
 import EditorHelp from "./components/EditorHelp";

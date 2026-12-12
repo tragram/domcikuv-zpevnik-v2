@@ -1,42 +1,22 @@
-import type { EditorSubmitSchemaInput } from "src/lib/contracts/editor-schema";
 import { z } from "zod/mini";
-import { Note } from "./musicTypes";
-import { SongData } from "./songData";
-// Import keywords from the source of truth
+import { Note } from "src/lib/musicTypes";
+import type { SongData } from "src/lib/songData";
+import type { int, SongLanguage } from "src/lib/song-types";
+
+export {
+  isValidSongLanguage,
+  type ChordPro,
+  type EditorState,
+  type int,
+  type SongLanguage,
+} from "src/lib/song-types";
+
 type SortOrder = "descending" | "ascending";
 type SortField = "title" | "artist" | "dateAdded" | "range";
 interface SortSettings {
   order: SortOrder;
   field: SortField;
 }
-
-type int = number; // dumb TS doesn't have int...
-
-const SONG_LANGUAGES = [
-  "all",
-  "czech",
-  "english",
-  "german",
-  "icelandic",
-  "slovak",
-  "polish",
-  "spanish",
-  "romanian",
-  "finnish",
-  "estonian",
-  "french",
-  "italian",
-  "portuguese",
-  "other",
-] as const;
-
-type SongLanguage = (typeof SONG_LANGUAGES)[number];
-
-const validLanguages = new Set(SONG_LANGUAGES);
-
-export const isValidSongLanguage = (lang?: string): lang is SongLanguage => {
-  return lang === undefined || validLanguages.has(lang as SongLanguage);
-};
 
 export interface Songbook {
   user: string;
@@ -56,19 +36,7 @@ interface SongDB {
 }
 
 export { Note };
-export type {
-  int,
-  LanguageCount,
-  SongDB,
-  SongLanguage,
-  SortField,
-  SortOrder,
-  SortSettings
-};
-
-export type ChordPro = string;
-
-export type EditorState = EditorSubmitSchemaInput;
+export type { LanguageCount, SongDB, SortField, SortOrder, SortSettings };
 
 export const redirectSearchSchema = z.object({
   redirect: z.catch(

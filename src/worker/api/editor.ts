@@ -1,4 +1,4 @@
-import { songVersion, SongVersionDB } from "../../lib/db/schema";
+import { songVersion, SongVersionDB } from "src/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { approveVersion, changeVersionStatus, setOfficialVersion } from "../helpers/song-versions/writes";
@@ -14,7 +14,7 @@ import {
 import { failJSend, successJSend, zValidatorJSend } from "./responses";
 import OpenAI from "openai";
 import { trustedUserMiddleware } from "./utils";
-import { EditorSubmissionResponse } from "./api-types";
+import { EditorSubmissionResponse } from "src/lib/contracts/api-types";
 import { setSongbookEntry } from "../helpers/favorite-helpers";
 import {
   autofillChordproSchema,

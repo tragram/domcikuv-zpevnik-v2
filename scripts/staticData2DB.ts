@@ -13,7 +13,7 @@ import {
   songSubmission,
   songImport,
 } from "../src/lib/db/schema/song.schema";
-import type { AppDatabase } from "../src/worker/api/utils";
+import type { AppDatabase } from "../src/lib/db/database";
 import { syncSession, userFavoriteSongs } from "../src/lib/db/schema";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { config } from "dotenv";

@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import client from "src/worker/api-client";
-import type { SongbookEntryApi } from "src/worker/api/api-types";
+import type { SongbookEntryApi } from "src/lib/contracts/api-types";
 
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { getIsOnline } from "~/hooks/use-is-online";
 import {
   UserData,

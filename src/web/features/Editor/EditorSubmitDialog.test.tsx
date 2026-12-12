@@ -2,7 +2,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import type { EditorState } from "~/types/types";
 import { EditorSubmitDialog } from "./EditorSubmitDialog";
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useWakeLock } from "react-screen-wake-lock";
 import { useSessionSync, FeedStatus, RelayStatus } from "./useSessionSync";
-import type { SessionSyncState } from "src/worker/durable-objects/SessionSync";
+import type { SessionSyncState } from "src/lib/contracts/session-sync";
 
 export interface UseMasterRelayOptions {
   /** The master whose feed this page is displaying. */

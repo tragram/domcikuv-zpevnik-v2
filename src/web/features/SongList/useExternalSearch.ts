@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { fetchExternalSearch } from "~/services/song-service";
 import type { UserData } from "~/hooks/use-user-data";
 import { useIsOnline } from "~/hooks/use-is-online";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import type { ExternalSearchResult } from "src/lib/contracts/external-search-schema";
 import { useQueryStore } from "./searchStore";
 

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
 import * as schema from "src/lib/db/schema";
 import { editorSubmitSchema } from "src/lib/contracts/editor-schema";
-import type { AppDatabase } from "../../api/utils";
+import type { AppDatabase } from "src/lib/db/database";
 import {
   contentOf,
   loadVersion,
@@ -29,7 +29,7 @@ import { getSongVersionsByUser, publishedVersionIds, retrieveSingleSong, retriev
 import { buildApp } from "../../api/utils";
 import { songRoutes } from "../../api/admin/songs";
 import editorApp from "../../api/editor";
-import type { EditorSubmissionResponse } from "../../api/api-types";
+import type { EditorSubmissionResponse } from "src/lib/contracts/api-types";
 import { versionNumbers } from "./numbering";
 import { retrieveVersionSummaries } from "./queries";
 

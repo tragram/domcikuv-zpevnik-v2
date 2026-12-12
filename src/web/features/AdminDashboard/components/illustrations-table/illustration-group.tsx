@@ -22,7 +22,7 @@ import {
 } from "./illustration-form/illustration-form";
 import { PromptCreateDialog } from "./prompt-create-dialog";
 import type { IllustrationSong } from "~/services/illustration-service";
-import type { IllustrationCreateSchema, IllustrationGenerateSchema } from "src/worker/api/api-types";
+import type { IllustrationCreateSchema, IllustrationGenerateSchema } from "src/lib/contracts/api-types";
 import { PromptCard } from "./prompt-card";
 import { createIllustration, generateIllustration } from "~/services/illustration-service";
 

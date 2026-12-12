@@ -1,23 +1,36 @@
-import {
+// Shared client/server contract: the response shapes of the worker's API.
+// Request schemas live next to this file (editor-schema, illustration-schema,
+// admin-songs, users, session-sync).
+import type {
   IllustrationPromptDB,
   SongDataDB,
   SongIllustrationDB,
   SongImportDB,
+  SongSubmissionDB,
+  SongVersionDB as SongVersionRowDB,
   SongVersionWithSubmission as SongVersionDB,
 } from "src/lib/db/schema";
-import { z } from "zod";
-import { PopulatedSongDB } from "../helpers/song-helpers";
-import {
-  illustrationCreateSchema,
-  illustrationGenerateSchema,
-  illustrationGenerateRequestSchema,
-  illustrationModifySchema,
-} from "./admin/illustrations";
-import {
-  illustrationPromptCreateSchema,
-  promptModifySchema,
-  promptGenerateSchema,
-} from "./admin/illustration-prompts";
+
+export type {
+  IllustrationCreateSchema,
+  IllustrationGenerateInput,
+  IllustrationGenerateSchema,
+  IllustrationModifySchema,
+  IllustrationPromptCreateSchema,
+  PromptGenerateSchema,
+  PromptModifySchema,
+} from "./illustration-schema";
+
+/** A song row with its current version (plus import/submission) and illustration. */
+export type PopulatedSongDB = SongDataDB & {
+  currentVersion:
+    | (SongVersionRowDB & {
+        songImport: SongImportDB | null;
+        submission: SongSubmissionDB | null;
+      })
+    | null;
+  currentIllustration: SongIllustrationDB | null;
+};
 
 export type SourceAttributionApi = {
   sourceId: SongImportDB["sourceId"];
@@ -202,19 +215,6 @@ export type EditorSubmissionResponse = {
 
 export type SongWithCurrentVersionDB = SongDataDB &
   SongVersionDB & { id: string };
-
-export type IllustrationCreateSchema = z.infer<typeof illustrationCreateSchema>;
-export type IllustrationGenerateSchema = z.infer<
-  typeof illustrationGenerateSchema
->;
-export type IllustrationGenerateInput = z.input<typeof illustrationGenerateRequestSchema>;
-export type IllustrationModifySchema = z.infer<typeof illustrationModifySchema>;
-export type IllustrationPromptCreateSchema = z.infer<
-  typeof illustrationPromptCreateSchema
->;
-
-export type PromptModifySchema = z.infer<typeof promptModifySchema>;
-export type PromptGenerateSchema = z.infer<typeof promptGenerateSchema>;
 
 export type AdminIllustrationResponse = {
   song: PopulatedSongDB;

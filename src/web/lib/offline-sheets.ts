@@ -1,5 +1,5 @@
 import type { QueryClient, QueryKey } from "@tanstack/react-query";
-import type { SongbookEntryApi, SongDataApi } from "src/worker/api/api-types";
+import type { SongbookEntryApi, SongDataApi } from "src/lib/contracts/api-types";
 
 export function isSheetQuery(key: QueryKey) {
   return key[0] === "song" && key[1] === "fetch";

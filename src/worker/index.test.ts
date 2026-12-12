@@ -6,7 +6,7 @@ const { getSession, handler } = vi.hoisted(() => ({
   handler: vi.fn(async () => Response.json(null)),
 }));
 
-vi.mock("../lib/auth/server", () => ({ auth: () => ({ api: { getSession }, handler }) }));
+vi.mock("./auth", () => ({ auth: () => ({ api: { getSession }, handler }) }));
 vi.mock("./durable-objects/SessionSync", () => ({ SessionSync: class {} }));
 vi.mock("./helpers/song-helpers", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./helpers/song-helpers")>()),

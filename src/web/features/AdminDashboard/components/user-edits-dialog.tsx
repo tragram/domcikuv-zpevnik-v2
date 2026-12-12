@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Edit, ExternalLink, History } from "lucide-react";
 import type { UserDB } from "src/lib/db/schema";
-import type { SongVersionAdminApi } from "src/worker/api/api-types";
+import type { SongVersionAdminApi } from "src/lib/contracts/api-types";
 import SongVersionStatusBadge from "~/components/SongVersionStatusBadge";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
@@ -20,7 +20,7 @@ import {
   TableHeader,
   TableRow,
 } from "~/components/ui/table";
-import { AdminApi } from "~/../worker/api-client";
+import { AdminApi } from "src/worker/api-client";
 import { useVersionsAdmin } from "../../../services/admin-hooks";
 import { ImportedSourceBadge } from "./imported-source-badge";
 

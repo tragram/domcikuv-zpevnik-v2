@@ -44,19 +44,34 @@ drizzle/      generated SQL migrations for D1
 
 ### `src/lib` — shared kernel
 
-Code that must produce identical results on the server and in the browser
-(so edits and views agree, and Drizzle types are the single source of truth):
+Code that must produce identical results on the server, in the browser and in
+`scripts/` (so edits and views agree, and Drizzle types are the single source
+of truth). **`src/lib` imports nothing from `src/web` or `src/worker`.**
 
-- `db/schema/*` — Drizzle table definitions + relations (see §4).
-- `contracts/*` — Zod schemas shared by the Hono routes (server-side
-  validation) and the web forms (client-side validation) — one shared
-  contract, not two.
-- `chordpro.ts`, `chords2chordpro.ts` — ChordPro parsing/generation.
-- `auth/client.ts` / `auth/server.ts` — better-auth configuration (see §3).
+- `db/schema/*` — Drizzle table definitions + relations (see §4);
+  `db/database.ts` — the `AppDatabase` type.
+- `contracts/*` — the client/server contract: Zod request schemas shared by
+  the Hono routes (server-side validation) and the web forms (client-side
+  validation), the API response types (`api-types.ts`), the SessionSync
+  WebSocket protocol (`session-sync.ts`) and the JSend response parser
+  (`jsend.ts`).
+- `chordpro.ts`, `chords2chordpro.ts`, `formatChordpro.ts` — ChordPro
+  parsing/generation/formatting.
+- `musicTypes.ts` (Note/Key/SongRange), `songData.ts` (the `SongData` model),
+  `song-types.ts` — song domain model, also used by the sync scripts.
 - `song-ids.ts`, `youtube.ts`, `nickname.ts` — small pure-logic helpers, each
   with a co-located `*.test.ts`.
-- `query-client.ts` — the TanStack Query client + IndexedDB persister used by
-  the SPA for offline caching (see §6).
+
+### Import boundaries
+
+Enforced by ESLint (`eslint.config.js`), errors fail CI:
+
+- `src/lib` → nothing outside `src/lib`.
+- `src/web` → `src/lib`, and the worker **only** via `src/worker/api-client`
+  (not even `import type` from other worker files — put shared types in
+  `src/lib/contracts`).
+- `src/worker` → `src/lib`, never `src/web`.
+- Cross-area imports use the `src/...` alias; `~/` is for web-internal imports.
 
 ---
 
@@ -219,12 +234,12 @@ Notable design points:
 
 ## 3. Auth
 
-`better-auth` (`src/lib/auth/server.ts`), backed by the same D1/Drizzle
+`better-auth` (`src/worker/auth.ts`), backed by the same D1/Drizzle
 instance via `drizzleAdapter`. Supports email/password plus Google and GitHub
 OAuth. The `user` table carries app-specific fields alongside the auth
 essentials: `nickname`, `isFavoritesPublic`, `isAdmin`, `isTrusted`.
 `isTrusted` gates auto-publish-on-edit and AI autofill; `isAdmin` gates the
-admin dashboard and moderation actions. `src/lib/auth/client.ts` is the
+admin dashboard and moderation actions. `src/web/lib/auth-client.ts` is the
 matching browser-side client used by the login/signup/profile routes.
 
 ---
@@ -294,7 +309,7 @@ to the network; features call services, not the raw client.
 
 ### Offline-first data layer
 
-`src/lib/query-client.ts` configures TanStack Query with
+`src/web/lib/query-client.ts` configures TanStack Query with
 `networkMode: "offlineFirst"`, `gcTime: Infinity`, and a single failed
 retry (fail fast → fall back to cache), then persists the cache to
 IndexedDB (`idb-keyval`) with `maxAge: Infinity` + a manually-bumped
@@ -373,9 +388,9 @@ fully-offline use. Two scheduled GitHub Actions keep the two in sync:
   mismatches fail the job; undeployed assets remain pending.
 - **`generate-thumbnails.yml`** — thumbnail generation on its own schedule
   independent of the full sync.
-- **`ci.yml`** — on every push/PR to `main`: install deps, `pnpm test`
-  (Vitest). No separate lint/typecheck job is wired into CI currently —
-  those are run locally (`pnpm lint`, `pnpm typecheck`).
+- **`ci.yml`** — on every push/PR to `main`: install deps, Vitest, production
+  build (which also generates the gitignored `routeTree.gen.ts`), `pnpm typecheck`
+  and `pnpm lint` (errors fail the job, warnings don't).
 
 Other one-off / maintenance scripts: `restoreBackupToLocal.ts` (pull a prod
 R2 backup into the local D1 for dev), `staticData2DB.ts` (seed local D1 from

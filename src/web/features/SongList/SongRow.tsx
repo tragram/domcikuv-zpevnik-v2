@@ -10,7 +10,7 @@ import LanguageFlag from "~/components/LanguageFlag";
 import { Avatar, AvatarImage } from "~/components/ui/avatar";
 import { YoutubeButton } from "~/components/YoutubeButton";
 import { cn } from "~/lib/utils";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 
 interface SongInfoProps {
   title: string;

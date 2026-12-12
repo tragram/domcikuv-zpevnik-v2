@@ -4,17 +4,11 @@ import {
   YOUTUBE_PLAYLIST_MAX,
   YOUTUBE_PLAYLIST_SCOPE,
   youtubePlaylistWatchUrl,
+  type YoutubeSearchResult,
 } from "src/lib/youtube";
-import { auth } from "src/lib/auth/server";
+import { auth } from "src/worker/auth";
 import { failJSend, successJSend, zValidatorJSend } from "./responses";
 import { buildApp } from "./utils";
-
-export type YoutubeSearchResult = {
-  id: string;
-  title: string;
-  channelTitle: string;
-  thumbnailURL?: string;
-};
 
 type YoutubeApiSearchResponse = {
   items?: {

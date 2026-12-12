@@ -1,6 +1,6 @@
 import { inArray, asc } from "drizzle-orm";
 import { songVersion } from "src/lib/db/schema";
-import type { AppDatabase } from "../../api/utils";
+import type { AppDatabase } from "src/lib/db/database";
 
 // Display-only positions in creation order. Count labeled and official sheets
 // too, so renaming a sheet or selecting official does not renumber alternatives.

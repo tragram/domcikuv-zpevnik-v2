@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { LoaderCircle } from "lucide-react";
 import { useState } from "react";
-import { signIn } from "~/../lib/auth/client";
+import { signIn } from "src/web/lib/auth-client";
 import { refreshUserData } from "~/hooks/use-user-data";
 import { AuthHeader } from "~/components/AuthHeader";
 import { Button } from "~/components/ui/button";

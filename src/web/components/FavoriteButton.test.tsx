@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, createRootRoute, createRoute, createRouter, RouterProvider } from "@tanstack/react-router";
 import { expect, it, vi } from "vitest";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { FavoriteButton, useToggleFavorite } from "./FavoriteButton";
 
 vi.mock("~/hooks/use-is-online", () => ({ getIsOnline: () => true, useIsOnline: () => true }));

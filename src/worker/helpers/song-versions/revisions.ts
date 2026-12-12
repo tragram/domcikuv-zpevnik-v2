@@ -8,7 +8,7 @@ import {
   user,
 } from "src/lib/db/schema";
 import type { SongVersionDB, SongRevisionContent } from "src/lib/db/schema";
-import type { AppDatabase } from "../../api/utils";
+import type { AppDatabase } from "src/lib/db/database";
 import { withSubmission } from "src/lib/song-submission";
 
 export const conflict = () =>

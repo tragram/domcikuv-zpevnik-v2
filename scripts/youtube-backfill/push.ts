@@ -1,6 +1,6 @@
 import { db } from "../shared/remote-db";
 import { reviseVersion } from "../../src/worker/helpers/song-versions/revisions";
-import type { AppDatabase } from "../../src/worker/api/utils";
+import type { AppDatabase } from "../../src/lib/db/database";
 /**
  * Step 3 — write reviewed metadata back to the REMOTE DB.
  *

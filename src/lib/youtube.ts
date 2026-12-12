@@ -5,6 +5,14 @@
 
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 
+/** One hit from GET /api/youtube/search. */
+export type YoutubeSearchResult = {
+  id: string;
+  title: string;
+  channelTitle: string;
+  thumbnailURL?: string;
+};
+
 /**
  * Normalize a pasted YouTube URL (or a bare video id) to its 11-char video id.
  * Returns null when nothing video-id-shaped can be extracted, so callers can

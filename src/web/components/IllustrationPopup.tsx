@@ -6,7 +6,7 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog-custom";
 import { cn } from "~/lib/utils";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { useState, useCallback } from "react";
 import { IllustrationPrompt } from "./IllustrationPrompt";
 

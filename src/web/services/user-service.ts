@@ -1,19 +1,13 @@
 import { UserDB } from "src/lib/db/schema/auth.schema";
-import client from "../../worker/api-client";
-import { makeApiRequest } from "./api-service";
-import type { SessionsResponseData } from "src/worker/api/sessions";
-import type {
-  CreateUserSchema,
-  SetUserPasswordSchema,
-  UpdateUserSchema,
-  UserRoleFilter,
-  UsersResponse,
-} from "src/worker/helpers/user-helpers";
+import client from "src/worker/api-client";
+import { makeApiRequest } from "src/lib/contracts/jsend";
+import type { SessionsResponseData } from "src/lib/contracts/session-sync";
+import type { CreateUserSchema, SetUserPasswordSchema, UpdateUserSchema, UserRoleFilter, UsersResponse } from "src/lib/contracts/users";
 
 import { parseDBDates } from "./song-service";
 import { SongVersionDB } from "src/lib/db/schema";
-import type { UserProfileDB } from "src/worker/api/userProfile";
-import type { SongbookEntryApi } from "src/worker/api/api-types";
+import type { UserProfileDB } from "src/lib/contracts/users";
+import type { SongbookEntryApi } from "src/lib/contracts/api-types";
 
 export type UsersApi = typeof client.api.admin.users;
 

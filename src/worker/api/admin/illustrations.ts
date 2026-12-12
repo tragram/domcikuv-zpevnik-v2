@@ -1,9 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import OpenAI from "openai";
-import {
-  getSongPopulated,
-  PopulatedSongDB,
-} from "src/worker/helpers/song-helpers";
+import { getSongPopulated } from "src/worker/helpers/song-helpers";
 import z from "zod";
 import { defaultIllustrationId, defaultPromptId } from "src/lib/song-ids";
 import {
@@ -12,7 +9,7 @@ import {
   songIllustration,
   SongIllustrationDB,
   songVersion,
-} from "../../../lib/db/schema";
+} from "src/lib/db/schema";
 import {
   clearCurrentIllustration,
   createManualPrompt,
@@ -25,16 +22,21 @@ import {
 } from "../../helpers/illustration-helpers";
 import {
   DEFAULT_ILLUSTRATION_MODELS,
-  IMAGE_MODELS_API,
-  SUMMARY_MODELS_API,
   SUMMARY_PROMPT_VERSIONS,
   type IllustrationDefaults,
 } from "src/lib/contracts/image-generation";
-import { ImageGenerator, MODEL_PROVIDERS } from "../../helpers/image-generator";
 import {
+  illustrationCreateSchema,
+  illustrationDefaultsSchema,
+  illustrationGenerateRequestSchema,
+  illustrationModifySchema,
+} from "src/lib/contracts/illustration-schema";
+import { ImageGenerator, MODEL_PROVIDERS } from "../../helpers/image-generator";
+import type {
   AdminIllustrationResponse,
   IllustrationGenerateSchema,
-} from "../api-types";
+  PopulatedSongDB,
+} from "src/lib/contracts/api-types";
 import {
   errorJSend,
   failJSend,
@@ -42,44 +44,8 @@ import {
   successJSend,
   zValidatorJSend,
 } from "../responses";
-import { AppDatabase, buildApp } from "../utils";
-
-export const illustrationCreateSchema = z.object({
-  songId: z.string(),
-  imageModel: z.string(),
-  setAsActive: z
-    .union([z.string(), z.boolean()])
-    .transform((val) => val === "true" || val === true),
-  promptId: z.string().optional(),
-  promptText: z.string().optional(),
-  summaryModel: z.string().optional(),
-  summaryPromptVersion: z.string().optional(),
-  imageFile: z.any().optional(),
-});
-
-export const illustrationGenerateSchema = z.object({
-  songId: z.string(),
-  versionId: z.string().min(1).optional(),
-  setAsActive: z
-    .union([z.string(), z.boolean()])
-    .transform((val) => val === "true" || val === true),
-  imageModel: z.enum(IMAGE_MODELS_API),
-  // Allow historical settings to identify saved prompts. The generator
-  // validates both fields before it creates a new prompt.
-  promptVersion: z.string().min(1),
-  summaryModel: z.string().min(1),
-});
-
-const illustrationDefaultsSchema = z.object({
-  summaryModel: z.enum(SUMMARY_MODELS_API),
-  imageModel: z.enum(IMAGE_MODELS_API),
-});
-
-export const illustrationGenerateRequestSchema = illustrationGenerateSchema
-  .partial({ imageModel: true, summaryModel: true })
-  .extend({
-    promptVersion: z.string().min(1).default(SUMMARY_PROMPT_VERSIONS[0]),
-  });
+import { buildApp } from "../utils";
+import { AppDatabase } from "src/lib/db/database";
 
 const illustrationDefaultsKey = "illustration-default-models";
 
@@ -113,15 +79,6 @@ async function resolveGenerationModels(
     imageModel: imageModel ?? defaults.imageModel,
   };
 }
-
-export const illustrationModifySchema = z.object({
-  imageModel: z.string().optional(),
-  setAsActive: z
-    .union([z.string(), z.boolean()])
-    .transform((val) => val === "true" || val === true)
-    .optional(),
-  imageFile: z.any().optional(),
-});
 
 export const CFImagesThumbnailURL = (imageURL: string) =>
   `/cdn-cgi/image/width=128/${imageURL}`;

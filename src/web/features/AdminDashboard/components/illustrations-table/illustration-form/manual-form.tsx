@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
-import type { IllustrationPromptApi } from "src/worker/api/api-types";
-import type { IllustrationCreateSchema } from "src/worker/api/api-types";
+import type { IllustrationPromptApi } from "src/lib/contracts/api-types";
+import type { IllustrationCreateSchema } from "src/lib/contracts/api-types";
 import { ImageDropzone } from "~/components/ImageDropzone";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";

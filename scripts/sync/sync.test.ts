@@ -6,7 +6,7 @@ import { drizzle } from "drizzle-orm/sqlite-proxy";
 import yaml from "js-yaml";
 import sharp from "sharp";
 import { assignSnapshotVersions, eligibleSnapshotVersion } from "../shared/song-snapshot";
-import type { AppDatabase } from "../../src/worker/api/utils";
+import type { AppDatabase } from "../../src/lib/db/database";
 import { versionHistoryFixture } from "../../src/worker/helpers/song-versions/history.test-fixture";
 import { renderSnapshotSheet } from "./render-song";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

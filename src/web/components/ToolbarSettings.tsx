@@ -11,7 +11,7 @@ import { ChordSettingsDropdownMenu } from "~/features/SongView/settings/ChordSet
 import { LayoutSettingsDropdownSection } from "~/features/SongView/settings/LayoutSettings";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { runUpdateAction, updateLabels, useAppUpdate } from "~/services/app-updates";
-import type { SongData } from "~/types/songData";
+import type { SongData } from "src/lib/songData";
 import { ResetBanListDropdownItems } from "./RandomSong";
 import { CompactItem } from "./RichDropdown";
 import { DropdownThemeToggle } from "./ThemeToggle";

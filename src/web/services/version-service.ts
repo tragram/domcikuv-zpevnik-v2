@@ -1,6 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import client from "src/worker/api-client";
-import { makeApiRequest } from "./api-service";
+import { makeApiRequest } from "src/lib/contracts/jsend";
 import { songQueryKeys, versionRefreshKeys } from "./song-query-keys";
 import { getSessionUserId } from "~/hooks/use-user-data";
 

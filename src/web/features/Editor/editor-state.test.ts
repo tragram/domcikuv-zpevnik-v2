@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { editorStateFromSong } from "./editor-state";
 
 it("maps a persisted song to an edit without putting request fields into song serialization", () => {

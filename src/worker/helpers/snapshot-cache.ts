@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { cacheWatermark } from "src/lib/db/schema";
-import type { AppDatabase } from "../api/utils";
+import type { AppDatabase } from "src/lib/db/database";
 
 // Public datasets that every visitor loads but that change rarely. Rebuilding
 // them costs hundreds to thousands of D1 rows read; their watermark is a

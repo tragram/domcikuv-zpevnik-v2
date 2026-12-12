@@ -7,7 +7,7 @@ import {
 } from "@tanstack/react-query-persist-client";
 import { del, get, set } from "idb-keyval";
 import { isSheetQuery, unavailableSheet, watchDownloadedRevisions } from "./offline-sheets";
-import { songQueryKeys } from "../web/services/song-query-keys";
+import { songQueryKeys } from "../services/song-query-keys";
 
 export const queryClient = new QueryClient({
   defaultOptions: {

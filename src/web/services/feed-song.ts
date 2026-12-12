@@ -1,9 +1,9 @@
 import { queryOptions } from "@tanstack/react-query";
 import type { API } from "src/worker/api-client";
-import type { SongDataApi } from "src/worker/api/api-types";
-import type { SessionSyncState } from "src/worker/durable-objects/SessionSync";
-import { SongData } from "~/types/songData";
-import { handleApiResponse } from "./api-service";
+import type { SongDataApi } from "src/lib/contracts/api-types";
+import type { SessionSyncState } from "src/lib/contracts/session-sync";
+import { SongData } from "src/lib/songData";
+import { handleApiResponse } from "src/lib/contracts/jsend";
 import { songQueryKeys } from "./song-query-keys";
 
 export function feedSongQueryOptions(api: API, state?: Pick<SessionSyncState, "songId" | "versionId" | "versionRevision">) {

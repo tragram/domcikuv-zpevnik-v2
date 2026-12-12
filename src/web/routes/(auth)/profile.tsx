@@ -12,8 +12,8 @@ import {
 import { QRCodeSVG } from "qrcode.react";
 import { ChangeEvent, useRef, useState } from "react";
 import { toast } from "sonner";
-import { logoutUser } from "src/lib/auth/client";
-import type { ProfileUpdateData } from "src/worker/api/userProfile";
+import { logoutUser } from "src/web/lib/auth-client";
+import type { ProfileUpdateData } from "src/lib/contracts/users";
 import { AvatarWithFallback } from "~/components/ui/avatar";
 import { Button } from "~/components/ui/button";
 import {
@@ -34,7 +34,7 @@ import { Separator } from "~/components/ui/separator";
 import { Switch } from "~/components/ui/switch";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { redirectSearchSchema } from "~/types/types";
-import { ApiException, handleApiResponse } from "~/services/api-service";
+import { ApiException, handleApiResponse } from "src/lib/contracts/jsend";
 import { cn } from "~/lib/utils";
 type ProfileUpdateResponse = {
   status: string;

@@ -1,10 +1,10 @@
 import { Key, SongRange } from "./musicTypes";
-import type { ChordPro, EditorState, int, SongLanguage } from "./types";
+import type { ChordPro, EditorState, int, SongLanguage } from "src/lib/song-types";
 import type {
   CurrentIllustrationApi,
   SourceAttributionApi,
   SongDataApi,
-} from "src/worker/api/api-types";
+} from "src/lib/contracts/api-types";
 import type { ExternalSearchResult } from "src/lib/contracts/external-search-schema";
 import { songBaseId, to_ascii } from "src/lib/song-ids";
 

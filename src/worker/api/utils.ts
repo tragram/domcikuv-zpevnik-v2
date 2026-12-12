@@ -1,12 +1,10 @@
 import { Hono } from "hono";
 import type { Session, User } from "better-auth";
 import { eq } from "drizzle-orm";
-import { DrizzleD1Database } from "drizzle-orm/d1";
 import { Context, Next } from "hono";
 import { user } from "src/lib/db/schema";
-import * as schema from "src/lib/db/schema";
+import type { AppDatabase } from "src/lib/db/database";
 
-export type AppDatabase = DrizzleD1Database<typeof schema>;
 export type AppEnv = {
   Bindings: Env;
   Variables: {
@@ -17,19 +15,6 @@ export type AppEnv = {
 };
 
 export const buildApp = () => new Hono<AppEnv>();
-
-export type PaginatedResponse<T, K extends string> = {
-  [key in K]: T;
-} & {
-  pagination: {
-    total: number;
-    limit: number;
-    offset: number;
-    hasMore: boolean;
-    currentPage: number;
-    totalPages: number;
-  };
-};
 
 export const trustedUserMiddleware = async (c: Context<AppEnv>, next: Next) => {
   const db = c.var.db;

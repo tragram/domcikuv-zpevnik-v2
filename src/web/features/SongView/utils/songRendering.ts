@@ -4,12 +4,12 @@
 import { ChordProParser, HtmlDivFormatter } from "chordsheetjs";
 import DOMPurify from "dompurify";
 import memoize from "memoize-one";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { convertHTMLChordNotation } from "./chordNotation";
 import { postProcessChordPro } from "./postProcessing";
 import { czechToEnglish, preparseDirectives } from "./preparseChordpro";
-import { formatChordpro } from "~/lib/formatChordpro";
-import { Key, KeyMode } from "~/types/musicTypes";
+import { formatChordpro } from "src/lib/formatChordpro";
+import { Key, KeyMode } from "src/lib/musicTypes";
 
 /**
  * Default section classes used by chordsheetjs

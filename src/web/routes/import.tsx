@@ -7,7 +7,7 @@ import {
 import { externalSearchResultSchema } from "src/lib/contracts/external-search-schema";
 import PendingComponent from "~/components/PendingComponent";
 import { Button } from "~/components/ui/button";
-import { ApiException, makeApiRequest } from "~/services/api-service";
+import { ApiException, makeApiRequest } from "src/lib/contracts/jsend";
 import { getIsOnline } from "~/hooks/use-is-online";
 import { useQueryStore } from "~/features/SongList/searchStore";
 import { songQueryKeys } from "~/services/song-query-keys";

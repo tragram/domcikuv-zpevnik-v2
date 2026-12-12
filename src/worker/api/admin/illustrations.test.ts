@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { handleApiResponse } from "src/web/services/api-service";
+import { handleApiResponse } from "src/lib/contracts/jsend";
 import { SUMMARY_PROMPT_VERSIONS } from "src/lib/contracts/image-generation";
 import { illustrationRoutes, trustedGenerateRoute } from "./illustrations";
 

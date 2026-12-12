@@ -4,10 +4,7 @@ import { refreshSongVersions, type VersionMutationInput } from "./version-servic
 import { songQueryKeys } from "./song-query-keys";
 import { SongDataDB } from "src/lib/db/schema";
 import { AdminApi } from "src/worker/api-client";
-import type {
-  ModifySongVersionSchema,
-  SongModificationSchema,
-} from "src/worker/api/admin/songs";
+import type { ModifySongVersionSchema, SongModificationSchema } from "src/lib/contracts/admin-songs";
 import type {
   IllustrationCreateSchema,
   IllustrationGenerateInput,
@@ -15,7 +12,7 @@ import type {
   IllustrationPromptApi,
   PromptGenerateSchema,
   SongIllustrationApi,
-} from "src/worker/api/api-types";
+} from "src/lib/contracts/api-types";
 import {
   DEFAULT_ILLUSTRATION_MODELS,
   IMAGE_MODELS_API,
@@ -23,13 +20,8 @@ import {
   SUMMARY_PROMPT_VERSIONS,
   type IllustrationDefaults,
 } from "src/lib/contracts/image-generation";
-import type {
-  CreateUserSchema,
-  UpdateUserSchema,
-  UserRoleFilter,
-  UsersResponse,
-} from "src/worker/helpers/user-helpers";
-import { makeApiRequest } from "~/services/api-service";
+import type { CreateUserSchema, UpdateUserSchema, UserRoleFilter, UsersResponse } from "src/lib/contracts/users";
+import { makeApiRequest } from "src/lib/contracts/jsend";
 import {
   deleteVersionAdmin,
   getSongsAdmin,

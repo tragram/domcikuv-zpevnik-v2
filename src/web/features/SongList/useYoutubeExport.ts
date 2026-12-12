@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { authClient } from "src/lib/auth/client";
+import { authClient } from "src/web/lib/auth-client";
 import { YOUTUBE_PLAYLIST_MAX, YOUTUBE_PLAYLIST_SCOPE } from "src/lib/youtube";
-import { ApiException } from "~/services/api-service";
+import { ApiException } from "src/lib/contracts/jsend";
 import { createYoutubePlaylist } from "~/services/editor-service";
 
 const PENDING_EXPORT_KEY = "pendingYoutubePlaylistExport";

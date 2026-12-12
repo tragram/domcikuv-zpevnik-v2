@@ -1,4 +1,4 @@
-import type { SongbookEntryApi, SongDataApi } from "src/worker/api/api-types";
+import type { SongbookEntryApi, SongDataApi } from "src/lib/contracts/api-types";
 
 export type VersionSelection = {
   source: "official" | "latest" | "saved" | "songbook" | "link";

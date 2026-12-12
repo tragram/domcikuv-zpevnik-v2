@@ -1,6 +1,6 @@
 import Fuse from "fuse.js";
 import { songBaseId, to_ascii } from "src/lib/song-ids";
-import type { SongDataApi } from "src/worker/api/api-types";
+import type { SongDataApi } from "src/lib/contracts/api-types";
 
 type CatalogSong = Pick<SongDataApi, "id" | "artist" | "title">;
 

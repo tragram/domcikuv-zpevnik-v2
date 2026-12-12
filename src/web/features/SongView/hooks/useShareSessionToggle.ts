@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
 import { useUserData } from "~/hooks/use-user-data";
-import { makeApiRequest } from "~/services/api-service";
+import { makeApiRequest } from "src/lib/contracts/jsend";
 import { activeSessionsQueryOptions } from "~/hooks/use-active-sessions";
 import { useViewSettingsStore } from "./viewSettingsStore";
 import client from "src/worker/api-client";

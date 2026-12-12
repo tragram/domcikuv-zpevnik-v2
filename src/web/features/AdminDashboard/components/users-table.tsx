@@ -42,11 +42,11 @@ import {
   useDeleteUser,
   useSetUserPassword,
 } from "../../../services/admin-hooks";
-import { AdminApi} from "~/../worker/api-client";
+import { AdminApi} from "src/worker/api-client";
 import DeletePrompt from "../../../components/dialogs/delete-prompt";
 import { UserEditsDialog } from "./user-edits-dialog";
 import { UserDB } from "src/lib/db/schema";
-import type { UserRoleFilter } from "src/worker/helpers/user-helpers";
+import type { UserRoleFilter } from "src/lib/contracts/users";
 
 interface UsersTableProps {
   adminApi: AdminApi;

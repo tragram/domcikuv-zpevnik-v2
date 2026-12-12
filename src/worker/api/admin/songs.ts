@@ -1,5 +1,4 @@
 import { asc, desc, eq, getTableColumns } from "drizzle-orm";
-import { createInsertSchema } from "drizzle-zod";
 import {
   findSongWithAllData,
   getSongBase,
@@ -23,7 +22,10 @@ import {
   sameContent,
   withVersionConflict,
 } from "../../helpers/song-versions/revisions";
-import { editorContentPatchSchema } from "src/lib/contracts/editor-schema";
+import {
+  modifySongVersionSchema,
+  songModificationSchema,
+} from "src/lib/contracts/admin-songs";
 import {
   illustrationPrompt,
   song,
@@ -33,12 +35,12 @@ import {
   songVersion,
   songSubmission,
   user,
-} from "../../../lib/db/schema";
+} from "src/lib/db/schema";
 import {
   SongDataAdminApi,
   SongVersionAdminApi,
   SongVersionApi,
-} from "../api-types";
+} from "src/lib/contracts/api-types";
 import {
   failJSend,
   songNotFoundFail,
@@ -47,14 +49,6 @@ import {
 } from "../responses";
 import { buildApp } from "../utils";
 
-const songModificationSchema = createInsertSchema(song)
-  .partial()
-  .omit({ id: true, updatedAt: true, createdAt: true, currentVersionId: true });
-
-// Schema for updating a version (if Admin wants to tweak it before approving)
-const modifySongVersionSchema = editorContentPatchSchema.extend({
-  expectedRevision: z.number().int().positive(),
-});
 const versionStateSchema = z.object({
   expectedRevision: z.number().int().positive(),
 });
@@ -65,9 +59,6 @@ const approvalSchema = versionStateSchema.extend({
   expectedOfficialId: z.string().nullable().optional(),
   force: z.boolean().optional(),
 });
-
-export type SongModificationSchema = z.infer<typeof songModificationSchema>;
-export type ModifySongVersionSchema = z.infer<typeof modifySongVersionSchema>;
 
 export const songRoutes = buildApp()
   .get("/", async (c) =>

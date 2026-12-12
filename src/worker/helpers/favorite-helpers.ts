@@ -1,8 +1,8 @@
 import { and, eq, or, sql } from "drizzle-orm";
-import { AppDatabase } from "../api/utils";
+import { AppDatabase } from "src/lib/db/database";
 import { song, songVersion, user, userFavoriteSongs } from "src/lib/db/schema";
 import { HTTPException } from "hono/http-exception";
-import { SongbookEntryApi } from "../api/api-types";
+import { SongbookEntryApi } from "src/lib/contracts/api-types";
 import { getPinnedAlternatives } from "./song-helpers";
 
 export const getOwnSongbookEntries = async (

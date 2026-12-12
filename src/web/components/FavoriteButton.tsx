@@ -4,10 +4,10 @@ import { Link } from "@tanstack/react-router";
 import { Asterisk, Heart } from "lucide-react";
 import { toast } from "sonner";
 import client from "src/worker/api-client";
-import type { SongbookEntryApi } from "src/worker/api/api-types";
+import type { SongbookEntryApi } from "src/lib/contracts/api-types";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { useSaveSongbookVersion } from "~/hooks/use-save-songbook-version";
-import { makeApiRequest } from "~/services/api-service";
+import { makeApiRequest } from "src/lib/contracts/jsend";
 import {
   addFavoriteEntry,
   favoritesQueryOptions,
@@ -15,7 +15,7 @@ import {
   useSongbookEntry,
 } from "~/hooks/use-user-data";
 import { cn } from "~/lib/utils";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { songPanelClassName } from "~/features/SongView/components/songPanel";
 import { KeyCapo } from "~/features/SongView/hooks/songTransposeMath";
 import { Button } from "./ui/button";

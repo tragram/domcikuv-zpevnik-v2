@@ -1,11 +1,11 @@
 import { eq } from "drizzle-orm";
-import { createInsertSchema } from "drizzle-zod";
 import { generateAndSavePrompt } from "src/worker/helpers/illustration-helpers";
 import {
-  IMAGE_MODELS_API,
-  SUMMARY_MODELS_API,
-  SUMMARY_PROMPT_VERSIONS,
-} from "src/lib/contracts/image-generation";
+  illustrationPromptCreateSchema,
+  promptGenerateSchema,
+  promptModifySchema,
+} from "src/lib/contracts/illustration-schema";
+import { IMAGE_MODELS_API } from "src/lib/contracts/image-generation";
 import {
   GenerationConfig,
   ImageGenerator,
@@ -16,7 +16,7 @@ import {
   illustrationPrompt,
   IllustrationPromptDB,
   songIllustration,
-} from "../../../lib/db/schema";
+} from "src/lib/db/schema";
 import {
   errorJSend,
   failJSend,
@@ -26,24 +26,8 @@ import {
   zValidatorJSend,
 } from "../responses";
 import { buildApp } from "../utils";
-import {
-  getSongBase,
-  getSongPopulated,
-  PopulatedSongDB,
-} from "src/worker/helpers/song-helpers";
-import z from "zod";
-
-export const illustrationPromptCreateSchema = createInsertSchema(
-  illustrationPrompt,
-).omit({ id: true });
-export const promptModifySchema = z.object({
-  text: z.string().min(1, "Prompt text cannot be empty"),
-});
-export const promptGenerateSchema = z.object({
-  songId: z.string(),
-  summaryModel: z.enum(SUMMARY_MODELS_API),
-  summaryPromptVersion: z.enum(SUMMARY_PROMPT_VERSIONS),
-});
+import { getSongBase, getSongPopulated } from "src/worker/helpers/song-helpers";
+import type { PopulatedSongDB } from "src/lib/contracts/api-types";
 
 export const illustrationPromptRoutes = buildApp()
   .get("/", async (c) => {

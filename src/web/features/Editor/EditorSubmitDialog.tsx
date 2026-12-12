@@ -3,7 +3,7 @@ import { PublicationOption, VersionPublicationOptions } from "~/components/Versi
 import { Button } from "~/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "~/components/ui/dialog";
 import { RadioGroup, RadioGroupOption } from "~/components/ui/radio-group";
-import type { SongData } from "~/types/songData";
+import type { SongData } from "src/lib/songData";
 import type { EditorState } from "~/types/types";
 import { VersionDetailsFields, type VersionDetails } from "./components/VersionDetailsFields";
 import { useEditorValidation } from "./components/use-editor-validation";

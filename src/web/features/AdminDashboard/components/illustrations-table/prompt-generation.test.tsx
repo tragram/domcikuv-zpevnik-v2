@@ -7,7 +7,7 @@ import {
   SUMMARY_MODELS_API,
   SUMMARY_PROMPT_VERSIONS,
 } from "src/lib/contracts/image-generation";
-import type { IllustrationPromptApi } from "src/worker/api/api-types";
+import type { IllustrationPromptApi } from "src/lib/contracts/api-types";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import AIGeneratedForm from "./illustration-form/ai-generated-form";
 import { PromptCreateDialog } from "./prompt-create-dialog";

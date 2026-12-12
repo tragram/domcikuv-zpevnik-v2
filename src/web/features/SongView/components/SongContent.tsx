@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 
 import { useViewSettingsStore } from "../hooks/viewSettingsStore";
 import { renderSong } from "../utils/songRendering";

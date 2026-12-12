@@ -1,12 +1,10 @@
 import { and, eq, ne } from "drizzle-orm";
 import { user } from "src/lib/db/schema";
-import { z } from "zod";
 import {
-  NICKNAME_MAX_LENGTH,
-  NICKNAME_REGEX,
-  NICKNAME_RULES_MESSAGE,
-  NICKNAME_TOO_LONG_MESSAGE,
-} from "src/lib/nickname";
+  updateUserProfileSchema,
+  type ProfileUpdateData,
+  type UserProfileDB,
+} from "src/lib/contracts/users";
 import {
   deleteAvatar,
   getUserProfile,
@@ -14,36 +12,6 @@ import {
 } from "../helpers/user-helpers";
 import { failJSend, successJSend } from "./responses";
 import { buildApp } from "./utils";
-
-const updateUserProfileSchema = z.object({
-  name: z
-    .string()
-    .min(1, "Display name is required")
-    .max(100, "Display name too long"),
-  nickname: z
-    .string()
-    .max(NICKNAME_MAX_LENGTH, NICKNAME_TOO_LONG_MESSAGE)
-    .regex(NICKNAME_REGEX, NICKNAME_RULES_MESSAGE)
-    .optional(),
-  isFavoritesPublic: z.boolean(),
-});
-
-export type UserProfileDB = null | {
-  id: string;
-  name: string;
-  nickname: string | null;
-  email: string;
-  image: string | null;
-  isFavoritesPublic: boolean;
-  isAdmin: boolean;
-  isTrusted: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-};
-
-export type ProfileUpdateData = {
-  imageUrl?: string | null;
-};
 
 const profileApp = buildApp()
   .get("/", async (c) => {

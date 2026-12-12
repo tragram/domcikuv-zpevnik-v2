@@ -16,7 +16,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog";
-import { makeApiRequest } from "~/services/api-service";
+import { makeApiRequest } from "src/lib/contracts/jsend";
 import { refreshSongVersions } from "~/services/version-service";
 import { useIsOnline } from "~/hooks/use-is-online";
 

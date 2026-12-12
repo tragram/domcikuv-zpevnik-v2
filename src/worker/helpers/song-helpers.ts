@@ -19,11 +19,9 @@ import {
   song,
   SongDataDB,
   songIllustration,
-  SongIllustrationDB,
   songImport,
   SongImportDB,
   songSubmission,
-  SongSubmissionDB,
   songVersion,
   SongVersionDB,
   user,
@@ -32,13 +30,9 @@ import {
 import { songBaseId } from "src/lib/song-ids";
 import type { EditorSubmitSchema } from "src/lib/contracts/editor-schema";
 import { saveSongVersion as createSongVersion } from "./song-versions/writes";
-import { AppDatabase } from "../api/utils";
-import { SongbookDataApi, SongDataApi } from "../api/api-types";
+import { AppDatabase } from "src/lib/db/database";
+import type { PopulatedSongDB, SongbookDataApi, SongDataApi } from "src/lib/contracts/api-types";
 
-export type PopulatedSongDB = SongDataDB & {
-  currentVersion: (SongVersionDB & { songImport: SongImportDB | null; submission: SongSubmissionDB | null }) | null;
-  currentIllustration: SongIllustrationDB | null;
-};
 // Attribute a displayed alternative without inferring its official status.
 const customMetaOf = (
   canonical: { id: string; createdAt: Date | string } | null | undefined,

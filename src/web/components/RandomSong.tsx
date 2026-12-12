@@ -20,7 +20,7 @@ import { useFilterSettingsStore } from "~/features/SongView/hooks/filterSettings
 import { UserData } from "~/hooks/use-user-data";
 import { toast } from "sonner";
 import { getLocalStorageItem, setLocalStorageItem } from "~/lib/utils";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { LanguageCount, Songbook } from "~/types/types";
 import { CompactItem } from "./RichDropdown";
 import { Button } from "./ui/button";

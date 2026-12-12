@@ -1,8 +1,8 @@
 import { QueryClient } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { SongDataApi } from "src/worker/api/api-types";
+import type { SongDataApi } from "src/lib/contracts/api-types";
 import { findOrFetchSong, getCachedSongVersion, singleSongQueryOptions, songVersionsQueryOptions } from "./song-service";
-import { ApiException } from "./api-service";
+import { ApiException } from "src/lib/contracts/jsend";
 import { getIsOnline } from "~/hooks/use-is-online";
 
 vi.mock("~/hooks/use-is-online", () => ({

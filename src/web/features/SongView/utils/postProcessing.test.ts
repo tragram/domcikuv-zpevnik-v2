@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { ChordProParser, HtmlDivFormatter } from "chordsheetjs";
 import { describe, expect, it } from "vitest";
-import { formatChordpro } from "~/lib/formatChordpro";
+import { formatChordpro } from "src/lib/formatChordpro";
 import { convertHTMLChordNotation } from "./chordNotation";
 import { compareChordLists, postProcessChordPro } from "./postProcessing";
 import { czechToEnglish, preparseDirectives } from "./preparseChordpro";

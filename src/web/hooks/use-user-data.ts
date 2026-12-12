@@ -1,14 +1,14 @@
 import { QueryClient, queryOptions, useQuery } from "@tanstack/react-query";
 import memoizeOne from "memoize-one";
-import { queryClient } from "src/lib/query-client";
+import { queryClient } from "src/web/lib/query-client";
 import client from "src/worker/api-client";
-import type { UserProfileDB } from "src/worker/api/userProfile";
+import type { UserProfileDB } from "src/lib/contracts/users";
 import { SongVersionDB } from "src/lib/db/schema";
 import { fetchFavorites, fetchSubmissions } from "~/services/user-service";
-import { makeApiRequest } from "~/services/api-service";
-import { authClient } from "src/lib/auth/client";
+import { makeApiRequest } from "src/lib/contracts/jsend";
+import { authClient } from "src/web/lib/auth-client";
 import { parseDBDates } from "../services/song-service";
-import type { SongbookEntryApi, SongVersionApi } from "src/worker/api/api-types";
+import type { SongbookEntryApi, SongVersionApi } from "src/lib/contracts/api-types";
 import { songQueryKeys } from "~/services/song-query-keys";
 
 export type UserData = {

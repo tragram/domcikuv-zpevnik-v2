@@ -8,15 +8,7 @@ import { buildApp } from "./utils";
 
 export { SessionSync } from "../durable-objects/SessionSync";
 
-export type SyncSessionData = {
-  masterId: string;
-  timestamp: Date;
-  songId: string;
-  avatar: string | undefined;
-  nickname: string;
-};
-
-export type SessionsResponseData = SyncSessionData[];
+import type { SessionsResponseData } from "src/lib/contracts/session-sync";
 
 const sessionSyncApp = buildApp()
   .get("/", async (c) => {

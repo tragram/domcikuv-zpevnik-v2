@@ -13,11 +13,12 @@ import {
 import {
   CFImagesThumbnailURL
 } from "../api/admin/illustrations";
-import { AppDatabase } from "../api/utils";
+import { AppDatabase } from "src/lib/db/database";
 import {
   ImageGenerator
 } from "./image-generator";
-import { getSongPopulated, PopulatedSongDB } from "./song-helpers";
+import { getSongPopulated } from "./song-helpers";
+import { PopulatedSongDB } from "src/lib/contracts/api-types";
 
 const imageFolder = (
   songId: string,

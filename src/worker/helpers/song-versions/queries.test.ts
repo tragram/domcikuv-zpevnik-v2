@@ -2,11 +2,11 @@ import { DatabaseSync } from "node:sqlite";
 import { drizzle } from "drizzle-orm/sqlite-proxy";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import * as schema from "src/lib/db/schema";
-import type { AppDatabase } from "../../api/utils";
+import type { AppDatabase } from "src/lib/db/database";
 import { retrieveVersionSummaries } from "./queries";
 import { publishedVersionIds } from "../song-helpers";
 import { selectableVersionIds } from "src/lib/song-selection";
-import type { SongbookEntryApi } from "../../api/api-types";
+import type { SongbookEntryApi } from "src/lib/contracts/api-types";
 
 let sqlite: DatabaseSync;
 let db: AppDatabase;

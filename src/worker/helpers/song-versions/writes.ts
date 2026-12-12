@@ -10,7 +10,7 @@ import {
 } from "src/lib/db/schema";
 import type { SongRevisionContent, SongVersionDB, SongVersionWithSubmission } from "src/lib/db/schema";
 import type { EditorSubmitSchema } from "src/lib/contracts/editor-schema";
-import type { AppDatabase } from "../../api/utils";
+import type { AppDatabase } from "src/lib/db/database";
 import { isCorrectionSubmission, publicationOptions, needsRevisionToBecomeOfficial, submissionReview, versionEditPolicy } from "src/lib/song-version-policy";
 import {
   conflict,

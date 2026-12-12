@@ -25,7 +25,7 @@ import { eq, getTableColumns } from "drizzle-orm";
 import type { SQLiteTable } from "drizzle-orm/sqlite-core";
 import * as schema from "../src/lib/db/schema";
 import { canonicalIllustrationPath } from "./shared/illustration-paths";
-import type { AppDatabase } from "../src/worker/api/utils";
+import type { AppDatabase } from "../src/lib/db/database";
 import { R2_BUCKET_NAME, s3 } from "./shared/r2";
 
 type DBBackup = {

@@ -1,20 +1,17 @@
 import { SongDataDB } from "src/lib/db/schema";
-import { queryClient } from "src/lib/query-client";
-import type {
-  ModifySongVersionSchema,
-  SongModificationSchema,
-} from "src/worker/api/admin/songs";
+import { queryClient } from "src/web/lib/query-client";
+import type { ModifySongVersionSchema, SongModificationSchema } from "src/lib/contracts/admin-songs";
 import type {
   SongDataAdminApi,
   SongDataApi,
   SongVersionAdminApi,
   SongVersionApi,
   SongVersionSummaryApi,
-} from "src/worker/api/api-types";
-import type { SessionSyncState } from "src/worker/durable-objects/SessionSync";
+} from "src/lib/contracts/api-types";
+import type { SessionSyncState } from "src/lib/contracts/session-sync";
 import type { ExternalSearchResult } from "src/lib/contracts/external-search-schema";
-import client, { AdminApi } from "~/../worker/api-client";
-import { SongData } from "~/types/songData";
+import client, { AdminApi } from "src/worker/api-client";
+import { SongData } from "src/lib/songData";
 import {
   isValidSongLanguage,
   LanguageCount,
@@ -23,12 +20,12 @@ import {
   SongLanguage,
 } from "~/types/types";
 import { UserData } from "../hooks/use-user-data";
-import { makeApiRequest } from "./api-service";
+import { makeApiRequest } from "src/lib/contracts/jsend";
 import { QueryClient, queryOptions } from "@tanstack/react-query";
 import { getIsOnline } from "~/hooks/use-is-online";
 import { songbookSheet } from "src/lib/song-selection";
 import { songQueryKeys } from "./song-query-keys";
-import { unavailableSheet } from "src/lib/offline-sheets";
+import { unavailableSheet } from "src/web/lib/offline-sheets";
 
 interface Timestamped {
   createdAt?: Date | string;

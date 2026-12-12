@@ -1,6 +1,6 @@
 import { Chord } from "chordsheetjs";
 import { convertChordNotation } from "src/lib/utils";
-import { Key, Note, SongRange } from "~/types/musicTypes";
+import { Key, Note, SongRange } from "src/lib/musicTypes";
 import type { EditorState } from "~/types/types";
 import { guessKey } from "../SongView/utils/songRendering";
 import { parseMetadataFromChordPro } from "./editor-state";

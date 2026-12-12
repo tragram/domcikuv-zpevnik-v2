@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { FullScreen, useFullScreenHandle } from "react-full-screen";
 
 import { cn } from "~/lib/utils";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { UserData } from "src/web/hooks/use-user-data";
 import { FeedStatusBar } from "./components/FeedStatusBar";
 import ScrollButtons from "./components/ScrollButtons";

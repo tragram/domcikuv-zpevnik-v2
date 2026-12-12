@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { toast } from "sonner";
-import type { SongVersionAdminApi } from "src/worker/api/api-types";
+import type { SongVersionAdminApi } from "src/lib/contracts/api-types";
 import type { AdminApi } from "src/worker/api-client";
 import { Button } from "~/components/ui/button";
 import {

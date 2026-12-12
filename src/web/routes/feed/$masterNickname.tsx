@@ -4,7 +4,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { UserData, useUserData } from "src/web/hooks/use-user-data";
 import { API } from "src/worker/api-client";
 
-import type { SessionSyncState } from "src/worker/durable-objects/SessionSync";
+import type { SessionSyncState } from "src/lib/contracts/session-sync";
 import { OfflineNotice } from "~/components/OfflineIndicator";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { useMasterRelay } from "~/features/SongView/hooks/useMasterRelay";

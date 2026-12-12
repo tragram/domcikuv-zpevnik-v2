@@ -1,59 +1,19 @@
 import { and, count, desc, eq, like, or } from "drizzle-orm";
-import { AppDatabase } from "../api/utils";
+import { AppDatabase } from "src/lib/db/database";
 import { user, UserDB } from "src/lib/db/schema";
-import { z } from "zod";
-import { PaginatedResponse } from "../api/utils";
 import { moveToTrashR2 } from "./illustration-helpers";
-import type { auth } from "src/lib/auth/server";
-
-// User validation schemas
-export const createUserSchema = z.object({
-  name: z.string(),
-  email: z.string().email(),
-  emailVerified: z.boolean().optional(),
-  image: z.string().optional().nullable(),
-  // Pre-process empty strings into nulls before validation
-  nickname: z
-    .preprocess((val) => (val === "" ? null : val), z.string().nullable())
-    .optional(),
-  isTrusted: z.boolean().optional(),
-  isAdmin: z.boolean().optional(),
-  isFavoritesPublic: z.boolean().optional(),
-});
-export const updateUserSchema = createUserSchema.partial();
-
-// Mirrors better-auth's default password bounds (minPasswordLength 8 /
-// maxPasswordLength 128) so the admin form fails fast before hashing.
-export const setUserPasswordSchema = z.object({
-  newPassword: z.string().min(8).max(128),
-});
-
-export type CreateUserSchema = z.infer<typeof createUserSchema>;
-export type UpdateUserSchema = z.infer<typeof updateUserSchema>;
-export type SetUserPasswordSchema = z.infer<typeof setUserPasswordSchema>;
-
-// Role filters map onto the boolean columns used for the stat-card counts.
-export const USER_ROLE_FILTERS = ["admin", "trusted", "verified"] as const;
-export type UserRoleFilter = (typeof USER_ROLE_FILTERS)[number];
+import type { auth } from "src/worker/auth";
+import type {
+  CreateUserSchema,
+  UpdateUserSchema,
+  UserRoleFilter,
+  UsersResponse,
+} from "src/lib/contracts/users";
 
 const ROLE_CONDITIONS: Record<UserRoleFilter, ReturnType<typeof eq>> = {
   admin: eq(user.isAdmin, true),
   trusted: eq(user.isTrusted, true),
   verified: eq(user.emailVerified, true),
-};
-
-// Search schema
-export const userSearchSchema = z.object({
-  search: z.string().optional(),
-  role: z.enum(USER_ROLE_FILTERS).optional(),
-  limit: z.coerce.number().min(1).max(100).default(50),
-  offset: z.coerce.number().min(0).default(0),
-});
-
-export type UsersResponse = PaginatedResponse<UserDB[], "users"> & {
-  // `total` is the search-scoped count ignoring the role filter, so the stat
-  // cards keep showing the full totals you can toggle between.
-  counts: { total: number; admins: number; trusted: number; verified: number };
 };
 
 export const getUsers = async (

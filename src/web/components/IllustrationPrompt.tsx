@@ -3,7 +3,7 @@ import { AutoTextSize } from "auto-text-size";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { cn } from "~/lib/utils";
 import { fetchIllustrationPrompt } from "~/services/illustration-service";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 
 interface IllustrationPromptProps {
   song: SongData;

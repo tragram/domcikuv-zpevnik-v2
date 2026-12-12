@@ -2,7 +2,7 @@ import { useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Check, Heart, History, Pencil } from "lucide-react";
 import { getCachedSongVersion } from "~/services/song-service";
-import type { SongVersionSummaryApi, SongDataApi } from "src/worker/api/api-types";
+import type { SongVersionSummaryApi, SongDataApi } from "src/lib/contracts/api-types";
 import { Button } from "~/components/ui/button";
 import { Badge } from "~/components/ui/badge";
 import { cn } from "~/lib/utils";

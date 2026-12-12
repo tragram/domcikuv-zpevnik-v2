@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { editorSaveOptions } from "./editor-save-options";
 
 const source = { sourceId: "pisnicky-akordy" as const, url: "https://example.test/song", originalContent: "Source" };

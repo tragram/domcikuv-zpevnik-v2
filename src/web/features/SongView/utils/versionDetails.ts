@@ -1,4 +1,4 @@
-import type { SongData } from "~/types/songData";
+import type { SongData } from "src/lib/songData";
 import type { UserData } from "~/hooks/use-user-data";
 import type { FeedStatus } from "../hooks/useSessionSync";
 

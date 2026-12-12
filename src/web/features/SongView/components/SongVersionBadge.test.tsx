@@ -3,10 +3,10 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { SongData } from "~/types/songData";
+import { SongData } from "src/lib/songData";
 import { songVersionsQueryOptions } from "~/services/song-service";
 import { SongVersionBadge } from "./SongVersionBadge";
-import type { SongDataApi, SongVersionSummaryApi } from "src/worker/api/api-types";
+import type { SongDataApi, SongVersionSummaryApi } from "src/lib/contracts/api-types";
 import type { UserData } from "~/hooks/use-user-data";
 import type { VersionSelection } from "src/lib/song-selection";
 

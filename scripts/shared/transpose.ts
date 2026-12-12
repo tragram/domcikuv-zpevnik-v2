@@ -8,7 +8,7 @@
  */
 import ChordSheetJS from "chordsheetjs";
 import { convertChordNotation } from "../../src/lib/utils";
-import { Key, Note, SongRange } from "../../src/web/types/musicTypes";
+import { Key, Note, SongRange } from "../../src/lib/musicTypes";
 
 /** Transpose every inline [chord] in the chordpro by `steps` semitones. */
 export function transposeChords(content: string, steps: number): string {

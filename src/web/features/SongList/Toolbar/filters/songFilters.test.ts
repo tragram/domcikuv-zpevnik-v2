@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import type { SongData } from "~/types/songData";
+import type { SongData } from "src/lib/songData";
 import type { LanguageCount, Songbook, SongLanguage } from "~/types/types";
 import {
   applyFilters,

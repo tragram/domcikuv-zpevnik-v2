@@ -1,10 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { toast } from "sonner";
-import type {
-  SessionSyncState,
-  SessionSyncWSMessage,
-  UpdateSongMessage,
-} from "src/worker/durable-objects/SessionSync";
+import type { SessionSyncState, SessionSyncWSMessage, UpdateSongMessage } from "src/lib/contracts/session-sync";
 
 /**
  * Stable identifier for this browser tab, shared by every useSessionSync

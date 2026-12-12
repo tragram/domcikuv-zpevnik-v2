@@ -1,5 +1,5 @@
 import { createAuthClient } from "better-auth/react";
-import { queryClient } from "../query-client";
+import { queryClient } from "./query-client";
 import type { User, Session } from "better-auth";
 
 export interface AppUser extends User {

@@ -1,6 +1,6 @@
 import type { SongVersionDB } from "../../src/lib/db/schema";
-import { formatChordpro } from "../../src/web/lib/formatChordpro";
-import { SongData } from "../../src/web/types/songData";
+import { formatChordpro } from "../../src/lib/formatChordpro";
+import { SongData } from "../../src/lib/songData";
 
 type SnapshotSheet = Pick<SongVersionDB,
   "songId" | "title" | "artist" | "key" | "createdAt" | "updatedAt" | "startMelody" |

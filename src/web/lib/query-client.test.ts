@@ -15,7 +15,7 @@ it("persists the newest download after a failed refresh and clears it on confirm
   vi.stubGlobal("indexedDB", {});
   storage.get.mockResolvedValue(undefined);
   const { queryClient, cacheRestored } = await import("./query-client");
-  const { ApiException } = await import("../web/services/api-service");
+  const { ApiException } = await import("src/lib/contracts/jsend");
   await cacheRestored;
   const key = ["song", "fetch", "song", "alt"];
   const older = { id: "song", versionId: "alt", versionRevision: 1, chordpro: "old sheet" };

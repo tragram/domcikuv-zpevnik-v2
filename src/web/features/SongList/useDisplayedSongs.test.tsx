@@ -4,10 +4,10 @@ import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { expect, it, vi } from "vitest";
 import { buildSongDB } from "~/services/song-service";
-import type { SongDataApi } from "src/worker/api/api-types";
+import type { SongDataApi } from "src/lib/contracts/api-types";
 import { useDisplayedSongs } from "./useDisplayedSongs";
 
-vi.mock("src/lib/auth/client", () => ({ authClient: { getSession: vi.fn() } }));
+vi.mock("src/web/lib/auth-client", () => ({ authClient: { getSession: vi.fn() } }));
 const state = vi.hoisted(() => ({ query: "", selectedSongbookId: "owner" as string | null }));
 vi.mock("~/features/SongView/hooks/filterSettingsStore", () => ({ useFilterSettingsStore: () => ({
   selectedSongbookId: state.selectedSongbookId, language: "all", vocalRange: "all", onlyFavorites: false,

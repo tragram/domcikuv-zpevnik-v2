@@ -2,7 +2,7 @@ import { DatabaseSync } from "node:sqlite";
 import { drizzle } from "drizzle-orm/sqlite-proxy";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import * as schema from "src/lib/db/schema";
-import type { AppDatabase } from "../api/utils";
+import type { AppDatabase } from "src/lib/db/database";
 import { getSongbooks } from "./song-helpers";
 
 let sqlite: DatabaseSync;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { SongbookEntryApi, SongDataApi } from "src/worker/api/api-types";
+import type { SongbookEntryApi, SongDataApi } from "src/lib/contracts/api-types";
 import { selectableVersionIds, selectSongVersion, songbookSheet } from "./song-selection";
 
 const official: SongDataApi = {

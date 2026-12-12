@@ -12,7 +12,7 @@ import { failJSend, successJSend, successJSendRaw, zValidatorJSend } from "./res
 import { AppEnv, buildApp } from "./utils";
 import { externalRoutes } from "./external";
 import { retrieveVersionSummaries } from "../helpers/song-versions/queries";
-import { IllustrationPromptApi, SongbookDataApi, SongDataApi } from "./api-types";
+import { IllustrationPromptApi, SongbookDataApi, SongDataApi } from "src/lib/contracts/api-types";
 
 const initialDBVersion = "v0";
 const catalogVersion = (version: string | null) => `${version ?? initialDBVersion}:source-display`;
