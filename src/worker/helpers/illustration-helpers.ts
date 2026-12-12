@@ -312,7 +312,10 @@ export async function processAndUploadImages(
       imageModel,
       env,
     );
-    thumbnailURL = CFImagesThumbnailURL(imageURL);
+    // A replacement overwrites the same R2 key; a new thumbnail URL keeps the
+    // service worker and the resizing cache from serving the old image.
+    // (imageURL stays unversioned: the sync scripts parse it as an R2 key.)
+    thumbnailURL = `${CFImagesThumbnailURL(imageURL)}?v=${Date.now()}`;
   }
 
   return { imageURL, thumbnailURL };
