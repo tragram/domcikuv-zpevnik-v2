@@ -8,6 +8,7 @@ import {
 import { del, get, set } from "idb-keyval";
 import { isSheetQuery, unavailableSheet, watchDownloadedRevisions } from "./offline-sheets";
 import { songQueryKeys } from "../services/song-query-keys";
+import { shareCatalogAcrossTabs } from "./catalog-tab-sync";
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -73,6 +74,7 @@ async function setupPersistence() {
   // good persisted cache with a half-built one.
   if (persistenceCleared) return;
   watchDownloadedRevisions(queryClient);
+  shareCatalogAcrossTabs(queryClient);
   stopPersisting = persistQueryClientSubscribe({
     ...persistOptions,
     dehydrateOptions: {
