@@ -452,6 +452,9 @@
         text-orientation: upright;
         text-box: normal;
         letter-spacing: var(--section-stacked-letter-spacing);
+        /* letter-spacing is also added after the last glyph, so the box is shorter than
+           the ink; shift by half of it to keep the letters centered in the pill. */
+        translate: 0 calc(var(--section-stacked-letter-spacing) / 2);
     }
 }
 
