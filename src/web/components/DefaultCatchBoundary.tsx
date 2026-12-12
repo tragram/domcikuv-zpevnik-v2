@@ -6,6 +6,7 @@ import {
   useRouter,
 } from '@tanstack/react-router'
 import type { ErrorComponentProps } from '@tanstack/react-router'
+import { Trans } from '@lingui/react/macro'
 
 export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
   const router = useRouter()
@@ -26,14 +27,14 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
           }}
           className={`px-2 py-1 bg-secondary rounded-sm text-secondary-foreground uppercase font-extrabold`}
         >
-          Try Again
+          <Trans>Try Again</Trans>
         </button>
         {isRoot ? (
           <Link
             to="/"
             className={`px-2 py-1 bg-secondary rounded-sm text-secondary-foreground uppercase font-extrabold`}
           >
-            Home
+            <Trans>Home</Trans>
           </Link>
         ) : (
           <Link
@@ -44,7 +45,7 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
               window.history.back()
             }}
           >
-            Go Back
+            <Trans>Go Back</Trans>
           </Link>
         )}
       </div>

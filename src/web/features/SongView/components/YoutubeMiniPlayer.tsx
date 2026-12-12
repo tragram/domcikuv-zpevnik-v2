@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useDrag } from "@use-gesture/react";
 import { GripHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -28,6 +29,7 @@ export const YoutubeMiniPlayer = ({
   youtubeId,
   onClose,
 }: YoutubeMiniPlayerProps) => {
+  const { t } = useLingui();
   const playerRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<Position>();
   const bindDrag = useDrag(
@@ -66,8 +68,8 @@ export const YoutubeMiniPlayer = ({
           {...bindDrag()}
           type="button"
           className="flex h-full flex-1 touch-none cursor-grab select-none items-center justify-center pl-7 text-muted-foreground active:cursor-grabbing focus-visible:outline-2 focus-visible:-outline-offset-2"
-          aria-label="Move video with arrow keys"
-          title="Drag to move video"
+          aria-label={t`Move video with arrow keys`}
+          title={t`Drag to move video`}
         >
           <GripHorizontal aria-hidden="true" className="pointer-events-none size-4" />
         </button>
@@ -77,8 +79,8 @@ export const YoutubeMiniPlayer = ({
           variant="circular"
           className="size-6"
           onClick={onClose}
-          aria-label="Close video"
-          title="Close video"
+          aria-label={t`Close video`}
+          title={t`Close video`}
         >
           <X className="size-3" />
         </Button>
@@ -86,7 +88,7 @@ export const YoutubeMiniPlayer = ({
       <iframe
         className="block aspect-video w-full"
         src={youtubeEmbedUrl(youtubeId)}
-        title="YouTube video player"
+        title={t`YouTube video player`}
         allow="autoplay; encrypted-media; picture-in-picture"
         allowFullScreen
       />

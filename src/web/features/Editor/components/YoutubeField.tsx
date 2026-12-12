@@ -1,6 +1,8 @@
 import { ExternalLink, Loader2, Search } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { t } from "@lingui/core/macro";
+import { Trans } from "@lingui/react/macro";
 
 import { useIsOnline } from "~/hooks/use-is-online";
 import {
@@ -11,6 +13,8 @@ import {
 import { searchYoutube } from "~/services/editor-service";
 import { Button } from "~/components/ui/button";
 import MetadataField from "./MetadataField";
+
+const YOUTUBE = "YouTube"; // brand name, never translated
 
 interface YoutubeFieldProps {
   value?: string;
@@ -43,9 +47,10 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
       const result = await searchYoutube(query);
       if (result) {
         onChange(result.id);
-        toast.success(`Found: ${result.title}`);
+        const resultTitle = result.title;
+        toast.success(t`Found: ${resultTitle}`);
       } else {
-        toast.info("No video found for this title and artist.");
+        toast.info(t`No video found for this title and artist.`);
       }
     } catch (e) {
       console.error("YouTube search failed:", e);
@@ -53,7 +58,7 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
       toast.error(
         e instanceof Error && e.message
           ? e.message
-          : "YouTube search failed. Please try again.",
+          : t`YouTube search failed. Please try again.`,
       );
     } finally {
       setIsSearching(false);
@@ -63,12 +68,12 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
   return (
     <div className="space-y-1.5">
       <MetadataField
-        label="YouTube"
+        label={YOUTUBE}
         onChange={onChange}
-        placeholder="Paste a link or auto-search"
+        placeholder={t`Paste a link or auto-search`}
         value={value}
         modified={modified}
-        description="Link to a YouTube video. Use Auto-search to find it from the title and artist."
+        description={t`Link to a YouTube video. Use Auto-search to find it from the title and artist.`}
         error={error}
         action={
           <Button
@@ -76,15 +81,15 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
             variant="outline"
             size="sm"
             className="metadata-field-action"
-            aria-label="Auto-search YouTube"
+            aria-label={t`Auto-search YouTube`}
             disabled={!canSearch}
             onClick={handleSearch}
             title={
               !isOnline
-                ? "You're offline — search needs an internet connection."
+                ? t`You’re offline — search needs an internet connection.`
                 : query.length <= 1
-                  ? "Enter a title and artist first."
-                  : "Find the first matching video on YouTube"
+                  ? t`Enter a title and artist first.`
+                  : t`Find the first matching video on YouTube`
             }
           >
             {isSearching ? (
@@ -92,7 +97,7 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
             ) : (
               <Search className="size-4" />
             )}
-            <span>Auto-search</span>
+            <span><Trans>Auto-search</Trans></span>
           </Button>
         }
       />
@@ -105,12 +110,12 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
         >
           <img
             src={youtubeThumbnailUrl(videoId)}
-            alt="Video thumbnail"
+            alt={t`Video thumbnail`}
             className="h-9 w-16 shrink-0 rounded object-cover"
           />
           <span className="flex min-w-0 flex-1 items-center gap-1 text-xs text-primary/80 group-hover:text-primary">
             <ExternalLink className="h-3 w-3 shrink-0" />
-            Open on YouTube
+            <Trans>Open on YouTube</Trans>
           </span>
         </a>
       )}

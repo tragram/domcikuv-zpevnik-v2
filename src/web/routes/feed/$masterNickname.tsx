@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { UserData, useUserData } from "src/web/hooks/use-user-data";
 import { API } from "src/worker/api-client";
@@ -52,6 +53,7 @@ type FeedViewProps = {
 };
 
 function FeedView({ liveState, masterNickname, userData, api }: FeedViewProps) {
+  const { t } = useLingui();
   // The user's own identity — needed for relay and loop detection. Sessions are
   // addressed by nickname only, so a user without one cannot relay (they have no
   // own feed URL); the relay hook falls back to plain following.
@@ -99,19 +101,18 @@ function FeedView({ liveState, masterNickname, userData, api }: FeedViewProps) {
     if (!isOnline) {
       return (
         <OfflineNotice
-          title="You're offline"
-          description={`Following ${masterNickname}'s live feed needs an internet connection. It'll reconnect automatically once you're back online.`}
+          title={t`You’re offline`}
+          description={t`Following ${masterNickname}’s live sharing needs an internet connection. It’ll reconnect automatically once you’re back online.`}
         />
       );
     }
     return (
       <div className="flex items-center justify-center h-screen">
         <div className="text-center space-y-2">
-          <p className="text-lg">Connecting to feed...</p>
+          <p className="text-lg"><Trans>Connecting to live sharing...</Trans></p>
           {!feedStatus.isConnected && feedStatus.retryAttempt > 2 && (
             <p className="text-xs text-muted-foreground">
-              Having trouble connecting but I'll keep trying in the background.
-              ;-)
+              <Trans>Having trouble connecting but I’ll keep trying in the background. ;-)</Trans>
             </p>
           )}
         </div>
@@ -129,12 +130,12 @@ function FeedView({ liveState, masterNickname, userData, api }: FeedViewProps) {
         <div className="text-center space-y-2">
           <p className="text-lg">
             {isEnded
-              ? `${masterNickname} stopped sharing their feed.`
-              : `Waiting for ${masterNickname} to select a song...`}
+              ? t`${masterNickname} stopped sharing.`
+              : t`Waiting for ${masterNickname} to select a song...`}
           </p>
           {!feedStatus.isConnected && !isEnded && (
             <p className="text-sm text-warning">
-              Connection lost - attempting to reconnect...
+              <Trans>Connection lost — attempting to reconnect...</Trans>
             </p>
           )}
         </div>

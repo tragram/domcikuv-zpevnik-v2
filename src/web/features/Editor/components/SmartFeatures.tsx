@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react";
 import { EditorInfo } from "./EditorInfo";
 import { Button } from "~/components/ui/button";
 import type { EvaluatedFeature, SmartFeature } from "../Editor";
@@ -9,10 +10,12 @@ interface SmartFeatureItemProps {
 }
 
 function SmartFeatureItem({ feature, isProcessing, onExecuteFeature }: SmartFeatureItemProps) {
+  const { i18n } = useLingui();
   const disabled = !feature.isEnabled || isProcessing;
-  const label = isProcessing && feature.isEnabled ? feature.loadingLabel : feature.label;
+  const featureLabel = i18n._(feature.label);
+  const label = isProcessing && feature.isEnabled ? feature.loadingLabel : featureLabel;
   const help = (
-    <EditorInfo label={feature.label}>
+    <EditorInfo label={featureLabel}>
       <div>{feature.description}</div>
       {!feature.isEnabled && <p className="font-medium text-foreground">{feature.disabledReason}</p>}
     </EditorInfo>

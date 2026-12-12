@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { CircleX } from "lucide-react";
 import { memo, useState } from "react";
+import { Trans } from "@lingui/react/macro";
 import { IllustrationPrompt } from "~/components/IllustrationPrompt";
 import { Button } from "~/components/ui/button";
 import { SongData } from "src/lib/songData";
@@ -70,7 +71,7 @@ function CardThatHides({ song }: { song: SongData }) {
                 (showingContent ? "" : " hidden")
               }
             >
-              <Link to={song.url()}>View</Link>
+              <Link to={song.url()}><Trans>View</Trans></Link>
             </Button>
           </div>
         </div>

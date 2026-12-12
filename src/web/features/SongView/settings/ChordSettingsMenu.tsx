@@ -1,3 +1,6 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import React from "react";
 import { Guitar, Piano, ChevronsLeftRightEllipsis, Music4 } from "lucide-react";
 import { Button } from "~/components/ui/button";
@@ -22,22 +25,24 @@ const chordSettingsNames = [
   "showInterludes",
 ];
 
-const chordSettingsValues = {
-  showChords: { icon: <Guitar />, label: "Show chords", description: "" },
+const chordSettingsValues: Record<
+  keyof ChordSettings,
+  { icon: React.ReactElement; label: MessageDescriptor; description?: MessageDescriptor }
+> = {
+  showChords: { icon: <Guitar />, label: msg`Show chords` },
   czechChordNames: {
     icon: <Piano />,
-    label: "Czech notation",
-    description: "Uses A-B-H-C instead of A-Bb-B-C",
+    label: msg`Czech notation`,
+    description: msg`Uses A-B-H-C instead of A-Bb-B-C`,
   },
   inlineChords: {
     icon: <ChevronsLeftRightEllipsis />,
-    label: "Chords inline",
-    description: "",
+    label: msg`Chords inline`,
   },
   showInterludes: {
     icon: <Music4 />,
-    label: "Show interludes",
-    description: "Shows instrumental interlude sections",
+    label: msg`Show interludes`,
+    description: msg`Shows instrumental interlude sections`,
   },
 };
 
@@ -50,6 +55,7 @@ export const chordSettingsClassNames = (chords: ChordSettings) => {
 };
 
 export const ChordSettingsDropdownMenu: React.FC = () => {
+  const { i18n } = useLingui();
   const { chords: chordSettings, actions } = useViewSettingsStore();
 
   const toggleSetting = (key: keyof ChordSettings) => {
@@ -58,7 +64,7 @@ export const ChordSettingsDropdownMenu: React.FC = () => {
 
   return (
     <>
-      <CompactItem.Header>Chord settings</CompactItem.Header>
+      <CompactItem.Header><Trans>Chord settings</Trans></CompactItem.Header>
       <DropdownMenuSeparator />
       {chordSettingsNames.map((k) => {
         const setting =
@@ -74,8 +80,8 @@ export const ChordSettingsDropdownMenu: React.FC = () => {
             <CompactItem.Shell>
               <CompactItem.Icon>{setting.icon}</CompactItem.Icon>
               <CompactItem.Body
-                title={setting.label}
-                subtitle={setting.description || undefined}
+                title={i18n._(setting.label)}
+                subtitle={setting.description && i18n._(setting.description)}
               />
             </CompactItem.Shell>
           </DropdownMenuCheckboxItem>
@@ -86,6 +92,7 @@ export const ChordSettingsDropdownMenu: React.FC = () => {
 };
 
 export const ChordSettingsButtons: React.FC = () => {
+  const { i18n } = useLingui();
   const { chords: chordSettings, actions } = useViewSettingsStore();
 
   const toggleSetting = (key: keyof ChordSettings) => {
@@ -99,7 +106,8 @@ export const ChordSettingsButtons: React.FC = () => {
         variant="circular"
         isActive={chordSettings.showChords}
         className="hidden sm:flex"
-      onClick={() => toggleSetting("showChords")}
+        aria-label={i18n._(chordSettingsValues.showChords.label)}
+        onClick={() => toggleSetting("showChords")}
       >
         {chordSettingsValues.showChords.icon}
       </Button>
@@ -109,6 +117,7 @@ export const ChordSettingsButtons: React.FC = () => {
         className="max-[620px]:hidden"
         isActive={chordSettings.inlineChords}
         disabled={!chordSettings.showChords}
+        aria-label={i18n._(chordSettingsValues.inlineChords.label)}
         onClick={() => toggleSetting("inlineChords")}
       >
         {chordSettingsValues.inlineChords.icon}

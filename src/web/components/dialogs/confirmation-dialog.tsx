@@ -1,4 +1,5 @@
 import { ReactNode, useState } from "react";
+import { useLingui } from "@lingui/react/macro";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -56,8 +57,8 @@ function ConfirmationDialog({
   trigger,
   title,
   description,
-  confirmText = "Continue",
-  cancelText = "Cancel",
+  confirmText,
+  cancelText,
   onConfirm,
   onCancel,
   variant = "default",
@@ -65,6 +66,9 @@ function ConfirmationDialog({
   open: controlledOpen,
   onOpenChange: controlledOnOpenChange,
 }: ConfirmationDialogProps) {
+  const { t } = useLingui();
+  confirmText ??= t`Continue`;
+  cancelText ??= t`Cancel`;
   const [internalOpen, setInternalOpen] = useState(false);
   
   const isControlled = controlledOpen !== undefined;
@@ -108,7 +112,7 @@ function ConfirmationDialog({
                   : ""
             }
           >
-            {isLoading ? "Processing..." : confirmText}
+            {isLoading ? t`Processing...` : confirmText}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

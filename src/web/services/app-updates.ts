@@ -1,15 +1,18 @@
+import { msg } from "@lingui/core/macro";
 import { create } from "zustand";
 import { getIsOnline, subscribeOnline } from "~/hooks/use-is-online";
 
+// Message descriptors, not strings: render them with i18n._(updateLabels[status])
+// so they follow the active language.
 export const updateLabels = {
-  idle: "Check for updates",
-  checking: "Checking for updates…",
-  current: "Up to date · Check again",
-  downloading: "Downloading update…",
-  ready: "Restart open tabs to update",
-  restarting: "Restarting…",
-  otherTabs: "Another tab couldn’t restart. Open it and retry.",
-  failed: "Couldn’t check for updates · Retry",
+  idle: msg`Check for updates`,
+  checking: msg`Checking for updates…`,
+  current: msg`Up to date · Check again`,
+  downloading: msg`Downloading update…`,
+  ready: msg`Restart open tabs to update`,
+  restarting: msg`Restarting…`,
+  otherTabs: msg`Another tab couldn’t restart. Open it and retry.`,
+  failed: msg`Couldn’t check for updates · Retry`,
 } as const;
 
 type UpdateStatus = keyof typeof updateLabels;

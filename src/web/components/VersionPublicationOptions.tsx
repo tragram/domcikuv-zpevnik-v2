@@ -1,12 +1,13 @@
 import { useId, type ReactNode } from "react";
 import { Checkbox } from "~/components/ui/checkbox";
 import { Label } from "~/components/ui/label";
+import { Trans } from "@lingui/react/macro";
 import { cn } from "~/lib/utils";
 
 export function VersionPublicationOptions({ children }: { children: ReactNode }) {
   return (
     <fieldset className="grid w-full min-w-0 gap-3 rounded-lg border border-border bg-background/30 px-3 pt-2 pb-3">
-      <legend className="px-1 text-xs font-semibold text-muted-foreground">Publication options</legend>
+      <legend className="px-1 text-xs font-semibold text-muted-foreground"><Trans>Publication options</Trans></legend>
       {children}
     </fieldset>
   );

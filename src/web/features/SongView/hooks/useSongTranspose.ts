@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -102,7 +103,7 @@ function useAutoSaveKeyCapo(
             // so offline it isn't actually lost — don't show a scary error.
             // Only surface a genuine online failure (probe-aware, since
             // navigator.onLine lies on a network with no real internet).
-            if (getIsOnline()) toast.error("Couldn't save your key & capo");
+            if (getIsOnline()) toast.error(t`Couldn't save your key & capo`);
           });
       }, 500);
     },

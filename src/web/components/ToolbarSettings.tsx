@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Coffee, Contrast, RefreshCw, Settings2 } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { useWakeLock } from "react-screen-wake-lock";
@@ -13,6 +14,7 @@ import { useIsOnline } from "~/hooks/use-is-online";
 import { runUpdateAction, updateLabels, useAppUpdate } from "~/services/app-updates";
 import type { SongData } from "src/lib/songData";
 import { ResetBanListDropdownItems } from "./RandomSong";
+import { DropdownLanguageToggle } from "./LanguageToggle";
 import { CompactItem } from "./RichDropdown";
 import { DropdownThemeToggle } from "./ThemeToggle";
 import { Button } from "./ui/button";
@@ -41,6 +43,8 @@ export function ToolbarSettings({
   appSettingsLast = false,
   children,
 }: ToolbarSettingsProps) {
+  const { t, i18n } = useLingui();
+  const version = __APP_VERSION__;
   const highContrast = useViewSettingsStore((state) => state.layout.highContrast);
   const setLayoutSettings = useViewSettingsStore((state) => state.actions.setLayoutSettings);
   const installItem = usePWAInstall();
@@ -65,9 +69,10 @@ export function ToolbarSettings({
 
   const appSettings = (
     <>
-      <CompactItem.Header>App settings</CompactItem.Header>
+      <CompactItem.Header><Trans>App settings</Trans></CompactItem.Header>
       <DropdownMenuSeparator />
       <DropdownThemeToggle size={6} />
+      <DropdownLanguageToggle />
       <DropdownMenuCheckboxItem
         onSelect={(event) => event.preventDefault()}
         checked={highContrast}
@@ -75,7 +80,7 @@ export function ToolbarSettings({
       >
         <CompactItem.Shell>
           <CompactItem.Icon><Contrast /></CompactItem.Icon>
-          <CompactItem.Body title="High contrast" />
+          <CompactItem.Body title={t`High contrast`} />
         </CompactItem.Shell>
       </DropdownMenuCheckboxItem>
       {isSupported && (
@@ -86,7 +91,7 @@ export function ToolbarSettings({
         >
           <CompactItem.Shell>
             <CompactItem.Icon><Coffee /></CompactItem.Icon>
-            <CompactItem.Body title="Keep screen on" subtitle="While a song is open" />
+            <CompactItem.Body title={t`Keep screen on`} subtitle={t`While a song is open`} />
           </CompactItem.Shell>
         </DropdownMenuCheckboxItem>
       )}
@@ -105,8 +110,8 @@ export function ToolbarSettings({
         <CompactItem.Shell>
           <CompactItem.Icon><RefreshCw /></CompactItem.Icon>
           <CompactItem.Body
-            title={`Currently on v${__APP_VERSION__}`}
-            subtitle={isOnline ? updateLabels[update] : "Reconnect to check for updates"}
+            title={t`Currently on v${version}`}
+            subtitle={isOnline ? i18n._(updateLabels[update]) : t`Reconnect to check for updates`}
           />
         </CompactItem.Shell>
       </DropdownMenuItem>
@@ -119,7 +124,7 @@ export function ToolbarSettings({
         <Button
           size="icon"
           variant="circular"
-          aria-label={compactMenuItems ? "Menu and settings" : "Settings"}
+          aria-label={compactMenuItems ? t`Menu and settings` : t`Settings`}
         >
           <Settings2 />
         </Button>

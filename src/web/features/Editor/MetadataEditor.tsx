@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Layers, Music2, Play, SlidersHorizontal, Wrench, type LucideIcon } from "lucide-react";
 import { useEffect, useMemo, useRef, type ReactNode, type FC } from "react";
+import { Trans, useLingui } from "@lingui/react/macro";
 
 import { UserData } from "src/web/hooks/use-user-data";
 import SelectOrEditList from "~/components/SelectOrEditList";
@@ -16,6 +17,11 @@ import SmartFeatures from "./components/SmartFeatures";
 import type { EvaluatedFeature, SmartFeature } from "./Editor";
 import EditorSettingsComponent, { EditorSettings } from "./EditorSettings";
 import { indexEditorCatalog } from "./editor-catalog";
+
+// Playful Czech example values, deliberately the same in every UI language.
+const EXAMPLE_ARTIST = "František Omáčka";
+const EXAMPLE_TITLE = "Apassionata v F";
+const EXAMPLE_START_MELODY = "c# d e";
 
 interface MetadataEditorProps {
   editingSongId?: string;
@@ -78,6 +84,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
   onExecuteFeature,
   onTranspose,
 }) => {
+  const { t } = useLingui();
   const { songDB, catalog } = useSongDB(userData);
   const catalogIndex = useMemo(() => indexEditorCatalog(catalog), [catalog]);
   const artistSuggestions = useMemo(
@@ -102,30 +109,31 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
     };
   }
 
+  const capo = metadata.capo;
   const musicSummary = [
     metadata.key,
-    metadata.capo != null && `Capo ${metadata.capo}`,
+    capo != null && t`Capo ${capo}`,
     metadata.tempo && `${metadata.tempo} BPM`,
   ].filter(Boolean).join(" · ");
 
   return (
     <div className="metadata-panel w-full">
       <MetadataSection
-        title="Song details" icon={Music2}
+        title={t`Song details`} icon={Music2}
         summary={[metadata.title, metadata.artist].filter(Boolean).join(" · ")}
         error={fieldErrors.artist || fieldErrors.title || fieldErrors.language}
       >
         <MetadataField
           {...fieldProps("artist")}
-          label="Artist"
-          placeholder="František Omáčka"
+          label={t`Artist`}
+          placeholder={EXAMPLE_ARTIST}
           required
           suggestions={artistSuggestions}
         />
         <MetadataField
           {...fieldProps("title")}
-          label="Title"
-          placeholder="Apassionata v F"
+          label={t`Title`}
+          placeholder={EXAMPLE_TITLE}
           required
           suggestions={titleSuggestions}
         />
@@ -134,8 +142,8 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
             <div className="rounded-md border border-primary/50 bg-primary/10 p-2 text-sm">
               <p>
                 {matchingSongs.length === 1
-                  ? "This song is already in the catalog."
-                  : "Matching songs are already in the catalog."}
+                  ? <Trans>This song is already in the catalog.</Trans>
+                  : <Trans>Matching songs are already in the catalog.</Trans>}
               </p>
               <ul>
                 {matchingSongs.map((song) => (
@@ -148,7 +156,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
                       {song.artist} — {song.title}
                     </Link>
                     {song.id === versionTarget?.id && (
-                      <p>Submitting this draft will add a separate version of this song.</p>
+                      <p><Trans>Submitting this draft will add a separate version of this song.</Trans></p>
                     )}
                   </li>
                 ))}
@@ -158,30 +166,30 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
         </div>
         <MetadataField
           {...fieldProps("language")}
-          label="Language"
-          description="Choose a language or add one. New languages may appear without a flag."
+          label={t`Language`}
+          description={t`Choose a language or add one. New languages may appear without a flag.`}
           renderInput={props => (
             <SelectOrEditList
               {...props}
               options={Object.keys(songDB.languages)}
-              placeholderCollapsed="Select language"
-              placeholderSearch="Find or add language"
-              noOptionsFoundText="No language found."
-              addNewText="Add new language"
+              placeholderCollapsed={t`Select language`}
+              placeholderSearch={t`Find or add language`}
+              noOptionsFoundText={t`No language found.`}
+              addNewText={t`Add new language`}
               className="h-10 rounded-lg border-input/50 bg-card px-3 text-foreground shadow-none"
             />
           )}
         />
       </MetadataSection>
       <MetadataSection
-        title="Musical details" icon={SlidersHorizontal} summary={musicSummary}
+        title={t`Musical details`} icon={SlidersHorizontal} summary={musicSummary}
         initiallyOpen={!!editingSongId}
         error={fieldErrors.key || fieldErrors.capo || fieldErrors.tempo || fieldErrors.range || fieldErrors.startMelody}
       >
         <MetadataField
           {...fieldProps("key")}
-          label="Key"
-          description="Use a note name for major (F, Bb) or add m or mi for minor (Dm). Guess key reads the chords in the editor."
+          label={t`Key`}
+          description={t`Use a note name for major (F, Bb) or add m or mi for minor (Dm). Guess key reads the chords in the editor.`}
           placeholder="Dm"
           action={
             <Button
@@ -197,22 +205,22 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
                 }
               }}
             >
-              Guess key
+              <Trans>Guess key</Trans>
             </Button>
           }
         />
         <div className="grid gap-2 @[10rem]:grid-cols-2">
           <MetadataField
             {...fieldProps("capo")}
-            label="Capo"
-            description="Fret number. Use 0 for no capo."
+            label={t`Capo`}
+            description={t`Fret number. Use 0 for no capo.`}
             inputMode="numeric"
             placeholder="0"
           />
           <MetadataField
             {...fieldProps("tempo")}
-            label="Tempo"
-            description="Song tempo in beats per minute."
+            label={t`Tempo`}
+            description={t`Song tempo in beats per minute.`}
             inputMode="numeric"
             placeholder="96"
             unit="BPM"
@@ -221,20 +229,20 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
         <div className="grid gap-2 @[19rem]:grid-cols-2">
         <MetadataField
           {...fieldProps("range")}
-          label="Vocal range"
-          description="Lowest and highest sung notes with octave numbers, e.g. c1-g2. Used by the vocal range filter."
-          placeholder="e.g. c1-g2"
+          label={t`Vocal range`}
+          description={t`Lowest and highest sung notes with octave numbers, e.g. c1-g2. Used by the vocal range filter.`}
+          placeholder={t`e.g. c1-g2`}
         />
         <MetadataField
           {...fieldProps("startMelody")}
-          label="Start melody"
-          description="The opening notes in order, e.g. c# d e. This optional field has no fixed notation."
-          placeholder="c# d e"
+          label={t`Start melody`}
+          description={t`The opening notes in order, e.g. c# d e. This optional field has no fixed notation.`}
+          placeholder={EXAMPLE_START_MELODY}
         />
         </div>
         <TransposeControl content={metadata.chordpro} isProcessing={isProcessing} onTranspose={onTranspose} />
       </MetadataSection>
-      <MetadataSection title="Recording" icon={Play} summary={metadata.youtubeId || "No video linked"} error={fieldErrors.youtubeId}>
+      <MetadataSection title={t`Recording`} icon={Play} summary={metadata.youtubeId || t`No video linked`} error={fieldErrors.youtubeId}>
         <YoutubeField
           value={metadata.youtubeId}
           onChange={(value) => updateMetadata("youtubeId", value)}
@@ -245,14 +253,14 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
         />
       </MetadataSection>
       <MetadataSection
-        title="Version details" icon={Layers}
-        summary={metadata.label || metadata.description || "Add version name"}
+        title={t`Version details`} icon={Layers}
+        summary={metadata.label || metadata.description || t`Add version name`}
         initiallyOpen={!!(defaultMetadata.label || defaultMetadata.description)}
         error={fieldErrors.label || fieldErrors.description}
       >
         <VersionDetailsFields details={metadata} defaults={defaultMetadata} errors={fieldErrors} onChange={updateMetadata} />
       </MetadataSection>
-      <MetadataSection title="Editor tools" icon={Wrench}>
+      <MetadataSection title={t`Editor tools`} icon={Wrench}>
         <SmartFeatures features={features} isProcessing={isProcessing} onExecuteFeature={onExecuteFeature} />
         <EditorSettingsComponent settings={editorSettings} onSettingsChange={onSettingsChange} userData={userData} hasIllustration={hasIllustration} />
       </MetadataSection>

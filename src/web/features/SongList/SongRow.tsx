@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { Check, VideoOff } from "lucide-react";
 import { memo } from "react";
@@ -9,6 +10,7 @@ import { IllustrationPopup } from "~/components/IllustrationPopup";
 import LanguageFlag from "~/components/LanguageFlag";
 import { Avatar, AvatarImage } from "~/components/ui/avatar";
 import { YoutubeButton } from "~/components/YoutubeButton";
+import { monthName } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
 
@@ -27,29 +29,16 @@ const SongInfo = memo(({ title, artist, className = "" }: SongInfoProps) => (
   </div>
 ));
 
-const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-] as const;
-
 interface DateDisplayProps {
   month?: number;
   year?: number;
   className?: string;
 }
 
-const DateDisplay = memo(
-  ({ month, year, className = "" }: DateDisplayProps) => (
+const DateDisplay = memo(({ month, year, className = "" }: DateDisplayProps) => {
+  // Subscribes to the active language, so month names follow a switch.
+  const { i18n } = useLingui();
+  return (
     <div
       className={cn(
         "min-w-20 flex-col content-center justify-center text-center",
@@ -59,14 +48,14 @@ const DateDisplay = memo(
       {month && year && (
         <>
           <h3 className="text-xs opacity-70 hc:opacity-80">
-            {MONTH_NAMES[month - 1]}
+            {monthName(month, i18n.locale)}
           </h3>
           <h2 className="text-sm opacity-70 hc:opacity-80">{year}</h2>
         </>
       )}
     </div>
-  ),
-);
+  );
+});
 
 interface VocalRangeIndicatorProps {
   songRangeSemitones: number | undefined;
@@ -86,7 +75,7 @@ const CapoDisplay = memo(({ capo, className = "" }: CapoDisplayProps) => (
       className,
     )}
   >
-    <h2 className="text-xs opacity-70 hc:opacity-80">Capo</h2>
+    <h2 className="text-xs opacity-70 hc:opacity-80"><Trans>Capo</Trans></h2>
     <h3 className="text-sm opacity-70 hc:opacity-80">{capo}</h3>
   </div>
 ));
@@ -136,11 +125,12 @@ const SongRow = memo(
     isSelected = false,
     onToggleSelect,
   }: SongRowProps) => {
+    const { t } = useLingui();
     if (!song) {
       console.error("Invalid song provided to SongRow", song);
       return (
         <div className="text-foreground container mx-auto flex h-[70px] max-w-3xl items-center bg-background px-2 sm:px-4">
-          Invalid song
+          <Trans>Invalid song</Trans>
         </div>
       );
     }
@@ -227,7 +217,7 @@ const SongRow = memo(
                 >
                   <AvatarImage
                     src={song.thumbnailURL()}
-                    alt="song illustration thumbnail"
+                    alt={t`Song illustration thumbnail`}
                   />
                 </Avatar>
                 {hasVideo ? (
@@ -276,7 +266,7 @@ const SongRow = memo(
               ) : (
                 <div
                   aria-disabled
-                  title="No YouTube video — can't add to the playlist"
+                  title={t`No YouTube video — can't add to the playlist`}
                   className={cn(
                     linkClassName,
                     "cursor-not-allowed opacity-40 hover:bg-glass/60",

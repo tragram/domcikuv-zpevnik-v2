@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { useLayoutEffect, useRef, useState } from "react";
 
 import { FavoriteButton } from "~/components/FavoriteButton";
@@ -48,6 +49,7 @@ const SongHeading: React.FC<SongHeadingProps> = ({
   const setCapo = transpose?.setCapo;
   const songbookPersonalization = transpose?.songbookPersonalization;
   const canEditCapo = !!userData && !!setCapo;
+  const sourceName = songData.sourceAttribution && SONG_SOURCES_PRETTY[songData.sourceAttribution.sourceId];
   const containerRef = useRef<HTMLDivElement>(null);
   const [isWrapped, setIsWrapped] = useState(false);
 
@@ -139,7 +141,7 @@ const SongHeading: React.FC<SongHeadingProps> = ({
                 to={songData.sourceAttribution.url}
                 target="_blank"
               >
-                {`Imported from ${SONG_SOURCES_PRETTY[songData.sourceAttribution.sourceId]}`}
+                <Trans>Imported from {sourceName}</Trans>
               </Link>
             ) : songData.range && (
               <h3 className="shrink-0 whitespace-nowrap text-[0.6em] leading-[1.8] sub-sup-container">

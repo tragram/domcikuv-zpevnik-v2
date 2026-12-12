@@ -8,6 +8,7 @@ import {
 import { cn } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
 import { useState, useCallback } from "react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { IllustrationPrompt } from "./IllustrationPrompt";
 
 interface IllustrationPopupProps {
@@ -19,6 +20,7 @@ export function IllustrationPopup({
   avatarClassName,
   song,
 }: IllustrationPopupProps) {
+  const { t } = useLingui();
   const [isOpen, setIsOpen] = useState(false);
   const [highResLoaded, setHighResLoaded] = useState(false);
   const [highResError, setHighResError] = useState(false);
@@ -64,13 +66,13 @@ export function IllustrationPopup({
       >
         <AvatarImage
           src={song.thumbnailURL()}
-          alt={"song illustration thumbnail"}
+          alt={t`Song illustration thumbnail`}
         />
       </Avatar>
 
       <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-        <DialogTitle className="hidden">Illustration image view</DialogTitle>
-        <DialogDescription className="hidden">Illustration</DialogDescription>
+        <DialogTitle className="hidden"><Trans>Illustration image view</Trans></DialogTitle>
+        <DialogDescription className="hidden"><Trans>Illustration</Trans></DialogDescription>
 
         <DialogContent
           animate={false}
@@ -89,7 +91,7 @@ export function IllustrationPopup({
               <img
                 src={song.thumbnailURL()}
                 className="absolute inset-0 w-full h-full object-contain blur-sm transform-gpu"
-                alt="placeholder backdrop"
+                alt=""
               />
 
               {/* HQ Image: Fades in seamlessly over the LQ backdrop */}
@@ -102,7 +104,7 @@ export function IllustrationPopup({
                     "absolute inset-0 z-10 w-full h-full object-contain transition-opacity duration-300",
                     highResLoaded ? "opacity-100" : "opacity-0",
                   )}
-                  alt="Song illustration"
+                  alt={t`Song illustration`}
                 />
               )}
             </div>

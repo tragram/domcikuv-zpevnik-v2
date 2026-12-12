@@ -8,6 +8,7 @@ import {
 import CodeMirror, { ReactCodeMirrorRef } from "@uiw/react-codemirror";
 import { forwardRef, useImperativeHandle, useRef } from "react";
 import { isConvertibleFormat } from "src/lib/chords2chordpro";
+import { Trans } from "@lingui/react/macro";
 import { cn } from "~/lib/utils";
 import "./Editor.css";
 import { AutofillReviewPanel } from "./components/AutofillReviewPanel";
@@ -204,7 +205,7 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
 
         <div className="flex flex-col h-full min-w-0 w-full">
           <div className="w-full flex flex-wrap gap-1 border-b-4 md:border-b-8 border-primary mt-1 md:mt-0">
-            <SnippetButtonSection label="Environments">
+            <SnippetButtonSection label={<Trans>Environments</Trans>}>
               <SnippetButton snippetKey="verse_env" onInsert={insertSnippet} />
               <SnippetButton snippetKey="bridge_env" onInsert={insertSnippet} />
               <SnippetButton snippetKey="chorus_env" onInsert={insertSnippet} />
@@ -214,7 +215,7 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
               />
               <SnippetButton snippetKey="tab_env" onInsert={insertSnippet} />
             </SnippetButtonSection>
-            <SnippetButtonSection label="Recalls">
+            <SnippetButtonSection label={<Trans>Recalls</Trans>}>
               <SnippetButton
                 snippetKey="verse_recall"
                 onInsert={insertSnippet}
@@ -232,7 +233,7 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
                 onInsert={insertSnippet}
               />
             </SnippetButtonSection>
-            <SnippetButtonSection label="Variants">
+            <SnippetButtonSection label={<Trans>Variants</Trans>}>
               <SnippetButton
                 snippetKey="prepend_content"
                 onInsert={insertSnippet}
@@ -250,7 +251,7 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
                 onInsert={insertSnippet}
               />
             </SnippetButtonSection>
-            <SnippetButtonSection label="Misc">
+            <SnippetButtonSection label={<Trans>Misc</Trans>}>
               <SnippetButton snippetKey="comment" onInsert={insertSnippet} />
               <SnippetButton snippetKey="repetition" onInsert={insertSnippet} />
               <SnippetButton snippetKey="chords" onInsert={insertSnippet} />

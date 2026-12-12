@@ -1,3 +1,4 @@
+import { plural, t } from "@lingui/core/macro";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { authClient } from "src/web/lib/auth-client";
@@ -40,11 +41,15 @@ export function useYoutubeExport() {
         const { url, addedCount, failedCount, quotaExhausted } =
           await createYoutubePlaylist(ids, title);
         const notify = quotaExhausted ? toast.warning : toast.success;
+        const totalCount = addedCount + failedCount;
         const summary = quotaExhausted
-          ? `Daily YouTube limit reached — only ${addedCount} of ${addedCount + failedCount} videos made it in. Try again tomorrow.`
+          ? t`Daily YouTube limit reached — only ${addedCount} of ${totalCount} videos made it in. Try again tomorrow.`
           : failedCount > 0
-            ? `Added ${addedCount} of ${addedCount + failedCount} videos — some couldn't be added.`
-            : `Added ${addedCount} video${addedCount === 1 ? "" : "s"} to your YouTube playlist.`;
+            ? t`Added ${addedCount} of ${totalCount} videos — some couldn't be added.`
+            : plural(addedCount, {
+                one: "Added # video to your YouTube playlist.",
+                other: "Added # videos to your YouTube playlist.",
+              });
         if (tab) {
           tab.location.href = url;
           notify(summary, { duration: quotaExhausted ? 15000 : undefined });
@@ -54,7 +59,7 @@ export function useYoutubeExport() {
           notify(summary, {
             duration: 15000,
             action: {
-              label: "Open playlist",
+              label: t`Open playlist`,
               onClick: () =>
                 void window.open(url, "_blank", "noopener,noreferrer"),
             },
@@ -68,7 +73,7 @@ export function useYoutubeExport() {
           // loop forever — surface the failure instead.
           if (resumed) {
             toast.error(
-              "Google didn't grant YouTube access — playlist export needs it. Please try again.",
+              t`Google didn't grant YouTube access — playlist export needs it. Please try again.`,
             );
             return;
           }
@@ -92,7 +97,7 @@ export function useYoutubeExport() {
         toast.error(
           e instanceof ApiException
             ? e.message
-            : "Couldn't create the playlist. Please try again.",
+            : t`Couldn't create the playlist. Please try again.`,
         );
       } finally {
         exportingRef.current = false;

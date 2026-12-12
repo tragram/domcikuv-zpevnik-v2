@@ -1,4 +1,5 @@
 import React, { useId } from "react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Switch } from "~/components/ui/switch";
 import { buttonVariants } from "~/components/ui/button";
 import { Image } from "lucide-react";
@@ -27,6 +28,7 @@ const EditorSettingsComponent: React.FC<EditorSettingsProps> = ({
   userData,
   hasIllustration = false,
 }) => {
+  const { t } = useLingui();
   const switchId = useId();
   // Admins may generate illustrations even without the trusted flag
   // (the server's adminOrTrustedMiddleware allows either).
@@ -42,7 +44,7 @@ const EditorSettingsComponent: React.FC<EditorSettingsProps> = ({
         hasIllustration ? "cursor-not-allowed opacity-50" : "cursor-pointer",
       )}>
         <Image aria-hidden className="size-4" />
-        <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">Auto-generate illustration</span>
+        <span className="min-w-0 flex-1 [overflow-wrap:anywhere]"><Trans>Auto-generate illustration</Trans></span>
         <Switch
           id={switchId}
           disabled={hasIllustration}
@@ -50,7 +52,11 @@ const EditorSettingsComponent: React.FC<EditorSettingsProps> = ({
           onCheckedChange={(autoGenerateIllustration) => onSettingsChange({ autoGenerateIllustration })}
         />
       </label>
-      <EditorInfo label="Auto-generate illustration">{hasIllustration ? "This song already has an illustration." : "Generate on upload and set as the active illustration."}</EditorInfo>
+      <EditorInfo label={t`Auto-generate illustration`}>
+        {hasIllustration
+          ? <Trans>This song already has an illustration.</Trans>
+          : <Trans>Generate on upload and set as the active illustration.</Trans>}
+      </EditorInfo>
     </div>
   );
 };

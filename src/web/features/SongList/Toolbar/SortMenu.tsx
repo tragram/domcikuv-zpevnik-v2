@@ -1,3 +1,6 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import {
   ArrowDown01,
   ArrowDown10,
@@ -65,13 +68,13 @@ interface SortingIcons {
 }
 
 interface SortingLabels {
-  ascending: string;
-  descending: string;
+  ascending: MessageDescriptor;
+  descending: MessageDescriptor;
 }
 
 interface Category {
   field: SortField;
-  title: string;
+  title: MessageDescriptor;
   icon: ReactElement;
   sorting_icons: SortingIcons;
   sorting_labels: SortingLabels;
@@ -98,48 +101,48 @@ const rangeSortingIcons: SortingIcons = {
   descending: <ArrowDownWideNarrow />,
 };
 
+const letterSortingLabels: SortingLabels = {
+  ascending: msg`Ascending`,
+  descending: msg`Descending`,
+};
+
 const categories: Category[] = [
   {
     field: "title",
-    title: "Title",
+    title: msg`Title`,
     icon: <AudioLines />,
     sorting_icons: letterSortingIcons,
-    sorting_labels: {
-      ascending: "Ascending",
-      descending: "Descending",
-    },
+    sorting_labels: letterSortingLabels,
     defaultOrder: "ascending",
   },
   {
     field: "artist",
-    title: "Artist",
+    title: msg`Artist`,
     icon: <MicVocal />,
     sorting_icons: letterSortingIcons,
-    sorting_labels: {
-      ascending: "Ascending",
-      descending: "Descending",
-    },
+    sorting_labels: letterSortingLabels,
     defaultOrder: "ascending",
   },
   {
     field: "dateAdded",
-    title: "Date Added",
+    title: msg`Date Added`,
     icon: <CalendarPlus />,
     sorting_icons: numberSortingIcons,
     sorting_labels: {
-      ascending: "Old → New",
-      descending: "New → Old",
+      ascending: msg`Old → New`,
+      descending: msg`New → Old`,
     },
     defaultOrder: "descending",
   },
   {
     field: "range",
-    title: "Range",
+    title: msg`Range`,
     icon: <Music />,
     sorting_icons: rangeSortingIcons,
+    // Vocal range sizes; usually the same in every language.
     sorting_labels: {
-      ascending: "XS → XXL",
-      descending: "XXL → XS",
+      ascending: msg`XS → XXL`,
+      descending: msg`XXL → XS`,
     },
     defaultOrder: "ascending",
   },
@@ -167,6 +170,7 @@ const getDefaultOrderForField = (field: SortField): SortOrder => {
 };
 
 const SortMenu = (): JSX.Element => {
+  const { i18n } = useLingui();
   const {
     field: sortByField,
     order: sortOrder,
@@ -175,7 +179,7 @@ const SortMenu = (): JSX.Element => {
   } = useSortSettingsStore();
 
   const switchOptions: SwitchOption[] = categories.map((c) => ({
-    label: c.title,
+    label: i18n._(c.title),
     value: c.field,
   }));
 
@@ -201,11 +205,11 @@ const SortMenu = (): JSX.Element => {
               </DropdownMenuTrigger>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Sort options</p>
+              <p><Trans>Sort options</Trans></p>
             </TooltipContent>
           </Tooltip>
           <DropdownMenuContent className="m-2 w-[calc(100dvw-1rem)] max-w-56">
-            <RichItem.Header>Sorting method</RichItem.Header>
+            <RichItem.Header><Trans>Sorting method</Trans></RichItem.Header>
             <DropdownMenuSeparator />
 
             {categories.map((category) => (
@@ -218,12 +222,12 @@ const SortMenu = (): JSX.Element => {
               >
                 <RichItem.Shell>
                   <RichItem.Icon>{category.icon}</RichItem.Icon>
-                  <RichItem.Body title={category.title} />
+                  <RichItem.Body title={i18n._(category.title)} />
                 </RichItem.Shell>
               </DropdownMenuCheckboxItem>
             ))}
 
-            <RichItem.Header>Direction</RichItem.Header>
+            <RichItem.Header><Trans>Direction</Trans></RichItem.Header>
             <DropdownMenuSeparator />
 
             {(["ascending", "descending"] as const).map((direction) => (
@@ -239,7 +243,7 @@ const SortMenu = (): JSX.Element => {
                     {activeCategory.sorting_icons[direction]}
                   </RichItem.Icon>
                   <RichItem.Body
-                    title={activeCategory.sorting_labels[direction]}
+                    title={i18n._(activeCategory.sorting_labels[direction])}
                   />
                 </RichItem.Shell>
               </DropdownMenuCheckboxItem>
@@ -265,7 +269,7 @@ const SortMenu = (): JSX.Element => {
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Toggle direction</p>
+              <p><Trans>Toggle direction</Trans></p>
             </TooltipContent>
           </Tooltip>
         </FancySwitch>

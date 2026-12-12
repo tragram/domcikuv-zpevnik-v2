@@ -4,6 +4,7 @@ import SongGallery from "~/features/Gallery/SongGallery";
 import { useSongDB } from "~/hooks/use-songDB";
 import { OfflineNotice } from "~/components/OfflineIndicator";
 import { useIsOnline } from "~/hooks/use-is-online";
+import { useLingui } from "@lingui/react/macro";
 export const Route = createFileRoute("/gallery")({
   component: Home,
   loader: async ({ context }) => {
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/gallery")({
 });
 
 function Home() {
+  const { t } = useLingui();
   const { userData } = useUserData();
   const { songDB } = useSongDB(userData);
   const isOnline = useIsOnline();
@@ -23,8 +25,8 @@ function Home() {
   if (!isOnline) {
     return (
       <OfflineNotice
-        title="Gallery is offline"
-        description="The illustration gallery needs an internet connection. Your songs and their cover art are still available offline from the song list."
+        title={t`Gallery is offline`}
+        description={t`The illustration gallery needs an internet connection. Your songs and their cover art are still available offline from the song list.`}
       />
     );
   }

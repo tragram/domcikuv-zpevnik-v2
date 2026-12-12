@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig, type PluginOption } from "vite";
 import react from "@vitejs/plugin-react";
 import { cloudflare } from "@cloudflare/vite-plugin";
@@ -8,6 +9,7 @@ import tsConfigPaths from "vite-tsconfig-paths";
 import { VitePWA } from "vite-plugin-pwa";
 import checker from "vite-plugin-checker";
 import { visualizer } from "rollup-plugin-visualizer";
+import { lingui } from "@lingui/vite-plugin";
 import { execSync } from "child_process";
 import { retireServiceWorker } from "./scripts/dev/retire-service-worker";
 
@@ -29,6 +31,7 @@ export default defineConfig(({ mode }) => {
   const isTest = process.env.VITEST !== undefined || mode === "test";
   return {
     define: { __APP_VERSION__: JSON.stringify(finalVersion) },
+    test: { setupFiles: ["./src/web/lib/test-setup.ts"] },
     plugins: [
       retireServiceWorker(),
       tsConfigPaths({
@@ -41,6 +44,12 @@ export default defineConfig(({ mode }) => {
         generatedRouteTree: "src/web/routeTree.gen.ts",
       }),
       react(),
+      // Compiles .po catalogs on import and transforms the t``/<Trans> macros.
+      // Production builds fail if any Czech translation is missing.
+      lingui({
+        macroTransform: true,
+        failOnMissing: mode === "production" && !isTest,
+      }),
       checker({
         typescript: {
           tsconfigPath: "./tsconfig.json",

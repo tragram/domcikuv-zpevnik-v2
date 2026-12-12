@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { History } from "lucide-react";
 import { toast } from "sonner";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "~/components/ui/button";
 import { VersionActionButton } from "~/components/VersionActionButton";
 import {
@@ -20,9 +21,13 @@ import {
   restoreSongRevision,
   revisionsQueryOptions,
 } from "~/services/version-service";
-import { songContentLabels, songContentFields } from "src/lib/song-content";
+import { songContentFields } from "src/lib/song-content";
+import { songContentLabelMessages } from "~/lib/song-content-labels";
+import { versionStatusLabel } from "~/features/SongView/utils/versionDetails";
+import type { SongData } from "src/lib/songData";
 
-const formatStatus = (status: string) => status.charAt(0).toUpperCase() + status.slice(1);
+const formatStatus = (status: string) =>
+  versionStatusLabel(status as NonNullable<SongData["versionStatus"]>) ?? status;
 
 export function SongRevisionHistory({
   songId,
@@ -41,6 +46,7 @@ export function SongRevisionHistory({
   merged?: boolean;
   iconOnly?: boolean;
 }) {
+  const { t, i18n } = useLingui();
   const { userData } = useUserData();
   const [open, setOpen] = useState(false);
   const [offset, setOffset] = useState(0);
@@ -65,7 +71,7 @@ export function SongRevisionHistory({
     if (
       !currentRevision ||
       !window.confirm(
-        "Restore this content as a new revision? Later history will be preserved.",
+        t`Restore this content as a new revision? Later history will be preserved.`,
       )
     )
       return;
@@ -74,11 +80,11 @@ export function SongRevisionHistory({
       await restoreSongRevision(songId, versionId, number, currentRevision);
       await refreshSongVersions(cache, songId);
       await router.invalidate();
-      toast.success("Content restored as a new revision");
+      toast.success(t`Content restored as a new revision`);
       setOpen(false);
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Could not restore revision",
+        error instanceof Error ? error.message : t`Could not restore revision`,
       );
     } finally {
       setRestoring(false);
@@ -89,32 +95,34 @@ export function SongRevisionHistory({
     <>
       <VersionActionButton
         onClick={() => setOpen(true)}
-        aria-label="Revision history"
-        title="Revision history"
+        aria-label={t`Revision history`}
+        title={t`Revision history`}
         className={iconOnly ? "size-8 p-0" : undefined}
       >
-        <History className="size-4" />{!iconOnly && "Revision history"}
+        <History className="size-4" />{!iconOnly && t`Revision history`}
       </VersionActionButton>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-4xl [&>*]:min-w-0">
           <DialogHeader>
-            <DialogTitle>Revision history</DialogTitle>
+            <DialogTitle><Trans>Revision history</Trans></DialogTitle>
           </DialogHeader>
           <p className="text-sm text-muted-foreground">
-            Each entry shows saved changes to this version’s sheet or status.
-            Restoring content creates a new revision.
+            <Trans>
+              Each entry shows saved changes to this version’s sheet or status.
+              Restoring content creates a new revision.
+            </Trans>
           </p>
           {history.isError && (
             <p role="alert">
-              Could not load history.{" "}
-              <button onClick={() => void history.refetch()}>Try again</button>
+              <Trans>Could not load history.</Trans>{" "}
+              <button onClick={() => void history.refetch()}><Trans>Try again</Trans></button>
             </p>
           )}
           {!history.data && (
             <p>
               {online
-                ? "Loading history…"
-                : "Connect to load revision history."}
+                ? t`Loading history…`
+                : t`Connect to load revision history.`}
             </p>
           )}
           {history.data?.revisions.map((revision) => {
@@ -122,8 +130,10 @@ export function SongRevisionHistory({
             const sheetChanged = !!previous && previous.chordpro !== revision.content.chordpro;
             const changedFields = previous ? songContentFields.filter((key) =>
               key !== "chordpro" && previous[key] !== revision.content[key]) : [];
+            const previousStatus = revision.previousStatus && formatStatus(revision.previousStatus);
+            const newStatus = formatStatus(revision.status);
             const statusChange = revision.previousStatus && revision.previousStatus !== revision.status
-              ? `Status changed from ${formatStatus(revision.previousStatus)} to ${formatStatus(revision.status)}`
+              ? t`Status changed from ${previousStatus} to ${newStatus}`
               : undefined;
             return (
               <details
@@ -140,9 +150,9 @@ export function SongRevisionHistory({
                 }}
               >
                 <summary className="cursor-pointer">
-                  {new Date(revision.createdAt).toLocaleString()} ·{" "}
+                  {new Date(revision.createdAt).toLocaleString(i18n.locale)} ·{" "}
                   {revision.contributorName}
-                  {revision.number === currentRevision ? " · Current" : ""}
+                  {revision.number === currentRevision ? ` · ${t`Current`}` : ""}
                   {statusChange && ` · ${statusChange}`}
                 </summary>
                 {expanded.has(revision.id) && (
@@ -150,7 +160,7 @@ export function SongRevisionHistory({
                     {previous ? (
                       <>
                         {!sheetChanged && changedFields.length === 0 && !statusChange && (
-                          <p className="text-sm text-muted-foreground">No visible changes.</p>
+                          <p className="text-sm text-muted-foreground"><Trans>No visible changes.</Trans></p>
                         )}
                         {sheetChanged && (
                           <div className="min-w-0 overflow-x-auto">
@@ -159,8 +169,8 @@ export function SongRevisionHistory({
                               newValue={revision.content.chordpro}
                               splitView={false}
                               useDarkTheme={resolvedTheme === "dark"}
-                              leftTitle="Previous revision"
-                              rightTitle="Selected revision"
+                              leftTitle={t`Previous revision`}
+                              rightTitle={t`Selected revision`}
                             />
                           </div>
                         )}
@@ -169,15 +179,15 @@ export function SongRevisionHistory({
                             {changedFields.map((key) => (
                               <div key={key}>
                                 <dt className="font-medium">
-                                  {songContentLabels[key]}
+                                  {i18n._(songContentLabelMessages[key])}
                                 </dt>
                                 <dd>
                                   <del className="text-destructive">
-                                    {String(previous[key] ?? "Empty")}
+                                    {String(previous[key] ?? t`Empty`)}
                                   </del>
                                   {" → "}
                                   <ins className="text-success no-underline">
-                                    {String(revision.content[key] ?? "Empty")}
+                                    {String(revision.content[key] ?? t`Empty`)}
                                   </ins>
                                 </dd>
                               </div>
@@ -187,12 +197,12 @@ export function SongRevisionHistory({
                       </>
                     ) : (
                       <p className="text-sm text-muted-foreground">
-                        First saved revision.
+                        <Trans>First saved revision.</Trans>
                       </p>
                     )}
                     <details>
                       <summary className="cursor-pointer text-sm">
-                        Full saved content
+                        <Trans>Full saved content</Trans>
                       </summary>
                       <dl className="my-3 grid grid-cols-[auto_1fr] gap-x-4 text-sm">
                         {songContentFields
@@ -200,7 +210,7 @@ export function SongRevisionHistory({
                           .map((key) => (
                             <div key={key} className="contents">
                               <dt className="text-muted-foreground">
-                                {songContentLabels[key]}
+                                {i18n._(songContentLabelMessages[key])}
                               </dt>
                               <dd>{String(revision.content[key] ?? "—")}</dd>
                             </div>
@@ -216,7 +226,7 @@ export function SongRevisionHistory({
                         disabled={!online || restoring || !currentRevision}
                         onClick={() => void restore(revision.number)}
                       >
-                        Restore this content
+                        <Trans>Restore this content</Trans>
                       </Button>
                     )}
                   </div>
@@ -230,14 +240,14 @@ export function SongRevisionHistory({
               disabled={!offset}
               onClick={() => setOffset(Math.max(0, offset - 25))}
             >
-              Newer
+              <Trans>Newer</Trans>
             </Button>
             <Button
               variant="outline"
               disabled={history.data?.nextOffset == null}
               onClick={() => setOffset(history.data?.nextOffset ?? offset)}
             >
-              Older
+              <Trans>Older</Trans>
             </Button>
           </div>
         </DialogContent>

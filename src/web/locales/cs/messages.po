@@ -1,0 +1,2585 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-12 11:02+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: cs\n"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "(editable)"
+msgstr "(lze upravit)"
+
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "{addedCount, plural, one {Added # video to your YouTube playlist.} other {Added # videos to your YouTube playlist.}}"
+msgstr "{addedCount, plural, one {Do playlistu na YouTube bylo přidáno # video.} few {Do playlistu na YouTube byla přidána # videa.} many {Do playlistu na YouTube bylo přidáno # videa.} other {Do playlistu na YouTube bylo přidáno # videí.}}"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "{APP_NAME} login"
+msgstr "Přihlášení do {APP_NAME}"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "{badgeLabel} · Official version available"
+msgstr "{badgeLabel} · Oficiální verze k dispozici"
+
+#: src/web/components/RandomSong.tsx
+msgid "{bannedCount}/{songCount} songs marked seen"
+msgstr "Zobrazeno {bannedCount}/{songCount} písní"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "{count, plural, one {# connected} other {# connected}}"
+msgstr "{count, plural, one {# připojený} few {# připojení} many {# připojených} other {# připojených}}"
+
+#: src/web/features/SongList/Toolbar/filters/SongbookFilter.tsx
+msgid "{count, plural, one {# song} other {# songs}}"
+msgstr "{count, plural, one {# píseň} few {# písně} many {# písně} other {# písní}}"
+
+#: src/web/features/Editor/components/VersionDetailsFields.tsx
+msgid "{descriptionRemaining, plural, one {# character remaining} other {# characters remaining}}"
+msgstr "{descriptionRemaining, plural, one {Zbývá # znak} few {Zbývají # znaky} many {Zbývá # znaku} other {Zbývá # znaků}}"
+
+#: src/web/features/Editor/components/VersionDetailsFields.tsx
+msgid "{labelRemaining, plural, one {# character remaining} other {# characters remaining}}"
+msgstr "{labelRemaining, plural, one {Zbývá # znak} few {Zbývají # znaky} many {Zbývá # znaku} other {Zbývá # znaků}}"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "{limit, plural, one {Maximum # character} other {Maximum # characters}}"
+msgstr "{limit, plural, one {Nejvýše # znak} few {Nejvýše # znaky} many {Nejvýše # znaku} other {Nejvýše # znaků}}"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "{masterName} has stopped sharing."
+msgstr "{masterName} přestal/a sdílet."
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "{masterName} is looking for a song to play..."
+msgstr "{masterName} vybírá píseň..."
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "{masterNickname} stopped sharing."
+msgstr "Živé sdílení uživatele {masterNickname} skončilo."
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "{since}<0/>ago"
+msgstr "před<0/>{since}"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "{stuck, plural, one {⚠ Relay loop detected — # session stuck. Pick a different song to break it. ⚠} other {⚠ Relay loop detected — # sessions stuck. Pick a different song to break it. ⚠}}"
+msgstr "{stuck, plural, one {⚠ Zjištěna smyčka sdílení — # relace uvízla. Zvol jinou píseň, aby se přerušila. ⚠} few {⚠ Zjištěna smyčka sdílení — # relace uvízly. Zvol jinou píseň, aby se přerušila. ⚠} many {⚠ Zjištěna smyčka sdílení — uvízlo # relace. Zvol jinou píseň, aby se přerušila. ⚠} other {⚠ Zjištěna smyčka sdílení — uvízlo # relací. Zvol jinou píseň, aby se přerušila. ⚠}}"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "<0>Check carefully:</0> AI occasionally rewrites a word or moves a chord. Red highlights in the diff mean something was removed — make sure it’s only chord syntax, not lyrics."
+msgstr "<0>Pečlivě zkontroluj:</0> AI občas přepíše slovo nebo posune akord. Červeně zvýrazněná místa v porovnání značí, že se něco odstranilo — ověř, že jde jen o zápis akordů, ne o text."
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "<0>Log in</0> to enable this feature"
+msgstr "<0>Přihlas se</0> a tato funkce bude dostupná"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "<0>Log in</0> to share your session!"
+msgstr "<0>Přihlas se</0> a sdílej živě!"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "<0>Set a nickname</0> to share your session."
+msgstr "<0>Nastav si přezdívku</0> a sdílej živě."
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "A different version is official. View it below, then select the heart to update your songbook."
+msgstr "Oficiální je jiná verze. Zobraz si ji níže a pak kliknutím na srdíčko aktualizuj svůj zpěvník."
+
+#: src/web/components/FavoriteButton.tsx
+msgid "A different version is saved in your songbook"
+msgstr "Ve tvém zpěvníku je uložená jiná verze"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "A revision keeps this version and preserves the original imported sheet in its history. Choose a separate version for an alternative arrangement."
+msgstr "Revize zachová tuto verzi a v její historii ponechá původní importovaný zápis. Pro alternativní aranžmá zvol samostatnou verzi."
+
+#. Accessible name of an info button; label is a feature name
+#: src/web/features/Editor/components/EditorInfo.tsx
+msgid "About {label}"
+msgstr "O funkci {label}"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "Accept"
+msgstr "Přijmout"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Active sessions"
+msgstr "Probíhající živá sdílení"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Active versions and submissions"
+msgstr "Aktivní verze a příspěvky"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Add new language"
+msgstr "Přidat nový jazyk"
+
+#: src/web/components/SelectOrEditList.tsx
+msgid "Add new option"
+msgstr "Přidat novou možnost"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Add song"
+msgstr "Přidat píseň"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Add to favorites"
+msgstr "Přidat do oblíbených"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Add to songbook"
+msgstr "Přidat do zpěvníku"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Add to your favorites"
+msgstr "Přidat do oblíbených"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Add version name"
+msgstr "Přidej název verze"
+
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "Added {addedCount} of {totalCount} videos — some couldn't be added."
+msgstr "Přidáno {addedCount} z {totalCount} videí — některá se přidat nepodařilo."
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Adds song to your songbook and remembers the selected key & capo"
+msgstr "Přidá píseň do tvého zpěvníku a zapamatuje si zvolenou tóninu a kapo"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+#: src/web/routes/(auth)/route.tsx
+msgid "Admin"
+msgstr "Admin"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "AI has filled in chords for sections that were missing them. Edit the result in the text area below — the diff updates live so you can spot any unintended changes to lyrics or existing chords."
+msgstr "AI doplnila akordy do částí, kde chyběly. Výsledek můžeš upravit v textovém poli níže — porovnání se průběžně aktualizuje, takže snadno odhalíš nechtěné změny textu nebo stávajících akordů."
+
+#: src/web/features/SongList/SongList.tsx
+#: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
+msgid "All"
+msgstr "Vše"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Already have an account?"
+msgstr "Už máš účet?"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "An unexpected error occurred while updating profile."
+msgstr "Při úpravě profilu došlo k neočekávané chybě."
+
+#: src/web/components/CustomError.tsx
+msgid "Another songbook tab didn’t respond. Open it and retry. If it’s running an older version, finish your work there and close it."
+msgstr "Jiná záložka se zpěvníkem neodpověděla. Otevři ji a zkus to znovu. Pokud v ní běží starší verze, dokonči tam rozdělanou práci a zavři ji."
+
+#: src/web/services/app-updates.ts
+msgid "Another tab couldn’t restart. Open it and retry."
+msgstr "Jinou záložku se nepodařilo restartovat. Otevři ji a zkus to znovu."
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "App settings"
+msgstr "Nastavení aplikace"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Approve changes"
+msgstr "Schválit změny"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Approve the submission as-is, or make changes first."
+msgstr "Schval příspěvek tak, jak je, nebo v něm nejdřív proveď změny."
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Approving..."
+msgstr "Schvaluji..."
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Archive"
+msgstr "Archivovat"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Archive previous version when published"
+msgstr "Po zveřejnění archivovat předchozí verzi"
+
+#: src/web/components/SongVersionStatusBadge.tsx
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Archived"
+msgstr "Archivováno"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Archived versions"
+msgstr "Archivované verze"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Artist"
+msgstr "Interpret"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Artist is required"
+msgstr "Interpret je povinný"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Ascending"
+msgstr "Vzestupně"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Author:"
+msgstr "Autor:"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Auto fullscreen in compact view"
+msgstr "Kompaktní na celou obrazovku"
+
+#: src/web/features/Editor/EditorSettings.tsx
+msgid "Auto-generate illustration"
+msgstr "Automaticky vytvořit ilustraci"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Auto-search"
+msgstr "Vyhledat"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Auto-search YouTube"
+msgstr "Vyhledat na YouTube"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Autofill Missing Chords"
+msgstr "Doplnit chybějící akordy"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "Autofilled result"
+msgstr "Doplněný výsledek"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Available song versions"
+msgstr "Dostupné verze písně"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Available versions"
+msgstr "Dostupné verze"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Avatar"
+msgstr "Avatar"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Avatar will be removed"
+msgstr "Avatar bude odstraněn"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Avatar will be removed when you save changes."
+msgstr "Avatar bude odstraněn po uložení změn."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Awaiting approval"
+msgstr "Čeká na schválení"
+
+#: src/web/routes/import.tsx
+msgid "Back to Home"
+msgstr "Zpět na úvod"
+
+#: src/web/routes/import.tsx
+msgid "Back to search"
+msgstr "Zpět na hledání"
+
+#: src/web/components/CustomError.tsx
+#: src/web/components/NotFound.tsx
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Back to songbook"
+msgstr "Zpět do zpěvníku"
+
+#: src/web/components/OfflineIndicator.tsx
+msgid "Back to songs"
+msgstr "Zpět na písně"
+
+#: src/web/components/RandomSong.tsx
+msgid "Ban seen songs from random"
+msgstr "Nenabízet již zobrazené písně"
+
+#: src/web/components/RandomSong.tsx
+msgid "Bans reset at 3 AM"
+msgstr "Seznam se vynuluje ve 3 ráno"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Basic Information"
+msgstr "Základní údaje"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Bridge"
+msgstr "Bridge"
+
+#: src/web/components/dialogs/confirmation-dialog.tsx
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+#: src/web/routes/(auth)/profile.tsx
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongList/SongRow.tsx
+#: src/web/features/SongView/settings/CapoSettings.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Capo"
+msgstr "Kapo"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Capo {capo}"
+msgstr "Kapo {capo}"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Capo must be a valid whole number"
+msgstr "Kapo musí být celé číslo"
+
+#: src/web/features/SongView/settings/CapoSettings.tsx
+msgid "Capo: {capo}"
+msgstr "Kapo: {capo}"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Change sharing nickname"
+msgstr "Změnit přezdívku pro sdílení"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Change your nickname"
+msgstr "Změnit přezdívku"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Changes approved and published!"
+msgstr "Změny byly schváleny a zveřejněny!"
+
+#: src/web/features/Editor/Editor.tsx
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Changes submitted for approval"
+msgstr "Změny byly odeslány ke schválení"
+
+#: src/web/services/app-updates.ts
+msgid "Check for updates"
+msgstr "Zkontrolovat aktualizace"
+
+#: src/web/services/app-updates.ts
+msgid "Checking for updates…"
+msgstr "Kontroluji aktualizace…"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Choose a language or add one. New languages may appear without a flag."
+msgstr "Zvol jazyk nebo přidej nový. Nové jazyky se mohou zobrazit bez vlajky."
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Choose how to save this edit before submitting."
+msgstr "Před odesláním zvol, jak tuto úpravu uložit."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Choose Picture"
+msgstr "Zvolit obrázek"
+
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Choose song key"
+msgstr "Zvolit tóninu písně"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Chord"
+msgstr "Akord"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Chord settings"
+msgstr "Nastavení akordů"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "ChordPro content is required"
+msgstr "Obsah ve formátu ChordPro je povinný"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Chords inline"
+msgstr "Akordy v textu"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Chorus"
+msgstr "Refrén"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+#: src/web/features/SongList/Toolbar/SearchBar.tsx
+msgid "Clear"
+msgstr "Zahodit"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Click “Save Changes” to confirm"
+msgstr "Potvrď kliknutím na „Uložit změny“"
+
+#: src/web/components/ImageDropzone.tsx
+msgid "Click or drag to replace"
+msgstr "Klikni nebo přetáhni pro nahrazení"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Click to change avatar"
+msgstr "Klikni pro změnu avataru"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Click to view the original content from the source website."
+msgstr "Klikni a zobrazí se původní obsah z webu, odkud píseň pochází."
+
+#: src/web/components/ui/dialog.tsx
+#: src/web/components/ui/sheet.tsx
+msgid "Close"
+msgstr "Zavřít"
+
+#: src/web/components/ui/dialog-custom.tsx
+msgid "Close full screen image"
+msgstr "Zavřít obrázek na celou obrazovku"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Close picture-in-picture"
+msgstr "Zavřít obraz v obraze"
+
+#: src/web/features/SongList/Toolbar/SearchBar.tsx
+msgid "Close search"
+msgstr "Zavřít hledání"
+
+#: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
+msgid "Close video"
+msgstr "Zavřít video"
+
+#: src/web/components/ui/command.tsx
+msgid "Command Palette"
+msgstr "Paleta příkazů"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Comment"
+msgstr "Komentář"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Compact"
+msgstr "Kompaktní"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Confirm Password"
+msgstr "Potvrzení hesla"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Connect to download version history."
+msgstr "Pro stažení historie verzí se připoj k internetu."
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Connect to load revision history."
+msgstr "Pro načtení historie revizí se připoj k internetu."
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Connect to save your songbook choice"
+msgstr "Pro uložení volby do zpěvníku se připoj k internetu."
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Connecting to feed..."
+msgstr "Připojuji se k živému sdílení..."
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "Connecting to live sharing..."
+msgstr "Připojuji se k živému sdílení..."
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "Connection lost — attempting to reconnect..."
+msgstr "Spojení přerušeno — zkouším se znovu připojit..."
+
+#: src/web/features/SongView/hooks/useSessionSync.ts
+msgid "Connection to feed lost"
+msgstr "Spojení s živým sdílením bylo ztraceno"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Content restored as a new revision"
+msgstr "Obsah obnoven jako nová revize"
+
+#: src/web/features/Editor/components/SettingsDropdown.tsx
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Contents"
+msgstr "Obsah"
+
+#: src/web/components/dialogs/confirmation-dialog.tsx
+msgid "Continue"
+msgstr "Pokračovat"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Convert to ChordPro"
+msgstr "Převést do ChordPro"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Converting..."
+msgstr "Převádím..."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Copy link"
+msgstr "Kopírovat odkaz"
+
+#: src/web/routes/import.tsx
+msgid "Could not extract lyrics from the source"
+msgstr "Ze zdroje se nepodařilo získat text"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Could not load history."
+msgstr "Historii se nepodařilo načíst."
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Could not restore revision"
+msgstr "Revizi se nepodařilo obnovit"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Could not select official version"
+msgstr "Oficiální verzi se nepodařilo zvolit"
+
+#: src/web/services/app-updates.ts
+msgid "Couldn’t check for updates · Retry"
+msgstr "Aktualizace se nepodařilo zkontrolovat · Zkusit znovu"
+
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "Couldn't create the playlist. Please try again."
+msgstr "Playlist se nepodařilo vytvořit. Zkus to prosím znovu."
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Couldn't load other versions."
+msgstr "Ostatní verze se nepodařilo načíst."
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Couldn't refresh versions. Showing downloaded history."
+msgstr "Verze se nepodařilo obnovit. Zobrazuji staženou historii."
+
+#: src/web/features/SongView/hooks/useSongTranspose.ts
+msgid "Couldn't save your key & capo"
+msgstr "Tóninu a kapo se nepodařilo uložit"
+
+#: src/web/hooks/use-save-songbook-version.ts
+msgid "Couldn't save your version preference. Please try again."
+msgstr "Zvolenou verzi se nepodařilo uložit. Zkus to prosím znovu."
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Create a new version"
+msgstr "Vytvořit novou verzi"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Create a separately selectable version."
+msgstr "Vytvoří verzi, kterou lze zvolit samostatně."
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Current"
+msgstr "Aktuální"
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "Currently on v{version}"
+msgstr "Momentální verze v{version}"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Custom"
+msgstr "Vlastní"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Custom version"
+msgstr "Vlastní verze"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Czech notation"
+msgstr "České značení"
+
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "Daily YouTube limit reached — only {addedCount} of {totalCount} videos made it in. Try again tomorrow."
+msgstr "Byl dosažen denní limit YouTube — přidalo se jen {addedCount} z {totalCount} videí. Zkus to zítra."
+
+#: src/web/components/ThemeToggle.tsx
+msgid "Dark theme"
+msgstr "Tmavý motiv"
+
+#: src/web/components/ThemeToggle.tsx
+msgid "Dark theme looks better ;-)"
+msgstr "Tmavý motiv vypadá líp ;-)"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Date Added"
+msgstr "Datum přidání"
+
+#: src/web/components/SongVersionStatusBadge.tsx
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Deleted"
+msgstr "Smazáno"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Descending"
+msgstr "Sestupně"
+
+#: src/web/lib/song-content-labels.ts
+msgid "Description"
+msgstr "Popis"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Direction"
+msgstr "Směr"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "Discard"
+msgstr "Zahodit"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Disconnected from feed server."
+msgstr "Odpojeno od serveru živého sdílení."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Display Name"
+msgstr "Zobrazované jméno"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "Don’t have an account?"
+msgstr "Ještě nemáš účet?"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Don’t worry, the song data has been saved!"
+msgstr "Neboj, data písně jsou uložená!"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Down"
+msgstr "Dolů"
+
+#: src/web/features/Editor/components/DownloadButton.tsx
+msgid "Download ChordPro"
+msgstr "Stáhnout ChordPro"
+
+#: src/web/services/app-updates.ts
+msgid "Downloading update…"
+msgstr "Stahuji aktualizaci…"
+
+#: src/web/components/ImageDropzone.tsx
+msgid "Drag and drop or click to upload"
+msgstr "Přetáhni sem soubor nebo klikni pro nahrání"
+
+#: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
+msgid "Drag to move video"
+msgstr "Přetažením přesuneš video"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "e.g. c1-g2"
+msgstr "např. c1-g2"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "e.g. domcik"
+msgstr "např. domcik"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Each entry shows saved changes to this version’s sheet or status. Restoring content creates a new revision."
+msgstr "Každá položka ukazuje uložené změny zápisu nebo stavu této verze. Obnovením obsahu vznikne nová revize."
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Edit"
+msgstr "Upravit"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Edit as previous author"
+msgstr "Upravit jako předchozí autor"
+
+#: src/web/features/Editor/components/MetadataField.tsx
+msgid "Edit the directive in the lyrics editor to change this value."
+msgstr "Tuto hodnotu změníš úpravou direktivy v editoru textu."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Editor"
+msgstr "Editor"
+
+#: src/web/features/Editor/components/EditorHelp.tsx
+msgid "Editor Help"
+msgstr "Nápověda k editoru"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Editor tools"
+msgstr "Nástroje editoru"
+
+#: src/web/routes/(auth)/login.tsx
+#: src/web/routes/(auth)/signup.tsx
+msgid "Email"
+msgstr "E-mail"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Email Address"
+msgstr "E-mailová adresa"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Empty"
+msgstr "Prázdné"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Enable to relay {host}'s session to your own followers"
+msgstr "Zapni a relaci uživatele {host} přesdílíš i svým sledujícím"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Enable to relay the host's session to your own followers"
+msgstr "Zapni a relaci správce přesdílíš i svým sledujícím"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Enter a title and artist first."
+msgstr "Nejdřív vyplň název a interpreta."
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Enter fullscreen"
+msgstr "Na celou obrazovku"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "Enter password here"
+msgstr "Sem zadej heslo"
+
+#: src/web/features/Editor/ContentEditor.tsx
+msgid "Environments"
+msgstr "Sekce"
+
+#: src/web/features/Editor/Preview.tsx
+msgid "Error rendering song content."
+msgstr "Obsah písně se nepodařilo zobrazit."
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Exit playlist"
+msgstr "Ukončit playlist"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Exit playlist mode"
+msgstr "Ukončit režim playlistu"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Export ({exportCount})"
+msgstr "Exportovat ({exportCount})"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "External sources"
+msgstr "Externí zdroje"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Failed to add to songbook"
+msgstr "Do zpěvníku se nepodařilo přidat"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Failed to copy link"
+msgstr "Odkaz se nepodařilo zkopírovat"
+
+#: src/web/routes/import.tsx
+msgid "Failed to fetch song from source website"
+msgstr "Píseň se ze zdrojového webu nepodařilo stáhnout"
+
+#: src/web/routes/import.tsx
+msgid "Failed to import song"
+msgstr "Píseň se nepodařilo importovat"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Failed to load sessions"
+msgstr "Živá sdílení se nepodařilo načíst"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Failed to remove from songbook"
+msgstr "Ze zpěvníku se nepodařilo odebrat"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Failed to save nickname"
+msgstr "Přezdívku se nepodařilo uložit"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Failed to start illustration generation"
+msgstr "Vytváření ilustrace se nepodařilo spustit"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Failed to start illustration generation: {message}"
+msgstr "Vytváření ilustrace se nepodařilo spustit: {message}"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Failed to update profile"
+msgstr "Profil se nepodařilo upravit"
+
+#: src/web/features/SongList/Toolbar/filters/Filters.tsx
+msgid "Favorites only"
+msgstr "Jen oblíbené"
+
+#: src/web/services/song-loader.tsx
+msgid "Fetching the song from the database..."
+msgstr "Načítám píseň z databáze..."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "File size must be less than 5 MB"
+msgstr "Soubor musí mít méně než 5 MB"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Filling..."
+msgstr "Doplňuji..."
+
+#: src/web/features/SongList/Toolbar/filters/SongbookFilter.tsx
+msgid "Filter by songbook"
+msgstr "Filtrovat podle zpěvníku"
+
+#: src/web/features/SongList/Toolbar/filters/Filters.tsx
+msgid "Filter songs"
+msgstr "Filtrovat písně"
+
+#: src/web/features/SongList/Toolbar/filters/Filters.tsx
+msgid "Filtering"
+msgstr "Filtrování"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Find or add language"
+msgstr "Najdi nebo přidej jazyk"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Find the first matching video on YouTube"
+msgstr "Najde první odpovídající video na YouTube"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Finds optimum number of columns to maximize font size while fitting the whole song on screen"
+msgstr "Najde ideální počet sloupců, aby bylo písmo co největší a celá píseň se vešla na obrazovku"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "First saved revision."
+msgstr "První uložená revize."
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Fits song to screen (no scrolling needed)"
+msgstr "Přizpůsobí píseň obrazovce (bez posouvání)"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Fits song to screen width"
+msgstr "Přizpůsobí píseň šířce obrazovky"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Following {host}'s feed"
+msgstr "Sleduješ živé sdílení uživatele {host}"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Following {host}'s relay<0> · originated by {originator}</0>"
+msgstr "Sleduješ přesdílení od uživatele {host}<0> · původně od uživatele {originator}</0>"
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "Following {masterNickname}’s live sharing needs an internet connection. It’ll reconnect automatically once you’re back online."
+msgstr "Ke sledování živého sdílení uživatele {masterNickname} je potřeba internet. Jakmile budeš zase online, automaticky se znovu připojí."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Following the version selected by {host}."
+msgstr "Zobrazuje se verze, kterou určuje {host}."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Following the version selected by the host."
+msgstr "Zobrazuje se verze, kterou určuje správce."
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Font size"
+msgstr "Velikost písma"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "For best results:"
+msgstr "Pro nejlepší výsledek:"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Found: {resultTitle}"
+msgstr "Nalezeno: {resultTitle}"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Fret number. Use 0 for no capo."
+msgstr "Číslo pražce. Pokud kapo není, zadej 0."
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Full saved content"
+msgstr "Celý uložený obsah"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Gallery"
+msgstr "Galerie"
+
+#: src/web/routes/gallery.tsx
+msgid "Gallery is offline"
+msgstr "Galerie je offline"
+
+#: src/web/features/Editor/EditorSettings.tsx
+msgid "Generate on upload and set as the active illustration."
+msgstr "Vytvoří se při odeslání a nastaví se jako aktivní ilustrace."
+
+#: src/web/components/DefaultCatchBoundary.tsx
+msgid "Go Back"
+msgstr "Zpět"
+
+#: src/web/routes/import.tsx
+msgid "Go to Existing Song"
+msgstr "Přejít na existující píseň"
+
+#: src/web/components/ThemeToggle.tsx
+msgid "Good choice!"
+msgstr "Dobrá volba!"
+
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "Google didn't grant YouTube access — playlist export needs it. Please try again."
+msgstr "Google neudělil přístup k YouTube — export playlistu ho potřebuje. Zkus to prosím znovu."
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Guess key"
+msgstr "Odhadnout tóninu"
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "Having trouble connecting but I’ll keep trying in the background. ;-)"
+msgstr "S připojením jsou potíže, ale budu to dál zkoušet na pozadí. ;-)"
+
+#: src/web/features/Editor/components/EditorHelp.tsx
+msgid "Help"
+msgstr "Nápověda"
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "High contrast"
+msgstr "Vysoký kontrast"
+
+#: src/web/components/DefaultCatchBoundary.tsx
+#: src/web/features/Editor/EditorToolbar.tsx
+#: src/web/routes/(auth)/route.tsx
+msgid "Home"
+msgstr "Domů"
+
+#: src/web/components/usePWAInstall.tsx
+msgid "How to install"
+msgstr "Jak nainstalovat"
+
+#: src/web/components/RandomSong.tsx
+msgid "I’m good"
+msgstr "Nechci"
+
+#: src/web/components/IllustrationPopup.tsx
+msgid "Illustration"
+msgstr "Ilustrace"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Illustration generation started in background"
+msgstr "Vytváření ilustrace běží na pozadí"
+
+#: src/web/components/IllustrationPopup.tsx
+msgid "Illustration image view"
+msgstr "Zobrazení ilustrace"
+
+#: src/web/routes/import.tsx
+msgid "Import Failed"
+msgstr "Import selhal"
+
+#: src/web/features/SongView/components/SongHeading.tsx
+msgid "Imported from {sourceName}"
+msgstr "Importováno z {sourceName}"
+
+#: src/web/routes/import.tsx
+msgid "Importing Song"
+msgstr "Importuji píseň"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "In your songbook"
+msgstr "Ve tvém zpěvníku"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Indicate separate sections by blank lines."
+msgstr "Jednotlivé části odděl prázdnými řádky."
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "Inline diff"
+msgstr "Porovnání v textu"
+
+#: src/web/components/usePWAInstall.tsx
+msgid "Install"
+msgstr "Nainstalovat"
+
+#: src/web/components/usePWAInstall.tsx
+msgid "Install app"
+msgstr "Nainstalovat aplikaci"
+
+#: src/web/components/usePWAInstall.tsx
+msgid "Install disabled in dev mode"
+msgstr "Instalace je ve vývojovém režimu vypnutá"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Interlude"
+msgstr "Mezihra"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Invalid key format (e.g., C, C#, Dm, Ami)"
+msgstr "Neplatný formát tóniny (např. C, C#, Dm, Ami)"
+
+#: src/web/features/SongList/SongRow.tsx
+msgid "Invalid song"
+msgstr "Neplatná píseň"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Invalid YouTube URL or video id"
+msgstr "Neplatný odkaz na YouTube nebo ID videa"
+
+#. Placeholder for a person's full name
+#: src/web/routes/(auth)/signup.tsx
+msgid "John Doe"
+msgstr "Jan Novák"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "JPG, PNG, or GIF up to 5 MB."
+msgstr "JPG, PNG nebo GIF do 5 MB."
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "Keep screen on"
+msgstr "Nezhasínat obrazovku"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Key"
+msgstr "Tónina"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Key {key}"
+msgstr "Tónina {key}"
+
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Key and capo are already at their original settings"
+msgstr "Tónina a kapo už mají původní nastavení"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Language"
+msgstr "Jazyk"
+
+#: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
+msgid "Language choices"
+msgstr "Výběr jazyků"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Language is required"
+msgstr "Jazyk je povinný"
+
+#: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
+msgid "Languages"
+msgstr "Jazyky"
+
+#: src/web/features/Editor/components/VersionDetailsFields.tsx
+msgid "Leave blank for the usual arrangement. Name a version to distinguish it from others."
+msgstr "U běžného aranžmá nech prázdné. Pojmenovaná verze se odliší od ostatních."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Let others view your favorites and open your songbook via a direct link"
+msgstr "Umožni ostatním prohlížet tvé oblíbené a otevřít tvůj zpěvník přes přímý odkaz"
+
+#: src/web/components/ThemeToggle.tsx
+msgid "Light theme"
+msgstr "Světlý motiv"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Link copied to clipboard"
+msgstr "Odkaz zkopírován do schránky"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Link to a YouTube video. Use Auto-search to find it from the title and artist."
+msgstr "Odkaz na video na YouTube. Tlačítkem Vyhledat ho najdeš podle názvu a interpreta."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Loaded your unsaved draft. Use “Reload song” to load the current version."
+msgstr "Načten tvůj neuložený koncept. Aktuální verzi načteš tlačítkem „Znovu načíst píseň“."
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Loading history…"
+msgstr "Načítám historii…"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Loading sessions…"
+msgstr "Načítám živá sdílení…"
+
+#: src/web/services/song-loader.tsx
+msgid "Loading Song"
+msgstr "Načítám píseň"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Loading versions…"
+msgstr "Načítám verze…"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Loading..."
+msgstr "Načítám..."
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Loading…"
+msgstr "Načítám…"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+#: src/web/routes/(auth)/login.tsx
+#: src/web/routes/(auth)/signup.tsx
+msgid "Log in"
+msgstr "Přihlásit se"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Log in to submit"
+msgstr "Pro odeslání se přihlas"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "Log in with GitHub"
+msgstr "Přihlásit se přes GitHub"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "Log in with Google"
+msgstr "Přihlásit se přes Google"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Log out"
+msgstr "Odhlásit se"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "Logging in..."
+msgstr "Přihlašuji..."
+
+#: src/web/components/AuthHeader.tsx
+msgid "Logo"
+msgstr "Logo"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Lost connection to feed, reconnecting..."
+msgstr "Spojení s živým sdílením bylo ztraceno, připojuji znovu..."
+
+#: src/web/features/SongView/settings/CapoSettings.tsx
+msgid "Lower capo"
+msgstr "Snížit kapo"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Lowest and highest sung notes with octave numbers, e.g. c1-g2. Used by the vocal range filter."
+msgstr "Nejnižší a nejvyšší zpívaný tón s číslem oktávy, např. c1-g2. Používá ho filtr hlasového rozsahu."
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Make official"
+msgstr "Nastavit jako oficiální"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Make official when published"
+msgstr "Po zveřejnění nastavit jako oficiální"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Make some changes before submitting."
+msgstr "Před odesláním něco změň."
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Make YouTube playlist"
+msgstr "Vytvořit playlist na YouTube"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Manage your account settings and preferences"
+msgstr "Spravuj nastavení svého účtu"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Matching songs are already in the catalog."
+msgstr "Odpovídající písně už v katalogu jsou."
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Menu"
+msgstr "Menu"
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "Menu and settings"
+msgstr "Menu a nastavení"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Metadata"
+msgstr "Metadata"
+
+#: src/web/features/Editor/ContentEditor.tsx
+msgid "Misc"
+msgstr "Ostatní"
+
+#: src/web/features/Editor/components/MetadataField.tsx
+msgid "Modified"
+msgstr "Změněno"
+
+#: src/web/components/ui/breadcrumb.tsx
+msgid "More"
+msgstr "Více"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Move all chords down or up one semitone per press."
+msgstr "Každé stisknutí posune všechny akordy o půltón dolů nebo nahoru."
+
+#: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
+msgid "Move video with arrow keys"
+msgstr "Video přesuneš šipkami"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Multicolumn view"
+msgstr "Zobrazení ve sloupcích"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Musical details"
+msgstr "Hudební údaje"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "My Contributions"
+msgstr "Moje příspěvky"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "My edits"
+msgstr "Moje úpravy"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Name"
+msgstr "Jméno"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "New → Old"
+msgstr "Nové → staré"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Newer"
+msgstr "Novější"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "nickname"
+msgstr "přezdívka"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+#: src/web/routes/(auth)/profile.tsx
+msgid "Nickname"
+msgstr "Přezdívka"
+
+#: src/web/lib/nickname-messages.ts
+msgid "Nickname can only contain letters, numbers, and the characters . _ -"
+msgstr "Přezdívka smí obsahovat jen písmena, číslice a znaky . _ -"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Nickname is already taken"
+msgstr "Tahle přezdívka už je obsazená"
+
+#: src/web/lib/nickname-messages.ts
+msgid "Nickname is too long (max {max} characters)"
+msgstr "Přezdívka je příliš dlouhá (max. {max} znaků)"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Nickname saved — session sharing enabled"
+msgstr "Přezdívka uložena — živé sdílení je zapnuté"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "No active sessions"
+msgstr "Momentálně nikdo nic nesdílí..."
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "No chords detected to transpose."
+msgstr "Nenalezeny žádné akordy k transpozici."
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "No contributions in this view."
+msgstr "V tomto zobrazení nejsou žádné příspěvky."
+
+#: src/web/components/IllustrationPrompt.tsx
+#: src/web/services/illustration-service.ts
+msgid "No description available"
+msgstr "Popis není k dispozici"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "No language found."
+msgstr "Jazyk nenalezen."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "No local songs found."
+msgstr "V místním zpěvníku nic nenalezeno."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "No missing chords detected in lyrics sections."
+msgstr "V částech s textem nechybí žádné akordy."
+
+#: src/web/components/SongVersionStatusBadge.tsx
+msgid "No official version"
+msgstr "Žádná oficiální verze"
+
+#: src/web/components/SelectOrEditList.tsx
+msgid "No options found."
+msgstr "Nic nenalezeno."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "No results found in external libraries either."
+msgstr "Nic nenalezeno ani v externích knihovnách."
+
+#: src/web/components/RandomSong.tsx
+msgid "No Songs Available"
+msgstr "Žádné dostupné písně"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "No songs fulfill all the filters set!"
+msgstr "Nastaveným filtrům neodpovídá žádná píseň!"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "No songs with a video"
+msgstr "Žádné písně s videem"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "No video found for this title and artist."
+msgstr "Pro tento název a interpreta nebylo nalezeno žádné video."
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "No video linked"
+msgstr "Bez odkazu na video"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "No visible changes."
+msgstr "Žádné viditelné změny."
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "No YouTube video"
+msgstr "Bez videa na YouTube"
+
+#: src/web/features/SongList/SongRow.tsx
+msgid "No YouTube video — can't add to the playlist"
+msgstr "Bez videa na YouTube — do playlistu ji nelze přidat"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "None"
+msgstr "Nic"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Not approved"
+msgstr "Neschváleno"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Not downloaded"
+msgstr "Nestaženo"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Notes"
+msgstr "Poznámky"
+
+#. Badge for the official version of a song
+#. Badge for the official version of a song
+#. Badge for the official version of a song
+#. Badge for the official version of a song
+#. Badge for the official version of a song
+#: src/web/components/SongVersionStatusBadge.tsx
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+#: src/web/lib/version-label.ts
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Official"
+msgstr "Oficiální"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+#: src/web/lib/version-label.ts
+msgid "Official version"
+msgstr "Oficiální verze"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Official version selected"
+msgstr "Zvolena oficiální verze"
+
+#: src/web/components/OfflineIndicator.tsx
+msgid "Offline"
+msgstr "Offline"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Offline — log in when reconnected"
+msgstr "Offline — přihlas se, až budeš zase online"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Offline — reconnect to refresh"
+msgstr "Offline — pro obnovení se připoj k internetu"
+
+#: src/web/components/OfflineIndicator.tsx
+msgid "Offline — your draft is saved locally"
+msgstr "Offline — rozpracovaná verze je uložená v zařízení"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Offline · downloaded versions only"
+msgstr "Offline · jen stažené verze"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Offline. Reconnect to internet to sync."
+msgstr "Offline. Pro synchronizaci se připoj k internetu."
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Old → New"
+msgstr "Staré → nové"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Older"
+msgstr "Starší"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Open on YouTube"
+msgstr "Otevřít na YouTube"
+
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "Open playlist"
+msgstr "Otevřít playlist"
+
+#: src/web/features/SongList/Toolbar/SearchBar.tsx
+msgid "Open search"
+msgstr "Otevřít hledání"
+
+#: src/web/routes/(auth)/login.tsx
+#: src/web/routes/(auth)/signup.tsx
+msgid "Or"
+msgstr "Nebo"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "Original content"
+msgstr "Původní obsah"
+
+#: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
+msgid "Other"
+msgstr "Ostatní"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Others can filter by your favorites"
+msgstr "Ostatní mohou filtrovat podle tvých oblíbených"
+
+#: src/web/routes/(auth)/login.tsx
+#: src/web/routes/(auth)/signup.tsx
+msgid "Password"
+msgstr "Heslo"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Passwords do not match"
+msgstr "Hesla se neshodují"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Paste a link or auto-search"
+msgstr "Vlož odkaz nebo vyhledej"
+
+#: src/web/components/SongVersionStatusBadge.tsx
+msgid "Pending"
+msgstr "Čeká"
+
+#: src/web/components/RandomSong.tsx
+msgid "Pick random song"
+msgstr "Náhodná píseň"
+
+#: src/web/components/RandomSong.tsx
+msgid "Picking from {poolSize} of {relevantSongCount} songs due to active filters."
+msgstr "Kvůli aktivním filtrům vybírám z {poolSize} z {relevantSongCount} písní."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Place chords precisely above the syllable where they belong."
+msgstr "Akordy umísti přesně nad slabiku, ke které patří."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Playlist name"
+msgstr "Název playlistu"
+
+#: src/web/lib/nickname-messages.ts
+msgid "Please enter a nickname"
+msgstr "Zadej prosím přezdívku"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Please fix the errors before saving."
+msgstr "Před uložením prosím oprav chyby."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Please select an image file"
+msgstr "Zvol prosím obrázek"
+
+#: src/web/routes/import.tsx
+msgid "Please wait while the lyrics are being fetched..."
+msgstr "Chvilku strpení, stahuji text..."
+
+#: src/web/components/ImageDropzone.tsx
+#: src/web/features/Editor/Editor.tsx
+msgid "Preview"
+msgstr "Náhled"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Previous revision"
+msgstr "Předchozí revize"
+
+#: src/web/components/dialogs/confirmation-dialog.tsx
+msgid "Processing..."
+msgstr "Zpracovávám..."
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+#: src/web/routes/(auth)/route.tsx
+msgid "Profile"
+msgstr "Profil"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Profile Settings"
+msgstr "Nastavení profilu"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Profile updated successfully"
+msgstr "Profil byl upraven"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Public Favorites"
+msgstr "Veřejné oblíbené"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Public Songbook"
+msgstr "Veřejný zpěvník"
+
+#: src/web/components/VersionPublicationOptions.tsx
+msgid "Publication options"
+msgstr "Možnosti zveřejnění"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Publish"
+msgstr "Zveřejnit"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Publish changes"
+msgstr "Zveřejnit změny"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Publish draft"
+msgstr "Zveřejnit koncept"
+
+#: src/web/components/SongVersionStatusBadge.tsx
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Published"
+msgstr "Zveřejněno"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "QR code"
+msgstr "QR kód"
+
+#: src/web/features/SongView/settings/CapoSettings.tsx
+msgid "Raise capo"
+msgstr "Zvýšit kapo"
+
+#: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Range"
+msgstr "Rozsah"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Range must be in format: c1-g2"
+msgstr "Rozsah musí být ve formátu c1-g2"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Ready to approve!"
+msgstr "Připraveno ke schválení!"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Ready to submit!"
+msgstr "Připraveno k odeslání!"
+
+#: src/web/features/Editor/ContentEditor.tsx
+msgid "Recalls"
+msgstr "Opakování"
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "Reconnect to check for updates"
+msgstr "Pro kontrolu aktualizací se připoj k internetu"
+
+#: src/web/features/SongView/hooks/useSessionSync.ts
+msgid "Reconnected: attempting to broadcast"
+msgstr "Znovu připojeno: zkouším obnovit živé sdílení"
+
+#: src/web/features/SongView/hooks/useSessionSync.ts
+msgid "Reconnected: attempting to reload the feed"
+msgstr "Znovu připojeno: zkouším znovu načíst živé sdílení"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Reconnecting... (Attempt {attempt})"
+msgstr "Připojuji znovu... (pokus {attempt})"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Recording"
+msgstr "Nahrávka"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Refresh songs"
+msgstr "Obnovit písně"
+
+#: src/web/components/SongVersionStatusBadge.tsx
+msgid "Rejected"
+msgstr "Zamítnuto"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Rejected, withdrawn and applied submissions"
+msgstr "Zamítnuté, stažené a začleněné příspěvky"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Relay paused — a master loop was detected"
+msgstr "Přesdílení pozastaveno — byla zjištěna smyčka"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Relaying {originator}'s session"
+msgstr "Přesdílíš relaci uživatele {originator}"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Relaying {originator}'s session to your own followers"
+msgstr "Přesdílíš relaci uživatele {originator} svým sledujícím"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Relaying someone's session"
+msgstr "Přesdílíš cizí relaci"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Relaying this session to your own followers"
+msgstr "Přesdílíš tuto relaci svým sledujícím"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Reload song"
+msgstr "Znovu načíst píseň"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Remove"
+msgstr "Odstranit"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Remove from favorites"
+msgstr "Odebrat z oblíbených"
+
+#: src/web/components/CustomError.tsx
+msgid "Repair and reload"
+msgstr "Opravit a načíst znovu"
+
+#: src/web/components/CustomError.tsx
+msgid "Repair app"
+msgstr "Opravit aplikaci"
+
+#: src/web/components/CustomError.tsx
+msgid "Repair removes offline song data and reloads the app. Reopen any sheets you need while you’re online to save them again. Repair keeps your settings and saved drafts."
+msgstr "Oprava smaže offline data písní a znovu načte aplikaci. Písně, které budeš potřebovat, si pak znovu otevři, dokud jsi online, aby se znovu uložily. Nastavení a uložené koncepty zůstanou zachované."
+
+#: src/web/components/CustomError.tsx
+msgid "Repair the songbook?"
+msgstr "Opravit zpěvník?"
+
+#: src/web/components/CustomError.tsx
+msgid "Repairing…"
+msgstr "Opravuji…"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Repeat sections"
+msgstr "Opakovat sekce"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Repetition"
+msgstr "Repetice"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/SongList/Toolbar/filters/Filters.tsx
+#: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+msgid "Reset"
+msgstr "Obnovit"
+
+#: src/web/features/SongList/SongList.tsx
+#: src/web/features/SongList/Toolbar/filters/Filters.tsx
+msgid "Reset all filters"
+msgstr "Zrušit všechny filtry"
+
+#: src/web/components/RandomSong.tsx
+msgid "Reset ban list"
+msgstr "Vynulovat seznam zobrazených"
+
+#: src/web/components/RandomSong.tsx
+msgid "Reset bans"
+msgstr "Vynulovat zobrazené"
+
+#: src/web/components/RandomSong.tsx
+msgid "Reset filters"
+msgstr "Zrušit filtry"
+
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Reset key & capo"
+msgstr "Obnovit tóninu a kapo"
+
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Reset key and capo to original values"
+msgstr "Vrátit tóninu a kapo na původní hodnoty"
+
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Reset key and capo to the original song settings"
+msgstr "Vrátit tóninu a kapo na původní nastavení písně"
+
+#: src/web/features/SongView/settings/CapoSettings.tsx
+msgid "Reset to original ({originalCapo})"
+msgstr "Vrátit na původní ({originalCapo})"
+
+#: src/web/services/app-updates.ts
+msgid "Restart open tabs to update"
+msgstr "Pro aktualizaci restartuj otevřené karty"
+
+#: src/web/services/app-updates.ts
+msgid "Restarting…"
+msgstr "Restartuji…"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Restore"
+msgstr "Obnovit"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Restore this content"
+msgstr "Obnovit tento obsah"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Restore this content as a new revision? Later history will be preserved."
+msgstr "Obnovit tento obsah jako novou revizi? Pozdější historie zůstane zachována."
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Restore your archived versions from <0>Submissions</0>."
+msgstr "Archivované verze obnovíš v sekci <0>Příspěvky</0>."
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "Review Autofilled Chords"
+msgstr "Zkontroluj doplněné akordy"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Revise this version"
+msgstr "Upravit tuto verzi"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Revision applied"
+msgstr "Revize začleněna"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Revision history"
+msgstr "Historie revizí"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Save"
+msgstr "Uložit"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Save {lowerTitle} from {createdAt} to your songbook"
+msgstr "Uložit {lowerTitle} z {createdAt} do zpěvníku"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Save a revision before making this import official."
+msgstr "Než tento import nastavíš jako oficiální, ulož jeho revizi."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Save Changes"
+msgstr "Uložit změny"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Save changes as"
+msgstr "Uložit změny jako"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Save changes for the link to stop working."
+msgstr "Po uložení změn odkaz přestane fungovat."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Save changes for the link to work."
+msgstr "Odkaz začne fungovat po uložení změn."
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Save this version"
+msgstr "Uložit tuto verzi"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Save this version to your songbook"
+msgstr "Uložit tuto verzi do zpěvníku"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Saved in your songbook"
+msgstr "Uloženo ve tvém zpěvníku"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Saved songbook version"
+msgstr "Verze uložená ve zpěvníku"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Saved songbooks keep following this version."
+msgstr "Uložené zpěvníky budou dál používat tuto verzi."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Saved version unavailable; showing official."
+msgstr "Uložená verze není dostupná, zobrazuje se oficiální."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Saved version unavailable; showing the latest published version."
+msgstr "Uložená verze není dostupná, zobrazuje se nejnovější zveřejněná verze."
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+#: src/web/routes/(auth)/profile.tsx
+msgid "Saving..."
+msgstr "Ukládám..."
+
+#: src/web/components/FavoriteButton.tsx
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Saving…"
+msgstr "Ukládám…"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Scan to open the songbook"
+msgstr "Naskenuj a otevři zpěvník"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Scroll"
+msgstr "Posouvání"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Search external sources"
+msgstr "Hledat v externích zdrojích"
+
+#: src/web/components/ui/command.tsx
+msgid "Search for a command to run..."
+msgstr "Vyhledej příkaz..."
+
+#: src/web/components/SelectOrEditList.tsx
+msgid "Search or type new option..."
+msgstr "Hledej nebo napiš novou možnost..."
+
+#: src/web/features/SongList/Toolbar/SearchBar.tsx
+msgid "Search..."
+msgstr "Hledat..."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Searching external sources…"
+msgstr "Hledám v externích zdrojích…"
+
+#: src/web/components/SelectOrEditList.tsx
+msgid "Select an option..."
+msgstr "Zvol možnost..."
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Select language"
+msgstr "Zvol jazyk"
+
+#: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
+msgid "Select languages"
+msgstr "Zvolit jazyky"
+
+#: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+msgid "Select song range"
+msgstr "Zvolit rozsah písně"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Selected revision"
+msgstr "Zvolená revize"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Selected: {pendingFileName}"
+msgstr "Zvoleno: {pendingFileName}"
+
+#: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+msgid "Semitones"
+msgstr "Půltóny"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Set a nickname"
+msgstr "Nastav si přezdívku"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Set a nickname (in your profile) to share your session"
+msgstr "Pro živé sdílení si (v profilu) nastav přezdívku"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Set a nickname above and save to get a shareable link."
+msgstr "Nastav si výše přezdívku a ulož ji — získáš odkaz ke sdílení."
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Set a nickname to share"
+msgstr "Pro sdílení si nastav přezdívku"
+
+#: src/web/components/ToolbarSettings.tsx
+#: src/web/features/Editor/components/SettingsDropdown.tsx
+msgid "Settings"
+msgstr "Nastavení"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Share current song"
+msgstr "Sdílet aktuální píseň"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Share your page with others - live"
+msgstr "Sdílej svou stránku s ostatními – živě"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Share your session"
+msgstr "Sdílet živě"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Sharing as {nickname}"
+msgstr "Sdílíš jako {nickname}"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Sharing as <0>{nickname}</0> · <1>change</1>"
+msgstr "Sdílíš jako <0>{nickname}</0> · <1>změnit</1>"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Sharing session"
+msgstr "Živé sdílení"
+
+#: src/web/lib/song-content-labels.ts
+msgid "Sheet"
+msgstr "Zápis"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Show"
+msgstr "Zobrazit"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Show chords"
+msgstr "Zobrazit akordy"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Show chords in repeated sections"
+msgstr "Akordy v opakovaných částech"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Show interludes"
+msgstr "Zobrazit mezihry"
+
+#: src/web/features/SongList/Toolbar/filters/Filters.tsx
+msgid "Show only favorites"
+msgstr "Zobrazit jen oblíbené"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Show Original Content"
+msgstr "Zobrazit původní obsah"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Show QR code"
+msgstr "Zobrazit QR kód"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Showing the current official version of this song."
+msgstr "Zobrazuje se aktuální oficiální verze této písně."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Showing the latest published version."
+msgstr "Zobrazuje se nejnovější zveřejněná verze."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Showing the version from {owner}'s songbook."
+msgstr "Zobrazuje se verze ze zpěvníku uživatele {owner}."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Showing the version from the owner's songbook."
+msgstr "Zobrazuje se verze ze zpěvníku vlastníka."
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Shown because"
+msgstr "Zobrazeno, protože"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Shows instrumental interlude sections"
+msgstr "Zobrazí instrumentální mezihry"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Shows repeated sections (e.g. a second identical chorus) instead of referencing them"
+msgstr "Vypíše opakované části (např. druhý stejný refrén) celé místo odkazu na ně"
+
+#: src/web/routes/(auth)/login.tsx
+#: src/web/routes/(auth)/signup.tsx
+msgid "Sign up"
+msgstr "Zaregistrovat se"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Sign up for {APP_NAME}!"
+msgstr "Zaregistruj se do {APP_NAME}!"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Sign up with GitHub"
+msgstr "Zaregistrovat se přes GitHub"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Sign up with Google"
+msgstr "Zaregistrovat se přes Google"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Signing up..."
+msgstr "Registruji..."
+
+#: src/web/features/Editor/EditorToolbar.tsx
+#: src/web/routes/(auth)/route.tsx
+msgid "Site navigation"
+msgstr "Navigace webu"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Smart columns"
+msgstr "Chytré sloupce"
+
+#: src/web/components/CustomError.tsx
+msgid "Something went wrong"
+msgstr "Něco se pokazilo"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Something went wrong during submission"
+msgstr "Při odesílání se něco pokazilo"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Song actions"
+msgstr "Akce s písní"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Song details"
+msgstr "Údaje o písni"
+
+#: src/web/components/IllustrationPopup.tsx
+msgid "Song illustration"
+msgstr "Ilustrace písně"
+
+#: src/web/components/IllustrationPopup.tsx
+#: src/web/features/SongList/SongRow.tsx
+msgid "Song illustration thumbnail"
+msgstr "Náhled ilustrace písně"
+
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Song key"
+msgstr "Tónina písně"
+
+#: src/web/services/song-loader.tsx
+msgid "Song not found"
+msgstr "Píseň nenalezena"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Song saved"
+msgstr "Píseň uložena"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Song tempo in beats per minute."
+msgstr "Tempo písně v BPM."
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Song version details"
+msgstr "Podrobnosti o verzi písně"
+
+#: src/web/features/SongList/Toolbar/filters/SongbookFilter.tsx
+msgid "Songbook"
+msgstr "Zpěvník"
+
+#: src/web/routes/index.tsx
+msgid "Songbook “{songbookSlug}” isn’t available offline."
+msgstr "Zpěvník „{songbookSlug}“ není dostupný offline."
+
+#: src/web/routes/index.tsx
+msgid "Songbook “{songbookSlug}” not found."
+msgstr "Zpěvník „{songbookSlug}“ nebyl nalezen."
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Sort options"
+msgstr "Řazení"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Sorting method"
+msgstr "Řadit podle"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Source:"
+msgstr "Zdroj:"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Splits the song into two columns"
+msgstr "Rozdělí píseň do dvou sloupců"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Start melody"
+msgstr "Úvodní melodie"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Starting session broadcast..."
+msgstr "Spouštím živé sdílení..."
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Status changed from {previousStatus} to {newStatus}"
+msgstr "Stav změněn z {previousStatus} na {newStatus}"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Status:"
+msgstr "Stav:"
+
+#: src/web/routes/(auth)/route.tsx
+msgid "Submissions"
+msgstr "Příspěvky"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Submit"
+msgstr "Odeslat"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Submit changes"
+msgstr "Odeslat změny"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Submit new song"
+msgstr "Odeslat novou píseň"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Submitting this draft will add a separate version of this song."
+msgstr "Odesláním tohoto konceptu přibude samostatná verze této písně."
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Submitting..."
+msgstr "Odesílám..."
+
+#: src/web/components/ThemeToggle.tsx
+msgid "Switch to dark theme"
+msgstr "Přepnout na tmavý motiv"
+
+#: src/web/components/ThemeToggle.tsx
+msgid "Switch to light theme"
+msgstr "Přepnout na světlý motiv"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Switching to the compact layout also enters fullscreen"
+msgstr "Při přepnutí na kompaktní rozložení se zapne i celá obrazovka"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Tabs"
+msgstr "Taby"
+
+#: src/web/components/CustomError.tsx
+msgid "Technical details"
+msgstr "Technické podrobnosti"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Tempo"
+msgstr "Tempo"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "The content is already in ChordPro format or no convertible chords were detected."
+msgstr "Obsah už je ve formátu ChordPro, nebo v něm nejsou žádné akordy k převodu."
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "The first revision to an imported sheet is credited to its editor."
+msgstr "První revize importovaného zápisu se připíše autorovi úpravy."
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "the host"
+msgstr "správce"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "The host has stopped sharing."
+msgstr "Správce přestal/a sdílet."
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "The host is looking for a song to play..."
+msgstr "Správce vybírá píseň..."
+
+#: src/web/routes/gallery.tsx
+msgid "The illustration gallery needs an internet connection. Your songs and their cover art are still available offline from the song list."
+msgstr "Galerie ilustrací potřebuje internet. Písně a jejich obrázky máš v seznamu písní dostupné i offline."
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "The opening notes in order, e.g. c# d e. This optional field has no fixed notation."
+msgstr "Úvodní tóny za sebou, např. c# d e. Toto nepovinné pole nemá pevně daný zápis."
+
+#: src/web/components/CustomError.tsx
+msgid "The repair couldn’t finish. Please try again."
+msgstr "Opravu se nepodařilo dokončit. Zkus to prosím znovu."
+
+#: src/web/components/PWAInstaller.tsx
+msgid "The second version of my wonderful songbook — now offline!"
+msgstr "Druhá verze mého báječného zpěvníku — teď i offline!"
+
+#: src/web/services/song-loader.tsx
+msgid "The song with ID “{songId}” (version {version}) could not be found."
+msgstr "Píseň s ID „{songId}“ (verze {version}) se nepodařilo najít."
+
+#: src/web/services/song-loader.tsx
+msgid "The song with ID “{songId}” could not be found."
+msgstr "Píseň s ID „{songId}“ se nepodařilo najít."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "The version saved in {owner}'s songbook could not be loaded."
+msgstr "Verzi uloženou ve zpěvníku uživatele {owner} se nepodařilo načíst."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "The version saved in the owner's songbook could not be loaded."
+msgstr "Verzi uloženou ve zpěvníku vlastníka se nepodařilo načíst."
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "This draft can only be edited by its author or an admin."
+msgstr "Tento koncept může upravit jen jeho autor nebo administrátor."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "This link opens a specific version of the song."
+msgstr "Tento odkaz otevírá konkrétní verzi písně."
+
+#: src/web/components/OfflineIndicator.tsx
+msgid "This page needs an internet connection. Reconnect and try again — your saved songs are still available offline."
+msgstr "Tahle stránka potřebuje internet. Připoj se a zkus to znovu — uložené písně máš dál k dispozici offline."
+
+#: src/web/routes/import.tsx
+msgid "This song already exists in the database"
+msgstr "Tahle píseň už v databázi je"
+
+#: src/web/features/Editor/EditorSettings.tsx
+msgid "This song already has an illustration."
+msgstr "Tato píseň už ilustraci má."
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "This song is already in the catalog."
+msgstr "Tato píseň už v katalogu je."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "This song was not imported from a different source."
+msgstr "Tato píseň nebyla importována z jiného zdroje."
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Title"
+msgstr "Název"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Title is required"
+msgstr "Název je povinný"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Toggle direction"
+msgstr "Obrátit směr"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Transpose Chords"
+msgstr "Transponovat akordy"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Transpose down one semitone"
+msgstr "Transponovat o půltón dolů"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Transpose up one semitone"
+msgstr "Transponovat o půltón nahoru"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Transposing..."
+msgstr "Transponuji..."
+
+#: src/web/components/CustomError.tsx
+#: src/web/components/SongRevisionHistory.tsx
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Try again"
+msgstr "Zkusit znovu"
+
+#: src/web/components/DefaultCatchBoundary.tsx
+msgid "Try Again"
+msgstr "Zkusit znovu"
+
+#: src/web/components/CustomError.tsx
+msgid "Trying again…"
+msgstr "Zkouším znovu…"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Unavailable"
+msgstr "Nedostupné"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Unavailable offline"
+msgstr "Offline nedostupné"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Undo clear"
+msgstr "Obnovit zahozené"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Undo reload"
+msgstr "Vrátit opětovné načtení"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Up"
+msgstr "Nahoru"
+
+#: src/web/services/app-updates.ts
+msgid "Up to date · Check again"
+msgstr "Aktuální · Zkontrolovat znovu"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Update your personal information"
+msgstr "Uprav své osobní údaje"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Updated {updated}"
+msgstr "Upraveno {updated}"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Upload a new avatar for your songbook and live sharing."
+msgstr "Nahraj nový avatar pro svůj zpěvník a živé sdílení."
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Upload ChordPro"
+msgstr "Nahrát ChordPro"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Use a note name for major (F, Bb) or add m or mi for minor (Dm). Guess key reads the chords in the editor."
+msgstr "Pro dur zadej název tónu (F, Bb), pro moll přidej m nebo mi (Dm). Odhad tóniny vychází z akordů v editoru."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Use AI to generate chords in sections where they are missing."
+msgstr "Pomocí AI doplní akordy do částí, kde chybějí."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Use Ctrl+Z to go back and adjust if necessary."
+msgstr "Pomocí Ctrl+Z se v případě potřeby vrátíš zpět a upravíš to."
+
+#: src/web/components/usePWAInstall.tsx
+msgid "Use Safari (iOS) or Chrome (otherwise) to install the app."
+msgstr "K instalaci aplikace použij Safari (iOS) nebo Chrome (ostatní)."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Used instead of your name on your songbook and your live sharing."
+msgstr "Zobrazuje se místo tvého jména u tvého zpěvníku a živého sdílení."
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Uses A-B-H-C instead of A-Bb-B-C"
+msgstr "Používá A-B-H-C místo A-Bb-B-C"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Variant: Append content"
+msgstr "Variace: připojit obsah"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Variant: Prepend content"
+msgstr "Variace: vložit obsah na začátek"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Variant: Replace first line"
+msgstr "Variace: nahradit první řádek"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Variant: Replace last line"
+msgstr "Variace: nahradit poslední řádek"
+
+#: src/web/features/Editor/ContentEditor.tsx
+msgid "Variants"
+msgstr "Variace"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Verse"
+msgstr "Sloka"
+
+#: src/web/lib/version-label.ts
+msgid "Version {number}"
+msgstr "Verze {number}"
+
+#: src/web/features/Editor/components/VersionDetailsFields.tsx
+msgid "Version description"
+msgstr "Popis verze"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Version details"
+msgstr "Údaje o verzi"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Version details <0>(optional)</0>"
+msgstr "Údaje o verzi <0>(nepovinné)</0>"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Version details: {displayLabel}"
+msgstr "Podrobnosti o verzi: {displayLabel}"
+
+#: src/web/features/Editor/components/VersionDetailsFields.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Version name"
+msgstr "Název verze"
+
+#: src/web/hooks/use-save-songbook-version.ts
+msgid "Version saved to your songbook"
+msgstr "Verze uložena do zpěvníku"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Video thumbnail"
+msgstr "Náhled videa"
+
+#: src/web/features/Gallery/SongGallery.tsx
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "View"
+msgstr "Zobrazit"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "View {lowerTitle} from {createdAt}"
+msgstr "Zobrazit {lowerTitle} z {createdAt}"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "View in Editor"
+msgstr "Zobrazit v editoru"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "View opens another version without changing this songbook."
+msgstr "Tlačítko Zobrazit otevře jinou verzi, aniž by se změnil tento zpěvník."
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "View previews a version. Select the heart to save the displayed version to your songbook."
+msgstr "Tlačítko Zobrazit načte náhled dané verze. Kliknutím na srdíčko uložíš zobrazenou verzi do zpěvníku."
+
+#: src/web/components/FavoriteButton.tsx
+msgid "View saved version"
+msgstr "Zobrazit uloženou verzi"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "View song"
+msgstr "Zobrazit píseň"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "View submissions"
+msgstr "Zobrazit příspěvky"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Viewing"
+msgstr "Zobrazeno"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Vocal range"
+msgstr "Hlasový rozsah"
+
+#: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+msgid "Vocal range filter slider"
+msgstr "Posuvník filtru hlasového rozsahu"
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "Waiting for {masterNickname} to select a song..."
+msgstr "Čekám, až {masterNickname} zvolí píseň..."
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Watch in picture-in-picture"
+msgstr "Sledovat v obrazu v obraze"
+
+#: src/web/components/YoutubeButton.tsx
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Watch on YouTube"
+msgstr "Sledovat na YouTube"
+
+#: src/web/components/NotFound.tsx
+msgid "We couldn’t find this page"
+msgstr "Tuhle stránku jsme nenašli"
+
+#: src/web/components/CustomError.tsx
+msgid "We couldn’t open this page. Try again or return to the songbook."
+msgstr "Tuto stránku se nepodařilo otevřít. Zkus to znovu, nebo se vrať do zpěvníku."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "When importing songs from other sources, chords are often in separate lines above the lyrics. This will format them into the inline ChordPro format used by this website."
+msgstr "Písně importované z jiných zdrojů mívají akordy na samostatných řádcích nad textem. Tato funkce je převede do formátu ChordPro s akordy v textu, který používá tento web."
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "While a song is open"
+msgstr "Při otevřené písni"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Withdraw"
+msgstr "Stáhnout"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "XS → XXL"
+msgstr "XS → XXL"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "XXL → XS"
+msgstr "XXL → XS"
+
+#. Shown as 'Author: you'
+#. Shown as 'Author: you'
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "you"
+msgstr "ty"
+
+#. Author of a song version
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "You"
+msgstr "Ty"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "You are viewing a different version from the current official one."
+msgstr "Prohlížíš si jinou verzi, než je momentálně ta oficiální."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "You can safely close this tab."
+msgstr "Tuto kartu teď můžeš klidně zavřít."
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "You can view other versions without signing in. Sign in to save your own choice."
+msgstr "Ostatní verze si můžeš prohlížet i bez přihlášení. Pro uložení vlastní volby se přihlas."
+
+#: src/web/routes/import.tsx
+msgid "You must be logged in to import songs"
+msgstr "Pro import písní se musíš přihlásit"
+
+#: src/web/components/IllustrationPrompt.tsx
+msgid "You must be online to see full resolution illustrations and their prompts."
+msgstr "Pro zobrazení ilustrací v plném rozlišení a jejich zadání se připoj k internetu."
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "You need to be online to use this feature"
+msgstr "Tato funkce vyžaduje připojení k internetu"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "You saved this version in your songbook."
+msgstr "Tuto verzi máš uloženou ve zpěvníku."
+
+#: src/web/components/OfflineIndicator.tsx
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "You’re offline"
+msgstr "Jsi offline"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "You’re offline — autofill needs an internet connection."
+msgstr "Jsi offline — doplňování akordů vyžaduje připojení k internetu."
+
+#: src/web/routes/(auth)/login.tsx
+msgid "You’re offline — connect to the internet to log in."
+msgstr "Jsi offline — pro přihlášení se připoj k internetu."
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "You’re offline — connect to the internet to sign up."
+msgstr "Jsi offline — pro registraci se připoj k internetu."
+
+#: src/web/routes/import.tsx
+msgid "You’re offline — importing a song needs an internet connection."
+msgstr "Jsi offline — import písně potřebuje internet."
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "You’re offline — search needs an internet connection."
+msgstr "Jsi offline — vyhledávání vyžaduje připojení k internetu."
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "You’re offline — your draft is saved locally. Reconnect to submit."
+msgstr "Jsi offline — koncept je uložený v prohlížeči. Pro odeslání se připoj k internetu."
+
+#: src/web/components/CustomError.tsx
+msgid "You’re offline. Try opening the page again once you’re connected."
+msgstr "Jsi offline. Zkus stránku otevřít znovu, až budeš zase online."
+
+#: src/web/components/RandomSong.tsx
+msgid "You’ve cycled through all available songs ({poolSize} of {relevantSongCount} due to active filters). Would you like to reset the filters or list and start over?"
+msgstr "Došly ti všechny dostupné písně ({poolSize} z {relevantSongCount} kvůli aktivním filtrům). Chceš zrušit filtry nebo vynulovat seznam a začít znovu?"
+
+#: src/web/components/RandomSong.tsx
+msgid "You’ve cycled through all available songs. Would you like to reset the list and start over?"
+msgstr "Došly ti všechny dostupné písně. Chceš vynulovat seznam a začít znovu?"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Your existing draft will be updated."
+msgstr "Tvůj stávající koncept se aktualizuje."
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Your key & capo for this song are saved here"
+msgstr "Tvoje tónina a kapo pro tuto píseň jsou uložené zde"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Your nickname is the link others use to watch your live session:"
+msgstr "Tvoje přezdívka je odkaz, přes který ostatní sledují tvoje živé sdílení:"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Your saved version could not be loaded."
+msgstr "Tvou uloženou verzi se nepodařilo načíst."
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Your session can be viewed at {feedUrl}"
+msgstr "Tvoje živé sdílení lze sledovat na {feedUrl}"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Your songbook has a different version of this song."
+msgstr "Ve tvém zpěvníku je jiná verze této písně."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Your version"
+msgstr "Tvoje verze"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Your version of the song was submitted!"
+msgstr "Tvoje verze písně byla odeslána!"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Your version of the song was updated!"
+msgstr "Tvoje verze písně byla aktualizována!"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "YouTube playlist"
+msgstr "Playlist na YouTube"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "YouTube search failed. Please try again."
+msgstr "Vyhledávání na YouTube se nezdařilo. Zkus to prosím znovu."
+
+#: src/web/lib/song-content-labels.ts
+msgid "YouTube video"
+msgstr "Video na YouTube"
+
+#: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
+msgid "YouTube video player"
+msgstr "Přehrávač videí YouTube"

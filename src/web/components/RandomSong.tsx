@@ -19,6 +19,7 @@ import {
 import { useFilterSettingsStore } from "~/features/SongView/hooks/filterSettingsStore";
 import { UserData } from "~/hooks/use-user-data";
 import { toast } from "sonner";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { getLocalStorageItem, setLocalStorageItem } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
 import { LanguageCount, Songbook } from "~/types/types";
@@ -41,6 +42,7 @@ export const resetBanList = () => {
 };
 
 export function ResetBanListDropdownItems({ songs }: { songs: SongData[] }) {
+  const { t } = useLingui();
   const [bannedSongs, setBannedSongs] = useLocalStorageState<string[]>(
     "songsBannedFromRandom",
     { defaultValue: [] },
@@ -49,6 +51,8 @@ export function ResetBanListDropdownItems({ songs }: { songs: SongData[] }) {
     "ignoreSeenSongs",
     { defaultValue: true },
   );
+  const bannedCount = bannedSongs.length;
+  const songCount = songs.length;
   return (
     <>
       <DropdownMenuCheckboxItem
@@ -61,8 +65,8 @@ export function ResetBanListDropdownItems({ songs }: { songs: SongData[] }) {
             <Dices />
           </CompactItem.Icon>
           <CompactItem.Body
-            title="Ban seen songs from random"
-            subtitle="Bans reset at 3AM"
+            title={t`Ban seen songs from random`}
+            subtitle={t`Bans reset at 3 AM`}
           />
         </CompactItem.Shell>
       </DropdownMenuCheckboxItem>
@@ -76,8 +80,8 @@ export function ResetBanListDropdownItems({ songs }: { songs: SongData[] }) {
             <ListRestart />
           </CompactItem.Icon>
           <CompactItem.Body
-            title="Reset ban list"
-            subtitle={`${bannedSongs.length}/${songs.length} songs marked seen`}
+            title={t`Reset ban list`}
+            subtitle={t`${bannedCount}/${songCount} songs marked seen`}
           />
         </CompactItem.Shell>
       </DropdownMenuItem>
@@ -139,6 +143,7 @@ function RandomSong({
   languageCounts,
   availableSongbooks = [],
 }: RandomSongProps) {
+  const { t } = useLingui();
   const navigate = useNavigate();
   const [isNoSongsDialogOpen, setIsNoSongsDialogOpen] = useState(false);
   const pendingNavigation = useRef(false);
@@ -234,7 +239,7 @@ function RandomSong({
     }
     if (poolSize < relevantSongCount && !sessionStorage.getItem("filteredRandomToastShown")) {
       sessionStorage.setItem("filteredRandomToastShown", "1");
-      toast.info(`Picking from ${poolSize} of ${relevantSongCount} songs due to active filters.`);
+      toast.info(t`Picking from ${poolSize} of ${relevantSongCount} songs due to active filters.`);
     }
   };
 
@@ -256,7 +261,7 @@ function RandomSong({
           </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Pick random song</p>
+          <p><Trans>Pick random song</Trans></p>
         </TooltipContent>
       </Tooltip>
 
@@ -266,13 +271,18 @@ function RandomSong({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>No Songs Available</AlertDialogTitle>
+            <AlertDialogTitle><Trans>No Songs Available</Trans></AlertDialogTitle>
             <AlertDialogDescription>
-              You've cycled through all available songs
-              {hasActiveFilters
-                ? ` (${poolSize} of ${relevantSongCount} due to active filters)`
-                : ""}
-              . Would you like to reset the {hasActiveFilters ? "filters or " : ""}list and start over?
+              {hasActiveFilters ? (
+                <Trans>
+                  You’ve cycled through all available songs ({poolSize} of {relevantSongCount} due to active filters).
+                  Would you like to reset the filters or list and start over?
+                </Trans>
+              ) : (
+                <Trans>
+                  You’ve cycled through all available songs. Would you like to reset the list and start over?
+                </Trans>
+              )}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -281,7 +291,7 @@ function RandomSong({
                 setIsNoSongsDialogOpen(false);
               }}
             >
-              I'm good
+              <Trans>I’m good</Trans>
             </AlertDialogCancel>
             {hasActiveFilters && (
               <AlertDialogAction
@@ -291,7 +301,7 @@ function RandomSong({
                   setIsNoSongsDialogOpen(false);
                 }}
               >
-                Reset filters
+                <Trans>Reset filters</Trans>
               </AlertDialogAction>
             )}
             <AlertDialogAction
@@ -302,7 +312,7 @@ function RandomSong({
                 setIsNoSongsDialogOpen(false);
               }}
             >
-              Reset bans
+              <Trans>Reset bans</Trans>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Check, X, Sparkles, AlertTriangle } from "lucide-react";
+import { Trans } from "@lingui/react/macro";
 import { Button } from "~/components/ui/button";
 
 // Import both the standard editor and the merge wrapper
@@ -37,20 +38,24 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
           <div className="flex items-center gap-2">
             <Sparkles className="size-4 text-primary shrink-0" />
             <span className="font-semibold text-sm">
-              Review Autofilled Chords
+              <Trans>Review Autofilled Chords</Trans>
             </span>
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            AI has filled in chords for sections that were missing them. Edit
-            the result in the text area below — the diff updates live so you can
-            spot any unintended changes to lyrics or existing chords.
+            <Trans>
+              AI has filled in chords for sections that were missing them. Edit
+              the result in the text area below — the diff updates live so you can
+              spot any unintended changes to lyrics or existing chords.
+            </Trans>
           </p>
           <div className="flex items-start gap-1.5 rounded-md bg-warning/10 border border-warning/30 px-2.5 py-2 text-xs text-warning">
             <AlertTriangle className="size-3.5 shrink-0 mt-0.5" />
             <span>
-              <strong>Check carefully:</strong> AI occasionally rewrites a word
-              or moves a chord. Red highlights in the diff mean something was
-              removed — make sure it's only chord syntax, not lyrics.
+              <Trans>
+                <strong>Check carefully:</strong> AI occasionally rewrites a word
+                or moves a chord. Red highlights in the diff mean something was
+                removed — make sure it’s only chord syntax, not lyrics.
+              </Trans>
             </span>
           </div>
         </div>
@@ -61,21 +66,21 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
             {/* Headers swapped: Original is now on the left */}
             <div className="w-1/2 px-3 py-1.5">
               <span className="text-xs font-medium text-muted-foreground">
-                Original content
+                <Trans>Original content</Trans>
               </span>
             </div>
             <div className="flex items-center justify-between w-1/2 px-3 py-1.5">
               <span className="text-xs font-medium text-muted-foreground">
-                Autofilled result{" "}
+                <Trans>Autofilled result</Trans>{" "}
                 <span className="ml-1.5 opacity-60 font-normal">
-                  (editable)
+                  <Trans>(editable)</Trans>
                 </span>
               </span>
               <button
                 onClick={() => setEditedContent(newContent)}
                 className="text-[10px] text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
               >
-                Reset
+                <Trans>Reset</Trans>
               </button>
             </div>
           </div>
@@ -111,14 +116,14 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
         <div className="flex md:hidden flex-col flex-1 min-h-0 bg-background">
           <div className="flex items-center justify-between border-b border-border bg-muted/30 shrink-0 px-3 py-1.5">
             <span className="text-xs font-medium text-muted-foreground">
-              Inline Diff{" "}
-              <span className="ml-1.5 opacity-60 font-normal">(editable)</span>
+              <Trans>Inline diff</Trans>{" "}
+              <span className="ml-1.5 opacity-60 font-normal"><Trans>(editable)</Trans></span>
             </span>
             <button
               onClick={() => setEditedContent(newContent)}
               className="text-[10px] text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
             >
-              Reset
+              <Trans>Reset</Trans>
             </button>
           </div>
           <div className="flex-1 min-h-0 overflow-hidden font-mono text-xs">
@@ -147,7 +152,7 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
             className="gap-1.5"
           >
             <X className="size-3.5" />
-            Discard
+            <Trans>Discard</Trans>
           </Button>
           <Button
             size="sm"
@@ -155,7 +160,7 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
             className="gap-1.5"
           >
             <Check className="size-3.5" />
-            Accept
+            <Trans>Accept</Trans>
           </Button>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import {
   CheckCheck,
@@ -21,6 +22,7 @@ import { usePullToRefresh } from "~/hooks/use-pull-to-refresh";
 import { refreshAll, refreshSongDB } from "~/hooks/use-songDB";
 import { useScrollDirection } from "~/hooks/use-scroll-direction";
 import { UserData } from "~/hooks/use-user-data";
+import { APP_NAME } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
 import { SongDB } from "~/types/types";
@@ -60,6 +62,7 @@ function SongList({
     canSearchExternal,
   } = useExternalSearch(userData, bestLocalScore);
 
+  const { t } = useLingui();
   const { resetFilters } = useFilterSettingsStore();
   const isToolbarVisible = useScrollDirection();
   const isOnline = useIsOnline();
@@ -136,7 +139,8 @@ function SongList({
 
   const { isExporting, exportPlaylist: runExport } = useYoutubeExport();
   const [playlistName, setPlaylistName] = useState("");
-  const defaultPlaylistName = `Domčíkův Zpěvník – ${new Date().toISOString().slice(0, 10)}`;
+  const exportCount = Math.min(selectedVideoIds.length, YOUTUBE_PLAYLIST_MAX);
+  const defaultPlaylistName = `${APP_NAME} – ${new Date().toISOString().slice(0, 10)}`;
   const exportPlaylist = useCallback(
     () =>
       runExport(selectedVideoIds, { title: playlistName.trim() || undefined }),
@@ -273,13 +277,13 @@ function SongList({
               variant="ghost"
               size="icon"
               onClick={exitPlaylistMode}
-              aria-label="Exit playlist mode"
+              aria-label={t`Exit playlist mode`}
             >
               <X className="h-5 w-5" />
             </Button>
             {selectableSongs.length === 0 ? (
               <span className="whitespace-nowrap text-sm text-muted-foreground">
-                No songs with a video
+                <Trans>No songs with a video</Trans>
               </span>
             ) : (
               <Input
@@ -287,7 +291,7 @@ function SongList({
                 onChange={(e) => setPlaylistName(e.target.value)}
                 placeholder={defaultPlaylistName}
                 maxLength={150}
-                aria-label="Playlist name"
+                aria-label={t`Playlist name`}
                 className="h-9 flex-1"
               />
             )}
@@ -299,7 +303,7 @@ function SongList({
               onClick={toggleSelectAll}
             >
               <CheckCheck className="h-4 w-4" />
-              {allSelected ? "None" : "All"}
+              {allSelected ? t`None` : t`All`}
             </Button>
             <Button
               size="sm"
@@ -312,7 +316,7 @@ function SongList({
               ) : (
                 <Youtube className="h-4 w-4" />
               )}
-              Export ({Math.min(selectedVideoIds.length, YOUTUBE_PLAYLIST_MAX)})
+              <Trans>Export ({exportCount})</Trans>
             </Button>
           </div>
         </div>
@@ -337,7 +341,7 @@ function SongList({
               <div className="h-px bg-border flex-1" />
               <div className="flex items-center gap-2 px-4 text-xs font-medium text-primary uppercase tracking-wider whitespace-nowrap">
                 <Globe className="w-3 h-3" />
-                External sources
+                <Trans>External sources</Trans>
               </div>
               <div className="h-px bg-border flex-1" />
             </div>
@@ -347,7 +351,7 @@ function SongList({
             <div className="flex flex-col items-center justify-center py-6 gap-3">
               {!hasInternalResults && (
                 <p className="text-muted-foreground text-sm">
-                  No local songs found.
+                  <Trans>No local songs found.</Trans>
                 </p>
               )}
               <Button
@@ -356,7 +360,7 @@ function SongList({
                 className="gap-2"
               >
                 <Globe className="w-4 h-4" />
-                Search external sources
+                <Trans>Search external sources</Trans>
               </Button>
             </div>
           )}
@@ -365,7 +369,7 @@ function SongList({
             <div className="flex justify-center w-full py-8">
               <div className="flex flex-col items-center gap-2 animate-pulse text-muted-foreground">
                 <Search className="w-6 h-6 animate-bounce" />
-                <span className="text-sm">Searching external sources…</span>
+                <span className="text-sm"><Trans>Searching external sources…</Trans></span>
               </div>
             </div>
           )}
@@ -387,14 +391,14 @@ function SongList({
         {showUnifiedEmptyState && (
           <div className="flex flex-col h-full w-full items-center justify-center">
             <div className="text-primary text-center text-xl font-bold sm:text-2xl border bg-muted/20 border-dashed p-8 rounded-lg m-6 w-[80%] max-w-[800px] items-center justify-center leading-[1.7] lg:p-16">
-              <p>No songs fulfill all the filters set!</p>
+              <p><Trans>No songs fulfill all the filters set!</Trans></p>
               {hasTriggeredExternalSearch && !hasExternalResults && (
                 <p className="text-sm font-normal text-muted-foreground">
-                  No results found in external libraries either.
+                  <Trans>No results found in external libraries either.</Trans>
                 </p>
               )}
               <Button variant="outline" className="mt-6" onClick={resetFilters}>
-                Reset all filters
+                <Trans>Reset all filters</Trans>
               </Button>
             </div>
           </div>

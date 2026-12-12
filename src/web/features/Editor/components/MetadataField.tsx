@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from "react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { cn } from "~/lib/utils";
@@ -45,6 +46,7 @@ const MetadataField: React.FC<MetadataFieldProps> = ({
   disabled = false,
   suggestions = [],
 }) => {
+  const { t } = useLingui();
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [suggestionsDismissed, setSuggestionsDismissed] = useState(false);
@@ -98,10 +100,10 @@ const MetadataField: React.FC<MetadataFieldProps> = ({
       <div className="flex min-h-6 flex-wrap items-center gap-x-1">
       <Label htmlFor={inputId} className={cn("gap-1.5 text-xs font-semibold tracking-wide", disabled && "opacity-70")}>
         {label}
-        {modified && <span className="size-1.5 rounded-full bg-primary" title="Modified"><span className="sr-only">Modified</span></span>}
+        {modified && <span className="size-1.5 rounded-full bg-primary" title={t`Modified`}><span className="sr-only"><Trans>Modified</Trans></span></span>}
       </Label>
       {(description || disabled) && <EditorInfo label={label}>
-        {disabled && <span className="block font-medium">Edit the directive in the lyrics editor to change this value.</span>}
+        {disabled && <span className="block font-medium"><Trans>Edit the directive in the lyrics editor to change this value.</Trans></span>}
         {description}
       </EditorInfo>}
       {action && <div className="ml-auto">{action}</div>}

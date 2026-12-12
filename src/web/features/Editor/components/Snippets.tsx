@@ -4,11 +4,13 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { msg } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react";
 import { cn } from "~/lib/utils";
 
 export const snippets = {
   chorus_env: {
-    name: "Chorus",
+    name: msg`Chorus`,
     letter: "C",
     template: (selection?: string) =>
       selection
@@ -17,7 +19,7 @@ export const snippets = {
     cursorOffset: "{start_of_chorus}\n".length,
   },
   verse_env: {
-    name: "Verse",
+    name: msg`Verse`,
     letter: "V",
     template: (selection?: string) =>
       selection
@@ -26,7 +28,7 @@ export const snippets = {
     cursorOffset: "{start_of_verse}\n".length,
   },
   bridge_env: {
-    name: "Bridge",
+    name: msg`Bridge`,
     letter: "B",
     template: (selection?: string) =>
       selection
@@ -35,7 +37,7 @@ export const snippets = {
     cursorOffset: "{start_of_bridge}\n".length,
   },
   interlude_env: {
-    name: "Interlude",
+    name: msg`Interlude`,
     letter: "I",
     template: (selection?: string) =>
       selection
@@ -44,7 +46,7 @@ export const snippets = {
     cursorOffset: "{start_of_interlude}\n".length,
   },
   tab_env: {
-    name: "Tabs",
+    name: msg`Tabs`,
     letter: "T",
     template: (selection?: string) =>
       selection
@@ -53,32 +55,32 @@ export const snippets = {
     cursorOffset: "{start_of_tab}\n".length,
   },
   chorus_recall: {
-    name: "Chorus",
+    name: msg`Chorus`,
     letter: "C",
     template: (selection?: string) => (selection ? `{chorus}` : `{chorus}\n`),
     cursorOffset: "{chorus}\n".length,
   },
   verse_recall: {
-    name: "Verse",
+    name: msg`Verse`,
     letter: "V",
     template: (selection?: string) => (selection ? `{verse}` : `{verse}\n`),
     cursorOffset: "{verse}\n".length,
   },
   bridge_recall: {
-    name: "Bridge",
+    name: msg`Bridge`,
     letter: "B",
     template: (selection?: string) => (selection ? `{bridge}` : `{bridge}\n`),
     cursorOffset: "{bridge}\n".length,
   },
   interlude_recall: {
-    name: "Interlude",
+    name: msg`Interlude`,
     letter: "I",
     template: (selection?: string) =>
       selection ? `{interlude}` : `{interlude}\n`,
     cursorOffset: "{interlude}\n".length,
   },
   prepend_content: {
-    name: "Variant: Prepend content",
+    name: msg`Variant: Prepend content`,
     letter: "P",
     template: (selection?: string) =>
       selection
@@ -87,7 +89,7 @@ export const snippets = {
     cursorOffset: "{start_of_variant: prepend_content}\n".length,
   },
   replace_first_line: {
-    name: "Variant: Replace first line",
+    name: msg`Variant: Replace first line`,
     letter: "F",
     template: (selection?: string) =>
       selection
@@ -96,7 +98,7 @@ export const snippets = {
     cursorOffset: "{start_of_variant: replace_first_line}\n".length,
   },
   replace_last_line: {
-    name: "Variant: Replace last line",
+    name: msg`Variant: Replace last line`,
     letter: "L",
     template: (selection?: string) =>
       selection
@@ -105,7 +107,7 @@ export const snippets = {
     cursorOffset: "{start_of_variant: replace_last_line}\n".length,
   },
   append_content: {
-    name: "Variant: Append content",
+    name: msg`Variant: Append content`,
     letter: "A",
     template: (selection?: string) =>
       selection
@@ -114,20 +116,20 @@ export const snippets = {
     cursorOffset: "{start_of_variant: append_content}\n".length,
   },
   comment: {
-    name: "Comment",
+    name: msg`Comment`,
     letter: "CO",
     template: (selection?: string) =>
       selection ? `{comment: ${selection}}` : `{comment: }\n`,
     cursorOffset: "{comment: ".length,
   },
   repetition: {
-    name: "Repetition",
+    name: msg`Repetition`,
     letter: "R",
     template: (selection?: string) => (selection ? `𝄆 ${selection} 𝄇` : `𝄆  𝄇`),
     cursorOffset: "𝄆 ".length,
   },
   chords: {
-    name: "Chord",
+    name: msg`Chord`,
     letter: "CH",
     template: (selection?: string) => `[${selection}]`,
     cursorOffset: 1,
@@ -135,7 +137,7 @@ export const snippets = {
 };
 
 export const SnippetButtonSection: React.FC<{
-  label: string;
+  label: React.ReactNode;
   className?: string;
   children: React.ReactNode;
 }> = ({ label, className = "", children }) => {
@@ -163,6 +165,7 @@ export const SnippetButton: React.FC<SnippetButtonProps> = ({
   onInsert,
   className,
 }) => {
+  const { i18n } = useLingui();
   const snippet = snippets[snippetKey];
   return (
     <TooltipProvider>
@@ -179,7 +182,7 @@ export const SnippetButton: React.FC<SnippetButtonProps> = ({
           </button>
         </TooltipTrigger>
         <TooltipContent className="border border-background shadow-md">
-          <p>{snippet.name}</p>
+          <p>{i18n._(snippet.name)}</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

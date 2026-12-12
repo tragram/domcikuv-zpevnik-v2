@@ -5,6 +5,7 @@ import {
   redirect,
 } from "@tanstack/react-router";
 import { CloudUpload, Home, Shield, User } from "lucide-react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
 import { redirectSearchSchema } from "~/types/types";
@@ -58,6 +59,7 @@ export const Route = createFileRoute("/(auth)")({
 });
 
 function RouteComponent() {
+  const { t } = useLingui();
   const { userData } = Route.useLoaderData();
 
   return (
@@ -71,7 +73,7 @@ function RouteComponent() {
     >
       <div className="flex w-full flex-col gap-4 sm:w-fit xl:w-full xl:max-w-2xl xl:gap-8">
         <nav
-          aria-label="Site navigation"
+          aria-label={t`Site navigation`}
           className={cn(
             "flex w-full flex-wrap rounded-md border-4 border-primary profile-toolbar-links",
             userData && "justify-between",
@@ -80,14 +82,14 @@ function RouteComponent() {
           <Button variant="toolbar" asChild>
             <Link to="/">
               <Home />
-              Home
+              <Trans>Home</Trans>
             </Link>
           </Button>
           {userData && (
             <Button variant="toolbar" asChild>
               <Link to="/profile">
                 <User />
-                Profile
+                <Trans>Profile</Trans>
               </Link>
             </Button>
           )}
@@ -95,7 +97,7 @@ function RouteComponent() {
             <Button variant="toolbar" asChild>
               <Link to="/submissions">
                 <CloudUpload />
-                Submissions
+                <Trans>Submissions</Trans>
               </Link>
             </Button>
           )}
@@ -103,7 +105,7 @@ function RouteComponent() {
             <Button variant="toolbar" asChild>
               <Link to="/admin">
                 <Shield />
-                Admin
+                <Trans>Admin</Trans>
               </Link>
             </Button>
           )}

@@ -78,11 +78,19 @@ self.addEventListener("activate", (event) => {
 // The shell is small and belongs to this exact worker. Returning a fresh HTML
 // Response also avoids replaying redirected or damaged cached navigations.
 const entryScript = appShell.match(/<script\b[^>]*\bsrc="([^"]+)"/)?.[1];
-const reconnectPage = `<!doctype html><html lang="en"><meta charset="utf-8">
+// The worker has no access to the app's message catalogs or the saved UI
+// language (localStorage), so this one page picks its language from the browser.
+const reconnectCzech = self.navigator.languages.some((tag) => /^(cs|sk)\b/i.test(tag));
+const reconnectText = reconnectCzech
+  ? { lang: "cs", title: "Otevřít zpěvník znovu", heading: "Pro otevření zpěvníku se připoj k internetu",
+      body: "Soubory aplikace v tomto zařízení nejsou kompletní. Připoj se k internetu a zkus to znovu.", retry: "Zkusit znovu" }
+  : { lang: "en", title: "Reopen the songbook", heading: "Reconnect to open the songbook",
+      body: "The app files on this device are incomplete. Reconnect and try again.", retry: "Try again" };
+const reconnectPage = `<!doctype html><html lang="${reconnectText.lang}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reopen the songbook</title><main><h1>Reconnect to open the songbook</h1>
-<p>The app files on this device are incomplete. Reconnect and try again.</p>
-<button onclick="location.reload()">Try again</button></main></html>`;
+<title>${reconnectText.title}</title><main><h1>${reconnectText.heading}</h1>
+<p>${reconnectText.body}</p>
+<button onclick="location.reload()">${reconnectText.retry}</button></main></html>`;
 const htmlResponse = (html: string, status = 200) => new Response(html, {
   status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
 });

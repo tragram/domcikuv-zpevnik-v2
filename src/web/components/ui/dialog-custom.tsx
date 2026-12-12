@@ -2,6 +2,7 @@ import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 
+import { useLingui } from "@lingui/react/macro";
 import { cn } from "~/lib/utils";
 import { Button } from "./button";
 
@@ -34,7 +35,9 @@ const DialogContent = React.forwardRef<
     close?: () => void;
     animate?: boolean;
   }
->(({ className, close, animate = true, children, ...props }, ref) => (
+>(({ className, close, animate = true, children, ...props }, ref) => {
+  const { t } = useLingui();
+  return (
   <DialogPortal>
     <DialogOverlay
       onClick={(e) => {
@@ -61,14 +64,15 @@ const DialogContent = React.forwardRef<
           size="icon"
           onClick={(e) => e.stopPropagation()}
           className="absolute top-4 right-4 p-2"
-          aria-label="Close full screen image"
+          aria-label={t`Close full screen image`}
         >
           <X className="h-6 w-6" />
         </Button>
       </DialogClose>
     </DialogPrimitive.Content>
   </DialogPortal>
-));
+  );
+});
 DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 const DialogHeader = ({

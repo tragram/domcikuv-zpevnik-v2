@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { Link, useSearch } from "@tanstack/react-router";
 import {
   AtSign,
@@ -50,6 +51,7 @@ export const Toolbar: FC<ToolbarProps> = ({
   feedStatus,
   fullScreenHandle,
 }) => {
+  const { t } = useLingui();
   const {
     soundingKeyIndex,
     setSoundingKeyIndex,
@@ -64,9 +66,11 @@ export const Toolbar: FC<ToolbarProps> = ({
   );
   const [isYoutubeMiniPlayerOpen, setIsYoutubeMiniPlayerOpen] =
     useState(false);
-  const youtubeTitle = isYoutubeMiniPlayerOpen
-    ? "Close picture-in-picture"
-    : "Watch in picture-in-picture";
+  const youtubeTitle = !songData.youtubeId
+    ? t`No YouTube video`
+    : isYoutubeMiniPlayerOpen
+      ? t`Close picture-in-picture`
+      : t`Watch in picture-in-picture`;
   const fitScreenMode = useViewSettingsStore((state) => state.layout.fitScreenMode);
   const { isToolbarVisible } = useScrollHandler(fitScreenMode);
   const { songDB } = useSongDB(userData);
@@ -79,7 +83,7 @@ export const Toolbar: FC<ToolbarProps> = ({
     <div className="absolute top-0 w-full">
       <ToolbarBase isVisible={isToolbarVisible}>
         <Button size="icon" variant="circular" asChild>
-          <Link to="/">
+          <Link to="/" aria-label={t`Back to songbook`}>
             <Undo2 />
           </Link>
         </Button>
@@ -100,8 +104,8 @@ export const Toolbar: FC<ToolbarProps> = ({
           disabled={!songData.youtubeId}
           isActive={!!songData.youtubeId && isYoutubeMiniPlayerOpen}
           onClick={() => setIsYoutubeMiniPlayerOpen((open) => !open)}
-          aria-label={songData.youtubeId ? youtubeTitle : "No YouTube video"}
-          title={songData.youtubeId ? youtubeTitle : "No YouTube video"}
+          aria-label={youtubeTitle}
+          title={youtubeTitle}
         >
           <PictureInPicture2 />
         </Button>
@@ -134,7 +138,7 @@ export const Toolbar: FC<ToolbarProps> = ({
         )}
 
         <ToolbarSettings songs={songDB.songs} keepSongScreenAwake appSettingsLast>
-          <CompactItem.Header>Song actions</CompactItem.Header>
+          <CompactItem.Header>{t`Song actions`}</CompactItem.Header>
           <DropdownMenuSeparator />
           <DropdownMenuItem
             onClick={() => {
@@ -145,7 +149,7 @@ export const Toolbar: FC<ToolbarProps> = ({
               <CompactItem.Icon>
                 <Fullscreen />
               </CompactItem.Icon>
-              <CompactItem.Body title="Enter fullscreen" />
+              <CompactItem.Body title={t`Enter fullscreen`} />
             </CompactItem.Shell>
           </DropdownMenuItem>
 
@@ -165,7 +169,7 @@ export const Toolbar: FC<ToolbarProps> = ({
                   <CompactItem.Icon>
                     <Play />
                   </CompactItem.Icon>
-                  <CompactItem.Body title="Watch on YouTube" />
+                  <CompactItem.Body title={t`Watch on YouTube`} />
                 </CompactItem.Shell>
               </a>
             ) : (
@@ -173,7 +177,7 @@ export const Toolbar: FC<ToolbarProps> = ({
                 <CompactItem.Icon>
                   <Play />
                 </CompactItem.Icon>
-                <CompactItem.Body title="Watch on YouTube" />
+                <CompactItem.Body title={t`Watch on YouTube`} />
               </CompactItem.Shell>
             )}
           </DropdownMenuItem>
@@ -198,10 +202,10 @@ export const Toolbar: FC<ToolbarProps> = ({
                 <CompactItem.Body
                   title={
                     nickname
-                      ? "Change sharing nickname"
-                      : "Set a nickname to share"
+                      ? t`Change sharing nickname`
+                      : t`Set a nickname to share`
                   }
-                  subtitle={nickname ? `Sharing as ${nickname}` : undefined}
+                  subtitle={nickname ? t`Sharing as ${nickname}` : undefined}
                 />
               </CompactItem.Shell>
             </DropdownMenuItem>
@@ -221,11 +225,11 @@ export const Toolbar: FC<ToolbarProps> = ({
                   />
                 </CompactItem.Icon>
                 <CompactItem.Body
-                  title={isFavorite ? "In your songbook" : "Add to songbook"}
+                  title={isFavorite ? t`In your songbook` : t`Add to songbook`}
                   subtitle={
                     isFavorite
-                      ? "Your key & capo for this song are saved here"
-                      : "Adds song to your songbook and remembers the selected key & capo"
+                      ? t`Your key & capo for this song are saved here`
+                      : t`Adds song to your songbook and remembers the selected key & capo`
                   }
                 />
               </CompactItem.Shell>
@@ -243,7 +247,7 @@ export const Toolbar: FC<ToolbarProps> = ({
                 <CompactItem.Icon>
                   <Pencil />
                 </CompactItem.Icon>
-                <CompactItem.Body title="View in Editor" />
+                <CompactItem.Body title={t`View in Editor`} />
               </CompactItem.Shell>
             </Link>
           </DropdownMenuItem>

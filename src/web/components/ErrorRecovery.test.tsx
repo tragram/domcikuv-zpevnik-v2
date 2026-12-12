@@ -6,6 +6,7 @@ import { clearPersistedCache } from "src/web/lib/query-client";
 import { getEditorBackupKey, getEditorStateKey } from "~/features/Editor/editor-storage";
 import { getIsOnline, useIsOnline } from "~/hooks/use-is-online";
 import { retryAppLoad, useAppUpdate } from "~/services/app-updates";
+import { withI18n } from "~/lib/test-i18n";
 import { CustomError } from "./CustomError";
 import { NotFound } from "./NotFound";
 
@@ -47,11 +48,11 @@ function button(label: string, scope: Document | HTMLDivElement = container) {
 }
 
 async function renderError(message: string) {
-  await act(async () => root.render(<CustomError error={new Error(message)} reset={vi.fn()} />));
+  await act(async () => root.render(withI18n(<CustomError error={new Error(message)} reset={vi.fn()} />)));
 }
 
 it("offers a songbook link on the missing page without a reset", async () => {
-  await act(async () => root.render(<NotFound />));
+  await act(async () => root.render(withI18n(<NotFound />)));
   expect(container.querySelector("h1")?.textContent).toBe("We couldn’t find this page");
   expect(container.querySelector("a")?.getAttribute("href")).toBe("/");
   expect(container.querySelector("button")).toBeNull();

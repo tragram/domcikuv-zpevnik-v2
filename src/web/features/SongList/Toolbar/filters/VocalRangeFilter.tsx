@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "~/components/ui/button";
 import {
   DropdownMenu,
@@ -34,6 +35,7 @@ const VocalRangeSlider = ({
   vocalRangeFilter,
   setVocalRangeFilter,
 }: VocalRangeSliderProps): JSX.Element => {
+  const { t } = useLingui();
   const currentValue: [number, number] =
     vocalRangeFilter === "all" ? [0, maxRange] : vocalRangeFilter;
 
@@ -47,7 +49,7 @@ const VocalRangeSlider = ({
 
   return (
     <RangeSlider
-      label="Semitones"
+      label={t`Semitones`}
       step={1}
       min={0}
       max={maxRange}
@@ -66,6 +68,7 @@ export const VocalRangeFilter = ({
   iconOnly,
   roundedRight = true,
 }: VocalRangeFilterProps): JSX.Element => {
+  const { t } = useLingui();
   return (
     <DropdownMenu>
       <Tooltip>
@@ -77,20 +80,20 @@ export const VocalRangeFilter = ({
               className={`shadow-none outline-0 font-bold rounded-l-none ${roundedRight ? "" : "rounded-r-none"}`}
             >
               <Music />
-              {!iconOnly && "Range"}
+              {!iconOnly && <Trans>Range</Trans>}
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Vocal range</p>
+          <p><Trans>Vocal range</Trans></p>
         </TooltipContent>
       </Tooltip>
       <DropdownMenuContent
-        aria-label="Vocal range filter slider"
+        aria-label={t`Vocal range filter slider`}
         className="w-80"
         sideOffset={16}
       >
-        <DropdownMenuLabel>Select song range</DropdownMenuLabel>
+        <DropdownMenuLabel><Trans>Select song range</Trans></DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem key="slider" onSelect={(e) => e.preventDefault()}>
           <VocalRangeSlider
@@ -103,7 +106,7 @@ export const VocalRangeFilter = ({
           key="reset"
           onClick={() => setVocalRangeFilter("all")}
         >
-          Reset
+          <Trans>Reset</Trans>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -117,7 +120,7 @@ export const VocalRangeDropdownSection = (
 ): JSX.Element => {
   return (
     <>
-      <DropdownMenuLabel>Select song range</DropdownMenuLabel>
+      <DropdownMenuLabel><Trans>Select song range</Trans></DropdownMenuLabel>
       <DropdownMenuSeparator />
       <DropdownMenuItem key="slider" onSelect={(e) => e.preventDefault()}>
         <VocalRangeSlider
@@ -131,7 +134,7 @@ export const VocalRangeDropdownSection = (
         onClick={() => setVocalRangeFilter("all")}
         onSelect={(e) => e.preventDefault()}
       >
-        Reset
+        <Trans>Reset</Trans>
       </DropdownMenuItem>
     </>
   );

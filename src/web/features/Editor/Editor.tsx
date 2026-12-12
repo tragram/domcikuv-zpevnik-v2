@@ -17,6 +17,9 @@ import {
 import { UserData, useUserData } from "src/web/hooks/use-user-data";
 import { useIsOnline } from "src/web/hooks/use-is-online";
 import { toast } from "sonner";
+import type { MessageDescriptor } from "@lingui/core";
+import { msg, t } from "@lingui/core/macro";
+import { Trans } from "@lingui/react/macro";
 
 import useLocalStorageState from "use-local-storage-state";
 import { convertToChordPro } from "src/lib/chords2chordpro";
@@ -106,8 +109,8 @@ const isConvertibleFormat = (text: string): boolean => {
 
 export interface SmartFeature {
   id: string;
-  label: string;
-  loadingLabel: string;
+  label: MessageDescriptor;
+  loadingLabel: React.ReactNode;
   icon: React.ElementType;
   description: React.ReactNode;
   disabledReason: React.ReactNode;
@@ -124,49 +127,52 @@ export interface EvaluatedFeature extends SmartFeature {
 const SMART_FEATURES: SmartFeature[] = [
   {
     id: "show_external_original",
-    label: "Show Original Content",
-    loadingLabel: "Loading...",
+    label: msg`Show Original Content`,
+    loadingLabel: <Trans>Loading...</Trans>,
     icon: ExternalLink,
     check: (content: string, user: UserData, songData?: SongData) =>
       hasOriginalImportContent(songData, content),
     description: (
-      <>Click to view the original content from the source website.</>
+      <Trans>Click to view the original content from the source website.</Trans>
     ),
-    disabledReason: "This song was not imported from a different source.",
+    disabledReason: <Trans>This song was not imported from a different source.</Trans>,
   },
   {
     id: "convert_to_chordpro",
-    label: "Convert to ChordPro",
-    loadingLabel: "Converting...",
+    label: msg`Convert to ChordPro`,
+    loadingLabel: <Trans>Converting...</Trans>,
     icon: FileInput,
     check: (content: string, _user: UserData) => isConvertibleFormat(content),
     description: (
       <>
-        When importing songs from other sources, chords are often in separate
-        lines above the lyrics. This will format them into the inline ChordPro
-        format used by this website.
+        <Trans>
+          When importing songs from other sources, chords are often in separate
+          lines above the lyrics. This will format them into the inline ChordPro
+          format used by this website.
+        </Trans>
         <br />
         <br />
-        <strong>For best results:</strong>
+        <strong><Trans>For best results:</Trans></strong>
         <ul className="list-disc pl-4">
-          <li>Place chords precisely above the syllable where they belong.</li>
-          <li>Indicate separate sections by blank lines.</li>
-          <li>Use Ctrl+Z to go back and adjust if necessary.</li>
+          <li><Trans>Place chords precisely above the syllable where they belong.</Trans></li>
+          <li><Trans>Indicate separate sections by blank lines.</Trans></li>
+          <li><Trans>Use Ctrl+Z to go back and adjust if necessary.</Trans></li>
         </ul>
       </>
     ),
-    disabledReason:
-      "The content is already in ChordPro format or no convertible chords were detected.",
+    disabledReason: (
+      <Trans>The content is already in ChordPro format or no convertible chords were detected.</Trans>
+    ),
   },
   {
     id: "autofill_chords",
-    label: "Autofill Missing Chords",
-    loadingLabel: "Filling...",
+    label: msg`Autofill Missing Chords`,
+    loadingLabel: <Trans>Filling...</Trans>,
     icon: Sparkles,
     requiresTrust: true,
     check: (content: string) => isAutofillable(content),
-    description: <>Use AI to generate chords in sections where they missing.</>,
-    disabledReason: "No missing chords detected in lyrics sections.",
+    description: <Trans>Use AI to generate chords in sections where they are missing.</Trans>,
+    disabledReason: <Trans>No missing chords detected in lyrics sections.</Trans>,
   },
 ];
 
@@ -250,7 +256,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
     if (draftToastKeyRef.current === editorStateKey) return;
     draftToastKeyRef.current = editorStateKey;
     if (draft !== null) {
-      toast.info("Loaded your unsaved draft. Use \"Reload song\" to load the current version.");
+      toast.info(t`Loaded your unsaved draft. Use “Reload song” to load the current version.`);
     }
   }, [canReloadSong, editorStateKey, draft]);
 
@@ -268,8 +274,9 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
         return {
           ...f,
           isEnabled: false,
-          disabledReason:
-            "You're offline — autofill needs an internet connection.",
+          disabledReason: (
+            <Trans>You’re offline — autofill needs an internet connection.</Trans>
+          ),
         };
       }
       return { ...f, isEnabled };
@@ -448,11 +455,11 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
   if (receipt?.editorKey === editorStateKey) {
     return (
       <main className="mx-auto flex min-h-svh max-w-md flex-col items-center justify-center gap-4 p-4 text-center">
-        <h1 className="text-2xl font-bold">{receipt.pending ? "Changes submitted for approval" : "Song saved"}</h1>
-        <p>You can safely close this tab.</p>
+        <h1 className="text-2xl font-bold">{receipt.pending ? <Trans>Changes submitted for approval</Trans> : <Trans>Song saved</Trans>}</h1>
+        <p><Trans>You can safely close this tab.</Trans></p>
         <Button asChild>{userData?.profile.isAdmin
-          ? <Link to="/song/$songId" params={{ songId: receipt.songId }}>View song</Link>
-          : <Link to="/submissions">View submissions</Link>}</Button>
+          ? <Link to="/song/$songId" params={{ songId: receipt.songId }}><Trans>View song</Trans></Link>
+          : <Link to="/submissions"><Trans>View submissions</Trans></Link>}</Button>
       </main>
     );
   }
@@ -495,7 +502,8 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
           )}
         >
           <CollapsibleMainArea
-            title={"Metadata"}
+            panelId="Metadata"
+            title={<Trans>Metadata</Trans>}
             className="basis-[20%] xl:basis-[24%] md:max-w-[28rem]"
           >
             <MetadataEditor
@@ -515,7 +523,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
               onExecuteFeature={executeFeature}
             />
           </CollapsibleMainArea>
-          <CollapsibleMainArea title={"Editor"} className={"basis-[40%] "}>
+          <CollapsibleMainArea panelId="Editor" title={<Trans>Editor</Trans>} className={"basis-[40%] "}>
             <ContentEditor
               ref={contentEditorRef}
               editorContent={editorState.chordpro}
@@ -533,7 +541,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
               onRejectAutofill={() => setPendingAutofill(null)}
             />
           </CollapsibleMainArea>
-          <CollapsibleMainArea title={"Preview"} className={"basis-[40%]"}>
+          <CollapsibleMainArea panelId="Preview" title={<Trans>Preview</Trans>} className={"basis-[40%]"}>
             <Preview editorState={editorState} />
           </CollapsibleMainArea>
         </div>

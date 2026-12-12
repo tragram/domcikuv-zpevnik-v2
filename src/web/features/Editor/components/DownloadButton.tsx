@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { Button } from "~/components/ui/button";
 import { Download } from "lucide-react";
 import { useEffect, useCallback } from "react";
@@ -53,7 +54,7 @@ const DownloadButton: React.FC<DownloadButtonProps> = ({ editorState }) => {
 
   return (
     <Button onClick={handleDownload} variant="toolbar">
-      Download ChordPro
+      <Trans>Download ChordPro</Trans>
       <Download />
     </Button>
   );

@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Settings2 } from "lucide-react";
 import React from "react";
 import { CompactItem } from "~/components/RichDropdown";
@@ -14,17 +15,18 @@ import { ChordSettingsDropdownMenu } from "../../SongView/settings/ChordSettings
 import { layoutSettingsValues } from "../../SongView/settings/LayoutSettings";
 
 const SettingsDropdown: React.FC = () => {
+  const { i18n } = useLingui();
   const { layout, actions } = useViewSettingsStore();
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="toolbar">
-          Settings
+          <Trans>Settings</Trans>
           <Settings2 size={32} />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56 max-h-[85dvh] overflow-y-auto">
-        <CompactItem.Header>Contents</CompactItem.Header>
+      <DropdownMenuContent className="w-80 max-w-[calc(100vw-2rem)] max-h-[85dvh] overflow-y-auto">
+        <CompactItem.Header><Trans>Contents</Trans></CompactItem.Header>
         <DropdownMenuSeparator />
         {(["repeatParts", "repeatPartsChords"] as const).map((key) => {
           const setting = layoutSettingsValues[key];
@@ -40,8 +42,8 @@ const SettingsDropdown: React.FC = () => {
               <CompactItem.Shell>
                 <CompactItem.Icon>{setting.icon}</CompactItem.Icon>
                 <CompactItem.Body
-                  title={setting.label}
-                  subtitle={setting.description || undefined}
+                  title={i18n._(setting.label)}
+                  subtitle={setting.description && i18n._(setting.description)}
                 />
               </CompactItem.Shell>
             </DropdownMenuCheckboxItem>

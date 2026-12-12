@@ -1,3 +1,6 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import {
   Brain,
   Columns2,
@@ -33,33 +36,34 @@ const layoutSettingsBoolsKeys = [
   "compactInFullScreen",
 ] as const satisfies ReadonlyArray<keyof LayoutSettings>;
 
-export const layoutSettingsValues = {
+// Labels are message descriptors: render them with i18n._().
+export const layoutSettingsValues: Record<
+  (typeof layoutSettingsBoolsKeys)[number],
+  { icon: React.ReactElement; label: MessageDescriptor; description?: MessageDescriptor }
+> = {
   multiColumns: {
     icon: <Columns2 />,
-    label: "Multicolumn view",
-    description: "Splits the song into two columns",
+    label: msg`Multicolumn view`,
+    description: msg`Splits the song into two columns`,
   },
   smartColumns: {
     icon: <Brain />,
-    label: "Smart columns",
-    description:
-      "Finds optimum number of columns to maximize font size while fitting the whole song on screen",
+    label: msg`Smart columns`,
+    description: msg`Finds optimum number of columns to maximize font size while fitting the whole song on screen`,
   },
   repeatParts: {
     icon: <Repeat />,
-    label: "Repeat sections",
-    description:
-      "Shows repeated sections (e.g. a second identical chorus) instead of referencing them",
+    label: msg`Repeat sections`,
+    description: msg`Shows repeated sections (e.g. a second identical chorus) instead of referencing them`,
   },
   repeatPartsChords: {
     icon: <LoopNoteIcon />,
-    label: "Show chords in repeated sections",
-    description: "",
+    label: msg`Show chords in repeated sections`,
   },
   compactInFullScreen: {
     icon: <Maximize />,
-    label: "Auto fullscreen in compact view",
-    description: "",
+    label: msg`Auto fullscreen in compact view`,
+    description: msg`Switching to the compact layout also enters fullscreen`,
   },
 };
 
@@ -74,22 +78,23 @@ export const layoutSettingsClassNames = (layout: LayoutSettings) => {
 export const LayoutSettingsToolbar: React.FC<{
   fullScreenHandle: FullScreenHandle;
 }> = ({ fullScreenHandle }) => {
+  const { t } = useLingui();
   const { layout, actions } = useViewSettingsStore();
   const layoutPreset = actions.getCurrentPreset();
   const presetOptions = [
     {
       icon: <MoveDiagonal />,
-      label: "Compact",
+      label: t`Compact`,
       value: "compact" as LayoutPreset,
     },
     {
       icon: <PencilRuler />,
-      label: "Custom",
+      label: t`Custom`,
       value: "custom" as LayoutPreset,
     },
     {
       icon: <MoveHorizontal />,
-      label: "Scroll",
+      label: t`Scroll`,
       value: "maximizeFontSize" as LayoutPreset,
     },
   ];
@@ -101,6 +106,7 @@ export const LayoutSettingsToolbar: React.FC<{
         variant="circular"
         className="max-[525px]:hidden"
         isActive={layout.multiColumns}
+        aria-label={t`Multicolumn view`}
         onClick={() =>
           actions.setLayoutSettings({ multiColumns: !layout.multiColumns })
         }
@@ -112,6 +118,7 @@ export const LayoutSettingsToolbar: React.FC<{
         size="icon"
         variant="circular"
         className="max-[620px]:hidden"
+        aria-label={t`Enter fullscreen`}
         onClick={fullScreenHandle.enter}
       >
         <Fullscreen />
@@ -158,6 +165,7 @@ export const LayoutSettingsToolbar: React.FC<{
 };
 
 export const LayoutSettingsDropdownSection: React.FC = () => {
+  const { t, i18n } = useLingui();
   const { layout: layoutSettings, actions } = useViewSettingsStore();
   function setBothSettings(modifiedSettings: Partial<LayoutSettings>) {
     actions.setLayoutSettings({ ...modifiedSettings });
@@ -166,7 +174,7 @@ export const LayoutSettingsDropdownSection: React.FC = () => {
 
   return (
     <>
-      <CompactItem.Header>Font size</CompactItem.Header>
+      <CompactItem.Header><Trans>Font size</Trans></CompactItem.Header>
       <DropdownMenuSeparator />
 
       <DropdownMenuCheckboxItem
@@ -182,8 +190,8 @@ export const LayoutSettingsDropdownSection: React.FC = () => {
             <MoveDiagonal />
           </CompactItem.Icon>
           <CompactItem.Body
-            title="Compact"
-            subtitle="Fits song to screen (no scrolling needed)"
+            title={t`Compact`}
+            subtitle={t`Fits song to screen (no scrolling needed)`}
           />
         </CompactItem.Shell>
       </DropdownMenuCheckboxItem>
@@ -201,13 +209,13 @@ export const LayoutSettingsDropdownSection: React.FC = () => {
             <MoveHorizontal />
           </CompactItem.Icon>
           <CompactItem.Body
-            title="Scroll"
-            subtitle="Fits song to screen width"
+            title={t`Scroll`}
+            subtitle={t`Fits song to screen width`}
           />
         </CompactItem.Shell>
       </DropdownMenuCheckboxItem>
 
-      <CompactItem.Header>Contents</CompactItem.Header>
+      <CompactItem.Header><Trans>Contents</Trans></CompactItem.Header>
       <DropdownMenuSeparator />
 
       {layoutSettingsBoolsKeys.map((k) => {
@@ -226,8 +234,8 @@ export const LayoutSettingsDropdownSection: React.FC = () => {
             <CompactItem.Shell>
               <CompactItem.Icon>{setting.icon}</CompactItem.Icon>
               <CompactItem.Body
-                title={setting.label}
-                subtitle={setting.description || undefined}
+                title={i18n._(setting.label)}
+                subtitle={setting.description && i18n._(setting.description)}
               />
             </CompactItem.Shell>
           </DropdownMenuCheckboxItem>

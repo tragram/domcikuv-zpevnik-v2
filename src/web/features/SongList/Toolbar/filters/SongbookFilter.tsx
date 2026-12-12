@@ -1,3 +1,4 @@
+import { Plural, Trans } from "@lingui/react/macro";
 import { BookUser } from "lucide-react";
 import type { JSX } from "react";
 import { RichItem } from "~/components/RichDropdown";
@@ -52,7 +53,9 @@ const createSongbookChoices = (
           <RichItem.Shell>
             <RichItem.Avatar src={image} fallback={label} />
             <RichItem.Body title={label} />
-            <RichItem.Trailing>{count} songs</RichItem.Trailing>
+            <RichItem.Trailing>
+              <Plural value={count} one="# song" other="# songs" />
+            </RichItem.Trailing>
           </RichItem.Shell>
         </DropdownMenuCheckboxItem>
       );
@@ -76,7 +79,7 @@ export const SongBookFilter = ({
     return (
       <>
         <DropdownMenuLabel className="text-sm font-semibold">
-          Filter by Songbook
+          <Trans>Filter by songbook</Trans>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <div className="max-h-64 overflow-y-auto">{songbookChoices}</div>
@@ -97,17 +100,17 @@ export const SongBookFilter = ({
               className="outline-0 rounded-none font-bold shadow-none"
             >
               <BookUser className="h-4 w-4" />
-              {!iconOnly && <span>Songbook</span>}
+              {!iconOnly && <span><Trans>Songbook</Trans></span>}
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Songbook</p>
+          <p><Trans>Songbook</Trans></p>
         </TooltipContent>
       </Tooltip>
       <DropdownMenuContent className="w-80" align="start" sideOffset={16}>
         <DropdownMenuLabel className="text-sm font-semibold">
-          Filter by Songbook
+          <Trans>Filter by songbook</Trans>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <div className="max-h-64 overflow-y-auto">{songbookChoices}</div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { PublicationOption, VersionPublicationOptions } from "~/components/VersionPublicationOptions";
 import { Button } from "~/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "~/components/ui/dialog";
@@ -28,6 +29,7 @@ export function EditorSubmitDialog({ song, state, actor, publishing, submitting,
     archivePreviousOnPublish: song.versionStatus === "pending" ? song.archivePreviousOnPublish : undefined,
     makeOfficialOnPublish: song.versionStatus === "pending" ? song.makeOfficialOnPublish : undefined,
   }, actor));
+  const { t } = useLingui();
   const [attribution, setAttribution] = useState<boolean>();
   const [addToFavorites, setAddToFavorites] = useState(true);
   const editAsPreviousAuthor = actor.isAdmin
@@ -50,27 +52,27 @@ export function EditorSubmitDialog({ song, state, actor, publishing, submitting,
   return <Dialog open onOpenChange={(open) => { if (!open && !submitting) onClose(); }}>
     <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
       <DialogHeader>
-        <DialogTitle>{publishing ? "Publish changes" : "Submit changes"}</DialogTitle>
-        <DialogDescription>Choose how to save this edit before submitting.</DialogDescription>
+        <DialogTitle>{publishing ? <Trans>Publish changes</Trans> : <Trans>Submit changes</Trans>}</DialogTitle>
+        <DialogDescription><Trans>Choose how to save this edit before submitting.</Trans></DialogDescription>
       </DialogHeader>
-      {!choice.canEdit && <p>This draft can only be edited by its author or an admin.</p>}
+      {!choice.canEdit && <p><Trans>This draft can only be edited by its author or an admin.</Trans></p>}
       {canSelectMode && choice.canEdit ? <div className="space-y-3">
-        <RadioGroup aria-label="Save changes as" value={choice.saveMode} disabled={submitting} onValueChange={selectMode}>
+        <RadioGroup aria-label={t`Save changes as`} value={choice.saveMode} disabled={submitting} onValueChange={selectMode}>
           {choice.canCorrect && <RadioGroupOption
             value="correction"
-            label="Revise this version"
-            description="Saved songbooks keep following this version."
+            label={t`Revise this version`}
+            description={t`Saved songbooks keep following this version.`}
           />}
           <RadioGroupOption
             value="new-version"
-            label="Create a new version"
-            description="Create a separately selectable version."
+            label={t`Create a new version`}
+            description={t`Create a separately selectable version.`}
           />
         </RadioGroup>
-      </div> : choice.canEdit ? <p>Your existing draft will be updated.</p> : null}
-      {song.sourceAttribution && <p className="text-sm text-muted-foreground">A revision keeps this version and preserves the original imported sheet in its history. Choose a separate version for an alternative arrangement.</p>}
+      </div> : choice.canEdit ? <p><Trans>Your existing draft will be updated.</Trans></p> : null}
+      {song.sourceAttribution && <p className="text-sm text-muted-foreground"><Trans>A revision keeps this version and preserves the original imported sheet in its history. Choose a separate version for an alternative arrangement.</Trans></p>}
       {showVersionDetails && <fieldset className="min-w-0 space-y-2" disabled={submitting}>
-        <legend className="text-sm font-medium">Version details <span className="font-normal text-muted-foreground">(optional)</span></legend>
+        <legend className="text-sm font-medium"><Trans>Version details <span className="font-normal text-muted-foreground">(optional)</span></Trans></legend>
         <VersionDetailsFields
           details={versionDetails}
           defaults={state}
@@ -80,14 +82,14 @@ export function EditorSubmitDialog({ song, state, actor, publishing, submitting,
       </fieldset>}
       {showVersionDetails && <VersionPublicationOptions>
         <PublicationOption
-          label="Make official when published"
+          label={t`Make official when published`}
           checked={choice.makeOfficialOnPublish}
           disabled={submitting || (choice.isImported && song.isOfficial)}
           onCheckedChange={(checked) => setChoice((previous) => ({ ...previous, makeOfficialOnPublish: checked,
             archivePreviousOnPublish: song.isOfficial && !checked ? false : previous.archivePreviousOnPublish }))}
         />
         {(choice.canArchiveSource || choice.replacesImportedSource) && <PublicationOption
-          label="Archive previous version when published"
+          label={t`Archive previous version when published`}
           checked={choice.archivePreviousOnPublish}
           disabled={submitting || archiveDisabled}
           onCheckedChange={(checked) => setChoice((previous) => ({ ...previous, archivePreviousOnPublish: checked }))}
@@ -95,29 +97,29 @@ export function EditorSubmitDialog({ song, state, actor, publishing, submitting,
       </VersionPublicationOptions>}
       {choice.canEdit && <div className="space-y-3">
         {actor.isAdmin && <PublicationOption
-          label="Edit as previous author"
+          label={t`Edit as previous author`}
           description={song.sourceAttribution && (choice.isPending || choice.saveMode === "correction")
-            ? "The first revision to an imported sheet is credited to its editor."
+            ? t`The first revision to an imported sheet is credited to its editor.`
             : undefined}
           checked={editAsPreviousAuthor === true}
           disabled={submitting || song.versionAuthorId === actor.id}
           onCheckedChange={setAttribution}
         />}
         <PublicationOption
-          label="Add to your favorites"
+          label={t`Add to your favorites`}
           checked={addToFavorites}
           disabled={submitting}
           onCheckedChange={setAddToFavorites}
         />
       </div>}
       <DialogFooter>
-        <Button variant="outline" disabled={submitting} onClick={onClose}>Cancel</Button>
+        <Button variant="outline" disabled={submitting} onClick={onClose}><Trans>Cancel</Trans></Button>
         <Button disabled={submitting || !choice.canEdit || (showVersionDetails && !!(fieldErrors.label || fieldErrors.description))}
           onClick={() => onConfirm({ saveMode: choice.saveMode,
             archivePreviousOnPublish: choice.archivePreviousOnPublish, makeOfficialOnPublish: choice.makeOfficialOnPublish,
             editAsPreviousAuthor, addToFavorites,
             ...(showVersionDetails ? versionDetails : {}) })}>
-          {submitting ? "Saving…" : publishing ? "Publish" : "Submit"}
+          {submitting ? <Trans>Saving…</Trans> : publishing ? <Trans>Publish</Trans> : <Trans>Submit</Trans>}
         </Button>
       </DialogFooter>
     </DialogContent>

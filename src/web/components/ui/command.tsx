@@ -2,6 +2,7 @@ import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
 import { SearchIcon } from "lucide-react"
 
+import { Trans } from "@lingui/react/macro"
 import { cn } from "~/lib/utils"
 import {
   Dialog,
@@ -28,15 +29,15 @@ function Command({
 }
 
 function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title = <Trans>Command Palette</Trans>,
+  description = <Trans>Search for a command to run...</Trans>,
   children,
   className,
   showCloseButton = true,
   ...props
 }: React.ComponentProps<typeof Dialog> & {
-  title?: string
-  description?: string
+  title?: React.ReactNode
+  description?: React.ReactNode
   className?: string
   showCloseButton?: boolean
 }) {

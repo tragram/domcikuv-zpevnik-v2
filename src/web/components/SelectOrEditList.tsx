@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Check, ChevronsUpDown, Plus } from "lucide-react";
+import { useLingui } from "@lingui/react/macro";
 
 import { cn } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
@@ -33,13 +34,18 @@ export default function SelectOrEditList({
   options: initialOptions,
   value,
   onValueChange,
-  placeholderCollapsed = "Select an option...",
-  placeholderSearch = "Search or type new option...",
-  noOptionsFoundText = "No options found.",
-  addNewText = "Add new option",
+  placeholderCollapsed,
+  placeholderSearch,
+  noOptionsFoundText,
+  addNewText,
   className,
   ...triggerProps
 }: SelectOrEditListProps) {
+  const { t } = useLingui();
+  placeholderCollapsed ??= t`Select an option...`;
+  placeholderSearch ??= t`Search or type new option...`;
+  noOptionsFoundText ??= t`No options found.`;
+  addNewText ??= t`Add new option`;
   const [open, setOpen] = React.useState(false);
   const [options, setOptions] = React.useState(initialOptions);
   const [searchValue, setSearchValue] = React.useState("");

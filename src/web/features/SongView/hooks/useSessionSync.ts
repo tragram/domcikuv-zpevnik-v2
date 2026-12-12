@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { toast } from "sonner";
 import type { SessionSyncState, SessionSyncWSMessage, UpdateSongMessage } from "src/lib/contracts/session-sync";
@@ -351,7 +352,9 @@ export function useSessionSync({
     const handleOnline = () => {
       if (kickedRef.current) return; // a displaced master must stay displaced
       toast.info(
-        `Reconnected: Attempting to ${isMaster ? "broadcast" : "reload feed!"}`,
+        isMaster
+          ? t`Reconnected: attempting to broadcast`
+          : t`Reconnected: attempting to reload the feed`,
       );
       resetRetryAttempt();
       setConnectionStatus("connecting");
@@ -361,7 +364,7 @@ export function useSessionSync({
     const handleOffline = () => {
       setIsConnected(false);
       setConnectionStatus("disconnected");
-      toast.warning("Connection to feed lost");
+      toast.warning(t`Connection to feed lost`);
     };
 
     window.addEventListener("offline", handleOffline);

@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { SongData } from "src/lib/songData";
 import type { EditorState } from "~/types/types";
+import { withI18n } from "~/lib/test-i18n";
 import { EditorSubmitDialog } from "./EditorSubmitDialog";
 
 const song = new SongData({ id: "song", title: "Song", artist: "Artist",
@@ -27,8 +28,8 @@ afterEach(async () => {
 it("defaults substantial edits to a revision and lets users opt out of favorites", async () => {
   const confirm = vi.fn();
   const state = { ...song.toJSON(), chordpro: "Completely rewritten lyrics and a new arrangement" } as EditorState;
-  await act(async () => root.render(<EditorSubmitDialog song={song} state={state} actor={{ id: "owner" }}
-    publishing={false} submitting={false} onConfirm={confirm} onClose={vi.fn()} />));
+  await act(async () => root.render(withI18n(<EditorSubmitDialog song={song} state={state} actor={{ id: "owner" }}
+    publishing={false} submitting={false} onConfirm={confirm} onClose={vi.fn()} />)));
   const dialog = document.querySelector('[role="dialog"]')!;
   const radios = dialog.querySelectorAll<HTMLButtonElement>('[role="radio"]');
   expect(radios[0].getAttribute("aria-checked")).toBe("true");
@@ -46,8 +47,8 @@ it("lets an admin choose attribution while approving an existing draft", async (
   const confirm = vi.fn();
   const pending = { ...song, versionStatus: "pending" as const, versionParentId: undefined } as SongData;
   const state = { ...song.toJSON(), chordpro: song.chordpro } as EditorState;
-  await act(async () => root.render(<EditorSubmitDialog song={pending} state={state} actor={{ id: "admin", isAdmin: true }}
-    publishing submitting={false} onConfirm={confirm} onClose={vi.fn()} />));
+  await act(async () => root.render(withI18n(<EditorSubmitDialog song={pending} state={state} actor={{ id: "admin", isAdmin: true }}
+    publishing submitting={false} onConfirm={confirm} onClose={vi.fn()} />)));
   const dialog = document.querySelector('[role="dialog"]')!;
   const [attribution, favorites] = dialog.querySelectorAll<HTMLButtonElement>('[role="checkbox"]');
   expect(attribution.getAttribute("aria-checked")).toBe("true");
@@ -60,8 +61,8 @@ it("lets an admin choose attribution while approving an existing draft", async (
 it("recommends a revision for a small edit and lets the user cancel without saving", async () => {
   const confirm = vi.fn(), close = vi.fn();
   const state = { ...song.toJSON(), chordpro: song.chordpro.replace("twelve", "thirteen") } as EditorState;
-  await act(async () => root.render(<EditorSubmitDialog song={song} state={state} actor={{ id: "owner" }}
-    publishing={false} submitting={false} onConfirm={confirm} onClose={close} />));
+  await act(async () => root.render(withI18n(<EditorSubmitDialog song={song} state={state} actor={{ id: "owner" }}
+    publishing={false} submitting={false} onConfirm={confirm} onClose={close} />)));
   const dialog = document.querySelector('[role="dialog"]')!;
   expect(dialog.querySelector('[role="radio"]')?.getAttribute("aria-checked")).toBe("true");
   await act(async () => [...dialog.querySelectorAll("button")].find((button) => button.textContent === "Cancel")!.click());
@@ -78,8 +79,8 @@ it("shows editable version details only for a replacement or alternative", async
     label: "Acoustic",
     description: "One guitar",
   };
-  await act(async () => root.render(<EditorSubmitDialog song={song} state={state} actor={{ id: "owner" }}
-    publishing={false} submitting={false} onConfirm={confirm} onClose={vi.fn()} />));
+  await act(async () => root.render(withI18n(<EditorSubmitDialog song={song} state={state} actor={{ id: "owner" }}
+    publishing={false} submitting={false} onConfirm={confirm} onClose={vi.fn()} />)));
   const dialog = document.querySelector('[role="dialog"]')!;
   const [revision, separateVersion] = dialog.querySelectorAll<HTMLButtonElement>('[role="radio"]');
   const submit = [...dialog.querySelectorAll("button")].find((button) => button.textContent === "Submit")!;

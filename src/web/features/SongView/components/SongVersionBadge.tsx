@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import { needsRevisionToBecomeOfficial } from "src/lib/song-version-policy";
 import { useRouter } from "@tanstack/react-router";
@@ -18,7 +19,7 @@ import { songPanelClassName } from "./songPanel";
 import { SongVersionHistory } from "./SongVersionHistory";
 import { songVersionsQueryOptions } from "~/services/song-service";
 import { useIsOnline } from "~/hooks/use-is-online";
-import { versionLabel, versionBadgeLabel } from "src/lib/version-label";
+import { versionLabel, versionBadgeLabel } from "~/lib/version-label";
 import { refreshSongVersions, versionAction } from "~/services/version-service";
 import { selectableVersionIds } from "src/lib/song-selection";
 import { songsQueryOptions } from "~/hooks/use-songDB";
@@ -36,6 +37,7 @@ export function SongVersionBadge({
   selection,
   feedStatus,
 }: SongVersionBadgeProps) {
+  const { t } = useLingui();
   const [open, setOpen] = useState(false);
   const [makingOfficial, setMakingOfficial] = useState(false);
   const save = useSaveSongbookVersion(songData.id, userData?.profile.id);
@@ -67,7 +69,7 @@ export function SongVersionBadge({
   const hasDifferentOfficial = !!entry?.pinnedVersionId && !isOfficial && (songData.officialVersionId === undefined
     ? (publishedIds ?? songData.publishedVersionIds ?? []).some(id => id !== songData.versionId)
     : !!songData.officialVersionId);
-  const displayLabel = hasDifferentOfficial ? `${badgeLabel} · Official version available` : badgeLabel;
+  const displayLabel = hasDifferentOfficial ? t`${badgeLabel} · Official version available` : badgeLabel;
 
   async function makeOfficial() {
     if (!songData.versionId || !shown?.revision) return;
@@ -76,8 +78,8 @@ export function SongVersionBadge({
       await versionAction(songData.id, songData.versionId, "official", shown.revision);
       await refreshSongVersions(queryClient, songData.id);
       await router.invalidate();
-      toast.success("Official version selected");
-    } catch (error) { toast.error(error instanceof Error ? error.message : "Could not select official version"); }
+      toast.success(t`Official version selected`);
+    } catch (error) { toast.error(error instanceof Error ? error.message : t`Could not select official version`); }
     finally { setMakingOfficial(false); }
   }
 
@@ -107,7 +109,7 @@ export function SongVersionBadge({
           variant="outline"
           className="max-w-full gap-[0.4em] rounded-full border-transparent bg-control-surface/50 px-[0.65em] py-[0.3em] text-[0.55em] leading-normal text-(color:--chord) [&>svg]:size-[1em] cursor-pointer hover:bg-control-hover data-[state=open]:bg-control-hover focus-visible:outline-2 focus-visible:outline-(color:--chord)"
         >
-          <button type="button" aria-label={`Version details: ${displayLabel}`}>
+          <button type="button" aria-label={t`Version details: ${displayLabel}`}>
             <span className="min-w-0 whitespace-normal break-words text-left" title={displayLabel}>{displayLabel}</span>
             <ChevronDown aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`} />
           </button>
@@ -118,28 +120,28 @@ export function SongVersionBadge({
         align="end"
         sideOffset={12}
         collisionPadding={16}
-        aria-label="Song version details"
+        aria-label={t`Song version details`}
         className={`${songPanelClassName} w-80 max-[28rem]:w-[calc(100vw-2rem)] max-w-[calc(100vw-2rem)] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto p-1 text-sm font-normal`}
       >
         <div className="space-y-1">
-          <h3 className="px-2 pt-1.5 pb-2 text-xs font-semibold uppercase tracking-wider text-(color:--chord)">Version details</h3>
+          <h3 className="px-2 pt-1.5 pb-2 text-xs font-semibold uppercase tracking-wider text-(color:--chord)"><Trans>Version details</Trans></h3>
           <Separator />
           <div className="space-y-1 px-2 py-1.5">
             <p className="font-medium">{label}</p>
             {(shown?.description ?? songData.versionDescription) && <Description>{shown?.description ?? songData.versionDescription}</Description>}
-            {hasDifferentOfficial && <Description>A different version is official. View it below, then select the heart to update your songbook.</Description>}
+            {hasDifferentOfficial && <Description><Trans>A different version is official. View it below, then select the heart to update your songbook.</Trans></Description>}
           </div>
           <Separator />
           <dl className="space-y-2 px-2 py-1.5 text-xs [&_dt]:text-muted-foreground [&_dd]:break-words">
-            {(shown?.author || details.author) && <div className="flex flex-wrap items-baseline gap-x-1"><dt>Author:</dt><dd className="first-letter:uppercase">{shown?.author ? shown.author.id === userData?.profile.id ? "you" : shown.author.name : details.author}</dd></div>}
-            <div className="flex flex-wrap items-baseline gap-x-1"><dt>Status:</dt>
-            <dd>{details.status ?? (!isOnline ? "Not downloaded" : statusPending ? "Loading…" : "Unavailable")}{isOfficial && " · Official"}</dd></div>
-            <div className="space-y-0.5"><dt>Shown because</dt>
+            {(shown?.author || details.author) && <div className="flex flex-wrap items-baseline gap-x-1"><dt><Trans>Author:</Trans></dt><dd className="first-letter:uppercase">{shown?.author ? shown.author.id === userData?.profile.id ? t({ message: "you", comment: "Shown as 'Author: you'" }) : shown.author.name : details.author}</dd></div>}
+            <div className="flex flex-wrap items-baseline gap-x-1"><dt><Trans>Status:</Trans></dt>
+            <dd>{details.status ?? (!isOnline ? t`Not downloaded` : statusPending ? t`Loading…` : t`Unavailable`)}{isOfficial && <> · {t({ message: "Official", comment: "Badge for the official version of a song" })}</>}</dd></div>
+            <div className="space-y-0.5"><dt><Trans>Shown because</Trans></dt>
             <dd><Description>{details.reason}</Description></dd></div>
-            {notes.length > 0 && <div className="space-y-0.5"><dt>Notes</dt><dd className="space-y-1">{notes.map((text) => <p key={text}>{text}</p>)}</dd></div>}
+            {notes.length > 0 && <div className="space-y-0.5"><dt><Trans>Notes</Trans></dt><dd className="space-y-1">{notes.map((text) => <p key={text}>{text}</p>)}</dd></div>}
             {songData.sourceAttribution && (
               <div className="flex flex-wrap items-baseline gap-x-1">
-                <dt>Source:</dt>
+                <dt><Trans>Source:</Trans></dt>
                 <dd>
                     <a
                       href={songData.sourceAttribution.url}
@@ -166,8 +168,8 @@ export function SongVersionBadge({
             isOnline={isOnline}
           />
           {canMakeOfficial && shown?.status === "published" && (needsRevision
-            ? <Description>Save a revision before making this import official.</Description>
-            : <button className="m-2 text-xs text-(color:--chord) underline" disabled={!isOnline || saving} onClick={() => void makeOfficial()}>Make official</button>)}
+            ? <Description><Trans>Save a revision before making this import official.</Trans></Description>
+            : <button className="m-2 text-xs text-(color:--chord) underline" disabled={!isOnline || saving} onClick={() => void makeOfficial()}><Trans>Make official</Trans></button>)}
 
         </div>
       </PopoverContent>

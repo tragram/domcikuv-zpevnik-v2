@@ -1,11 +1,9 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import {
-  NICKNAME_MAX_LENGTH,
-  NICKNAME_RULES_MESSAGE,
-  nicknameError,
-} from "src/lib/nickname";
+import { NICKNAME_MAX_LENGTH } from "src/lib/nickname";
+import { localizedNicknameError, nicknameRulesMessage } from "~/lib/nickname-messages";
 import { Button } from "~/components/ui/button";
 import {
   Dialog,
@@ -41,6 +39,7 @@ export function SetNicknameDialog({
   onOpenChange,
   onSaved,
 }: SetNicknameDialogProps) {
+  const { t } = useLingui();
   const { userData } = useUserData();
   const queryClient = useQueryClient();
   const setShareSession = useViewSettingsStore((s) => s.actions.setShareSession);
@@ -61,7 +60,7 @@ export function SetNicknameDialog({
 
   const save = async () => {
     const trimmed = value.trim();
-    const validationError = nicknameError(trimmed);
+    const validationError = localizedNicknameError(trimmed);
     if (validationError) {
       setError(validationError);
       return;
@@ -87,7 +86,7 @@ export function SetNicknameDialog({
       // Nickname is the session handle — turn sharing on automatically now that
       // the user has one (the whole point of opening this dialog).
       setShareSession(true);
-      toast.success("Nickname saved — session sharing enabled");
+      toast.success(t`Nickname saved — session sharing enabled`);
       onOpenChange(false);
       onSaved?.(trimmed);
     } catch (err) {
@@ -95,7 +94,7 @@ export function SetNicknameDialog({
         setError(err.message);
       } else {
         setError(
-          err instanceof Error ? err.message : "Failed to save nickname",
+          err instanceof Error ? err.message : t`Failed to save nickname`,
         );
       }
     } finally {
@@ -108,11 +107,11 @@ export function SetNicknameDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>
-            {profile.nickname ? "Change your nickname" : "Set a nickname"}
+            {profile.nickname ? t`Change your nickname` : t`Set a nickname`}
           </DialogTitle>
           <DialogDescription>
-            Your nickname is the link others use to watch your live session:{" "}
-            <span className="font-mono">/feed/{value.trim() || "nickname"}</span>
+            <Trans>Your nickname is the link others use to watch your live session:</Trans>{" "}
+            <span className="font-mono">/feed/{value.trim() || t`nickname`}</span>
           </DialogDescription>
         </DialogHeader>
 
@@ -121,14 +120,14 @@ export function SetNicknameDialog({
             htmlFor="set-nickname-input"
             className={error ? "text-destructive" : ""}
           >
-            Nickname
+            <Trans>Nickname</Trans>
           </Label>
           <Input
             id="set-nickname-input"
             autoFocus
             value={value}
             maxLength={NICKNAME_MAX_LENGTH}
-            placeholder="e.g. domcik"
+            placeholder={t`e.g. domcik`}
             onChange={(e) => {
               setValue(e.target.value);
               if (error) setError(undefined);
@@ -143,7 +142,7 @@ export function SetNicknameDialog({
           <p
             className={`text-xs ${error ? "text-destructive font-medium" : "text-muted-foreground"}`}
           >
-            {error ?? NICKNAME_RULES_MESSAGE}
+            {error ?? nicknameRulesMessage()}
           </p>
         </div>
 
@@ -153,10 +152,10 @@ export function SetNicknameDialog({
             onClick={() => onOpenChange(false)}
             disabled={saving}
           >
-            Cancel
+            <Trans>Cancel</Trans>
           </Button>
           <Button onClick={save} disabled={saving || value.trim().length === 0}>
-            {saving ? "Saving..." : "Save"}
+            {saving ? t`Saving...` : t`Save`}
           </Button>
         </DialogFooter>
       </DialogContent>

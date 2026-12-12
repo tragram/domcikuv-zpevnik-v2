@@ -1,4 +1,5 @@
 import React from "react";
+import { useLingui } from "@lingui/react/macro";
 import { cn } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
 import { EditorState } from "~/types/types";
@@ -13,6 +14,7 @@ interface PreviewProps {
 }
 
 const Preview: React.FC<PreviewProps> = ({ editorState }) => {
+  const { t } = useLingui();
   const songData = SongData.fromEditor(editorState);
   let renderedContent = "";
   try {
@@ -23,7 +25,7 @@ const Preview: React.FC<PreviewProps> = ({ editorState }) => {
     );
   } catch (error) {
     console.error("Error rendering song:", error);
-    renderedContent = "<p>Error rendering song content.</p>";
+    renderedContent = `<p>${t`Error rendering song content.`}</p>`;
   }
 
   const { layout, chords } = useViewSettingsStore();

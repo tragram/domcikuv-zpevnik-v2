@@ -351,6 +351,50 @@ install-prompt UX. This is layered *underneath* the TanStack Query offline
 cache described above — the SW caches the app shell/assets, Query/IndexedDB
 caches the data.
 
+### UI language (i18n)
+
+The UI is English and Czech, via [Lingui](https://lingui.dev). The English text
+in the source is the message id, and `src/web/locales/cs/messages.po` holds the
+Czech. Song content (lyrics, titles) is not translated. The admin dashboard
+stays English-only, though shared dialogs it uses (confirmation, delete) show
+translated defaults. Error messages coming from the server are not translated.
+
+- **Adding text:** write the English wrapped in a macro: `<Trans>…</Trans>` in
+  JSX, or `` t`…` `` (from `useLingui()` in `@lingui/react/macro`) for props
+  like `placeholder`/`aria-label`. Text defined outside a component (constants,
+  stores) uses `` msg`…` `` from `@lingui/core/macro` and is rendered with
+  `i18n._(descriptor)`, so it follows a language switch. Toasts and other
+  non-component code use `` t`…` `` from `@lingui/core/macro`.
+- **Plurals and placeholders:** use `<Plural>`/`plural()` for counts (Czech
+  needs `one`/`few`/`many`/`other` forms). Put expressions in a named variable
+  first (``const capo = …; t`Capo ${capo}` ``), so translators see `{capo}` rather
+  than `{0}`. Write possessives as whole sentences ("Showing the version from
+  {owner}'s songbook") with a separate sentence for when the name is unknown.
+- **Not translated through the catalog:** `src/lib` is shared with the worker
+  and can't use Lingui, so the web side wraps its text (`~/lib/version-label`,
+  `~/lib/nickname-messages`, `~/lib/song-content-labels`,
+  `localizeSchemaMessage` in the editor's validation hook). Song language names
+  and month names come from `Intl` (`songLanguageName`, `monthName` in
+  `~/lib/i18n`). Long-form help is one Markdown file per language
+  (`Editor/components/help.{en,cs}.md`). ChordPro parsing (`SongView/utils`) is
+  excluded from the lint rule on purpose. The service worker (`sw.ts`) can't
+  use Lingui either: its offline reconnect page carries both languages inline
+  and picks one from `navigator.languages`. Use `APP_NAME` for the app's name.
+- **Then:** run `pnpm run i18n:extract` and fill the new empty `msgstr`
+  entries in the Czech `.po` file.
+- **Guardrails:** ESLint's `lingui/no-unlocalized-strings` flags bare text in
+  all of `src/web` except the `untranslatedFiles` list in `eslint.config.js`
+  (admin, tests, ChordPro utils, `sw.ts`). CI fails if the catalogs are stale (extract wasn't run),
+  and the production build fails if any Czech translation is missing.
+- **Runtime:** `src/web/lib/i18n.ts` picks the saved choice, then the browser
+  language (`cs`/`sk` → Czech), then English. Both catalogs are bundled, so
+  translations work offline. The switcher is in App settings and in the song
+  list toolbar (`LanguageToggle`).
+- **Tests** render in English; wrap translated components with `withI18n()`
+  from `~/lib/test-i18n` (`useLingui` throws without a provider). The Vitest
+  setup file `~/lib/test-setup.ts` activates English for code that calls `t`
+  outside components.
+
 ---
 
 ## 6. Content pipeline & scripts (`scripts/`, `songs/`)

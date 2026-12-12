@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -13,6 +14,7 @@ import RandomSong from "~/components/RandomSong";
 import { UserData } from "~/hooks/use-user-data";
 import { cn } from "~/lib/utils";
 import { CompactItem } from "~/components/RichDropdown";
+import { LanguageToggle } from "~/components/LanguageToggle";
 import { ThemeToggle } from "~/components/ThemeToggle";
 import ToolbarBase from "~/components/ToolbarBase";
 import { ToolbarSettings } from "~/components/ToolbarSettings";
@@ -52,9 +54,10 @@ const CompactMenuItems = ({
   onTogglePlaylistMode,
   onRefresh,
 }: CompactMenuItemsProps) => {
+  const { t } = useLingui();
   return (
     <>
-      <CompactItem.Header>Menu</CompactItem.Header>
+      <CompactItem.Header><Trans>Menu</Trans></CompactItem.Header>
       <DropdownMenuSeparator />
 
       <DropdownMenuItem
@@ -66,7 +69,7 @@ const CompactMenuItems = ({
           <CompactItem.Icon>
             <RefreshCw />
           </CompactItem.Icon>
-          <CompactItem.Body title="Refresh songs" />
+          <CompactItem.Body title={t`Refresh songs`} />
         </CompactItem.Shell>
       </DropdownMenuItem>
 
@@ -79,7 +82,7 @@ const CompactMenuItems = ({
             <ListVideo />
           </CompactItem.Icon>
           <CompactItem.Body
-            title={playlistMode ? "Exit playlist" : "YouTube playlist"}
+            title={playlistMode ? t`Exit playlist` : t`YouTube playlist`}
           />
         </CompactItem.Shell>
       </DropdownMenuItem>
@@ -90,7 +93,7 @@ const CompactMenuItems = ({
             <CompactItem.Icon>
               <Pencil />
             </CompactItem.Icon>
-            <CompactItem.Body title="Add song" />
+            <CompactItem.Body title={t`Add song`} />
           </CompactItem.Shell>
         </Link>
       </DropdownMenuItem>
@@ -101,7 +104,7 @@ const CompactMenuItems = ({
             <CompactItem.Icon>
               <User />
             </CompactItem.Icon>
-            <CompactItem.Body title="Profile" />
+            <CompactItem.Body title={t`Profile`} />
           </CompactItem.Shell>
         </Link>
       </DropdownMenuItem>
@@ -113,7 +116,7 @@ const CompactMenuItems = ({
               <CompactItem.Icon>
                 <Shield />
               </CompactItem.Icon>
-              <CompactItem.Body title="Admin" />
+              <CompactItem.Body title={t`Admin`} />
             </CompactItem.Shell>
           </Link>
         </DropdownMenuItem>
@@ -125,7 +128,7 @@ const CompactMenuItems = ({
             <CompactItem.Icon>
               <ImagesIcon />
             </CompactItem.Icon>
-            <CompactItem.Body title="Gallery" />
+            <CompactItem.Body title={t`Gallery`} />
           </CompactItem.Shell>
         </Link>
       </DropdownMenuItem>
@@ -154,6 +157,7 @@ function Toolbar({
   onRefresh,
   isSyncing,
 }: ToolbarProps) {
+  const { t } = useLingui();
   const isOnline = useIsOnline();
   const isWideToolbar = useMediaQuery("(min-width: 1400px)");
   // Logged-in users can open their (read-only) profile offline; logged-out users
@@ -194,7 +198,7 @@ function Toolbar({
               variant="circular"
               onClick={handleRefresh}
               disabled={!isOnline}
-              aria-label="Refresh songs"
+              aria-label={t`Refresh songs`}
             >
               <RefreshCw
                 className={cn((clickSpinning || isSyncing) && "animate-spin")}
@@ -206,11 +210,14 @@ function Toolbar({
           </TooltipTrigger>
           <TooltipContent>
             <p>
-              {isOnline ? "Refresh songs" : "Offline — reconnect to refresh"}
+              {isOnline ? t`Refresh songs` : t`Offline — reconnect to refresh`}
             </p>
           </TooltipContent>
         </Tooltip>
 
+        <div className="hidden min-[1400px]:flex h-full w-fit">
+          <LanguageToggle />
+        </div>
         <div className="hidden min-[1400px]:flex h-full w-fit">
           <ThemeToggle />
         </div>
@@ -231,7 +238,7 @@ function Toolbar({
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            <p>{playlistMode ? "Exit playlist" : "Make YouTube playlist"}</p>
+            <p>{playlistMode ? t`Exit playlist` : t`Make YouTube playlist`}</p>
           </TooltipContent>
         </Tooltip>
 
@@ -254,7 +261,7 @@ function Toolbar({
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Add song</p>
+              <p><Trans>Add song</Trans></p>
             </TooltipContent>
           </Tooltip>
         )}
@@ -286,8 +293,8 @@ function Toolbar({
           <TooltipContent>
             <p>
               {profileAvailable
-                ? "Profile"
-                : "Offline — log in when reconnected"}
+                ? t`Profile`
+                : t`Offline — log in when reconnected`}
             </p>
           </TooltipContent>
         </Tooltip>
@@ -307,7 +314,7 @@ function Toolbar({
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Admin</p>
+              <p><Trans>Admin</Trans></p>
             </TooltipContent>
           </Tooltip>
         )}
@@ -339,7 +346,7 @@ function Toolbar({
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            <p>Gallery</p>
+            <p><Trans>Gallery</Trans></p>
           </TooltipContent>
         </Tooltip>
 

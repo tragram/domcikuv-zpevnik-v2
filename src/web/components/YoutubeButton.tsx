@@ -1,5 +1,6 @@
 import { Play}  from "lucide-react";
 import { youtubeWatchUrl } from "src/lib/youtube";
+import { useLingui } from "@lingui/react/macro";
 import { cn } from "~/lib/utils";
 
 interface YoutubeButtonProps {
@@ -10,7 +11,9 @@ interface YoutubeButtonProps {
 export const YoutubeButton = ({
   youtubeId,
   className = "",
-}: YoutubeButtonProps) => (
+}: YoutubeButtonProps) => {
+  const { t } = useLingui();
+  return (
   <button
     type="button"
     onClick={(e) => {
@@ -25,9 +28,10 @@ export const YoutubeButton = ({
       "flex shrink-0 items-center justify-center p-2 transition-transform hover:scale-110",
       className,
     )}
-    title="Watch on YouTube"
-    aria-label="Watch on YouTube"
+    title={t`Watch on YouTube`}
+    aria-label={t`Watch on YouTube`}
   >
     <Play className="h-5 w-5 text-white/70 hover:text-primary" />
   </button>
-);
+  );
+};

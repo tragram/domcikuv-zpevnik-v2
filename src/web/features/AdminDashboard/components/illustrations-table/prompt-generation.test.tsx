@@ -10,6 +10,7 @@ import {
 import type { IllustrationPromptApi } from "src/lib/contracts/api-types";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import AIGeneratedForm from "./illustration-form/ai-generated-form";
+import { withI18n } from "~/lib/test-i18n";
 import { PromptCreateDialog } from "./prompt-create-dialog";
 
 const generatePrompt = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
@@ -91,14 +92,14 @@ async function chooseOption(triggerIndex: number, optionText: string) {
 
 it("opens a saved model and version together and resets to the latest for an unused model", async () => {
   const onSave = vi.fn();
-  await act(async () => root.render(
+  await act(async () => root.render(withI18n(
     <AIGeneratedForm
       illustration={{ songId: savedPrompt.songId }}
       activePromptId={savedPrompt.id}
       songPrompts={[savedPrompt, legacyPrompt]}
       onSave={onSave}
     />,
-  ));
+  )));
 
   const savedPromptSelect = await chooseOption(0, legacyLabel);
   expect(savedPromptSelect.textContent).toBe(legacyLabel);
@@ -131,7 +132,7 @@ it("opens a saved model and version together and resets to the latest for an unu
 it("lists saved prompt labels and defaults generation to the latest version for an unused model", async () => {
   localStorage.setItem("admin-prompt-form-activeTab", JSON.stringify("ai"));
   await act(async () => root.render(
-    <PromptCreateDialog songId={savedPrompt.songId} songPrompts={[savedPrompt, legacyPrompt]} />,
+    withI18n(<PromptCreateDialog songId={savedPrompt.songId} songPrompts={[savedPrompt, legacyPrompt]} />),
   ));
   await act(async () => container.querySelector("button")!.click());
 

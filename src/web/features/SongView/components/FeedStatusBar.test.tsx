@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useIsOnline } from "~/hooks/use-is-online";
 import type { FeedStatus } from "../hooks/useSessionSync";
 import { FeedStatusBar } from "./FeedStatusBar";
+import { withI18n } from "~/lib/test-i18n";
 
 vi.mock("~/hooks/use-is-online", () => ({ useIsOnline: vi.fn(() => true) }));
 let root: Root;
@@ -31,7 +32,7 @@ const follower: FeedStatus = {
 };
 
 async function render(status: FeedStatus) {
-  await act(async () => root.render(<FeedStatusBar feedStatus={status} />));
+  await act(async () => root.render(withI18n(<FeedStatusBar feedStatus={status} />)));
   return container.querySelector('[role="status"]');
 }
 

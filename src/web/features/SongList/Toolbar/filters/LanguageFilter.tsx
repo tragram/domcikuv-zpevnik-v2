@@ -1,5 +1,9 @@
+import type { I18n } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Languages } from "lucide-react";
 import type { JSX } from "react";
+import { songLanguageName } from "~/lib/i18n";
 import LanguageFlag from "~/components/LanguageFlag";
 import { RichItem } from "~/components/RichDropdown";
 import { Button } from "~/components/ui/button";
@@ -32,25 +36,17 @@ interface LanguageFilterProps {
   iconOnly: boolean;
 }
 
-const capitalizeFirstLetter = (str: string): string => {
-  if (!str) return "";
-
-  const firstCodePoint = str.codePointAt(0);
-  if (!firstCodePoint) return str;
-
-  const index = firstCodePoint > 0xffff ? 2 : 1;
-  return String.fromCodePoint(firstCodePoint).toUpperCase() + str.slice(index);
-};
-
 const createLanguageChoices = (
+  i18n: I18n,
   languages: LanguageCount,
   selectedLanguage: SongLanguage,
   setSelectedLanguage: (language: SongLanguage) => void,
 ): JSX.Element[] => {
+  const otherLabel = i18n._(msg`Other`);
   const commonLanguages = Object.entries(languages)
     .filter(([_, count]) => count >= RARE_LANGUAGE_THRESHOLD)
     .map(([language]) => ({
-      text: capitalizeFirstLetter(language),
+      text: songLanguageName(language) ?? otherLabel,
       value: language as SongLanguage,
     }));
 
@@ -63,16 +59,16 @@ const createLanguageChoices = (
   languageChoices.sort((a, b) => {
     if (a.value === "other") return 1;
     if (b.value === "other") return -1;
-    return a.text.localeCompare(b.text);
+    return a.text.localeCompare(b.text, i18n.locale);
   });
 
-  languageChoices.unshift({ text: "All", value: "all" });
+  languageChoices.unshift({ text: i18n._(msg`All`), value: "all" });
 
   if (
     rareLanguages.length > 0 &&
     !languageChoices.map((lc) => lc.value).includes("other")
   ) {
-    languageChoices.push({ text: "Other", value: "other" });
+    languageChoices.push({ text: otherLabel, value: "other" });
   }
 
   return languageChoices.map((choice) => (
@@ -99,6 +95,7 @@ export const LanguageFilter = ({
   setSelectedLanguage,
   iconOnly,
 }: LanguageFilterProps): JSX.Element => {
+  const { t, i18n } = useLingui();
   const active = selectedLanguage !== "all";
 
   return (
@@ -112,18 +109,19 @@ export const LanguageFilter = ({
               className="outline-0 rounded-r-none font-bold shadow-none"
             >
               <Languages />
-              {!iconOnly && "Languages"}
+              {!iconOnly && <Trans>Languages</Trans>}
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Languages</p>
+          <p><Trans>Languages</Trans></p>
         </TooltipContent>
       </Tooltip>
-      <DropdownMenuContent aria-label="Language Choices" sideOffset={16}>
-        <DropdownMenuLabel>Select languages</DropdownMenuLabel>
+      <DropdownMenuContent aria-label={t`Language choices`} sideOffset={16}>
+        <DropdownMenuLabel><Trans>Select languages</Trans></DropdownMenuLabel>
         <DropdownMenuSeparator />
         {createLanguageChoices(
+          i18n,
           languages,
           selectedLanguage,
           setSelectedLanguage,
@@ -134,15 +132,16 @@ export const LanguageFilter = ({
 };
 
 export const LanguageFilterDropdownSection = (
+  i18n: I18n,
   languages: LanguageCount,
   selectedLanguage: SongLanguage,
   setSelectedLanguage: (language: SongLanguage) => void,
 ): JSX.Element => {
   return (
     <>
-      <DropdownMenuLabel>Select languages</DropdownMenuLabel>
+      <DropdownMenuLabel><Trans>Select languages</Trans></DropdownMenuLabel>
       <DropdownMenuSeparator />
-      {createLanguageChoices(languages, selectedLanguage, setSelectedLanguage)}
+      {createLanguageChoices(i18n, languages, selectedLanguage, setSelectedLanguage)}
     </>
   );
 };

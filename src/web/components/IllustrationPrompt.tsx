@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useLingui } from "@lingui/react/macro";
 import { AutoTextSize } from "auto-text-size";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { cn } from "~/lib/utils";
@@ -16,6 +17,7 @@ export function IllustrationPrompt({
   show,
   className,
 }: IllustrationPromptProps) {
+  const { t } = useLingui();
   const {
     data: promptContent,
     error,
@@ -33,10 +35,9 @@ export function IllustrationPrompt({
 
   let text = promptContent ?? "";
   if (!isOnline && !promptContent) {
-    text =
-      "You must be online to see full resolution illustrations and their prompts.";
+    text = t`You must be online to see full resolution illustrations and their prompts.`;
   } else if (error) {
-    text = "No description available";
+    text = t`No description available`;
   }
 
   return (

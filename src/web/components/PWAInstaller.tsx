@@ -1,6 +1,8 @@
 import type { PWAInstallElement } from "@khmyznikov/pwa-install";
 import { lazy, Suspense, useEffect } from "react";
 import { create } from "zustand";
+import { useLingui } from "@lingui/react/macro";
+import { APP_NAME } from "~/lib/i18n";
 
 const PWAInstall = lazy(() => import("@khmyznikov/pwa-install/react-legacy"));
 const useInstaller = create<{
@@ -14,6 +16,7 @@ const setInstaller = (element: PWAInstallElement | null) => {
 };
 
 export function PWAInstaller() {
+  const { t } = useLingui();
   const requested = useInstaller((state) => state.requested);
   if (import.meta.env.DEV || !requested) return null;
 
@@ -26,8 +29,8 @@ export function PWAInstaller() {
         disableClose={false}
         ref={setInstaller}
         icon="/icons/favicon.svg"
-        name="Domčíkův Zpěvník"
-        description="Druhá verze mého báječného zpěvníku - nyní offline!"
+        name={APP_NAME}
+        description={t`The second version of my wonderful songbook — now offline!`}
         onPwaInstallAvailableEvent={() => useInstaller.setState({ available: true })}
         onPwaInstallSuccessEvent={() => useInstaller.setState({ available: false })}
       />

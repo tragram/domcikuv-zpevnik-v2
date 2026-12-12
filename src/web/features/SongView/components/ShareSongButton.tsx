@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import React from "react";
 
 import { DropdownMenuCheckboxItem } from "~/components/ui/dropdown-menu";
@@ -21,6 +22,7 @@ const ShareSongButton: React.FC<ShareSongButtonProps> = ({
   userData,
   songId,
 }) => {
+  const { t } = useLingui();
   const onLine = useIsOnline();
   const showProfileLink = !userData;
 
@@ -31,42 +33,45 @@ const ShareSongButton: React.FC<ShareSongButtonProps> = ({
   const isFollowing = !!feedStatus?.enabled && !feedStatus.isMaster;
 
   const getDescription = () => {
-    if (!onLine) return { text: "You need to be online to use this feature" };
+    if (!onLine) return { text: t`You need to be online to use this feature` };
     if (onLine && showProfileLink)
       return {
         text: (
-          <>
+          <Trans>
             <span className="underline">Log in</span> to enable this feature
-          </>
+          </Trans>
         ),
       };
     if (feedStatus?.relay?.loopDetected) {
-      return { text: "Relay paused — a master loop was detected" };
+      return { text: t`Relay paused — a master loop was detected` };
     }
     if (feedStatus?.relay?.active) {
       const originator =
         feedStatus.relay.originatorNickname ??
-        feedStatus.sessionState?.masterNickname ??
-        "this";
+        feedStatus.sessionState?.masterNickname;
       return {
-        text: `Relaying ${originator}'s session to your own followers`,
+        text: originator
+          ? t`Relaying ${originator}'s session to your own followers`
+          : t`Relaying this session to your own followers`,
       };
     }
     if (isFollowing && !shareSession) {
+      const host = feedStatus?.sessionState?.masterNickname;
       return {
-        text: `Enable to relay ${
-          feedStatus?.sessionState?.masterNickname ?? "master"
-        }'s session to your own followers`,
+        text: host
+          ? t`Enable to relay ${host}'s session to your own followers`
+          : t`Enable to relay the host's session to your own followers`,
       };
     }
     // Sharing is addressed by nickname only — prompt the user to set one first.
     if (userData && !userData.profile.nickname) {
-      return { text: "Set a nickname (in your profile) to share your session" };
+      return { text: t`Set a nickname (in your profile) to share your session` };
     }
-    if (!shareSession) return { text: "Share your page with others - live" };
+    if (!shareSession) return { text: t`Share your page with others - live` };
     if (shareSession && userData?.profile.nickname) {
+      const feedUrl = `${window.location.host}/feed/${userData.profile.nickname}`;
       return {
-        text: `Your session can be viewed at ${window.location.host}/feed/${userData.profile.nickname}`,
+        text: t`Your session can be viewed at ${feedUrl}`,
       };
     }
     return null;
@@ -75,7 +80,7 @@ const ShareSongButton: React.FC<ShareSongButtonProps> = ({
   const description = getDescription();
 
   const content = (
-    <CompactItem.Body title="Share current song" subtitle={description?.text} />
+    <CompactItem.Body title={t`Share current song`} subtitle={description?.text} />
   );
 
   const wrappedContent =

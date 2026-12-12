@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import React, { useLayoutEffect, useState } from "react";
 import { toast } from "sonner";
+import { t } from "@lingui/core/macro";
+import { Trans } from "@lingui/react/macro";
 import { normalizeWhitespace, replaceRepetitions } from "src/lib/chordpro";
 
 import { Button } from "~/components/ui/button";
@@ -128,7 +130,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
       .then(async (response) => {
         if (response.ok) {
           console.log(`Illustration generation started for song ${songId}`);
-          toast.info("Illustration generation started in background");
+          toast.info(t`Illustration generation started in background`);
         } else {
           const body = (await response.json().catch(() => null)) as {
             failData?: { message?: string };
@@ -137,12 +139,12 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
           const message =
             body?.failData?.message ?? body?.message ?? response.statusText;
           console.error("Failed to start illustration generation:", message);
-          toast.error(`Failed to start illustration generation: ${message}`);
+          toast.error(t`Failed to start illustration generation: ${message}`);
         }
       })
       .catch((error) => {
         console.error("Failed to generate illustration:", error);
-        toast.error("Failed to start illustration generation");
+        toast.error(t`Failed to start illustration generation`);
       });
   };
   const handleSubmit = async (publish = isApprovalMode, choice?: EditorSaveChoice) => {
@@ -205,11 +207,11 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
         new Date(version.updatedAt).getTime();
 
       toast.success(
-        response.version.status === "pending" ? "Changes submitted for approval" : isApprovalMode
-          ? "Changes approved and published!"
-          : `Successfully ${
-              isUpdate ? "updated" : "submitted"
-            } your version of the song!`,
+        response.version.status === "pending" ? t`Changes submitted for approval` : isApprovalMode
+          ? t`Changes approved and published!`
+          : isUpdate
+            ? t`Your version of the song was updated!`
+            : t`Your version of the song was submitted!`,
       );
 
       const firstImportedSheetEdit = response.firstImportedSheetEdit;
@@ -261,7 +263,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
         console.warn("Could not open the page after saving", e);
         return;
       }
-      toast.error("Something went wrong during submission", {
+      toast.error(t`Something went wrong during submission`, {
         description: e instanceof Error ? e.message : String(e),
       });
     } finally {
@@ -283,11 +285,11 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
       )}
     >
       {/* links */}
-      <nav aria-label="Site navigation" className="flex editor-toolbar-links">
+      <nav aria-label={t`Site navigation`} className="flex editor-toolbar-links">
         <Button variant="toolbar" asChild>
           <Link to="/">
             <Home />
-            Home
+            <Trans>Home</Trans>
           </Link>
         </Button>
         {!userData ? (
@@ -296,13 +298,13 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
             onClick={handleLoginRedirect}
           >
             <User />
-            Login
+            <Trans>Log in</Trans>
           </Button>
         ) : (
           <Button variant="toolbar" asChild>
             <Link to="/submissions">
               <User />
-              My edits
+              <Trans>My edits</Trans>
             </Link>
           </Button>
         )}
@@ -315,7 +317,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
           variant="toolbar"
           onClick={onUploadClick}
         >
-          Upload ChordPro
+          <Trans>Upload ChordPro</Trans>
           <Upload />
         </Button>
         <Button
@@ -324,11 +326,11 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
         >
           {songData ? (
             <>
-              Reload song <RefreshCcw />
+              <Trans>Reload song</Trans> <RefreshCcw />
             </>
           ) : (
             <>
-              Clear <Trash />
+              <Trans>Clear</Trans> <Trash />
             </>
           )}
         </Button>
@@ -336,7 +338,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
           variant="toolbar"
           onClick={onLoadBackup}
         >
-          Undo {songData ? "reload" : "clear"}
+          {songData ? <Trans>Undo reload</Trans> : <Trans>Undo clear</Trans>}
           <Undo />
         </Button>
         <SettingsDropdown />
@@ -344,7 +346,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
       {/* "final" actions */}
       <div className="flex justify-center md:justify-end max-lg:flex-wrap max-xl:w-full editor-toolbar-submit">
         <DownloadButton editorState={editorState} />
-        {songData?.versionStatus === "pending" && !isApprovalMode && userData?.profile.isTrusted && (songData.submissionIntent !== "update-parent" || userData.submissions.some((v) => v.id === songData.versionParentId)) && <Button variant="toolbar" disabled={isSubmitting || !isOnline || validationErrors.length > 0} onClick={() => requestSubmit(true)}>Publish draft</Button>}
+        {songData?.versionStatus === "pending" && !isApprovalMode && userData?.profile.isTrusted && (songData.submissionIntent !== "update-parent" || userData.submissions.some((v) => v.id === songData.versionParentId)) && <Button variant="toolbar" disabled={isSubmitting || !isOnline || validationErrors.length > 0} onClick={() => requestSubmit(true)}><Trans>Publish draft</Trans></Button>}
 
         {userData ? (
           <Tooltip>
@@ -358,11 +360,11 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
                 >
                   {isApprovalMode
                     ? isSubmitting
-                      ? "Approving..."
-                      : "Approve changes"
+                      ? <Trans>Approving...</Trans>
+                      : <Trans>Approve changes</Trans>
                     : isSubmitting
-                      ? "Submitting..."
-                      : songData ? "Submit changes" : "Submit new song"}
+                      ? <Trans>Submitting...</Trans>
+                      : songData ? <Trans>Submit changes</Trans> : <Trans>Submit new song</Trans>}
                   <CloudUpload />
                 </Button>
               </span>
@@ -371,8 +373,10 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
               {/* Offline takes priority: the draft is saved locally, just can't sync. */}
               {!isOnline ? (
                 <p>
-                  You're offline — your draft is saved locally. Reconnect to
-                  submit.
+                  <Trans>
+                    You’re offline — your draft is saved locally. Reconnect to
+                    submit.
+                  </Trans>
                 </p>
               ) : validationErrors && validationErrors.length > 0 ? (
                 <ul className="list-disc pl-4 space-y-1">
@@ -386,11 +390,11 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
                 <p>
                   {isApprovalMode
                     ? canBeSubmitted
-                      ? "Ready to approve!"
-                      : "Approve the submission as-is, or make changes first."
+                      ? <Trans>Ready to approve!</Trans>
+                      : <Trans>Approve the submission as-is, or make changes first.</Trans>
                     : canBeSubmitted
-                      ? "Ready to submit!"
-                      : "Make some changes before submitting."}
+                      ? <Trans>Ready to submit!</Trans>
+                      : <Trans>Make some changes before submitting.</Trans>}
                 </p>
               )}
             </TooltipContent>
@@ -400,13 +404,13 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
             <TooltipTrigger asChild>
               <span tabIndex={0}>
                 <Button variant="toolbar" disabled>
-                  Log in to submit
+                  <Trans>Log in to submit</Trans>
                   <CloudUpload />
                 </Button>
               </span>
             </TooltipTrigger>
             <TooltipContent>
-              Don't worry, the song data has been saved!
+              <Trans>Don’t worry, the song data has been saved!</Trans>
             </TooltipContent>
           </Tooltip>
         )}

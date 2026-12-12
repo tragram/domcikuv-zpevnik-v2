@@ -14,13 +14,14 @@ import type { PopulatedSongDB } from "src/lib/contracts/api-types";
 import { SongData } from "src/lib/songData";
 import { makeApiRequest } from "src/lib/contracts/jsend";
 import { parseDBDates } from "./song-service";
+import { t } from "@lingui/core/macro";
 
 export const fetchIllustrationPrompt = async (
   song: SongData,
 ): Promise<string> => {
   const promptId = song.currentIllustration?.promptId;
   if (!promptId) {
-    return "Could not fetch prompt - currentIllustration?.promptId is empty.";
+    return t`No description available`;
   }
   const response = await makeApiRequest(() =>
     client.api.songs.prompts[":id"].$get({

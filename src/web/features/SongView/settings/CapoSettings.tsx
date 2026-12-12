@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Minus, Plus } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import {
@@ -34,7 +35,8 @@ const CapoControl: React.FC<CapoControlProps> = ({
   editable,
   className,
 }) => {
-  const label = `Capo: ${capo}`;
+  const { t } = useLingui();
+  const label = t`Capo: ${capo}`;
   const clamp = (v: number) => Math.min(MAX_CAPO, Math.max(0, v));
 
   if (!editable) return <span className={className}>{label}</span>;
@@ -59,12 +61,13 @@ const CapoControl: React.FC<CapoControlProps> = ({
         className="w-fit p-3 rounded-2xl bg-glass/80 dark:bg-glass/30 backdrop-blur-md outline-primary dark:outline-primary/30 outline-2 border-none shadow-lg"
       >
         <div className="flex flex-col items-center gap-2">
-          <span className="text-sm font-medium">Capo</span>
+          <span className="text-sm font-medium"><Trans>Capo</Trans></span>
           <div className="flex items-center gap-3">
             <Button
               size="icon"
               variant="circular"
               disabled={capo <= 0}
+              aria-label={t`Lower capo`}
               onClick={() => setCapo(clamp(capo - 1))}
             >
               <Minus />
@@ -76,6 +79,7 @@ const CapoControl: React.FC<CapoControlProps> = ({
               size="icon"
               variant="circular"
               disabled={capo >= MAX_CAPO}
+              aria-label={t`Raise capo`}
               onClick={() => setCapo(clamp(capo + 1))}
             >
               <Plus />
@@ -89,7 +93,7 @@ const CapoControl: React.FC<CapoControlProps> = ({
               capo === originalCapo && "invisible",
             )}
           >
-            Reset to original ({originalCapo})
+            <Trans>Reset to original ({originalCapo})</Trans>
           </button>
         </div>
       </PopoverContent>

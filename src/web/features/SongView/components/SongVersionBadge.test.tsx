@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { SongData } from "src/lib/songData";
 import { songVersionsQueryOptions } from "~/services/song-service";
 import { SongVersionBadge } from "./SongVersionBadge";
+import { withI18n } from "~/lib/test-i18n";
 import type { SongDataApi, SongVersionSummaryApi } from "src/lib/contracts/api-types";
 import type { UserData } from "~/hooks/use-user-data";
 import type { VersionSelection } from "src/lib/song-selection";
@@ -46,7 +47,7 @@ afterEach(async () => {
 
 async function render(songData = official, userData?: UserData, selection?: VersionSelection) {
   await act(async () => root.render(
-    <QueryClientProvider client={cache}><SongVersionBadge songData={songData} userData={userData} selection={selection} /></QueryClientProvider>,
+    withI18n(<QueryClientProvider client={cache}><SongVersionBadge songData={songData} userData={userData} selection={selection} /></QueryClientProvider>),
   ));
   return container.querySelector('button[aria-label^="Version details:"]');
 }

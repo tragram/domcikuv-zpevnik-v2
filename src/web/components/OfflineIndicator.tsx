@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { House, WifiOff } from "lucide-react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { cn } from "~/lib/utils";
 import { Button } from "./ui/button";
@@ -27,7 +28,7 @@ export function OfflineIndicator() {
         )}
       >
         <WifiOff className="h-4 w-4 text-primary" />
-        Offline
+        <Trans>Offline</Trans>
       </div>
     </div>
   );
@@ -58,6 +59,7 @@ export function OfflineInlineNote({ message }: { message: string }) {
  * Renders nothing while online.
  */
 export function OfflineToolbarBadge({ className }: { className?: string }) {
+  const { t } = useLingui();
   const isOnline = useIsOnline();
   if (isOnline) return null;
   return (
@@ -68,10 +70,10 @@ export function OfflineToolbarBadge({ className }: { className?: string }) {
       )}
       role="status"
       aria-live="polite"
-      title="Offline — your draft is saved locally"
+      title={t`Offline — your draft is saved locally`}
     >
       <WifiOff className="h-4 w-4 shrink-0" />
-      Offline
+      <Trans>Offline</Trans>
     </div>
   );
 }
@@ -88,10 +90,10 @@ interface OfflineNoticeProps {
  * feed, admin, gallery, …) when reached offline via a link or reload. Keeps those
  * pages graceful instead of crashing or spinning forever.
  */
-export function OfflineNotice({
-  title = "You're offline",
-  description = "This page needs an internet connection. Reconnect and try again — your saved songs are still available offline.",
-}: OfflineNoticeProps) {
+export function OfflineNotice({ title, description }: OfflineNoticeProps) {
+  const { t } = useLingui();
+  title ??= t`You’re offline`;
+  description ??= t`This page needs an internet connection. Reconnect and try again — your saved songs are still available offline.`;
   return (
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 p-4 text-center">
       <WifiOff className="h-12 w-12 text-primary" />
@@ -102,7 +104,7 @@ export function OfflineNotice({
       <Button variant="outline" asChild>
         <Link to="/">
           <House />
-          Back to songs
+          <Trans>Back to songs</Trans>
         </Link>
       </Button>
     </div>

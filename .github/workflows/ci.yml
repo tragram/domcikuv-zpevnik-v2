@@ -28,6 +28,16 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Fails if UI text was added or changed without re-running extraction.
+      # (Missing Czech translations fail the Build step below.)
+      - name: Check translation catalogs are up to date
+        run: |
+          pnpm run i18n:extract
+          git diff --exit-code -- src/web/locales || {
+            echo "::error::Translation catalogs are out of date. Run 'pnpm run i18n:extract', translate the new entries in src/web/locales/cs/messages.po and commit."
+            exit 1
+          }
+
       - name: Run tests
         run: pnpm vitest run
 

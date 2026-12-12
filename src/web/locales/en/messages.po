@@ -1,0 +1,2585 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-12 11:02+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "(editable)"
+msgstr "(editable)"
+
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "{addedCount, plural, one {Added # video to your YouTube playlist.} other {Added # videos to your YouTube playlist.}}"
+msgstr "{addedCount, plural, one {Added # video to your YouTube playlist.} other {Added # videos to your YouTube playlist.}}"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "{APP_NAME} login"
+msgstr "{APP_NAME} login"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "{badgeLabel} · Official version available"
+msgstr "{badgeLabel} · Official version available"
+
+#: src/web/components/RandomSong.tsx
+msgid "{bannedCount}/{songCount} songs marked seen"
+msgstr "{bannedCount}/{songCount} songs marked seen"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "{count, plural, one {# connected} other {# connected}}"
+msgstr "{count, plural, one {# connected} other {# connected}}"
+
+#: src/web/features/SongList/Toolbar/filters/SongbookFilter.tsx
+msgid "{count, plural, one {# song} other {# songs}}"
+msgstr "{count, plural, one {# song} other {# songs}}"
+
+#: src/web/features/Editor/components/VersionDetailsFields.tsx
+msgid "{descriptionRemaining, plural, one {# character remaining} other {# characters remaining}}"
+msgstr "{descriptionRemaining, plural, one {# character remaining} other {# characters remaining}}"
+
+#: src/web/features/Editor/components/VersionDetailsFields.tsx
+msgid "{labelRemaining, plural, one {# character remaining} other {# characters remaining}}"
+msgstr "{labelRemaining, plural, one {# character remaining} other {# characters remaining}}"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "{limit, plural, one {Maximum # character} other {Maximum # characters}}"
+msgstr "{limit, plural, one {Maximum # character} other {Maximum # characters}}"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "{masterName} has stopped sharing."
+msgstr "{masterName} has stopped sharing."
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "{masterName} is looking for a song to play..."
+msgstr "{masterName} is looking for a song to play..."
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "{masterNickname} stopped sharing."
+msgstr "{masterNickname} stopped sharing."
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "{since}<0/>ago"
+msgstr "{since}<0/>ago"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "{stuck, plural, one {⚠ Relay loop detected — # session stuck. Pick a different song to break it. ⚠} other {⚠ Relay loop detected — # sessions stuck. Pick a different song to break it. ⚠}}"
+msgstr "{stuck, plural, one {⚠ Relay loop detected — # session stuck. Pick a different song to break it. ⚠} other {⚠ Relay loop detected — # sessions stuck. Pick a different song to break it. ⚠}}"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "<0>Check carefully:</0> AI occasionally rewrites a word or moves a chord. Red highlights in the diff mean something was removed — make sure it’s only chord syntax, not lyrics."
+msgstr "<0>Check carefully:</0> AI occasionally rewrites a word or moves a chord. Red highlights in the diff mean something was removed — make sure it’s only chord syntax, not lyrics."
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "<0>Log in</0> to enable this feature"
+msgstr "<0>Log in</0> to enable this feature"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "<0>Log in</0> to share your session!"
+msgstr "<0>Log in</0> to share your session!"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "<0>Set a nickname</0> to share your session."
+msgstr "<0>Set a nickname</0> to share your session."
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "A different version is official. View it below, then select the heart to update your songbook."
+msgstr "A different version is official. View it below, then select the heart to update your songbook."
+
+#: src/web/components/FavoriteButton.tsx
+msgid "A different version is saved in your songbook"
+msgstr "A different version is saved in your songbook"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "A revision keeps this version and preserves the original imported sheet in its history. Choose a separate version for an alternative arrangement."
+msgstr "A revision keeps this version and preserves the original imported sheet in its history. Choose a separate version for an alternative arrangement."
+
+#. Accessible name of an info button; label is a feature name
+#: src/web/features/Editor/components/EditorInfo.tsx
+msgid "About {label}"
+msgstr "About {label}"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "Accept"
+msgstr "Accept"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Active sessions"
+msgstr "Active sessions"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Active versions and submissions"
+msgstr "Active versions and submissions"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Add new language"
+msgstr "Add new language"
+
+#: src/web/components/SelectOrEditList.tsx
+msgid "Add new option"
+msgstr "Add new option"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Add song"
+msgstr "Add song"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Add to favorites"
+msgstr "Add to favorites"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Add to songbook"
+msgstr "Add to songbook"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Add to your favorites"
+msgstr "Add to your favorites"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Add version name"
+msgstr "Add version name"
+
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "Added {addedCount} of {totalCount} videos — some couldn't be added."
+msgstr "Added {addedCount} of {totalCount} videos — some couldn't be added."
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Adds song to your songbook and remembers the selected key & capo"
+msgstr "Adds song to your songbook and remembers the selected key & capo"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+#: src/web/routes/(auth)/route.tsx
+msgid "Admin"
+msgstr "Admin"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "AI has filled in chords for sections that were missing them. Edit the result in the text area below — the diff updates live so you can spot any unintended changes to lyrics or existing chords."
+msgstr "AI has filled in chords for sections that were missing them. Edit the result in the text area below — the diff updates live so you can spot any unintended changes to lyrics or existing chords."
+
+#: src/web/features/SongList/SongList.tsx
+#: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
+msgid "All"
+msgstr "All"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Already have an account?"
+msgstr "Already have an account?"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "An unexpected error occurred while updating profile."
+msgstr "An unexpected error occurred while updating profile."
+
+#: src/web/components/CustomError.tsx
+msgid "Another songbook tab didn’t respond. Open it and retry. If it’s running an older version, finish your work there and close it."
+msgstr "Another songbook tab didn’t respond. Open it and retry. If it’s running an older version, finish your work there and close it."
+
+#: src/web/services/app-updates.ts
+msgid "Another tab couldn’t restart. Open it and retry."
+msgstr "Another tab couldn’t restart. Open it and retry."
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "App settings"
+msgstr "App settings"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Approve changes"
+msgstr "Approve changes"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Approve the submission as-is, or make changes first."
+msgstr "Approve the submission as-is, or make changes first."
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Approving..."
+msgstr "Approving..."
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Archive"
+msgstr "Archive"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Archive previous version when published"
+msgstr "Archive previous version when published"
+
+#: src/web/components/SongVersionStatusBadge.tsx
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Archived"
+msgstr "Archived"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Archived versions"
+msgstr "Archived versions"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Artist"
+msgstr "Artist"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Artist is required"
+msgstr "Artist is required"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Ascending"
+msgstr "Ascending"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Author:"
+msgstr "Author:"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Auto fullscreen in compact view"
+msgstr "Auto fullscreen in compact view"
+
+#: src/web/features/Editor/EditorSettings.tsx
+msgid "Auto-generate illustration"
+msgstr "Auto-generate illustration"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Auto-search"
+msgstr "Auto-search"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Auto-search YouTube"
+msgstr "Auto-search YouTube"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Autofill Missing Chords"
+msgstr "Autofill Missing Chords"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "Autofilled result"
+msgstr "Autofilled result"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Available song versions"
+msgstr "Available song versions"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Available versions"
+msgstr "Available versions"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Avatar"
+msgstr "Avatar"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Avatar will be removed"
+msgstr "Avatar will be removed"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Avatar will be removed when you save changes."
+msgstr "Avatar will be removed when you save changes."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Awaiting approval"
+msgstr "Awaiting approval"
+
+#: src/web/routes/import.tsx
+msgid "Back to Home"
+msgstr "Back to Home"
+
+#: src/web/routes/import.tsx
+msgid "Back to search"
+msgstr "Back to search"
+
+#: src/web/components/CustomError.tsx
+#: src/web/components/NotFound.tsx
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Back to songbook"
+msgstr "Back to songbook"
+
+#: src/web/components/OfflineIndicator.tsx
+msgid "Back to songs"
+msgstr "Back to songs"
+
+#: src/web/components/RandomSong.tsx
+msgid "Ban seen songs from random"
+msgstr "Ban seen songs from random"
+
+#: src/web/components/RandomSong.tsx
+msgid "Bans reset at 3 AM"
+msgstr "Bans reset at 3 AM"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Basic Information"
+msgstr "Basic Information"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Bridge"
+msgstr "Bridge"
+
+#: src/web/components/dialogs/confirmation-dialog.tsx
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+#: src/web/routes/(auth)/profile.tsx
+msgid "Cancel"
+msgstr "Cancel"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongList/SongRow.tsx
+#: src/web/features/SongView/settings/CapoSettings.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Capo"
+msgstr "Capo"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Capo {capo}"
+msgstr "Capo {capo}"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Capo must be a valid whole number"
+msgstr "Capo must be a valid whole number"
+
+#: src/web/features/SongView/settings/CapoSettings.tsx
+msgid "Capo: {capo}"
+msgstr "Capo: {capo}"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Change sharing nickname"
+msgstr "Change sharing nickname"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Change your nickname"
+msgstr "Change your nickname"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Changes approved and published!"
+msgstr "Changes approved and published!"
+
+#: src/web/features/Editor/Editor.tsx
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Changes submitted for approval"
+msgstr "Changes submitted for approval"
+
+#: src/web/services/app-updates.ts
+msgid "Check for updates"
+msgstr "Check for updates"
+
+#: src/web/services/app-updates.ts
+msgid "Checking for updates…"
+msgstr "Checking for updates…"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Choose a language or add one. New languages may appear without a flag."
+msgstr "Choose a language or add one. New languages may appear without a flag."
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Choose how to save this edit before submitting."
+msgstr "Choose how to save this edit before submitting."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Choose Picture"
+msgstr "Choose Picture"
+
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Choose song key"
+msgstr "Choose song key"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Chord"
+msgstr "Chord"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Chord settings"
+msgstr "Chord settings"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "ChordPro content is required"
+msgstr "ChordPro content is required"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Chords inline"
+msgstr "Chords inline"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Chorus"
+msgstr "Chorus"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+#: src/web/features/SongList/Toolbar/SearchBar.tsx
+msgid "Clear"
+msgstr "Clear"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Click “Save Changes” to confirm"
+msgstr "Click “Save Changes” to confirm"
+
+#: src/web/components/ImageDropzone.tsx
+msgid "Click or drag to replace"
+msgstr "Click or drag to replace"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Click to change avatar"
+msgstr "Click to change avatar"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Click to view the original content from the source website."
+msgstr "Click to view the original content from the source website."
+
+#: src/web/components/ui/dialog.tsx
+#: src/web/components/ui/sheet.tsx
+msgid "Close"
+msgstr "Close"
+
+#: src/web/components/ui/dialog-custom.tsx
+msgid "Close full screen image"
+msgstr "Close full screen image"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Close picture-in-picture"
+msgstr "Close picture-in-picture"
+
+#: src/web/features/SongList/Toolbar/SearchBar.tsx
+msgid "Close search"
+msgstr "Close search"
+
+#: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
+msgid "Close video"
+msgstr "Close video"
+
+#: src/web/components/ui/command.tsx
+msgid "Command Palette"
+msgstr "Command Palette"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Comment"
+msgstr "Comment"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Compact"
+msgstr "Compact"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Confirm Password"
+msgstr "Confirm Password"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Connect to download version history."
+msgstr "Connect to download version history."
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Connect to load revision history."
+msgstr "Connect to load revision history."
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Connect to save your songbook choice"
+msgstr "Connect to save your songbook choice"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Connecting to feed..."
+msgstr "Connecting to feed..."
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "Connecting to live sharing..."
+msgstr "Connecting to live sharing..."
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "Connection lost — attempting to reconnect..."
+msgstr "Connection lost — attempting to reconnect..."
+
+#: src/web/features/SongView/hooks/useSessionSync.ts
+msgid "Connection to feed lost"
+msgstr "Connection to feed lost"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Content restored as a new revision"
+msgstr "Content restored as a new revision"
+
+#: src/web/features/Editor/components/SettingsDropdown.tsx
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Contents"
+msgstr "Contents"
+
+#: src/web/components/dialogs/confirmation-dialog.tsx
+msgid "Continue"
+msgstr "Continue"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Convert to ChordPro"
+msgstr "Convert to ChordPro"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Converting..."
+msgstr "Converting..."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Copy link"
+msgstr "Copy link"
+
+#: src/web/routes/import.tsx
+msgid "Could not extract lyrics from the source"
+msgstr "Could not extract lyrics from the source"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Could not load history."
+msgstr "Could not load history."
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Could not restore revision"
+msgstr "Could not restore revision"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Could not select official version"
+msgstr "Could not select official version"
+
+#: src/web/services/app-updates.ts
+msgid "Couldn’t check for updates · Retry"
+msgstr "Couldn’t check for updates · Retry"
+
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "Couldn't create the playlist. Please try again."
+msgstr "Couldn't create the playlist. Please try again."
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Couldn't load other versions."
+msgstr "Couldn't load other versions."
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Couldn't refresh versions. Showing downloaded history."
+msgstr "Couldn't refresh versions. Showing downloaded history."
+
+#: src/web/features/SongView/hooks/useSongTranspose.ts
+msgid "Couldn't save your key & capo"
+msgstr "Couldn't save your key & capo"
+
+#: src/web/hooks/use-save-songbook-version.ts
+msgid "Couldn't save your version preference. Please try again."
+msgstr "Couldn't save your version preference. Please try again."
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Create a new version"
+msgstr "Create a new version"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Create a separately selectable version."
+msgstr "Create a separately selectable version."
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Current"
+msgstr "Current"
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "Currently on v{version}"
+msgstr "Currently on v{version}"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Custom"
+msgstr "Custom"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Custom version"
+msgstr "Custom version"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Czech notation"
+msgstr "Czech notation"
+
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "Daily YouTube limit reached — only {addedCount} of {totalCount} videos made it in. Try again tomorrow."
+msgstr "Daily YouTube limit reached — only {addedCount} of {totalCount} videos made it in. Try again tomorrow."
+
+#: src/web/components/ThemeToggle.tsx
+msgid "Dark theme"
+msgstr "Dark theme"
+
+#: src/web/components/ThemeToggle.tsx
+msgid "Dark theme looks better ;-)"
+msgstr "Dark theme looks better ;-)"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Date Added"
+msgstr "Date Added"
+
+#: src/web/components/SongVersionStatusBadge.tsx
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Deleted"
+msgstr "Deleted"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Descending"
+msgstr "Descending"
+
+#: src/web/lib/song-content-labels.ts
+msgid "Description"
+msgstr "Description"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Direction"
+msgstr "Direction"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "Discard"
+msgstr "Discard"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Disconnected from feed server."
+msgstr "Disconnected from feed server."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Display Name"
+msgstr "Display Name"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "Don’t have an account?"
+msgstr "Don’t have an account?"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Don’t worry, the song data has been saved!"
+msgstr "Don’t worry, the song data has been saved!"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Down"
+msgstr "Down"
+
+#: src/web/features/Editor/components/DownloadButton.tsx
+msgid "Download ChordPro"
+msgstr "Download ChordPro"
+
+#: src/web/services/app-updates.ts
+msgid "Downloading update…"
+msgstr "Downloading update…"
+
+#: src/web/components/ImageDropzone.tsx
+msgid "Drag and drop or click to upload"
+msgstr "Drag and drop or click to upload"
+
+#: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
+msgid "Drag to move video"
+msgstr "Drag to move video"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "e.g. c1-g2"
+msgstr "e.g. c1-g2"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "e.g. domcik"
+msgstr "e.g. domcik"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Each entry shows saved changes to this version’s sheet or status. Restoring content creates a new revision."
+msgstr "Each entry shows saved changes to this version’s sheet or status. Restoring content creates a new revision."
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Edit"
+msgstr "Edit"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Edit as previous author"
+msgstr "Edit as previous author"
+
+#: src/web/features/Editor/components/MetadataField.tsx
+msgid "Edit the directive in the lyrics editor to change this value."
+msgstr "Edit the directive in the lyrics editor to change this value."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Editor"
+msgstr "Editor"
+
+#: src/web/features/Editor/components/EditorHelp.tsx
+msgid "Editor Help"
+msgstr "Editor Help"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Editor tools"
+msgstr "Editor tools"
+
+#: src/web/routes/(auth)/login.tsx
+#: src/web/routes/(auth)/signup.tsx
+msgid "Email"
+msgstr "Email"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Email Address"
+msgstr "Email Address"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Empty"
+msgstr "Empty"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Enable to relay {host}'s session to your own followers"
+msgstr "Enable to relay {host}'s session to your own followers"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Enable to relay the host's session to your own followers"
+msgstr "Enable to relay the host's session to your own followers"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Enter a title and artist first."
+msgstr "Enter a title and artist first."
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Enter fullscreen"
+msgstr "Enter fullscreen"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "Enter password here"
+msgstr "Enter password here"
+
+#: src/web/features/Editor/ContentEditor.tsx
+msgid "Environments"
+msgstr "Environments"
+
+#: src/web/features/Editor/Preview.tsx
+msgid "Error rendering song content."
+msgstr "Error rendering song content."
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Exit playlist"
+msgstr "Exit playlist"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Exit playlist mode"
+msgstr "Exit playlist mode"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Export ({exportCount})"
+msgstr "Export ({exportCount})"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "External sources"
+msgstr "External sources"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Failed to add to songbook"
+msgstr "Failed to add to songbook"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Failed to copy link"
+msgstr "Failed to copy link"
+
+#: src/web/routes/import.tsx
+msgid "Failed to fetch song from source website"
+msgstr "Failed to fetch song from source website"
+
+#: src/web/routes/import.tsx
+msgid "Failed to import song"
+msgstr "Failed to import song"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Failed to load sessions"
+msgstr "Failed to load sessions"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Failed to remove from songbook"
+msgstr "Failed to remove from songbook"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Failed to save nickname"
+msgstr "Failed to save nickname"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Failed to start illustration generation"
+msgstr "Failed to start illustration generation"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Failed to start illustration generation: {message}"
+msgstr "Failed to start illustration generation: {message}"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Failed to update profile"
+msgstr "Failed to update profile"
+
+#: src/web/features/SongList/Toolbar/filters/Filters.tsx
+msgid "Favorites only"
+msgstr "Favorites only"
+
+#: src/web/services/song-loader.tsx
+msgid "Fetching the song from the database..."
+msgstr "Fetching the song from the database..."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "File size must be less than 5 MB"
+msgstr "File size must be less than 5 MB"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Filling..."
+msgstr "Filling..."
+
+#: src/web/features/SongList/Toolbar/filters/SongbookFilter.tsx
+msgid "Filter by songbook"
+msgstr "Filter by songbook"
+
+#: src/web/features/SongList/Toolbar/filters/Filters.tsx
+msgid "Filter songs"
+msgstr "Filter songs"
+
+#: src/web/features/SongList/Toolbar/filters/Filters.tsx
+msgid "Filtering"
+msgstr "Filtering"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Find or add language"
+msgstr "Find or add language"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Find the first matching video on YouTube"
+msgstr "Find the first matching video on YouTube"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Finds optimum number of columns to maximize font size while fitting the whole song on screen"
+msgstr "Finds optimum number of columns to maximize font size while fitting the whole song on screen"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "First saved revision."
+msgstr "First saved revision."
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Fits song to screen (no scrolling needed)"
+msgstr "Fits song to screen (no scrolling needed)"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Fits song to screen width"
+msgstr "Fits song to screen width"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Following {host}'s feed"
+msgstr "Following {host}'s feed"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Following {host}'s relay<0> · originated by {originator}</0>"
+msgstr "Following {host}'s relay<0> · originated by {originator}</0>"
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "Following {masterNickname}’s live sharing needs an internet connection. It’ll reconnect automatically once you’re back online."
+msgstr "Following {masterNickname}’s live sharing needs an internet connection. It’ll reconnect automatically once you’re back online."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Following the version selected by {host}."
+msgstr "Following the version selected by {host}."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Following the version selected by the host."
+msgstr "Following the version selected by the host."
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Font size"
+msgstr "Font size"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "For best results:"
+msgstr "For best results:"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Found: {resultTitle}"
+msgstr "Found: {resultTitle}"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Fret number. Use 0 for no capo."
+msgstr "Fret number. Use 0 for no capo."
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Full saved content"
+msgstr "Full saved content"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Gallery"
+msgstr "Gallery"
+
+#: src/web/routes/gallery.tsx
+msgid "Gallery is offline"
+msgstr "Gallery is offline"
+
+#: src/web/features/Editor/EditorSettings.tsx
+msgid "Generate on upload and set as the active illustration."
+msgstr "Generate on upload and set as the active illustration."
+
+#: src/web/components/DefaultCatchBoundary.tsx
+msgid "Go Back"
+msgstr "Go Back"
+
+#: src/web/routes/import.tsx
+msgid "Go to Existing Song"
+msgstr "Go to Existing Song"
+
+#: src/web/components/ThemeToggle.tsx
+msgid "Good choice!"
+msgstr "Good choice!"
+
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "Google didn't grant YouTube access — playlist export needs it. Please try again."
+msgstr "Google didn't grant YouTube access — playlist export needs it. Please try again."
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Guess key"
+msgstr "Guess key"
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "Having trouble connecting but I’ll keep trying in the background. ;-)"
+msgstr "Having trouble connecting but I’ll keep trying in the background. ;-)"
+
+#: src/web/features/Editor/components/EditorHelp.tsx
+msgid "Help"
+msgstr "Help"
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "High contrast"
+msgstr "High contrast"
+
+#: src/web/components/DefaultCatchBoundary.tsx
+#: src/web/features/Editor/EditorToolbar.tsx
+#: src/web/routes/(auth)/route.tsx
+msgid "Home"
+msgstr "Home"
+
+#: src/web/components/usePWAInstall.tsx
+msgid "How to install"
+msgstr "How to install"
+
+#: src/web/components/RandomSong.tsx
+msgid "I’m good"
+msgstr "I’m good"
+
+#: src/web/components/IllustrationPopup.tsx
+msgid "Illustration"
+msgstr "Illustration"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Illustration generation started in background"
+msgstr "Illustration generation started in background"
+
+#: src/web/components/IllustrationPopup.tsx
+msgid "Illustration image view"
+msgstr "Illustration image view"
+
+#: src/web/routes/import.tsx
+msgid "Import Failed"
+msgstr "Import Failed"
+
+#: src/web/features/SongView/components/SongHeading.tsx
+msgid "Imported from {sourceName}"
+msgstr "Imported from {sourceName}"
+
+#: src/web/routes/import.tsx
+msgid "Importing Song"
+msgstr "Importing Song"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "In your songbook"
+msgstr "In your songbook"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Indicate separate sections by blank lines."
+msgstr "Indicate separate sections by blank lines."
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "Inline diff"
+msgstr "Inline diff"
+
+#: src/web/components/usePWAInstall.tsx
+msgid "Install"
+msgstr "Install"
+
+#: src/web/components/usePWAInstall.tsx
+msgid "Install app"
+msgstr "Install app"
+
+#: src/web/components/usePWAInstall.tsx
+msgid "Install disabled in dev mode"
+msgstr "Install disabled in dev mode"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Interlude"
+msgstr "Interlude"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Invalid key format (e.g., C, C#, Dm, Ami)"
+msgstr "Invalid key format (e.g., C, C#, Dm, Ami)"
+
+#: src/web/features/SongList/SongRow.tsx
+msgid "Invalid song"
+msgstr "Invalid song"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Invalid YouTube URL or video id"
+msgstr "Invalid YouTube URL or video id"
+
+#. Placeholder for a person's full name
+#: src/web/routes/(auth)/signup.tsx
+msgid "John Doe"
+msgstr "John Doe"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "JPG, PNG, or GIF up to 5 MB."
+msgstr "JPG, PNG, or GIF up to 5 MB."
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "Keep screen on"
+msgstr "Keep screen on"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Key"
+msgstr "Key"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Key {key}"
+msgstr "Key {key}"
+
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Key and capo are already at their original settings"
+msgstr "Key and capo are already at their original settings"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Language"
+msgstr "Language"
+
+#: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
+msgid "Language choices"
+msgstr "Language choices"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Language is required"
+msgstr "Language is required"
+
+#: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
+msgid "Languages"
+msgstr "Languages"
+
+#: src/web/features/Editor/components/VersionDetailsFields.tsx
+msgid "Leave blank for the usual arrangement. Name a version to distinguish it from others."
+msgstr "Leave blank for the usual arrangement. Name a version to distinguish it from others."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Let others view your favorites and open your songbook via a direct link"
+msgstr "Let others view your favorites and open your songbook via a direct link"
+
+#: src/web/components/ThemeToggle.tsx
+msgid "Light theme"
+msgstr "Light theme"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Link copied to clipboard"
+msgstr "Link copied to clipboard"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Link to a YouTube video. Use Auto-search to find it from the title and artist."
+msgstr "Link to a YouTube video. Use Auto-search to find it from the title and artist."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Loaded your unsaved draft. Use “Reload song” to load the current version."
+msgstr "Loaded your unsaved draft. Use “Reload song” to load the current version."
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Loading history…"
+msgstr "Loading history…"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Loading sessions…"
+msgstr "Loading sessions…"
+
+#: src/web/services/song-loader.tsx
+msgid "Loading Song"
+msgstr "Loading Song"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Loading versions…"
+msgstr "Loading versions…"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Loading..."
+msgstr "Loading..."
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Loading…"
+msgstr "Loading…"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+#: src/web/routes/(auth)/login.tsx
+#: src/web/routes/(auth)/signup.tsx
+msgid "Log in"
+msgstr "Log in"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Log in to submit"
+msgstr "Log in to submit"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "Log in with GitHub"
+msgstr "Log in with GitHub"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "Log in with Google"
+msgstr "Log in with Google"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Log out"
+msgstr "Log out"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "Logging in..."
+msgstr "Logging in..."
+
+#: src/web/components/AuthHeader.tsx
+msgid "Logo"
+msgstr "Logo"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Lost connection to feed, reconnecting..."
+msgstr "Lost connection to feed, reconnecting..."
+
+#: src/web/features/SongView/settings/CapoSettings.tsx
+msgid "Lower capo"
+msgstr "Lower capo"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Lowest and highest sung notes with octave numbers, e.g. c1-g2. Used by the vocal range filter."
+msgstr "Lowest and highest sung notes with octave numbers, e.g. c1-g2. Used by the vocal range filter."
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Make official"
+msgstr "Make official"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Make official when published"
+msgstr "Make official when published"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Make some changes before submitting."
+msgstr "Make some changes before submitting."
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Make YouTube playlist"
+msgstr "Make YouTube playlist"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Manage your account settings and preferences"
+msgstr "Manage your account settings and preferences"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Matching songs are already in the catalog."
+msgstr "Matching songs are already in the catalog."
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Menu"
+msgstr "Menu"
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "Menu and settings"
+msgstr "Menu and settings"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Metadata"
+msgstr "Metadata"
+
+#: src/web/features/Editor/ContentEditor.tsx
+msgid "Misc"
+msgstr "Misc"
+
+#: src/web/features/Editor/components/MetadataField.tsx
+msgid "Modified"
+msgstr "Modified"
+
+#: src/web/components/ui/breadcrumb.tsx
+msgid "More"
+msgstr "More"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Move all chords down or up one semitone per press."
+msgstr "Move all chords down or up one semitone per press."
+
+#: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
+msgid "Move video with arrow keys"
+msgstr "Move video with arrow keys"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Multicolumn view"
+msgstr "Multicolumn view"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Musical details"
+msgstr "Musical details"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "My Contributions"
+msgstr "My Contributions"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "My edits"
+msgstr "My edits"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Name"
+msgstr "Name"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "New → Old"
+msgstr "New → Old"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Newer"
+msgstr "Newer"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "nickname"
+msgstr "nickname"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+#: src/web/routes/(auth)/profile.tsx
+msgid "Nickname"
+msgstr "Nickname"
+
+#: src/web/lib/nickname-messages.ts
+msgid "Nickname can only contain letters, numbers, and the characters . _ -"
+msgstr "Nickname can only contain letters, numbers, and the characters . _ -"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Nickname is already taken"
+msgstr "Nickname is already taken"
+
+#: src/web/lib/nickname-messages.ts
+msgid "Nickname is too long (max {max} characters)"
+msgstr "Nickname is too long (max {max} characters)"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Nickname saved — session sharing enabled"
+msgstr "Nickname saved — session sharing enabled"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "No active sessions"
+msgstr "No active sessions"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "No chords detected to transpose."
+msgstr "No chords detected to transpose."
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "No contributions in this view."
+msgstr "No contributions in this view."
+
+#: src/web/components/IllustrationPrompt.tsx
+#: src/web/services/illustration-service.ts
+msgid "No description available"
+msgstr "No description available"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "No language found."
+msgstr "No language found."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "No local songs found."
+msgstr "No local songs found."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "No missing chords detected in lyrics sections."
+msgstr "No missing chords detected in lyrics sections."
+
+#: src/web/components/SongVersionStatusBadge.tsx
+msgid "No official version"
+msgstr "No official version"
+
+#: src/web/components/SelectOrEditList.tsx
+msgid "No options found."
+msgstr "No options found."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "No results found in external libraries either."
+msgstr "No results found in external libraries either."
+
+#: src/web/components/RandomSong.tsx
+msgid "No Songs Available"
+msgstr "No Songs Available"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "No songs fulfill all the filters set!"
+msgstr "No songs fulfill all the filters set!"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "No songs with a video"
+msgstr "No songs with a video"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "No video found for this title and artist."
+msgstr "No video found for this title and artist."
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "No video linked"
+msgstr "No video linked"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "No visible changes."
+msgstr "No visible changes."
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "No YouTube video"
+msgstr "No YouTube video"
+
+#: src/web/features/SongList/SongRow.tsx
+msgid "No YouTube video — can't add to the playlist"
+msgstr "No YouTube video — can't add to the playlist"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "None"
+msgstr "None"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Not approved"
+msgstr "Not approved"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Not downloaded"
+msgstr "Not downloaded"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Notes"
+msgstr "Notes"
+
+#. Badge for the official version of a song
+#. Badge for the official version of a song
+#. Badge for the official version of a song
+#. Badge for the official version of a song
+#. Badge for the official version of a song
+#: src/web/components/SongVersionStatusBadge.tsx
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+#: src/web/lib/version-label.ts
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Official"
+msgstr "Official"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+#: src/web/lib/version-label.ts
+msgid "Official version"
+msgstr "Official version"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Official version selected"
+msgstr "Official version selected"
+
+#: src/web/components/OfflineIndicator.tsx
+msgid "Offline"
+msgstr "Offline"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Offline — log in when reconnected"
+msgstr "Offline — log in when reconnected"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Offline — reconnect to refresh"
+msgstr "Offline — reconnect to refresh"
+
+#: src/web/components/OfflineIndicator.tsx
+msgid "Offline — your draft is saved locally"
+msgstr "Offline — your draft is saved locally"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Offline · downloaded versions only"
+msgstr "Offline · downloaded versions only"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Offline. Reconnect to internet to sync."
+msgstr "Offline. Reconnect to internet to sync."
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Old → New"
+msgstr "Old → New"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Older"
+msgstr "Older"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Open on YouTube"
+msgstr "Open on YouTube"
+
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "Open playlist"
+msgstr "Open playlist"
+
+#: src/web/features/SongList/Toolbar/SearchBar.tsx
+msgid "Open search"
+msgstr "Open search"
+
+#: src/web/routes/(auth)/login.tsx
+#: src/web/routes/(auth)/signup.tsx
+msgid "Or"
+msgstr "Or"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "Original content"
+msgstr "Original content"
+
+#: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
+msgid "Other"
+msgstr "Other"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Others can filter by your favorites"
+msgstr "Others can filter by your favorites"
+
+#: src/web/routes/(auth)/login.tsx
+#: src/web/routes/(auth)/signup.tsx
+msgid "Password"
+msgstr "Password"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Passwords do not match"
+msgstr "Passwords do not match"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Paste a link or auto-search"
+msgstr "Paste a link or auto-search"
+
+#: src/web/components/SongVersionStatusBadge.tsx
+msgid "Pending"
+msgstr "Pending"
+
+#: src/web/components/RandomSong.tsx
+msgid "Pick random song"
+msgstr "Pick random song"
+
+#: src/web/components/RandomSong.tsx
+msgid "Picking from {poolSize} of {relevantSongCount} songs due to active filters."
+msgstr "Picking from {poolSize} of {relevantSongCount} songs due to active filters."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Place chords precisely above the syllable where they belong."
+msgstr "Place chords precisely above the syllable where they belong."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Playlist name"
+msgstr "Playlist name"
+
+#: src/web/lib/nickname-messages.ts
+msgid "Please enter a nickname"
+msgstr "Please enter a nickname"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Please fix the errors before saving."
+msgstr "Please fix the errors before saving."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Please select an image file"
+msgstr "Please select an image file"
+
+#: src/web/routes/import.tsx
+msgid "Please wait while the lyrics are being fetched..."
+msgstr "Please wait while the lyrics are being fetched..."
+
+#: src/web/components/ImageDropzone.tsx
+#: src/web/features/Editor/Editor.tsx
+msgid "Preview"
+msgstr "Preview"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Previous revision"
+msgstr "Previous revision"
+
+#: src/web/components/dialogs/confirmation-dialog.tsx
+msgid "Processing..."
+msgstr "Processing..."
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+#: src/web/routes/(auth)/route.tsx
+msgid "Profile"
+msgstr "Profile"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Profile Settings"
+msgstr "Profile Settings"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Profile updated successfully"
+msgstr "Profile updated successfully"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Public Favorites"
+msgstr "Public Favorites"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Public Songbook"
+msgstr "Public Songbook"
+
+#: src/web/components/VersionPublicationOptions.tsx
+msgid "Publication options"
+msgstr "Publication options"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Publish"
+msgstr "Publish"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Publish changes"
+msgstr "Publish changes"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Publish draft"
+msgstr "Publish draft"
+
+#: src/web/components/SongVersionStatusBadge.tsx
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Published"
+msgstr "Published"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "QR code"
+msgstr "QR code"
+
+#: src/web/features/SongView/settings/CapoSettings.tsx
+msgid "Raise capo"
+msgstr "Raise capo"
+
+#: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Range"
+msgstr "Range"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Range must be in format: c1-g2"
+msgstr "Range must be in format: c1-g2"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Ready to approve!"
+msgstr "Ready to approve!"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Ready to submit!"
+msgstr "Ready to submit!"
+
+#: src/web/features/Editor/ContentEditor.tsx
+msgid "Recalls"
+msgstr "Recalls"
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "Reconnect to check for updates"
+msgstr "Reconnect to check for updates"
+
+#: src/web/features/SongView/hooks/useSessionSync.ts
+msgid "Reconnected: attempting to broadcast"
+msgstr "Reconnected: attempting to broadcast"
+
+#: src/web/features/SongView/hooks/useSessionSync.ts
+msgid "Reconnected: attempting to reload the feed"
+msgstr "Reconnected: attempting to reload the feed"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Reconnecting... (Attempt {attempt})"
+msgstr "Reconnecting... (Attempt {attempt})"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Recording"
+msgstr "Recording"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "Refresh songs"
+msgstr "Refresh songs"
+
+#: src/web/components/SongVersionStatusBadge.tsx
+msgid "Rejected"
+msgstr "Rejected"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Rejected, withdrawn and applied submissions"
+msgstr "Rejected, withdrawn and applied submissions"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Relay paused — a master loop was detected"
+msgstr "Relay paused — a master loop was detected"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Relaying {originator}'s session"
+msgstr "Relaying {originator}'s session"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Relaying {originator}'s session to your own followers"
+msgstr "Relaying {originator}'s session to your own followers"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Relaying someone's session"
+msgstr "Relaying someone's session"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Relaying this session to your own followers"
+msgstr "Relaying this session to your own followers"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Reload song"
+msgstr "Reload song"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Remove"
+msgstr "Remove"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Remove from favorites"
+msgstr "Remove from favorites"
+
+#: src/web/components/CustomError.tsx
+msgid "Repair and reload"
+msgstr "Repair and reload"
+
+#: src/web/components/CustomError.tsx
+msgid "Repair app"
+msgstr "Repair app"
+
+#: src/web/components/CustomError.tsx
+msgid "Repair removes offline song data and reloads the app. Reopen any sheets you need while you’re online to save them again. Repair keeps your settings and saved drafts."
+msgstr "Repair removes offline song data and reloads the app. Reopen any sheets you need while you’re online to save them again. Repair keeps your settings and saved drafts."
+
+#: src/web/components/CustomError.tsx
+msgid "Repair the songbook?"
+msgstr "Repair the songbook?"
+
+#: src/web/components/CustomError.tsx
+msgid "Repairing…"
+msgstr "Repairing…"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Repeat sections"
+msgstr "Repeat sections"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Repetition"
+msgstr "Repetition"
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/SongList/Toolbar/filters/Filters.tsx
+#: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+msgid "Reset"
+msgstr "Reset"
+
+#: src/web/features/SongList/SongList.tsx
+#: src/web/features/SongList/Toolbar/filters/Filters.tsx
+msgid "Reset all filters"
+msgstr "Reset all filters"
+
+#: src/web/components/RandomSong.tsx
+msgid "Reset ban list"
+msgstr "Reset ban list"
+
+#: src/web/components/RandomSong.tsx
+msgid "Reset bans"
+msgstr "Reset bans"
+
+#: src/web/components/RandomSong.tsx
+msgid "Reset filters"
+msgstr "Reset filters"
+
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Reset key & capo"
+msgstr "Reset key & capo"
+
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Reset key and capo to original values"
+msgstr "Reset key and capo to original values"
+
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Reset key and capo to the original song settings"
+msgstr "Reset key and capo to the original song settings"
+
+#: src/web/features/SongView/settings/CapoSettings.tsx
+msgid "Reset to original ({originalCapo})"
+msgstr "Reset to original ({originalCapo})"
+
+#: src/web/services/app-updates.ts
+msgid "Restart open tabs to update"
+msgstr "Restart open tabs to update"
+
+#: src/web/services/app-updates.ts
+msgid "Restarting…"
+msgstr "Restarting…"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Restore"
+msgstr "Restore"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Restore this content"
+msgstr "Restore this content"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Restore this content as a new revision? Later history will be preserved."
+msgstr "Restore this content as a new revision? Later history will be preserved."
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Restore your archived versions from <0>Submissions</0>."
+msgstr "Restore your archived versions from <0>Submissions</0>."
+
+#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+msgid "Review Autofilled Chords"
+msgstr "Review Autofilled Chords"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Revise this version"
+msgstr "Revise this version"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Revision applied"
+msgstr "Revision applied"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Revision history"
+msgstr "Revision history"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Save"
+msgstr "Save"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Save {lowerTitle} from {createdAt} to your songbook"
+msgstr "Save {lowerTitle} from {createdAt} to your songbook"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Save a revision before making this import official."
+msgstr "Save a revision before making this import official."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Save Changes"
+msgstr "Save Changes"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Save changes as"
+msgstr "Save changes as"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Save changes for the link to stop working."
+msgstr "Save changes for the link to stop working."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Save changes for the link to work."
+msgstr "Save changes for the link to work."
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Save this version"
+msgstr "Save this version"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Save this version to your songbook"
+msgstr "Save this version to your songbook"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Saved in your songbook"
+msgstr "Saved in your songbook"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Saved songbook version"
+msgstr "Saved songbook version"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Saved songbooks keep following this version."
+msgstr "Saved songbooks keep following this version."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Saved version unavailable; showing official."
+msgstr "Saved version unavailable; showing official."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Saved version unavailable; showing the latest published version."
+msgstr "Saved version unavailable; showing the latest published version."
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+#: src/web/routes/(auth)/profile.tsx
+msgid "Saving..."
+msgstr "Saving..."
+
+#: src/web/components/FavoriteButton.tsx
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Saving…"
+msgstr "Saving…"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Scan to open the songbook"
+msgstr "Scan to open the songbook"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Scroll"
+msgstr "Scroll"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Search external sources"
+msgstr "Search external sources"
+
+#: src/web/components/ui/command.tsx
+msgid "Search for a command to run..."
+msgstr "Search for a command to run..."
+
+#: src/web/components/SelectOrEditList.tsx
+msgid "Search or type new option..."
+msgstr "Search or type new option..."
+
+#: src/web/features/SongList/Toolbar/SearchBar.tsx
+msgid "Search..."
+msgstr "Search..."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Searching external sources…"
+msgstr "Searching external sources…"
+
+#: src/web/components/SelectOrEditList.tsx
+msgid "Select an option..."
+msgstr "Select an option..."
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Select language"
+msgstr "Select language"
+
+#: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
+msgid "Select languages"
+msgstr "Select languages"
+
+#: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+msgid "Select song range"
+msgstr "Select song range"
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Selected revision"
+msgstr "Selected revision"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Selected: {pendingFileName}"
+msgstr "Selected: {pendingFileName}"
+
+#: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+msgid "Semitones"
+msgstr "Semitones"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Set a nickname"
+msgstr "Set a nickname"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Set a nickname (in your profile) to share your session"
+msgstr "Set a nickname (in your profile) to share your session"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Set a nickname above and save to get a shareable link."
+msgstr "Set a nickname above and save to get a shareable link."
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Set a nickname to share"
+msgstr "Set a nickname to share"
+
+#: src/web/components/ToolbarSettings.tsx
+#: src/web/features/Editor/components/SettingsDropdown.tsx
+msgid "Settings"
+msgstr "Settings"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Share current song"
+msgstr "Share current song"
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Share your page with others - live"
+msgstr "Share your page with others - live"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Share your session"
+msgstr "Share your session"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Sharing as {nickname}"
+msgstr "Sharing as {nickname}"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Sharing as <0>{nickname}</0> · <1>change</1>"
+msgstr "Sharing as <0>{nickname}</0> · <1>change</1>"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Sharing session"
+msgstr "Sharing session"
+
+#: src/web/lib/song-content-labels.ts
+msgid "Sheet"
+msgstr "Sheet"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Show"
+msgstr "Show"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Show chords"
+msgstr "Show chords"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Show chords in repeated sections"
+msgstr "Show chords in repeated sections"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Show interludes"
+msgstr "Show interludes"
+
+#: src/web/features/SongList/Toolbar/filters/Filters.tsx
+msgid "Show only favorites"
+msgstr "Show only favorites"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Show Original Content"
+msgstr "Show Original Content"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Show QR code"
+msgstr "Show QR code"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Showing the current official version of this song."
+msgstr "Showing the current official version of this song."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Showing the latest published version."
+msgstr "Showing the latest published version."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Showing the version from {owner}'s songbook."
+msgstr "Showing the version from {owner}'s songbook."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Showing the version from the owner's songbook."
+msgstr "Showing the version from the owner's songbook."
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Shown because"
+msgstr "Shown because"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Shows instrumental interlude sections"
+msgstr "Shows instrumental interlude sections"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Shows repeated sections (e.g. a second identical chorus) instead of referencing them"
+msgstr "Shows repeated sections (e.g. a second identical chorus) instead of referencing them"
+
+#: src/web/routes/(auth)/login.tsx
+#: src/web/routes/(auth)/signup.tsx
+msgid "Sign up"
+msgstr "Sign up"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Sign up for {APP_NAME}!"
+msgstr "Sign up for {APP_NAME}!"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Sign up with GitHub"
+msgstr "Sign up with GitHub"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Sign up with Google"
+msgstr "Sign up with Google"
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "Signing up..."
+msgstr "Signing up..."
+
+#: src/web/features/Editor/EditorToolbar.tsx
+#: src/web/routes/(auth)/route.tsx
+msgid "Site navigation"
+msgstr "Site navigation"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Smart columns"
+msgstr "Smart columns"
+
+#: src/web/components/CustomError.tsx
+msgid "Something went wrong"
+msgstr "Something went wrong"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Something went wrong during submission"
+msgstr "Something went wrong during submission"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Song actions"
+msgstr "Song actions"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Song details"
+msgstr "Song details"
+
+#: src/web/components/IllustrationPopup.tsx
+msgid "Song illustration"
+msgstr "Song illustration"
+
+#: src/web/components/IllustrationPopup.tsx
+#: src/web/features/SongList/SongRow.tsx
+msgid "Song illustration thumbnail"
+msgstr "Song illustration thumbnail"
+
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Song key"
+msgstr "Song key"
+
+#: src/web/services/song-loader.tsx
+msgid "Song not found"
+msgstr "Song not found"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Song saved"
+msgstr "Song saved"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Song tempo in beats per minute."
+msgstr "Song tempo in beats per minute."
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Song version details"
+msgstr "Song version details"
+
+#: src/web/features/SongList/Toolbar/filters/SongbookFilter.tsx
+msgid "Songbook"
+msgstr "Songbook"
+
+#: src/web/routes/index.tsx
+msgid "Songbook “{songbookSlug}” isn’t available offline."
+msgstr "Songbook “{songbookSlug}” isn’t available offline."
+
+#: src/web/routes/index.tsx
+msgid "Songbook “{songbookSlug}” not found."
+msgstr "Songbook “{songbookSlug}” not found."
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Sort options"
+msgstr "Sort options"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Sorting method"
+msgstr "Sorting method"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Source:"
+msgstr "Source:"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Splits the song into two columns"
+msgstr "Splits the song into two columns"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Start melody"
+msgstr "Start melody"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "Starting session broadcast..."
+msgstr "Starting session broadcast..."
+
+#: src/web/components/SongRevisionHistory.tsx
+msgid "Status changed from {previousStatus} to {newStatus}"
+msgstr "Status changed from {previousStatus} to {newStatus}"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Status:"
+msgstr "Status:"
+
+#: src/web/routes/(auth)/route.tsx
+msgid "Submissions"
+msgstr "Submissions"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Submit"
+msgstr "Submit"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Submit changes"
+msgstr "Submit changes"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Submit new song"
+msgstr "Submit new song"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Submitting this draft will add a separate version of this song."
+msgstr "Submitting this draft will add a separate version of this song."
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Submitting..."
+msgstr "Submitting..."
+
+#: src/web/components/ThemeToggle.tsx
+msgid "Switch to dark theme"
+msgstr "Switch to dark theme"
+
+#: src/web/components/ThemeToggle.tsx
+msgid "Switch to light theme"
+msgstr "Switch to light theme"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Switching to the compact layout also enters fullscreen"
+msgstr "Switching to the compact layout also enters fullscreen"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Tabs"
+msgstr "Tabs"
+
+#: src/web/components/CustomError.tsx
+msgid "Technical details"
+msgstr "Technical details"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Tempo"
+msgstr "Tempo"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "The content is already in ChordPro format or no convertible chords were detected."
+msgstr "The content is already in ChordPro format or no convertible chords were detected."
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "The first revision to an imported sheet is credited to its editor."
+msgstr "The first revision to an imported sheet is credited to its editor."
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "the host"
+msgstr "the host"
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "The host has stopped sharing."
+msgstr "The host has stopped sharing."
+
+#: src/web/features/SongView/components/FeedStatusBar.tsx
+msgid "The host is looking for a song to play..."
+msgstr "The host is looking for a song to play..."
+
+#: src/web/routes/gallery.tsx
+msgid "The illustration gallery needs an internet connection. Your songs and their cover art are still available offline from the song list."
+msgstr "The illustration gallery needs an internet connection. Your songs and their cover art are still available offline from the song list."
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "The opening notes in order, e.g. c# d e. This optional field has no fixed notation."
+msgstr "The opening notes in order, e.g. c# d e. This optional field has no fixed notation."
+
+#: src/web/components/CustomError.tsx
+msgid "The repair couldn’t finish. Please try again."
+msgstr "The repair couldn’t finish. Please try again."
+
+#: src/web/components/PWAInstaller.tsx
+msgid "The second version of my wonderful songbook — now offline!"
+msgstr "The second version of my wonderful songbook — now offline!"
+
+#: src/web/services/song-loader.tsx
+msgid "The song with ID “{songId}” (version {version}) could not be found."
+msgstr "The song with ID “{songId}” (version {version}) could not be found."
+
+#: src/web/services/song-loader.tsx
+msgid "The song with ID “{songId}” could not be found."
+msgstr "The song with ID “{songId}” could not be found."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "The version saved in {owner}'s songbook could not be loaded."
+msgstr "The version saved in {owner}'s songbook could not be loaded."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "The version saved in the owner's songbook could not be loaded."
+msgstr "The version saved in the owner's songbook could not be loaded."
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "This draft can only be edited by its author or an admin."
+msgstr "This draft can only be edited by its author or an admin."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "This link opens a specific version of the song."
+msgstr "This link opens a specific version of the song."
+
+#: src/web/components/OfflineIndicator.tsx
+msgid "This page needs an internet connection. Reconnect and try again — your saved songs are still available offline."
+msgstr "This page needs an internet connection. Reconnect and try again — your saved songs are still available offline."
+
+#: src/web/routes/import.tsx
+msgid "This song already exists in the database"
+msgstr "This song already exists in the database"
+
+#: src/web/features/Editor/EditorSettings.tsx
+msgid "This song already has an illustration."
+msgstr "This song already has an illustration."
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "This song is already in the catalog."
+msgstr "This song is already in the catalog."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "This song was not imported from a different source."
+msgstr "This song was not imported from a different source."
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Title"
+msgstr "Title"
+
+#: src/web/features/Editor/components/use-editor-validation.ts
+msgid "Title is required"
+msgstr "Title is required"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "Toggle direction"
+msgstr "Toggle direction"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Transpose Chords"
+msgstr "Transpose Chords"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Transpose down one semitone"
+msgstr "Transpose down one semitone"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Transpose up one semitone"
+msgstr "Transpose up one semitone"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Transposing..."
+msgstr "Transposing..."
+
+#: src/web/components/CustomError.tsx
+#: src/web/components/SongRevisionHistory.tsx
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Try again"
+msgstr "Try again"
+
+#: src/web/components/DefaultCatchBoundary.tsx
+msgid "Try Again"
+msgstr "Try Again"
+
+#: src/web/components/CustomError.tsx
+msgid "Trying again…"
+msgstr "Trying again…"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Unavailable"
+msgstr "Unavailable"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Unavailable offline"
+msgstr "Unavailable offline"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Undo clear"
+msgstr "Undo clear"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Undo reload"
+msgstr "Undo reload"
+
+#: src/web/features/Editor/components/TransposeControl.tsx
+msgid "Up"
+msgstr "Up"
+
+#: src/web/services/app-updates.ts
+msgid "Up to date · Check again"
+msgstr "Up to date · Check again"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Update your personal information"
+msgstr "Update your personal information"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Updated {updated}"
+msgstr "Updated {updated}"
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Upload a new avatar for your songbook and live sharing."
+msgstr "Upload a new avatar for your songbook and live sharing."
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Upload ChordPro"
+msgstr "Upload ChordPro"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Use a note name for major (F, Bb) or add m or mi for minor (Dm). Guess key reads the chords in the editor."
+msgstr "Use a note name for major (F, Bb) or add m or mi for minor (Dm). Guess key reads the chords in the editor."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Use AI to generate chords in sections where they are missing."
+msgstr "Use AI to generate chords in sections where they are missing."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Use Ctrl+Z to go back and adjust if necessary."
+msgstr "Use Ctrl+Z to go back and adjust if necessary."
+
+#: src/web/components/usePWAInstall.tsx
+msgid "Use Safari (iOS) or Chrome (otherwise) to install the app."
+msgstr "Use Safari (iOS) or Chrome (otherwise) to install the app."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Used instead of your name on your songbook and your live sharing."
+msgstr "Used instead of your name on your songbook and your live sharing."
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Uses A-B-H-C instead of A-Bb-B-C"
+msgstr "Uses A-B-H-C instead of A-Bb-B-C"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Variant: Append content"
+msgstr "Variant: Append content"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Variant: Prepend content"
+msgstr "Variant: Prepend content"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Variant: Replace first line"
+msgstr "Variant: Replace first line"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Variant: Replace last line"
+msgstr "Variant: Replace last line"
+
+#: src/web/features/Editor/ContentEditor.tsx
+msgid "Variants"
+msgstr "Variants"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Verse"
+msgstr "Verse"
+
+#: src/web/lib/version-label.ts
+msgid "Version {number}"
+msgstr "Version {number}"
+
+#: src/web/features/Editor/components/VersionDetailsFields.tsx
+msgid "Version description"
+msgstr "Version description"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Version details"
+msgstr "Version details"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Version details <0>(optional)</0>"
+msgstr "Version details <0>(optional)</0>"
+
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+msgid "Version details: {displayLabel}"
+msgstr "Version details: {displayLabel}"
+
+#: src/web/features/Editor/components/VersionDetailsFields.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Version name"
+msgstr "Version name"
+
+#: src/web/hooks/use-save-songbook-version.ts
+msgid "Version saved to your songbook"
+msgstr "Version saved to your songbook"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Video thumbnail"
+msgstr "Video thumbnail"
+
+#: src/web/features/Gallery/SongGallery.tsx
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "View"
+msgstr "View"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "View {lowerTitle} from {createdAt}"
+msgstr "View {lowerTitle} from {createdAt}"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "View in Editor"
+msgstr "View in Editor"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "View opens another version without changing this songbook."
+msgstr "View opens another version without changing this songbook."
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "View previews a version. Select the heart to save the displayed version to your songbook."
+msgstr "View previews a version. Select the heart to save the displayed version to your songbook."
+
+#: src/web/components/FavoriteButton.tsx
+msgid "View saved version"
+msgstr "View saved version"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "View song"
+msgstr "View song"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "View submissions"
+msgstr "View submissions"
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "Viewing"
+msgstr "Viewing"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Vocal range"
+msgstr "Vocal range"
+
+#: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+msgid "Vocal range filter slider"
+msgstr "Vocal range filter slider"
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "Waiting for {masterNickname} to select a song..."
+msgstr "Waiting for {masterNickname} to select a song..."
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Watch in picture-in-picture"
+msgstr "Watch in picture-in-picture"
+
+#: src/web/components/YoutubeButton.tsx
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Watch on YouTube"
+msgstr "Watch on YouTube"
+
+#: src/web/components/NotFound.tsx
+msgid "We couldn’t find this page"
+msgstr "We couldn’t find this page"
+
+#: src/web/components/CustomError.tsx
+msgid "We couldn’t open this page. Try again or return to the songbook."
+msgstr "We couldn’t open this page. Try again or return to the songbook."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "When importing songs from other sources, chords are often in separate lines above the lyrics. This will format them into the inline ChordPro format used by this website."
+msgstr "When importing songs from other sources, chords are often in separate lines above the lyrics. This will format them into the inline ChordPro format used by this website."
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "While a song is open"
+msgstr "While a song is open"
+
+#: src/web/routes/(auth)/submissions.tsx
+msgid "Withdraw"
+msgstr "Withdraw"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "XS → XXL"
+msgstr "XS → XXL"
+
+#: src/web/features/SongList/Toolbar/SortMenu.tsx
+msgid "XXL → XS"
+msgstr "XXL → XS"
+
+#. Shown as 'Author: you'
+#. Shown as 'Author: you'
+#: src/web/features/SongView/components/SongVersionBadge.tsx
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "you"
+msgstr "you"
+
+#. Author of a song version
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "You"
+msgstr "You"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "You are viewing a different version from the current official one."
+msgstr "You are viewing a different version from the current official one."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "You can safely close this tab."
+msgstr "You can safely close this tab."
+
+#: src/web/features/SongView/components/SongVersionHistory.tsx
+msgid "You can view other versions without signing in. Sign in to save your own choice."
+msgstr "You can view other versions without signing in. Sign in to save your own choice."
+
+#: src/web/routes/import.tsx
+msgid "You must be logged in to import songs"
+msgstr "You must be logged in to import songs"
+
+#: src/web/components/IllustrationPrompt.tsx
+msgid "You must be online to see full resolution illustrations and their prompts."
+msgstr "You must be online to see full resolution illustrations and their prompts."
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "You need to be online to use this feature"
+msgstr "You need to be online to use this feature"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "You saved this version in your songbook."
+msgstr "You saved this version in your songbook."
+
+#: src/web/components/OfflineIndicator.tsx
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "You’re offline"
+msgstr "You’re offline"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "You’re offline — autofill needs an internet connection."
+msgstr "You’re offline — autofill needs an internet connection."
+
+#: src/web/routes/(auth)/login.tsx
+msgid "You’re offline — connect to the internet to log in."
+msgstr "You’re offline — connect to the internet to log in."
+
+#: src/web/routes/(auth)/signup.tsx
+msgid "You’re offline — connect to the internet to sign up."
+msgstr "You’re offline — connect to the internet to sign up."
+
+#: src/web/routes/import.tsx
+msgid "You’re offline — importing a song needs an internet connection."
+msgstr "You’re offline — importing a song needs an internet connection."
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "You’re offline — search needs an internet connection."
+msgstr "You’re offline — search needs an internet connection."
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "You’re offline — your draft is saved locally. Reconnect to submit."
+msgstr "You’re offline — your draft is saved locally. Reconnect to submit."
+
+#: src/web/components/CustomError.tsx
+msgid "You’re offline. Try opening the page again once you’re connected."
+msgstr "You’re offline. Try opening the page again once you’re connected."
+
+#: src/web/components/RandomSong.tsx
+msgid "You’ve cycled through all available songs ({poolSize} of {relevantSongCount} due to active filters). Would you like to reset the filters or list and start over?"
+msgstr "You’ve cycled through all available songs ({poolSize} of {relevantSongCount} due to active filters). Would you like to reset the filters or list and start over?"
+
+#: src/web/components/RandomSong.tsx
+msgid "You’ve cycled through all available songs. Would you like to reset the list and start over?"
+msgstr "You’ve cycled through all available songs. Would you like to reset the list and start over?"
+
+#: src/web/features/Editor/EditorSubmitDialog.tsx
+msgid "Your existing draft will be updated."
+msgstr "Your existing draft will be updated."
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Your key & capo for this song are saved here"
+msgstr "Your key & capo for this song are saved here"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Your nickname is the link others use to watch your live session:"
+msgstr "Your nickname is the link others use to watch your live session:"
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Your saved version could not be loaded."
+msgstr "Your saved version could not be loaded."
+
+#: src/web/features/SongView/components/ShareSongButton.tsx
+msgid "Your session can be viewed at {feedUrl}"
+msgstr "Your session can be viewed at {feedUrl}"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Your songbook has a different version of this song."
+msgstr "Your songbook has a different version of this song."
+
+#: src/web/features/SongView/utils/versionDetails.ts
+msgid "Your version"
+msgstr "Your version"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Your version of the song was submitted!"
+msgstr "Your version of the song was submitted!"
+
+#: src/web/features/Editor/EditorToolbar.tsx
+msgid "Your version of the song was updated!"
+msgstr "Your version of the song was updated!"
+
+#: src/web/features/SongList/Toolbar/Toolbar.tsx
+msgid "YouTube playlist"
+msgstr "YouTube playlist"
+
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "YouTube search failed. Please try again."
+msgstr "YouTube search failed. Please try again."
+
+#: src/web/lib/song-content-labels.ts
+msgid "YouTube video"
+msgstr "YouTube video"
+
+#: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
+msgid "YouTube video player"
+msgstr "YouTube video player"

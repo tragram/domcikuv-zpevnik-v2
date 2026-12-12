@@ -3,11 +3,12 @@ import { needsRevisionToBecomeOfficial } from "src/lib/song-version-policy";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "~/components/ui/button";
 import SongVersionStatusBadge from "~/components/SongVersionStatusBadge";
 import { makeApiRequest } from "src/lib/contracts/jsend";
 import { refreshSongVersions, versionAction } from "~/services/version-service";
-import { versionLabel } from "src/lib/version-label";
+import { versionLabel } from "~/lib/version-label";
 import type { SongVersionApi } from "src/lib/contracts/api-types";
 import { SongRevisionHistory } from "~/components/SongRevisionHistory";
 import { useIsOnline } from "~/hooks/use-is-online";
@@ -17,7 +18,13 @@ export const Route = createFileRoute("/(auth)/submissions")({
   loader: ({ context }) => context.userData?.submissions ?? [],
 });
 
+function UpdatedAt({ date, locale }: { date: string | Date; locale: string }) {
+  const updated = new Date(date).toLocaleString(locale);
+  return <Trans>Updated {updated}</Trans>;
+}
+
 function UserSubmissions() {
+  const { t, i18n } = useLingui();
   const versions = Route.useLoaderData();
   const context = Route.useRouteContext();
   const router = useRouter();
@@ -71,18 +78,18 @@ function UserSubmissions() {
     context.userData?.profile.isTrusted || context.userData?.profile.isAdmin;
   return (
     <div className="mx-auto w-full max-w-5xl space-y-4 p-4">
-      <h2 className="text-2xl font-bold">My Contributions</h2>
+      <h2 className="text-2xl font-bold"><Trans>My Contributions</Trans></h2>
       <label className="flex min-w-0 items-center gap-2">
-        Show{" "}
+        <Trans>Show</Trans>{" "}
         <select
           className="min-w-0 flex-1 rounded border bg-background p-2"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         >
-          <option value="active">Active versions and submissions</option>
-          <option value="archived">Archived versions</option>
+          <option value="active">{t`Active versions and submissions`}</option>
+          <option value="archived">{t`Archived versions`}</option>
           <option value="closed">
-            Rejected, withdrawn and applied submissions
+            {t`Rejected, withdrawn and applied submissions`}
           </option>
         </select>
       </label>
@@ -103,15 +110,15 @@ function UserSubmissions() {
             <p>
               {versionLabel(version)}{" "}
               {version.isOfficial && (
-                <span className="text-sm text-primary">Official</span>
+                <span className="text-sm text-primary"><Trans comment="Badge for the official version of a song">Official</Trans></span>
               )}
             </p>
             <p className="text-xs text-muted-foreground">
-              Updated {new Date(version.updatedAt).toLocaleString()}
+              <UpdatedAt date={version.updatedAt} locale={i18n.locale} />
             </p>
             <SongVersionStatusBadge status={version.status} />{" "}
             {version.mergedIntoVersionId && (
-              <span className="text-xs">Revision applied</span>
+              <span className="text-xs"><Trans>Revision applied</Trans></span>
             )}
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -123,7 +130,7 @@ function UserSubmissions() {
                     params={{ songId: version.songId }}
                     search={{ version: version.id }}
                   >
-                    Edit
+                    <Trans>Edit</Trans>
                   </Link>
                 </Button>
               )}
@@ -164,11 +171,11 @@ function UserSubmissions() {
               >
                 {
                   {
-                    archive: "Archive",
-                    official: "Make official",
-                    restore: "Restore",
-                    delete: "Withdraw",
-                    publish: "Publish",
+                    archive: t`Archive`,
+                    official: t`Make official`,
+                    restore: t`Restore`,
+                    delete: t`Withdraw`,
+                    publish: t`Publish`,
                   }[action]
                 }
               </Button>
@@ -178,7 +185,7 @@ function UserSubmissions() {
       ))}
       {!displayed.length && (
         <p className="p-6 text-muted-foreground">
-          No contributions in this view.
+          <Trans>No contributions in this view.</Trans>
         </p>
       )}
     </div>

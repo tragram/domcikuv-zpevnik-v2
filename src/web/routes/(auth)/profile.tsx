@@ -12,6 +12,7 @@ import {
 import { QRCodeSVG } from "qrcode.react";
 import { ChangeEvent, useRef, useState } from "react";
 import { toast } from "sonner";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { logoutUser } from "src/web/lib/auth-client";
 import type { ProfileUpdateData } from "src/lib/contracts/users";
 import { AvatarWithFallback } from "~/components/ui/avatar";
@@ -43,7 +44,7 @@ type ProfileUpdateResponse = {
 };
 
 import { UserData } from "src/web/hooks/use-user-data";
-import { nicknameError } from "src/lib/nickname";
+import { localizedNicknameError as nicknameError } from "~/lib/nickname-messages";
 
 export const Route = createFileRoute("/(auth)/profile")({
   component: RouteComponent,
@@ -70,6 +71,7 @@ export const Route = createFileRoute("/(auth)/profile")({
 });
 
 function RouteComponent() {
+  const { t } = useLingui();
   const { userData } = Route.useLoaderData();
 
   if (!userData.loggedIn || !userData.profile) {
@@ -123,7 +125,7 @@ function RouteComponent() {
 
   const handleSaveProfile = async () => {
     if (!validateForm()) {
-      toast.error("Please fix the errors before saving.");
+      toast.error(t`Please fix the errors before saving.`);
       return;
     }
 
@@ -161,7 +163,7 @@ function RouteComponent() {
       setSavedData(updatedData);
 
       await queryClient.invalidateQueries({ queryKey: ["session"] });
-      toast.success("Profile updated successfully");
+      toast.success(t`Profile updated successfully`);
 
       // Redirect if redirect parameter is present and is a valid string
       if (searchRedirect && typeof searchRedirect === "string") {
@@ -171,14 +173,14 @@ function RouteComponent() {
       if (err instanceof ApiException) {
         if (err.code === "NICKNAME_TAKEN") {
           setFieldErrors((prev) => ({ ...prev, nickname: err.message }));
-          toast.error("Nickname is already taken");
+          toast.error(t`Nickname is already taken`);
         } else {
-          toast.error(err.message || "Failed to update profile");
+          toast.error(err.message || t`Failed to update profile`);
         }
       } else if (err instanceof Error) {
-        toast.error(err.message || "Failed to update profile");
+        toast.error(err.message || t`Failed to update profile`);
       } else {
-        toast.error("An unexpected error occurred while updating profile.");
+        toast.error(t`An unexpected error occurred while updating profile.`);
       }
     } finally {
       setSaving(false);
@@ -190,12 +192,12 @@ function RouteComponent() {
     if (!file) return;
 
     if (file.size > 5 * 1024 * 1024) {
-      toast.error("File size must be less than 5MB");
+      toast.error(t`File size must be less than 5 MB`);
       return;
     }
 
     if (!file.type.startsWith("image/")) {
-      toast.error("Please select an image file");
+      toast.error(t`Please select an image file`);
       return;
     }
 
@@ -213,7 +215,7 @@ function RouteComponent() {
     setAvatarPreview(null);
     setPendingAvatarFile(null);
     setAvatarToDelete(true);
-    toast.success("Avatar will be removed when you save changes.");
+    toast.success(t`Avatar will be removed when you save changes.`);
   };
 
   const handleAvatarClick = () => {
@@ -314,9 +316,9 @@ function RouteComponent() {
 function ProfileHeader() {
   return (
     <div className="text-center space-y-2">
-      <h1 className="text-3xl font-bold tracking-tight">Profile Settings</h1>
+      <h1 className="text-3xl font-bold tracking-tight"><Trans>Profile Settings</Trans></h1>
       <p className="text-muted-foreground">
-        Manage your account settings and preferences
+        <Trans>Manage your account settings and preferences</Trans>
       </p>
     </div>
   );
@@ -347,6 +349,8 @@ function ProfilePictureSection({
   onCancelAvatarChange,
   fileInputRef,
 }: ProfilePictureSectionProps) {
+  const { t } = useLingui();
+  const pendingFileName = pendingAvatarFile?.name;
   const displayAvatar = avatarToDelete ? null : avatarPreview || currentAvatar;
 
   if (!userProfile) return null;
@@ -356,10 +360,10 @@ function ProfilePictureSection({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Camera className="h-5 w-5" />
-          Avatar
+          <Trans>Avatar</Trans>
         </CardTitle>
         <CardDescription>
-          Upload a new avatar for your songbook and feed.
+          <Trans>Upload a new avatar for your songbook and live sharing.</Trans>
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -367,7 +371,7 @@ function ProfilePictureSection({
           <div
             className="relative group cursor-pointer"
             onClick={onAvatarClick}
-            title="Click to change avatar"
+            title={t`Click to change avatar`}
           >
             <AvatarWithFallback
               avatarSrc={displayAvatar || undefined}
@@ -386,11 +390,11 @@ function ProfilePictureSection({
                 className={`text-sm font-medium ${avatarToDelete ? "text-destructive" : "text-info"}`}
               >
                 {avatarToDelete
-                  ? "Avatar will be removed"
-                  : `Selected: ${pendingAvatarFile?.name}`}
+                  ? t`Avatar will be removed`
+                  : t`Selected: ${pendingFileName}`}
               </p>
               <p className="text-xs text-muted-foreground">
-                Click "Save Changes" to confirm
+                <Trans>Click “Save Changes” to confirm</Trans>
               </p>
             </div>
           )}
@@ -406,7 +410,7 @@ function ProfilePictureSection({
             <div className="flex gap-2">
               <Button variant="outline" size="sm" onClick={onAvatarClick}>
                 <Camera className="h-4 w-4 mr-2" />
-                Choose Picture
+                <Trans>Choose Picture</Trans>
               </Button>
               {(currentAvatar || avatarPreview) && !avatarToDelete && (
                 <Button
@@ -415,7 +419,7 @@ function ProfilePictureSection({
                   className="text-foreground"
                   onClick={onRemoveAvatar}
                 >
-                  Remove
+                  <Trans>Remove</Trans>
                 </Button>
               )}
               {(pendingAvatarFile || avatarToDelete) && (
@@ -424,12 +428,12 @@ function ProfilePictureSection({
                   size="sm"
                   onClick={onCancelAvatarChange}
                 >
-                  Cancel
+                  <Trans>Cancel</Trans>
                 </Button>
               )}
             </div>
             <p className="text-xs text-muted-foreground text-center max-w-xs">
-              JPG, PNG, or GIF up to 5MB.
+              <Trans>JPG, PNG, or GIF up to 5 MB.</Trans>
             </p>
           </div>
         </div>
@@ -460,13 +464,13 @@ function BasicInformationSection({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <User className="h-5 w-5" />
-          Basic Information
+          <Trans>Basic Information</Trans>
         </CardTitle>
-        <CardDescription>Update your personal information</CardDescription>
+        <CardDescription><Trans>Update your personal information</Trans></CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="name">Display Name</Label>
+          <Label htmlFor="name"><Trans>Display Name</Trans></Label>
           <Input
             id="name"
             value={name}
@@ -475,7 +479,7 @@ function BasicInformationSection({
         </div>
         <div className="space-y-2">
           <Label htmlFor="nickname" className={error ? "text-destructive" : ""}>
-            Nickname
+            <Trans>Nickname</Trans>
           </Label>
           <Input
             id="nickname"
@@ -489,12 +493,12 @@ function BasicInformationSection({
             <p className="text-sm text-destructive font-medium">{error}</p>
           ) : (
             <p className="text-sm text-muted-foreground">
-              Used instead of your name on your songbook and your shared sessions.
+              <Trans>Used instead of your name on your songbook and your live sharing.</Trans>
             </p>
           )}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="email">Email Address</Label>
+          <Label htmlFor="email"><Trans>Email Address</Trans></Label>
           <Input id="email" value={email} disabled className="bg-muted" />
         </div>
       </CardContent>
@@ -519,6 +523,7 @@ function PrivacySection({
   savedNickname,
   hasUnsavedChanges,
 }: PrivacySectionProps) {
+  const { t } = useLingui();
   const songbookUrl = savedNickname
     ? `${window.location.origin}/?songbook=${encodeURIComponent(savedNickname)}`
     : null;
@@ -527,9 +532,9 @@ function PrivacySection({
     if (!songbookUrl) return;
     try {
       await navigator.clipboard.writeText(songbookUrl);
-      toast.success("Link copied to clipboard");
+      toast.success(t`Link copied to clipboard`);
     } catch {
-      toast.error("Failed to copy link");
+      toast.error(t`Failed to copy link`);
     }
   };
 
@@ -538,21 +543,23 @@ function PrivacySection({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <BookOpen className="h-5 w-5" />
-          Public Songbook
+          <Trans>Public Songbook</Trans>
         </CardTitle>
         <CardDescription>
-          Let others view your favorites and open your songbook via a direct
-          link
+          <Trans>
+            Let others view your favorites and open your songbook via a direct
+            link
+          </Trans>
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
             <Label htmlFor="public-favorites" className="font-medium">
-              Public Favorites
+              <Trans>Public Favorites</Trans>
             </Label>
             <p className="text-sm text-muted-foreground">
-              Others can filter by your favorites
+              <Trans>Others can filter by your favorites</Trans>
             </p>
           </div>
           <Switch
@@ -582,10 +589,10 @@ function PrivacySection({
                 className="w-auto flex-1 px-2 sm:size-10 sm:flex-none sm:px-0"
                 onClick={handleCopyLink}
                 disabled={!isFavoritesPublic}
-                title="Copy link"
+                title={t`Copy link`}
               >
                 <Copy className="h-4 w-4" />
-                <span className="sm:hidden">Copy link</span>
+                <span className="sm:hidden"><Trans>Copy link</Trans></span>
               </Button>
               <Popover>
                 <PopoverTrigger asChild>
@@ -594,10 +601,10 @@ function PrivacySection({
                     size="icon"
                     className="w-auto flex-1 px-2 sm:size-10 sm:flex-none sm:px-0"
                     disabled={!isFavoritesPublic}
-                    title="Show QR code"
+                    title={t`Show QR code`}
                   >
                     <QrCode className="h-4 w-4" />
-                    <span className="sm:hidden">QR code</span>
+                    <span className="sm:hidden"><Trans>QR code</Trans></span>
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto flex flex-col items-center gap-2">
@@ -608,20 +615,22 @@ function PrivacySection({
                     bgColor="var(--popover)"
                   />
                   <p className="text-xs text-muted-foreground">
-                    Scan to open the songbook
+                    <Trans>Scan to open the songbook</Trans>
                   </p>
                 </PopoverContent>
               </Popover>
             </div>
             {hasUnsavedChanges && (
               <p className="text-sm text-warning">
-                {`Save changes for the link to ${isFavoritesPublic?"work":"stop working"}.`}
+                {isFavoritesPublic
+                  ? <Trans>Save changes for the link to work.</Trans>
+                  : <Trans>Save changes for the link to stop working.</Trans>}
               </p>
             )}
           </div>
         ) : (
           <p className="text-sm text-muted-foreground">
-            Set a nickname above and save to get a shareable link.
+            <Trans>Set a nickname above and save to get a shareable link.</Trans>
           </p>
         )}
       </CardContent>
@@ -651,7 +660,7 @@ function ActionButtons({
         className="text-foreground sm:w-auto"
         disabled={!isOnline}
       >
-        <LogOut className="mr-2 h-4 w-4" /> Logout
+        <LogOut className="mr-2 h-4 w-4" /> <Trans>Log out</Trans>
       </Button>
       <Button
         onClick={onSave}
@@ -661,11 +670,11 @@ function ActionButtons({
         {saving ? (
           <>
             <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-b-current mr-2" />
-            Saving...
+            <Trans>Saving...</Trans>
           </>
         ) : (
           <>
-            <Save className="mr-2 h-4 w-4" /> Save Changes
+            <Save className="mr-2 h-4 w-4" /> <Trans>Save Changes</Trans>
           </>
         )}
       </Button>

@@ -17,14 +17,18 @@ import { getIsOnline, useIsOnline } from "~/hooks/use-is-online";
 import { selectSongVersion, type VersionSelection } from "src/lib/song-selection";
 import type { SongbookEntryApi, SongDataApi } from "src/lib/contracts/api-types";
 import type { Songbook } from "~/types/types";
+import { Trans, useLingui } from "@lingui/react/macro";
+
+export const SongLoadingComponent = () => {
+  const { t } = useLingui();
+  return <PendingComponent title={t`Loading Song`} text={t`Fetching the song from the database...`} />;
+};
 
 // Online navigation revalidates the sheet; offline cached sheets open immediately.
 export const SongPendingComponent = () => {
   const isOnline = useIsOnline();
   if (!isOnline) return null;
-  return (
-    <PendingComponent title="Loading Song" text="Fetching the song from the DB..." />
-  );
+  return <SongLoadingComponent />;
 };
 
 type SongLoaderErrorComponentProps = {
@@ -36,14 +40,17 @@ export const SongLoaderErrorComponent = ({
 }: SongLoaderErrorComponentProps) => {
   const params = useParams({ from }) as { songId: string };
   const deps = useLoaderDeps({ from }) as { version?: string };
+  const songId = params.songId;
+  const version = deps.version;
 
   return (
     <div className="flex flex-col items-center justify-center h-screen p-4">
       <div className="gap-4 outline-4 outline-primary p-6 rounded-xl">
-        <p className="text-lg text-primary">Song not found</p>
+        <p className="text-lg text-primary"><Trans>Song not found</Trans></p>
         <p className="text-sm">
-          The song with ID "{params.songId}"{" "}
-          {deps.version ? `(version ${deps.version})` : ""} could not be found.
+          {version
+            ? <Trans>The song with ID “{songId}” (version {version}) could not be found.</Trans>
+            : <Trans>The song with ID “{songId}” could not be found.</Trans>}
         </p>
       </div>
     </div>

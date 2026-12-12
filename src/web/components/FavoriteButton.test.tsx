@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, createRootRoute, createRoute, createRouter, RouterProvider } from "@tanstack/react-router";
 import { expect, it, vi } from "vitest";
 import { SongData } from "src/lib/songData";
+import { withI18n } from "~/lib/test-i18n";
 import { FavoriteButton, useToggleFavorite } from "./FavoriteButton";
 
 vi.mock("~/hooks/use-is-online", () => ({ getIsOnline: () => true, useIsOnline: () => true }));
@@ -38,7 +39,7 @@ it.each([
   try {
     await act(async () => {
       await router.load();
-      root.render(<QueryClientProvider client={cache}><RouterProvider router={router} /></QueryClientProvider>);
+      root.render(withI18n(<QueryClientProvider client={cache}><RouterProvider router={router} /></QueryClientProvider>));
     });
     expect(!!container.querySelector("svg.lucide-heart.fill-current")).toBe(filled);
     expect(!!container.querySelector("button svg.lucide-asterisk")).toBe(!!action);
@@ -99,7 +100,7 @@ it.each([true, false])("the heart pins the displayed ID when official=%s", async
   const container = document.createElement("div");
   const root = createRoot(container);
   try {
-    await act(async () => root.render(<QueryClientProvider client={cache}><Harness /></QueryClientProvider>));
+    await act(async () => root.render(withI18n(<QueryClientProvider client={cache}><Harness /></QueryClientProvider>)));
     await act(async () => { container.querySelector("button")!.click(); await new Promise((resolve) => setTimeout(resolve, 10)); });
     const post = fetch.mock.calls.find(([, init]) => init?.method === "POST")!;
     expect(JSON.parse(post[1]!.body as string)).toMatchObject({ songId: "song", pinnedVersionId: "displayed" });
@@ -129,7 +130,7 @@ it("restores the cached favorite when the server rejects removal", async () => {
   const container = document.createElement("div");
   const root = createRoot(container);
   try {
-    await act(async () => root.render(<QueryClientProvider client={cache}><Harness /></QueryClientProvider>));
+    await act(async () => root.render(withI18n(<QueryClientProvider client={cache}><Harness /></QueryClientProvider>)));
     await act(async () => {
       container.querySelector("button")!.click();
       await vi.waitFor(() => expect(cache.getMutationCache().getAll()[0]?.state.status).toBe("error"));

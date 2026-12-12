@@ -16,6 +16,8 @@
     "@huggingface/inference": "^4.6.1",
     "@khmyznikov/pwa-install": "^0.6.3",
     "@libsql/client": "^0.15.9",
+    "@lingui/core": "^6.13.0",
+    "@lingui/react": "^6.13.0",
     "@lit/react": "1.0.8",
     "@nerdfolio/drizzle-d1-helpers": "^0.1.4",
     "@radix-ui/react-accordion": "^1.2.11",
@@ -87,6 +89,10 @@
     "@eslint/js": "9.23.0",
     "@faker-js/faker": "^9.9.0",
     "@hono/zod-validator": "^0.7.6",
+    "@lingui/cli": "^6.13.0",
+    "@lingui/conf": "^6.13.0",
+    "@lingui/format-po": "^6.13.0",
+    "@lingui/vite-plugin": "^6.13.0",
     "@tailwindcss/postcss": "^4.1.10",
     "@tanstack/react-query-devtools": "^5.94.5",
     "@tanstack/react-router-devtools": "^1.166.11",
@@ -104,6 +110,7 @@
     "drizzle-kit": "^0.31.10",
     "drizzle-seed": "^0.3.1",
     "eslint": "9.39.4",
+    "eslint-plugin-lingui": "^0.17.0",
     "eslint-plugin-react-hooks": "7.0.1",
     "eslint-plugin-react-refresh": "0.4.19",
     "globals": "15.15.0",
@@ -156,6 +163,7 @@
     "yt:push": "tsx scripts/youtube-backfill/push.ts",
     "capo:backup": "tsx scripts/favorites-capo/backup.ts",
     "capo:apply": "tsx scripts/favorites-capo/apply.ts",
-    "test": "vitest"
+    "test": "vitest",
+    "i18n:extract": "lingui extract --clean"
   }
 }

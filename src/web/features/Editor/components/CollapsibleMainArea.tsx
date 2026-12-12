@@ -3,13 +3,15 @@ import { useEffect, useState } from "react";
 import useLocalStorageState from "use-local-storage-state";
 
 interface CollapsibleMainAreaProps {
-    title: string;
+    /** Stable, untranslated id used for the persisted collapse state. */
+    panelId: string;
+    title: React.ReactNode;
     className?: string;
     children: React.ReactNode;
 }
 
-const CollapsibleMainArea: React.FC<CollapsibleMainAreaProps> = ({ title, className, children}) => {
-    const [isCollapsed, setIsCollapsed] = useLocalStorageState<boolean>(`editor/${title}-collapsed`, { defaultValue: false });
+const CollapsibleMainArea: React.FC<CollapsibleMainAreaProps> = ({ panelId, title, className, children}) => {
+    const [isCollapsed, setIsCollapsed] = useLocalStorageState<boolean>(`editor/${panelId}-collapsed`, { defaultValue: false });
     const [isHovered, setIsHovered] = useState(false);
     // Collapsing is meant for small screens; a large screen fits all panels,
     // so a persisted collapse (e.g. from a phone session) is reset on load.

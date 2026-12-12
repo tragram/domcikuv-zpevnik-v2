@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CloudSync } from "lucide-react";
@@ -108,7 +109,7 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
           </DropdownMenuTrigger>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Active Sessions</p>
+          <p><Trans>Active sessions</Trans></p>
         </TooltipContent>
       </Tooltip>
 
@@ -116,21 +117,21 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
         className="m-2 w-[calc(100dvw-1rem)] sm:w-96 text-foreground/80"
         align="start"
       >
-        <RichItem.Header>Active Sessions</RichItem.Header>
+        <RichItem.Header><Trans>Active sessions</Trans></RichItem.Header>
         <DropdownMenuSeparator />
         {!activeSessions && isPending && (
           <div className="px-2 py-2 text-sm text-muted-foreground">
-            Loading sessions…
+            <Trans>Loading sessions…</Trans>
           </div>
         )}
         {!activeSessions && !isPending && (
           <div className="px-2 py-2 text-sm text-destructive">
-            Failed to load sessions
+            <Trans>Failed to load sessions</Trans>
           </div>
         )}
         {activeSessions?.length === 0 && (
           <div className="px-2 py-2 text-sm text-muted-foreground">
-            No active sessions
+            <Trans>No active sessions</Trans>
           </div>
         )}
         {activeSessions && activeSessions.length > 0 && (
@@ -167,9 +168,7 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
                       )}
                     </div>
                     <div className="text-xs text-primary/80 w-[2rem] flex-shrink-0 text-center">
-                      {getTimeSince(session.timestamp)}
-                      <br />
-                      ago
+                      <TimeAgo since={getTimeSince(session.timestamp)} />
                     </div>
                   </div>
                 </div>
@@ -188,7 +187,7 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
           >
             <div className="flex items-center gap-3 w-full rounded-md px-2 py-2 hover:bg-accent transition-colors text-sm">
               <RichItem.Icon size={7}><CloudSync /></RichItem.Icon>
-              <span><span className="underline">Log in</span> to share your session!</span>
+              <span><Trans><span className="underline">Log in</span> to share your session!</Trans></span>
             </div>
           </Link>
         ) : (
@@ -196,7 +195,7 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
             <div className="flex items-center justify-between w-full">
               <div className={`flex items-center gap-3 text-sm ${!isOnline ? "opacity-50" : ""}`}>
                 <RichItem.Icon size={7}><CloudSync /></RichItem.Icon>
-                <span>Share your session</span>
+                <span><Trans>Share your session</Trans></span>
               </div>
               <Switch
                 checked={shareSession}
@@ -206,25 +205,29 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
             </div>
             {nickname ? (
               <div className="text-xs text-muted-foreground pl-10">
-                Sharing as <span className="font-medium">{nickname}</span> ·{" "}
-                <button
-                  type="button"
-                  className="underline"
-                  onClick={() => setNicknameDialogOpen(true)}
-                >
-                  change
-                </button>
+                <Trans>
+                  Sharing as <span className="font-medium">{nickname}</span> ·{" "}
+                  <button
+                    type="button"
+                    className="underline"
+                    onClick={() => setNicknameDialogOpen(true)}
+                  >
+                    change
+                  </button>
+                </Trans>
               </div>
             ) : (
               <div className="text-xs text-muted-foreground pl-10">
-                <button
-                  type="button"
-                  className="underline"
-                  onClick={() => setNicknameDialogOpen(true)}
-                >
-                  Set a nickname
-                </button>{" "}
-                to share your session.
+                <Trans>
+                  <button
+                    type="button"
+                    className="underline"
+                    onClick={() => setNicknameDialogOpen(true)}
+                  >
+                    Set a nickname
+                  </button>{" "}
+                  to share your session.
+                </Trans>
               </div>
             )}
           </div>
@@ -238,5 +241,10 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
     </>
   );
 };
+
+// "5m / ago" on two lines; the word order differs by language ("před / 5m").
+function TimeAgo({ since }: { since: string }) {
+  return <Trans>{since}<br />ago</Trans>;
+}
 
 export default SessionView;

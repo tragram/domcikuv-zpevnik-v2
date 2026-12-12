@@ -1,6 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { LoaderCircle } from "lucide-react";
 import { useState } from "react";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { APP_NAME } from "~/lib/i18n";
 import { signIn } from "src/web/lib/auth-client";
 import { refreshUserData } from "~/hooks/use-user-data";
 import { AuthHeader } from "~/components/AuthHeader";
@@ -19,6 +21,7 @@ export const Route = createFileRoute("/(auth)/login")({
 });
 
 function LoginForm() {
+  const { t } = useLingui();
   const { redirectURL } = Route.useRouteContext();
   const navigate = useNavigate();
   const isOnline = useIsOnline();
@@ -65,11 +68,11 @@ function LoginForm() {
     <>
       <form onSubmit={handleSubmit}>
         <div className="flex flex-col gap-4">
-          <AuthHeader text="Domčíkův Zpěvník login" />
-          <OfflineInlineNote message="You're offline — connect to the internet to log in." />
+          <AuthHeader text={t`${APP_NAME} login`} />
+          <OfflineInlineNote message={t`You’re offline — connect to the internet to log in.`} />
           <div className="flex flex-col gap-5">
             <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email"><Trans>Email</Trans></Label>
               <Input
                 id="email"
                 name="email"
@@ -81,12 +84,12 @@ function LoginForm() {
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password"><Trans>Password</Trans></Label>
               <Input
                 id="password"
                 name="password"
                 type="password"
-                placeholder="Enter password here"
+                placeholder={t`Enter password here`}
                 readOnly={isLoading}
                 required
               />
@@ -98,7 +101,7 @@ function LoginForm() {
               disabled={isLoading || !isOnline}
             >
               {isLoading && <LoaderCircle className="animate-spin" />}
-              {isLoading ? "Logging in..." : "Login"}
+              {isLoading ? <Trans>Logging in...</Trans> : <Trans>Log in</Trans>}
             </Button>
           </div>
           {errorMessage && (
@@ -108,7 +111,7 @@ function LoginForm() {
           )}
           <div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
             <span className="bg-background text-muted-foreground relative z-10 px-2">
-              Or
+              <Trans>Or</Trans>
             </span>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -140,7 +143,7 @@ function LoginForm() {
               }
             >
               <GithubIcon />
-              Login with GitHub
+              <Trans>Log in with GitHub</Trans>
             </Button>
             <Button
               variant="outline"
@@ -170,20 +173,20 @@ function LoginForm() {
               }
             >
               <GoogleIcon />
-              Login with Google
+              <Trans>Log in with Google</Trans>
             </Button>
           </div>
         </div>
       </form>
 
       <div className="text-center text-sm">
-        Don't have an account?{" "}
+        <Trans>Don’t have an account?</Trans>{" "}
         <Link
           to="/signup"
           search={{ redirect: redirectURL }}
           className="underline underline-offset-4"
         >
-          Sign up
+          <Trans>Sign up</Trans>
         </Link>
       </div>
     </>

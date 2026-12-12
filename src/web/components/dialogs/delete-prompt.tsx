@@ -54,8 +54,6 @@ const DeletePrompt = ({
       }
       title={title}
       description={description}
-      confirmText="Continue"
-      cancelText="Cancel"
       variant="destructive"
       onConfirm={onDelete}
       isLoading={isLoading}

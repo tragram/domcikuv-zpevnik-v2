@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Filter, Heart, X } from "lucide-react";
 import { JSX } from "react";
 import { Button } from "~/components/ui/button";
@@ -56,6 +57,8 @@ const FilterControls = ({
   availableSongbooks: Songbook[];
   userData: UserData;
 }) => {
+  // Called as a function from Filtering's render, so hooks are fine here.
+  const { t, i18n } = useLingui();
   const {
     language,
     selectedSongbookId,
@@ -103,11 +106,11 @@ const FilterControls = ({
                 onClick={toggleFavorites}
               >
                 <Heart />
-                {!iconOnly && "Favorites only"}
+                {!iconOnly && <Trans>Favorites only</Trans>}
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Favorites only</p>
+              <p><Trans>Favorites only</Trans></p>
             </TooltipContent>
           </Tooltip>
         )}
@@ -128,14 +131,14 @@ const FilterControls = ({
               className="rounded-l-none font-bold shadow-none outline-0 disabled:opacity-100 disabled:text-primary/50"
               onClick={resetFilters}
               disabled={isFilterInactive}
-              aria-label="Reset all filters"
+              aria-label={t`Reset all filters`}
             >
               <X />
-              {!iconOnly && "Reset"}
+              {!iconOnly && <Trans>Reset</Trans>}
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            <p>Reset all filters</p>
+            <p><Trans>Reset all filters</Trans></p>
           </TooltipContent>
         </Tooltip>
       </>
@@ -148,12 +151,12 @@ const FilterControls = ({
             onSelect={(e) => e.preventDefault()}
             checked={onlyFavorites}
           >
-            Show only favorites
+            <Trans>Show only favorites</Trans>
           </DropdownMenuCheckboxItem>
         )}
         {maxRange &&
           VocalRangeDropdownSection(maxRange, vocalRange, setVocalRange)}
-        {LanguageFilterDropdownSection(languages, language, setLanguage)}
+        {LanguageFilterDropdownSection(i18n, languages, language, setLanguage)}
         {availableSongbooks.length > 0 &&
           React.Children.toArray(
             <SongBookFilter
@@ -167,7 +170,7 @@ const FilterControls = ({
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={resetFilters} disabled={isFilterInactive}>
           <X />
-          Reset all filters
+          <Trans>Reset all filters</Trans>
         </DropdownMenuItem>
       </>
     ),
@@ -182,6 +185,7 @@ const Filtering = ({
   songDB: SongDB;
   userData: UserData;
 }): JSX.Element => {
+  const { t } = useLingui();
   const isLargeScreen = useMediaQuery("only screen and (min-width : 1000px)");
   const { controls, dropdownSections, isFilterInactive } = FilterControls({
     languages: songDB.languages,
@@ -214,11 +218,11 @@ const Filtering = ({
               </DropdownMenuTrigger>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Filter songs</p>
+              <p><Trans>Filter songs</Trans></p>
             </TooltipContent>
           </Tooltip>
           <DropdownMenuContent
-            aria-label="Filtering"
+            aria-label={t`Filtering`}
             className="dropdown-scroll no-scrollbar max-h-[80dvh] overflow-y-scroll m-2 w-[calc(100dvw-1rem)] max-w-72"
           >
             {dropdownSections}

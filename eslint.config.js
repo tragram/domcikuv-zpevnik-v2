@@ -2,7 +2,28 @@ import js from "@eslint/js";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
+import pluginLingui from "eslint-plugin-lingui";
 import tseslint from "typescript-eslint";
+
+// ─── i18n ──────────────────────────────────────────────────────────────────
+// Files whose UI text has been converted to Lingui. Here, a bare English string
+// is an error: wrap it in <Trans> or t``. Add files/folders as they are
+// converted; the goal is all of src/web except the admin dashboard.
+// The whole web UI is translated (English + Czech)…
+const translatedFiles = ["src/web/**/*.{ts,tsx}"];
+// …except: the admin dashboard (English-only by decision), ChordPro parsing
+// (directive syntax, and parser warnings meant for song editors), and tests.
+const untranslatedFiles = [
+  "**/*.test.*",
+  "src/web/features/AdminDashboard/**",
+  "src/web/routes/admin.tsx",
+  "src/web/services/admin-hooks.ts",
+  "src/web/components/ui/sidebar.tsx", // only used by the admin dashboard
+  "src/web/sw.ts", // no catalogs in the service worker; its one page is bilingual inline
+  // Language names and switch prompts are written in their own language.
+  "src/web/lib/i18n.ts",
+  "src/web/features/SongView/utils/!(versionDetails).ts",
+];
 
 export default tseslint.config(
   { ignores: ["dist", "worker-configuration.d.ts"] },
@@ -31,6 +52,53 @@ export default tseslint.config(
           caughtErrorsIgnorePattern: '^_',
         },
       ]
+    },
+  },
+  {
+    files: ["src/web/**/*.{ts,tsx}"],
+    ...pluginLingui.configs["flat/recommended"],
+  },
+  {
+    files: translatedFiles,
+    ignores: untranslatedFiles,
+    plugins: { lingui: pluginLingui },
+    rules: {
+      "lingui/no-unlocalized-strings": [
+        "error",
+        {
+          ignore: [
+            // Identifier-like values: "dark", "dateAdded", "search-mobile", URLs
+            "^(?![A-Z])\\S+$",
+            // ChordPro directives: "{start_of_chorus}\n"
+            "^\\{",
+            // Constants and abbreviations: "XL", "PROD"
+            "^[A-Z0-9_-]+$",
+            // Note names: "C#", "Es", "Bb", "Fis"
+            "^[A-H](#|b|s|es|is)?(m|mi|min)?$",
+            // React directive in shadcn components
+            "^use client$",
+          ],
+          ignoreNames: [
+            // Class names (className, contentClass, class) and CSS properties
+            { regex: { pattern: "(^class$|class(name)?$)", flags: "i" } },
+            { regex: { pattern: "^(background|padding|margin|border|color|font|outline)" } },
+            { regex: { pattern: "^[A-Z0-9_-]+$" } },
+            "styleName", "src", "srcSet", "type", "id", "width", "height",
+            "displayName", "variant", "size", "side", "align", "to", "href",
+            "key", "name", "storageKey",
+            "panelId", "defaultTheme", "htmlFor", "autoComplete", "transformOrigin",
+            // HTTP headers
+            "Content-Type", "Cache-Control",
+          ],
+          ignoreFunctions: [
+            "cn", "clsx", "cva", "console.*", "Error", "*.addEventListener",
+            "*.removeEventListener", "*.getItem", "*.setItem", "*.removeItem",
+            "useLocalStorageState", "document.*", "*.includes", "*.startsWith",
+            "*.endsWith", "*.split", "*.test", "useMediaQuery", "*.matchMedia",
+            "*.querySelector", "*.querySelectorAll", "*.getElementById",
+          ],
+        },
+      ],
     },
   },
   // ─── Layer boundaries ──────────────────────────────────────────────────────

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
+import { t } from "@lingui/core/macro";
 import { z } from "zod/mini";
 import SongList from "~/features/SongList/SongList";
 import { useFilterSettingsStore } from "~/features/SongView/hooks/filterSettingsStore";
@@ -67,9 +68,9 @@ function Index() {
     if (match) {
       setSelectedSongbook(match.user);
     } else if (isOnline) {
-      toast.error(`Songbook "${songbookSlug}" not found.`);
+      toast.error(t`Songbook “${songbookSlug}” not found.`);
     } else {
-      toast.error(`Songbook "${songbookSlug}" isn't available offline.`);
+      toast.error(t`Songbook “${songbookSlug}” isn’t available offline.`);
     }
   }, [
     songbookSlug,

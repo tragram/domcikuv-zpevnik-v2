@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { RotateCcw } from "lucide-react";
 import { songPanelClassName, toolbarPanelPlacement } from "../components/songPanel";
 import { Button } from "~/components/ui/button";
@@ -74,6 +75,7 @@ const TransposeButtons: React.FC<TransposeButtonsProps> = ({
   onReset,
   vertical = false,
 }) => {
+  const { t } = useLingui();
   return (
     <FancySwitch
       options={RENDER_KEYS.map((k, index) => ({
@@ -93,10 +95,10 @@ const TransposeButtons: React.FC<TransposeButtonsProps> = ({
         className="relative z-10 flex size-10 shrink-0 items-center justify-center border-l border-border text-primary transition-colors hover:bg-control-hover disabled:cursor-not-allowed disabled:opacity-35"
         title={
           canResetKeyAndCapo
-            ? "Reset key and capo to the original song settings"
-            : "Key and capo are already at their original settings"
+            ? t`Reset key and capo to the original song settings`
+            : t`Key and capo are already at their original settings`
         }
-        aria-label="Reset key and capo to original values"
+        aria-label={t`Reset key and capo to original values`}
       >
         <RotateCcw className="size-4" />
       </button>
@@ -117,21 +119,22 @@ const TransposeDropdown: React.FC<TransposeDropdownProps> = ({
   canResetKeyAndCapo,
   onReset,
 }) => {
+  const { t } = useLingui();
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button size="icon" variant="circular" aria-label="Choose song key">
+        <Button size="icon" variant="circular" aria-label={t`Choose song key`}>
           <TransposeIcon />
         </Button>
       </PopoverTrigger>
       <PopoverContent
         container={typeof document === "undefined" ? undefined : document.fullscreenElement}
         {...toolbarPanelPlacement}
-        aria-label="Choose song key"
+        aria-label={t`Choose song key`}
         className={`${songPanelClassName} w-80 max-sm:w-[calc(100dvw-2rem)] max-w-[calc(100vw-2rem)] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto text-sm font-normal`}
       >
         <div className="space-y-4">
-          <div className="grid grid-cols-4 gap-2" role="group" aria-label="Song key">
+          <div className="grid grid-cols-4 gap-2" role="group" aria-label={t`Song key`}>
             {RENDER_KEYS.map((key, index) => (
               <button
                 key={key}
@@ -155,7 +158,7 @@ const TransposeDropdown: React.FC<TransposeDropdownProps> = ({
               className="flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-control-border bg-control-surface text-xs text-primary hover:bg-control-hover disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-primary"
             >
               <RotateCcw className="size-3.5" />
-              Reset key & capo
+              <Trans>Reset key & capo</Trans>
             </button>
           </div>
         </div>

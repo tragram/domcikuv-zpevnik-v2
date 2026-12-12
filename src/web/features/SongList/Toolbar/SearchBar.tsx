@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { cn } from "~/lib/utils";
@@ -23,11 +24,12 @@ const ClearButton = ({
     onClick={onClear}
   >
     <XIcon className="h-4 w-4" />
-    <span className="sr-only">Clear</span>
+    <span className="sr-only"><Trans>Clear</Trans></span>
   </Button>
 );
 
 function SearchBar() {
+  const { t } = useLingui();
   const [isExpanded, setIsExpanded] = useState(false);
   const [_expandedWidth, setExpandedWidth] = useState(248);
   const mobileInputRef = useRef<HTMLInputElement>(null);
@@ -80,7 +82,7 @@ function SearchBar() {
                 "rounded-r-none bg-transparent shadow-none outline-0 hover:bg-transparent",
             )}
             onClick={handleToggle}
-            aria-label={isExpanded ? "Close search" : "Open search"}
+            aria-label={isExpanded ? t`Close search` : t`Open search`}
             aria-expanded={isExpanded}
           >
             <SearchIcon
@@ -102,7 +104,7 @@ function SearchBar() {
               id="search-mobile"
               onChange={search}
               value={query}
-              placeholder="Search..."
+              placeholder={t`Search...`}
               className="pl-3 pr-7 text-base md:text-sm font-medium placeholder:font-normal border-none rounded-full rounded-l-none dark:bg-transparent text-primary placeholder:text-primary dark:placeholder:text-primary/30 h-full focus-visible:ring-0"
             />
             <ClearButton query={query} onClear={handleClear} />
@@ -119,7 +121,7 @@ function SearchBar() {
         <Input
           onChange={search}
           value={query}
-          placeholder="Search..."
+          placeholder={t`Search...`}
           id="search-desktop"
           className="pl-10 pr-7 text-sm h-[40px] font-medium placeholder:font-normal border-none rounded-full peer bg-control-surface dark:bg-control-surface text-primary placeholder:text-primary dark:placeholder:text-primary/30"
         />

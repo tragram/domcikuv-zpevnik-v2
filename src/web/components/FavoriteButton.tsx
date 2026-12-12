@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Asterisk, Heart } from "lucide-react";
 import { toast } from "sonner";
+import { Trans, useLingui } from "@lingui/react/macro";
 import client from "src/worker/api-client";
 import type { SongbookEntryApi } from "src/lib/contracts/api-types";
 import { useIsOnline } from "~/hooks/use-is-online";
@@ -35,6 +36,7 @@ export function useToggleFavorite(
   // song view). Omitted in lists, where the song is added with no override.
   personalization?: KeyCapo,
 ) {
+  const { t } = useLingui();
   const queryClient = useQueryClient();
   const queryKey = favoritesQueryOptions(userId).queryKey;
 
@@ -65,7 +67,7 @@ export function useToggleFavorite(
     },
     onError: (_e, _v, ctx) => {
       if (ctx?.previous) queryClient.setQueryData(queryKey, ctx.previous);
-      toast.error("Failed to add to songbook");
+      toast.error(t`Failed to add to songbook`);
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey, refetchType: "all" }),
   });
@@ -82,7 +84,7 @@ export function useToggleFavorite(
     },
     onError: (_e, _v, ctx) => {
       if (ctx?.previous) queryClient.setQueryData(queryKey, ctx.previous);
-      toast.error("Failed to remove from songbook");
+      toast.error(t`Failed to remove from songbook`);
     },
   });
 
@@ -115,6 +117,7 @@ export const FavoriteButton = ({
   canSaveDisplayedVersion = true,
   personalization,
 }: FavoriteButtonProps) => {
+  const { t } = useLingui();
   const isOnline = useIsOnline();
   const { isFavorite, pinnedVersionId, isLoading, toggle } = useToggleFavorite(
     song,
@@ -130,7 +133,7 @@ export const FavoriteButton = ({
   );
 
   if (savedVersionId) {
-    const label = "A different version is saved in your songbook";
+    const label = t`A different version is saved in your songbook`;
     return (
       <Popover>
         <PopoverTrigger asChild>
@@ -146,15 +149,15 @@ export const FavoriteButton = ({
           sideOffset={12}
           collisionPadding={16}
           container={typeof document === "undefined" ? undefined : document.fullscreenElement}
-          aria-label="Saved songbook version"
+          aria-label={t`Saved songbook version`}
           className={cn(songPanelClassName, "w-80 max-w-[calc(100vw-2rem)] space-y-2.5 p-3 text-sm font-normal")}
         >
-          <p>Your songbook has a different version of this song.</p>
+          <p><Trans>Your songbook has a different version of this song.</Trans></p>
           <div className="grid auto-cols-fr grid-flow-col gap-2">
             <PopoverClose asChild>
               <Button asChild size="sm" variant="ghost" className={songbookActionClassName}>
                 <Link to="/song/$songId" params={{ songId: song.id }} search={{ version: savedVersionId }}>
-                  View saved version
+                  <Trans>View saved version</Trans>
                 </Link>
               </Button>
             </PopoverClose>
@@ -168,10 +171,10 @@ export const FavoriteButton = ({
   }
 
   const label = !isOnline
-    ? "Unavailable offline"
+    ? t`Unavailable offline`
     : isFavorite
-      ? "Remove from favorites"
-      : "Add to favorites";
+      ? t`Remove from favorites`
+      : t`Add to favorites`;
 
   return (
     <button
@@ -222,7 +225,7 @@ function SaveDisplayedVersionButton({ songId, userId, versionId, isOnline }: {
       aria-busy={save.isPending}
       onClick={() => save.mutate(versionId)}
     >
-      {save.isPending ? "Saving…" : "Save this version"}
+      {save.isPending ? <Trans>Saving…</Trans> : <Trans>Save this version</Trans>}
     </Button>
   );
 }

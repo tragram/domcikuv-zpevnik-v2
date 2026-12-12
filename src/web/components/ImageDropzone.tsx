@@ -1,5 +1,6 @@
 import { Upload } from "lucide-react";
 import React, { useState } from "react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { cn } from "~/lib/utils";
 
 interface ImageDropzoneProps {
@@ -15,6 +16,7 @@ export function ImageDropzone({
   label,
   className,
 }: ImageDropzoneProps) {
+  const { t } = useLingui();
   const [isDragging, setIsDragging] = useState(false);
 
   const handleDrag = (e: React.DragEvent) => {
@@ -64,11 +66,11 @@ export function ImageDropzone({
         <div className="relative w-full h-full flex flex-col items-center gap-2">
           <img
             src={previewUrl}
-            alt="Preview"
+            alt={t`Preview`}
             className="max-h-32 rounded object-contain shadow-sm"
           />
           <p className="text-xs text-muted-foreground group-hover:text-primary transition-colors">
-            Click or drag to replace
+            <Trans>Click or drag to replace</Trans>
           </p>
         </div>
       ) : (
@@ -78,7 +80,7 @@ export function ImageDropzone({
           </div>
           <div className="text-center">
             <p className="text-sm font-medium text-foreground">{label}</p>
-            <p className="text-xs">Drag and drop or click to upload</p>
+            <p className="text-xs"><Trans>Drag and drop or click to upload</Trans></p>
           </div>
         </div>
       )}
