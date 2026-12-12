@@ -191,45 +191,47 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
             </div>
           </Link>
         ) : (
-          <div className="flex flex-col w-full px-2 py-2">
-            <div className="flex items-center justify-between w-full">
-              <div className={`flex items-center gap-3 text-sm ${!isOnline ? "opacity-50" : ""}`}>
-                <RichItem.Icon size={7}><CloudSync /></RichItem.Icon>
-                <span><Trans>Share your session</Trans></span>
-              </div>
-              <Switch
-                checked={shareSession}
-                onCheckedChange={toggleShareSession}
-                disabled={!isOnline || !nickname}
-              />
+          <div className="flex items-center gap-3 w-full px-2 py-2">
+            <RichItem.Icon size={7} className={!isOnline ? "opacity-50" : ""}>
+              <CloudSync />
+            </RichItem.Icon>
+            <div className="flex flex-col flex-1 min-w-0">
+              <span className={`text-sm ${!isOnline ? "opacity-50" : ""}`}>
+                <Trans>Share your session</Trans>
+              </span>
+              {nickname ? (
+                <div className="text-xs text-muted-foreground">
+                  <Trans>
+                    Sharing as <span className="font-medium">{nickname}</span> ·{" "}
+                    <button
+                      type="button"
+                      className="underline"
+                      onClick={() => setNicknameDialogOpen(true)}
+                    >
+                      change
+                    </button>
+                  </Trans>
+                </div>
+              ) : (
+                <div className="text-xs text-muted-foreground">
+                  <Trans>
+                    <button
+                      type="button"
+                      className="underline"
+                      onClick={() => setNicknameDialogOpen(true)}
+                    >
+                      Set a nickname
+                    </button>{" "}
+                    to share your session.
+                  </Trans>
+                </div>
+              )}
             </div>
-            {nickname ? (
-              <div className="text-xs text-muted-foreground pl-10">
-                <Trans>
-                  Sharing as <span className="font-medium">{nickname}</span> ·{" "}
-                  <button
-                    type="button"
-                    className="underline"
-                    onClick={() => setNicknameDialogOpen(true)}
-                  >
-                    change
-                  </button>
-                </Trans>
-              </div>
-            ) : (
-              <div className="text-xs text-muted-foreground pl-10">
-                <Trans>
-                  <button
-                    type="button"
-                    className="underline"
-                    onClick={() => setNicknameDialogOpen(true)}
-                  >
-                    Set a nickname
-                  </button>{" "}
-                  to share your session.
-                </Trans>
-              </div>
-            )}
+            <Switch
+              checked={shareSession}
+              onCheckedChange={toggleShareSession}
+              disabled={!isOnline || !nickname}
+            />
           </div>
         )}
       </DropdownMenuContent>
