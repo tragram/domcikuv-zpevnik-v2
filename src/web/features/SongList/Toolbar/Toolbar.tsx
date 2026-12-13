@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { memo, useState } from "react";
 import {
   ImagesIcon,
   ListVideo,
@@ -370,4 +370,6 @@ function Toolbar({
   );
 }
 
-export default Toolbar;
+// Memoized: SongList re-renders on every scroll frame (the virtualizer), and
+// none of the toolbar's props change while scrolling.
+export default memo(Toolbar);

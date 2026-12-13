@@ -143,8 +143,10 @@ const SongRow = memo(
     // In playlist mode only songs with a YouTube video can be selected.
     const hasVideo = !!song.youtubeId;
 
+    // No backdrop-filter here: the row behind is already blurred, so blurring
+    // it again looked identical but cost a second blur pass on every frame.
     const linkClassName =
-      "song-row bg-glass/80 dark:bg-glass hover:bg-background dark:hover:bg-black/90 relative flex h-12 w-full rounded-full backdrop-blur-lg";
+      "song-row bg-glass/80 dark:bg-glass hover:bg-background dark:hover:bg-black/90 relative flex h-12 w-full rounded-full";
 
     const linkInnerContent = (
       <>
@@ -198,11 +200,20 @@ const SongRow = memo(
 
     return (
       <div className="song-row-wrapper container mx-auto flex h-[70px] max-w-3xl items-center px-2 sm:px-4 !pl-4 !sm:pl-6">
-        <div
-          className="song-row-bg-image flex h-14 w-full min-w-72 rounded-full hc:border-foreground hc:border-4 hc:!bg-none"
-          style={{ backgroundImage: `url("${song.thumbnailURL()}")` }}
-        >
-          <div className="song-row-bg-image row-text-shadow relative flex h-full w-full items-center rounded-full shadow-black backdrop-blur-md pr-1 hc:pr-0">
+        <div className="relative flex h-14 w-full min-w-72 rounded-full hc:border-foreground hc:border-4">
+          {/* The blurred thumbnail is its own layer with a plain `filter`,
+              which the browser rasterizes once; a backdrop-filter would be
+              re-blurred on every scroll frame (costly on tablets). */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-full hc:hidden"
+          >
+            <div
+              className="song-row-bg-image absolute -inset-3 blur-md"
+              style={{ backgroundImage: `url("${song.thumbnailURL()}")` }}
+            />
+          </div>
+          <div className="row-text-shadow relative flex h-full w-full items-center rounded-full shadow-black pr-1 hc:pr-0">
             {playlistMode ? (
               <div className="pointer-events-none absolute -left-2 top-0 bottom-0 m-auto z-10 h-16 w-16">
                 <Avatar
