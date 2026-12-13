@@ -1,0 +1,28 @@
+songId: propadleek-opozdilec
+official: v1
+versions:
+  v1:
+    id: 9d4a1d56-6550-40fd-a4b6-aebe0fb96e05
+    createdAt: '2026-12-12T15:44:01.000Z'
+    updatedAt: '2026-12-12T15:44:01.000Z'
+    revision: 1
+    youtubeId: jBQhVqx2Xd4
+prompts:
+  - id: propadleek-opozdilec_gemini-3.5-flash-lite_v9
+    songId: propadleek-opozdilec
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Playful 2D vector cartoon illustration of a young man sleeping peacefully
+      in bed at 10:00 AM under a cozy blanket, while a vintage mechanical alarm
+      clock on the nightstand next to him sprouts tiny angel wings and flies
+      away laughing. Bright, cheerful pastel color palette with soft morning
+      sunlight streaming through a bedroom window. Simple, clean shapes, legible
+      at small sizes, capturing a carefree and humorous mood.
+    createdAt: 2026-12-12T15:44:03.000Z
+    updatedAt: 2026-12-12T15:44:03.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1797090252000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

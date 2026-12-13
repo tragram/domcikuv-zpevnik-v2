@@ -4,8 +4,8 @@ versions:
   v1:
     id: 1b0fbd1a-ed72-4fdb-a23d-1c6fb1f0513d
     createdAt: '2026-11-25T19:35:49.000Z'
-    updatedAt: '2026-11-25T19:35:49.000Z'
-    revision: 1
+    updatedAt: '2026-12-12T19:04:57.000Z'
+    revision: 2
     youtubeId: 92cwKCU8Z5c
 prompts:
   - id: abba-the_winner_takes_it_all_gpt-5.4-mini_v7

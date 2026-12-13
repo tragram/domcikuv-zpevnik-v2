@@ -1,0 +1,28 @@
+songId: luftaci-nebeskej_dostih
+official: v1
+versions:
+  v1:
+    id: de08250e-e1a3-4f12-8da5-28301a07f57f
+    createdAt: '2026-12-12T11:47:21.000Z'
+    updatedAt: '2026-12-12T15:48:51.000Z'
+    revision: 3
+    youtubeId: t84jF0ruTcY
+prompts:
+  - id: luftaci-nebeskej_dostih_gemini-3.5-flash-lite_v9
+    songId: luftaci-nebeskej_dostih
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Melancholic watercolor painting. A ghostly, luminous white horse galloping
+      upward into a vast, starlit cosmic sky, leaving a trail of glowing
+      stardust. In the foreground on a dark, rustic wooden fence rests an empty
+      leather saddle and a single horseshoe gleaming faintly. Ethereal blue and
+      warm amber lighting, poetic, lonely, and poignant atmosphere, simple
+      composition, highly legible.
+    createdAt: 2026-12-12T12:01:56.000Z
+    updatedAt: 2026-12-12T12:01:56.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1797076928000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

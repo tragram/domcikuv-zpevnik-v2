@@ -11,6 +11,7 @@
 Na půl [Dm]osmou jdeme s kamarády do kina
 Ale [Am]moje Ema, ta se k [G]odchodu nemá
 [Dm]Nastokrát se převlíká jak dilina
+
 [Am]Jestli je tohle hezký a [G]tohle fajn
 Jestli se [Dm]tohle hodí k tomu
 My snad neodejdem z domu, Bože
@@ -33,6 +34,7 @@ tak vynech z toho Emu
 lep[Dm]ší, nežli žít pod pod[F]patkem
 [C]Je to těma [G]prsama a nebo
 [Dm]tím jejím krásným [F]zadkem
+
 [C]Už nemám [G]ani čas (wooo),
 [Dm]jít na páteční [F]pivo
 [C]Po kouskách [G]zas a zas
@@ -49,6 +51,7 @@ dáv[Dm]ám celý svůj [G]život [Am]jí
 [Am]Ale Láďova Anna [G]Nadržená jako panna
 [Dm]Neponechává nic náhodě
 [Am]Je veselo všichni [G]fajn se maj
+
 [Dm]Najednou Láďa řekne
 "Ticho, Aničku prej bolí břicho!"
 [Am]Obejme ji, pu[G]su si daj
