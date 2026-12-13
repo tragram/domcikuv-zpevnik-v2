@@ -1,0 +1,30 @@
+songId: john_lennon-happy_xmass_war_is_over
+official: v1
+versions:
+  v1:
+    id: 3276653c-bfc6-4089-b2f5-78a6e277e4a5
+    createdAt: '2026-12-13T13:46:42.000Z'
+    updatedAt: '2026-12-13T14:20:10.000Z'
+    revision: 2
+    youtubeId: g_kj60DIq2M
+prompts:
+  - id: john_lennon-happy_xmass_war_is_over_gemini-3.5-flash-lite_v9
+    songId: john_lennon-happy_xmass_war_is_over
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Cinematic 3D render of a cozy, snow-dusted city street at night,
+      illuminated by warm, glowing string lights and glowing Christmas trees in
+      windows. In the foreground, a large, weathered billboard stands at a city
+      corner, featuring bold, minimalist white text against a dark background
+      that reads: "WAR IS OVER IF YOU WANT IT". Gentle snow is falling, casting
+      a serene, reflective, and hopeful mood. Soft volumetric lighting,
+      melancholic yet comforting atmosphere, highly detailed, legible at small
+      sizes.
+    createdAt: 2026-12-13T14:20:14.000Z
+    updatedAt: 2026-12-13T14:20:14.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1797171623000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp
