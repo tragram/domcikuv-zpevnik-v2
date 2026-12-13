@@ -1,4 +1,5 @@
 import { asc, desc, eq, getTableColumns } from "drizzle-orm";
+import { alias } from "drizzle-orm/sqlite-core";
 import {
   findSongWithAllData,
   getSongBase,
@@ -110,6 +111,7 @@ export const songRoutes = buildApp()
     return successJSend(c, songs);
   })
   .get("/versions", async (c) => {
+    const lastEditor = alias(user, "last_editor");
     const records = await c.var.db
       .select({
         ...getTableColumns(songVersion),
@@ -117,11 +119,14 @@ export const songRoutes = buildApp()
         officialVersionId: song.currentVersionId,
         authorName: user.name,
         authorNickname: user.nickname,
+        lastEditorName: lastEditor.name,
+        lastEditorNickname: lastEditor.nickname,
         importSourceId: songImport.sourceId,
         importUrl: songImport.url,
       })
       .from(songVersion)
       .innerJoin(user, eq(user.id, songVersion.userId))
+      .leftJoin(lastEditor, eq(lastEditor.id, songVersion.editedBy))
       .leftJoin(song, eq(song.id, songVersion.songId))
       .leftJoin(songSubmission, eq(songSubmission.versionId, songVersion.id))
       .leftJoin(songImport, eq(songVersion.importId, songImport.id))
@@ -129,7 +134,7 @@ export const songRoutes = buildApp()
     const editedImportVersionIds = await importVersionIdsWithSheetChanges(c.var.db, records);
     let previousSongId: string | undefined;
     let versionNumber = 0;
-    const versions = records.map(({ officialVersionId, authorName, authorNickname, ...row }) => {
+    const versions = records.map(({ officialVersionId, authorName, authorNickname, lastEditorName, lastEditorNickname, ...row }) => {
       versionNumber = row.songId === previousSongId ? versionNumber + 1 : 1;
       previousSongId = row.songId;
       return {
@@ -137,6 +142,7 @@ export const songRoutes = buildApp()
         importSourceId: editedImportVersionIds.has(row.id) ? null : row.importSourceId,
         importUrl: editedImportVersionIds.has(row.id) ? null : row.importUrl,
         authorName: authorNickname || authorName,
+        lastEditorName: lastEditorNickname || lastEditorName || null,
         isOfficial: row.id === officialVersionId,
         versionNumber,
       };

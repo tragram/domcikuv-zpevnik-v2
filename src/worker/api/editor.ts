@@ -197,7 +197,7 @@ const editorApp = buildApp()
     } as EditorSubmissionResponse);
   })
   .put("/:id", zValidatorJSend("json", editorUpdateSchema), async (c) => {
-    const { editAsPreviousAuthor, editAsSubmitter, addToFavorites, publish, ...submission } = c.req.valid("json");
+    const { addToFavorites, publish, ...submission } = c.req.valid("json");
     const userId = c.var.USER?.id;
     const songId = c.req.param("id");
 
@@ -215,7 +215,7 @@ const editorApp = buildApp()
       songId,
       userId,
       undefined,
-      { editAsPreviousAuthor, editAsSubmitter, publish },
+      { publish },
     );
 
     const switchedVersion = versionResult.id !== (submission.baseVersionId ?? submission.parentId);

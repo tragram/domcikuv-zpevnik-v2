@@ -321,7 +321,7 @@ describe("submitted revision history", () => {
     const published = await saveSongVersion(db, {
       ...input("Reviewed sheet edit"), baseVersionId: draft.id, expectedRevision: draft.revision,
       saveMode: "correction",
-    }, "song", "admin", undefined, { editAsPreviousAuthor: false, publish: true });
+    }, "song", "admin", undefined, { publish: true });
     expect(published).toMatchObject({
       id: original.id, userId: "untrusted", approvedBy: "admin", chordpro: "Reviewed sheet edit",
     });
@@ -335,14 +335,14 @@ describe("submitted revision history", () => {
     expect(await db.query.songVersion.findMany()).toHaveLength(1);
   });
 
-  it.each([true, false])("approves an unchanged imported submission in place with submitter attribution %s", async (editAsSubmitter) => {
+  it("approves an unchanged imported submission in place keeping the importer as author", async () => {
     const original = await importCopy("[C]Source sheet", "untrusted");
     const published = await saveSongVersion(db, {
       ...input(original.chordpro), baseVersionId: original.id, expectedRevision: original.revision,
       saveMode: "new-version", archivePreviousOnPublish: true,
-    }, "song", "admin", undefined, { publish: true, editAsSubmitter });
+    }, "song", "admin", undefined, { publish: true });
     expect(published).toMatchObject({ id: original.id, importId: original.importId,
-      status: "published", userId: editAsSubmitter ? "untrusted" : "admin", approvedBy: "admin" });
+      status: "published", userId: "untrusted", approvedBy: "admin" });
     expect(await db.query.songVersion.findMany()).toHaveLength(1);
     expect(await db.query.songSubmission.findMany()).toHaveLength(0);
     expect((await db.query.song.findFirst())?.currentVersionId).toBe(original.id);
@@ -352,7 +352,7 @@ describe("submitted revision history", () => {
     const original = await importCopy("Source", "untrusted");
     const revisedVersion = await saveSongVersion(db, {
       ...input("Edited source"), baseVersionId: original.id, expectedRevision: original.revision,
-    }, "song", "admin", undefined, { publish: true, editAsPreviousAuthor: true });
+    }, "song", "admin", undefined, { publish: true });
     expect(revisedVersion).toMatchObject({ id: original.id, userId: "admin", status: "published", importId: original.importId, parentId: null });
     expect(await db.query.songVersion.findMany()).toHaveLength(1);
     expect((await db.query.song.findFirst())?.currentVersionId).toBe(original.id);
@@ -419,7 +419,7 @@ describe("submitted revision history", () => {
     const revisedVersion = await saveSongVersion(db, {
       ...contentOf(withVideo), chordpro: "Revised after the video was added",
       baseVersionId: original.id, expectedRevision: withVideo.revision,
-    }, "song", "admin", undefined, { editAsPreviousAuthor: true });
+    }, "song", "admin");
     expect(revisedVersion).toMatchObject({ id: original.id, userId: "admin", youtubeId: "abcdefghijk" });
   });
 
@@ -487,7 +487,20 @@ describe("submitted revision history", () => {
     });
   });
 
-  it("honors the editor's favorites choice when an admin saves on behalf of an author", async () => {
+  it("keeps the first author when an admin revises another user's version in place", async () => {
+    const original = await initial();
+    const revised = await saveSongVersion(db, {
+      ...input("Admin rewrite"), baseVersionId: original.id, expectedRevision: original.revision, saveMode: "correction",
+    }, "song", "admin");
+    expect(revised).toMatchObject({ id: original.id, chordpro: "Admin rewrite", userId: "owner", editedBy: "admin" });
+    const pending = await edit(original.id, "Suggested fix", "untrusted");
+    const reviewed = await saveSongVersion(db, {
+      ...input("Reviewed fix"), baseVersionId: pending.id, expectedRevision: pending.revision, saveMode: "correction",
+    }, "song", "admin");
+    expect(reviewed).toMatchObject({ id: pending.id, status: "pending", userId: "untrusted", editedBy: "admin" });
+  });
+
+  it("honors the favorites choice and credits a new version to its creator when an admin edits another author's version", async () => {
     const original = await initial();
     const app = buildApp().use("*", async (c, next) => {
       c.set("db", db);
@@ -499,6 +512,7 @@ describe("submitted revision history", () => {
         method: "PUT", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title: original.title, artist: original.artist, chordpro: "Reworked sheet",
+          // Retired attribution flag from older clients must be ignored.
           baseVersionId: original.id, expectedRevision, saveMode, addToFavorites, editAsPreviousAuthor: true,
         }),
       });
@@ -511,7 +525,7 @@ describe("submitted revision history", () => {
     const response = await save("new-version", true, original.revision + 1);
     expect(response.status).toBe(200);
     const { data } = await response.json() as { data: EditorSubmissionResponse };
-    expect(data.version).toMatchObject({ userId: "owner", editedBy: "admin" });
+    expect(data.version).toMatchObject({ userId: "admin", editedBy: "admin" });
     expect(await db.query.userFavoriteSongs.findMany()).toMatchObject([
       { userId: "admin", songId: "song", pinnedVersionId: data.version.id },
     ]);

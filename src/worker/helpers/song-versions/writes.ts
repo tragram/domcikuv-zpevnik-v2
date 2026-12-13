@@ -54,7 +54,7 @@ export async function saveSongVersion(
   songId: string,
   userId: string,
   importId?: string,
-  options?: { editAsPreviousAuthor?: boolean; editAsSubmitter?: boolean; publish?: boolean },
+  options?: { publish?: boolean },
 ): Promise<SongVersionWithSubmission & { firstImportedSheetEdit?: boolean }> {
   const [actor, parent] = await Promise.all([
     versionActor(db, userId),
@@ -78,9 +78,9 @@ export async function saveSongVersion(
     throw new HTTPException(403, { message: "Admin approval required." });
   const owns = base?.userId === userId;
   const canManage = owns || actor.isAdmin;
-  const attribution = actor.isAdmin
-    ? options?.editAsPreviousAuthor ?? (base?.status === "pending" ? options?.editAsSubmitter : undefined)
-    : undefined;
+  // Authorship belongs to whoever first wrote a version and never moves with
+  // later revisions; the only exception is the first manual pass over an
+  // imported sheet, which credits that editor instead of the importer.
   const content: SongRevisionContent = {
     title: input.title,
     artist: input.artist,
@@ -116,14 +116,8 @@ export async function saveSongVersion(
   // Approval of an unchanged import preserves its sheet. Keep
   // its ID, import marker and submitter just like the direct approval endpoint.
   if (base?.importId && base.status === "pending" && options?.publish && sameContent(base, content)) {
-    const changeAuthor = attribution === false && !owns;
-    if (changeAuthor) {
-      await withVersionConflict(() => db.batch([
-        reviseVersion(db, base, { userId }, userId, parent.currentVersionId),
-      ]));
-    }
     return approveVersion(db, songId, base.id, userId, {
-      expectedRevision: base.revision + Number(changeAuthor),
+      expectedRevision: base.revision,
     });
   }
   const isDraft = base?.status === "pending" && (!base.importId || owns || actor.isAdmin);
@@ -158,7 +152,7 @@ export async function saveSongVersion(
     (canManage || base?.status === "published");
   const selectReviewedImport = !importId && !!base?.importId && base.status === "published" &&
     !parent.currentVersionId && publishesCorrection;
-  if (base && !isDraft && mode === "correction" && sameContent(base, content) && (attribution !== false || owns)) {
+  if (base && !isDraft && mode === "correction" && sameContent(base, content)) {
     if (canManage && selectReviewedImport && !needsRevisionToBecomeOfficial(true, base.revision))
       await selectOnlyPublishedVersion(db, songId, base.id, base.revision);
     return base;
@@ -182,7 +176,7 @@ export async function saveSongVersion(
           "Create a separate version to change another author's alternative.",
       });
     const firstImportedSheetEdit = await isFirstImportedSheetEdit(db, base, content);
-    const author = firstImportedSheetEdit || attribution === false ? userId : base.userId;
+    const author = firstImportedSheetEdit ? userId : base.userId;
     const changed =
       !sameContent(base, content) ||
       author !== base.userId ||
@@ -264,8 +258,7 @@ export async function saveSongVersion(
     songId,
     parentId: base?.id ?? null,
     importId: importId ?? null,
-    userId: base && (attribution === true || (base.status === "pending" && actor.isAdmin && attribution === undefined))
-      ? base.userId : userId,
+    userId,
     editedBy: userId,
     status: published ? "published" : "pending",
     approvedBy: published ? userId : null,

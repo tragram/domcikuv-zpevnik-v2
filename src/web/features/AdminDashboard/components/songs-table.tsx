@@ -483,7 +483,12 @@ function SongVersionItem({
           <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-muted-foreground">
             <span>{new Date(version.updatedAt).toLocaleString()}</span>
             <span className="w-1 h-1 rounded-full bg-border"></span>
-            <span className="bg-muted px-1.5 py-0.5 rounded">{version.authorName}</span>
+            <span className="bg-muted px-1.5 py-0.5 rounded" title="Author">{version.authorName}</span>
+            {version.lastEditorName && version.lastEditorName !== version.authorName && (
+              <span className="bg-muted px-1.5 py-0.5 rounded" title="Author of the latest revision">
+                Last edited by {version.lastEditorName}
+              </span>
+            )}
             {version.key && (
               <span className="bg-muted px-1.5 py-0.5 rounded">
                 Key: {version.key}

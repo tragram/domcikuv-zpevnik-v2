@@ -99,10 +99,6 @@ export const editorSubmitSchema = z.object({
 
 export const editorUpdateSchema = editorSubmitSchema.extend({
   publish: z.boolean().optional(),
-  // Admins can choose attribution to the author of the version being edited.
-  editAsPreviousAuthor: z.boolean().optional(),
-  // Older clients only chose attribution for pending submissions.
-  editAsSubmitter: z.boolean().optional(),
   addToFavorites: z.boolean().optional(),
 });
 

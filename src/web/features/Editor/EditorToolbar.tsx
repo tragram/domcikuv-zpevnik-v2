@@ -195,7 +195,6 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
     let saved: { songId: string; pending: boolean } | undefined;
     try {
       const response = await submitSongVersion(parsedState, songData?.id, {
-        editAsPreviousAuthor: choice?.editAsPreviousAuthor,
         addToFavorites: choice?.addToFavorites,
         publish,
       });

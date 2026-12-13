@@ -11,7 +11,6 @@ import { useEditorValidation } from "./components/use-editor-validation";
 import { editorSaveOptions } from "./editor-save-options";
 
 export type EditorSaveChoice = Pick<EditorState, "saveMode" | "archivePreviousOnPublish" | "makeOfficialOnPublish"> & VersionDetails & {
-  editAsPreviousAuthor?: boolean;
   addToFavorites: boolean;
 };
 
@@ -30,11 +29,7 @@ export function EditorSubmitDialog({ song, state, actor, publishing, submitting,
     makeOfficialOnPublish: song.versionStatus === "pending" ? song.makeOfficialOnPublish : undefined,
   }, actor));
   const { t } = useLingui();
-  const [attribution, setAttribution] = useState<boolean>();
   const [addToFavorites, setAddToFavorites] = useState(true);
-  const editAsPreviousAuthor = actor.isAdmin
-    ? song.versionAuthorId === actor.id || (attribution ?? (choice.isPending || choice.saveMode === "correction"))
-    : undefined;
   const [versionDetails, setVersionDetails] = useState<VersionDetails>(() => ({
     label: state.label,
     description: state.description,
@@ -96,15 +91,6 @@ export function EditorSubmitDialog({ song, state, actor, publishing, submitting,
         />}
       </VersionPublicationOptions>}
       {choice.canEdit && <div className="space-y-3">
-        {actor.isAdmin && <PublicationOption
-          label={t`Edit as previous author`}
-          description={song.sourceAttribution && (choice.isPending || choice.saveMode === "correction")
-            ? t`The first revision to an imported sheet is credited to its editor.`
-            : undefined}
-          checked={editAsPreviousAuthor === true}
-          disabled={submitting || song.versionAuthorId === actor.id}
-          onCheckedChange={setAttribution}
-        />}
         <PublicationOption
           label={t`Add to your favorites`}
           checked={addToFavorites}
@@ -117,7 +103,7 @@ export function EditorSubmitDialog({ song, state, actor, publishing, submitting,
         <Button disabled={submitting || !choice.canEdit || (showVersionDetails && !!(fieldErrors.label || fieldErrors.description))}
           onClick={() => onConfirm({ saveMode: choice.saveMode,
             archivePreviousOnPublish: choice.archivePreviousOnPublish, makeOfficialOnPublish: choice.makeOfficialOnPublish,
-            editAsPreviousAuthor, addToFavorites,
+            addToFavorites,
             ...(showVersionDetails ? versionDetails : {}) })}>
           {submitting ? <Trans>Saving…</Trans> : publishing ? <Trans>Publish</Trans> : <Trans>Submit</Trans>}
         </Button>

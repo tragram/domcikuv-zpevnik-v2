@@ -39,7 +39,7 @@ export const createYoutubePlaylist = async (
 export const submitSongVersion = async (
   payload: EditorSubmitSchemaInput,
   songId?: string,
-  options?: { editAsPreviousAuthor?: boolean; addToFavorites?: boolean; publish?: boolean },
+  options?: { addToFavorites?: boolean; publish?: boolean },
 ) => {
   return await makeApiRequest(() =>
     songId

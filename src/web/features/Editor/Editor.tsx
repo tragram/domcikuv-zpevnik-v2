@@ -431,7 +431,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
   const hasIllustration = !!songData?.currentIllustration;
 
   // Admins can approve any pending submission without changing its content.
-  // The attribution setting chooses whether its author remains the submitter.
+  // Approval never changes who is credited as the version's author.
   const isApprovingSubmission =
     !!userData?.profile.isAdmin && songData?.versionStatus === "pending";
 
