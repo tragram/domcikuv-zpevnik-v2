@@ -667,10 +667,6 @@ msgstr "Each entry shows saved changes to this version’s sheet or status. Rest
 msgid "Edit"
 msgstr "Edit"
 
-#: src/web/features/Editor/EditorSubmitDialog.tsx
-msgid "Edit as previous author"
-msgstr "Edit as previous author"
-
 #: src/web/features/Editor/components/MetadataField.tsx
 msgid "Edit the directive in the lyrics editor to change this value."
 msgstr "Edit the directive in the lyrics editor to change this value."
@@ -2120,10 +2116,6 @@ msgstr "Tempo"
 #: src/web/features/Editor/Editor.tsx
 msgid "The content is already in ChordPro format or no convertible chords were detected."
 msgstr "The content is already in ChordPro format or no convertible chords were detected."
-
-#: src/web/features/Editor/EditorSubmitDialog.tsx
-msgid "The first revision to an imported sheet is credited to its editor."
-msgstr "The first revision to an imported sheet is credited to its editor."
 
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "the host"

@@ -667,10 +667,6 @@ msgstr "Každá položka ukazuje uložené změny zápisu nebo stavu této verze
 msgid "Edit"
 msgstr "Upravit"
 
-#: src/web/features/Editor/EditorSubmitDialog.tsx
-msgid "Edit as previous author"
-msgstr "Upravit jako předchozí autor"
-
 #: src/web/features/Editor/components/MetadataField.tsx
 msgid "Edit the directive in the lyrics editor to change this value."
 msgstr "Tuto hodnotu změníš úpravou direktivy v editoru textu."
@@ -2120,10 +2116,6 @@ msgstr "Tempo"
 #: src/web/features/Editor/Editor.tsx
 msgid "The content is already in ChordPro format or no convertible chords were detected."
 msgstr "Obsah už je ve formátu ChordPro, nebo v něm nejsou žádné akordy k převodu."
-
-#: src/web/features/Editor/EditorSubmitDialog.tsx
-msgid "The first revision to an imported sheet is credited to its editor."
-msgstr "První revize importovaného zápisu se připíše autorovi úpravy."
 
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "the host"
