@@ -50,6 +50,11 @@ export default function FancySwitch<T extends string | number>({
       ? ""
       : roundedClass;
 
+  // Callers usually build `options` inline, so depend on their content rather
+  // than the array's identity: otherwise every parent render (e.g. the song
+  // view toolbar while scrolling) forces a layout read and a second render.
+  const optionsKey = options.map((o) => `${o.value}:${o.label}`).join("|");
+
   useEffect(() => {
     const updateHighlight = () => {
       if (!containerRef.current) return;
@@ -59,20 +64,28 @@ export default function FancySwitch<T extends string | number>({
       ) as HTMLElement;
 
       if (activeEl) {
-        setHighlight({
+        const next = {
           left: activeEl.offsetLeft,
           top: activeEl.offsetTop,
           width: activeEl.offsetWidth,
           height: activeEl.offsetHeight,
           opacity: showHighlight ? 1 : 0,
-        });
+        };
+        setHighlight((prev) =>
+          prev.left === next.left &&
+          prev.top === next.top &&
+          prev.width === next.width &&
+          prev.height === next.height &&
+          prev.opacity === next.opacity
+            ? prev
+            : next,
+        );
       } else {
         // Explicitly hide the highlight when the programmatic state
         // doesn't match any available options.
-        setHighlight((prev) => ({
-          ...prev,
-          opacity: 0,
-        }));
+        setHighlight((prev) =>
+          prev.opacity === 0 ? prev : { ...prev, opacity: 0 },
+        );
       }
     };
 
@@ -82,7 +95,7 @@ export default function FancySwitch<T extends string | number>({
     document.fonts.ready.then(updateHighlight);
 
     return () => window.removeEventListener("resize", updateHighlight);
-  }, [selectedOption, showHighlight, options, vertical]);
+  }, [selectedOption, showHighlight, optionsKey, vertical]);
   
   return (
     <div

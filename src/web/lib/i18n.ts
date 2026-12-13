@@ -65,18 +65,34 @@ const songLanguageCodes: Record<string, string> = {
   italian: "it", portuguese: "pt", icelandic: "is",
 };
 
+const languageDisplayNames = new Map<string, Intl.DisplayNames>();
+
 /** The song language's name in the active UI language, capitalized; undefined
  * for "all", "other" and unknown values, which callers label themselves. */
 export function songLanguageName(language: string): string | undefined {
   const code = songLanguageCodes[language];
   if (!code) return undefined;
-  const name = new Intl.DisplayNames([i18n.locale], { type: "language" }).of(code);
+  let displayNames = languageDisplayNames.get(i18n.locale);
+  if (!displayNames) {
+    displayNames = new Intl.DisplayNames([i18n.locale], { type: "language" });
+    languageDisplayNames.set(i18n.locale, displayNames);
+  }
+  const name = displayNames.of(code);
   return name ? name.charAt(0).toLocaleUpperCase(i18n.locale) + name.slice(1) : undefined;
 }
 
 /** Month name in the active UI language (1 = January). */
+// Every song row shows a month: constructing an Intl formatter per call is slow.
+const monthNamesByLocale = new Map<string, string[]>();
+
 export function monthName(month: number, locale: string = i18n.locale): string {
-  return new Intl.DateTimeFormat(locale, { month: "long" }).format(new Date(2000, month - 1, 1));
+  let names = monthNamesByLocale.get(locale);
+  if (!names) {
+    const format = new Intl.DateTimeFormat(locale, { month: "long" });
+    names = Array.from({ length: 12 }, (_, i) => format.format(new Date(2000, i, 1)));
+    monthNamesByLocale.set(locale, names);
+  }
+  return names[month - 1];
 }
 
 i18n.load({ en: enMessages, cs: csMessages });
