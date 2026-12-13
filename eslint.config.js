@@ -19,6 +19,9 @@ const untranslatedFiles = [
   "src/web/routes/admin.tsx",
   "src/web/services/admin-hooks.ts",
   "src/web/components/ui/sidebar.tsx", // only used by the admin dashboard
+  // Dev-only colour tuning page, 404 in production.
+  "src/web/features/Swatches/**",
+  "src/web/routes/swatches.tsx",
   "src/web/sw.ts", // no catalogs in the service worker; its one page is bilingual inline
   // Language names and switch prompts are written in their own language.
   "src/web/lib/i18n.ts",

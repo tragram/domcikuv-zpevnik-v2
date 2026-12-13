@@ -89,7 +89,7 @@ const SongHeading: React.FC<SongHeadingProps> = ({
     <div
       ref={containerRef}
       className={cn(
-        "flex w-full justify-between flex-wrap gap-4 text-(color:--chord) dark:text-foreground rounded-2xl dark:rounded-none mb-4",
+        "flex w-full justify-between flex-wrap gap-4 text-primary dark:text-foreground rounded-2xl dark:rounded-none mb-4",
         isWrapped && "justify-center gap-6",
       )}
     >

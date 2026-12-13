@@ -97,7 +97,7 @@ function MetadataSection({
         setOpen(nowOpen);
         onUserToggle(nowOpen);
       }}
-      className="group/section border-b border-primary/60"
+      className="group/section border-b border-border"
     >
       <summary className="group/toggle flex h-12 cursor-pointer list-none items-center gap-2.5 px-3 py-1 text-foreground group-open/section:bg-primary group-open/section:text-primary-foreground focus-visible:outline-2 focus-visible:-outline-offset-4 [&::-webkit-details-marker]:hidden">
         <Icon aria-hidden className="size-4 shrink-0" />
@@ -230,7 +230,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
         />
         <div role="status" className="empty:sr-only">
           {matchingSongs.length > 0 && (
-            <div className="rounded-md border border-primary/50 bg-primary/10 p-2 text-sm">
+            <div className="rounded-md border border-border bg-accent p-2 text-sm">
               <p>
                 {matchingSongs.length === 1 ? (
                   <Trans>This song is already in the catalog.</Trans>

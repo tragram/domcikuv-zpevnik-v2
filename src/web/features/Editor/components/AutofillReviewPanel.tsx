@@ -34,7 +34,7 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
       <div className="flex flex-col bg-background border-2 border-primary rounded-lg shadow-2xl w-full max-w-6xl h-full max-h-[90vh] overflow-hidden animate-in slide-in-from-bottom-4 duration-300">
         {/* ── Explanation banner ───────────────────────────────────────── */}
-        <div className="shrink-0 border-b border-border bg-muted/40 px-4 py-3 space-y-2">
+        <div className="shrink-0 border-b border-border bg-muted px-4 py-3 space-y-2">
           <div className="flex items-center gap-2">
             <Sparkles className="size-4 text-primary shrink-0" />
             <span className="font-semibold text-sm">
@@ -62,7 +62,7 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
 
         {/* ── DESKTOP: Side-by-Side Merge View ─────────────────────────── */}
         <div className="hidden md:flex flex-col flex-1 min-h-0 bg-background">
-          <div className="flex items-center divide-x divide-border border-b border-border bg-muted/30 shrink-0">
+          <div className="flex items-center divide-x divide-border border-b border-border bg-muted shrink-0">
             {/* Headers swapped: Original is now on the left */}
             <div className="w-1/2 px-3 py-1.5">
               <span className="text-xs font-medium text-muted-foreground">
@@ -114,7 +114,7 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
 
         {/* ── MOBILE: Unified / Inline Diff View ───────────────────────── */}
         <div className="flex md:hidden flex-col flex-1 min-h-0 bg-background">
-          <div className="flex items-center justify-between border-b border-border bg-muted/30 shrink-0 px-3 py-1.5">
+          <div className="flex items-center justify-between border-b border-border bg-muted shrink-0 px-3 py-1.5">
             <span className="text-xs font-medium text-muted-foreground">
               <Trans>Inline diff</Trans>{" "}
               <span className="ml-1.5 opacity-60 font-normal"><Trans>(editable)</Trans></span>
@@ -144,7 +144,7 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
         </div>
 
         {/* ── Actions ──────────────────────────────────────────────────── */}
-        <div className="shrink-0 flex items-center justify-end gap-2 px-4 py-3 border-t border-border bg-muted/20">
+        <div className="shrink-0 flex items-center justify-end gap-2 px-4 py-3 border-t border-border bg-muted">
           <Button
             variant="outline"
             size="sm"

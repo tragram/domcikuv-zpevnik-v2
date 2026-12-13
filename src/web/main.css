@@ -16,110 +16,131 @@
 @custom-variant dark (&:is(.dark *));
 @custom-variant hc (&:where(.high-contrast, .high-contrast *));
 
-/* 1. STANDARD LIGHT THEME */
+/* 0. BRAND
+   --brand is the primary color, and the rest of the palette is derived from
+   its HUE: every other tinted color has a fixed OKLCH lightness and chroma and
+   takes the brand's hue (some with a small offset). OKLCH lightness is
+   perceptual, so contrast holds for any hue.
+
+   Setting --brand on <body> re-themes everything below it, e.g. the song view
+   for external songs (see useSourceTheme). Light mode takes only the hue of
+   --brand; dark mode shows it as is, so an override needs enough lightness
+   for 4.5:1 on the dark background (the source theme colors in songData.ts
+   are clamped that way).
+
+   Every theme block targets both :root and body: custom properties are
+   computed where they are declared, so a --brand override on <body> only
+   takes effect if the derived variables are re-declared there as well. */
+/* Hex copies of the brand (sRGB #f99003) live outside CSS: theme_color in
+   public/site.webmanifest, public/icons/favicon.svg and BRAND_LOGO in
+   src/lib/songData.ts. Update them when this changes. */
 :root {
-  --background: hsl(30, 100%, 93%);
-  --button-background: hsl(40 47% 95%);
-  --foreground: hsl(30 5 15%);
-  --card: hsl(42.857 100% 98.627%);
+  --brand: oklch(0.75 0.172 62);
+}
+
+/* 1. STANDARD LIGHT THEME
+   Roles: surfaces (background, card = popover, muted), brand (primary, with
+   primary-foreground = background on top of it), interaction
+   (accent for hover/selected, border, ring), text (foreground,
+   muted-foreground) and status (one lightness/chroma, four hues).
+   Everything else is an alias. */
+:root,
+body {
+  --background: oklch(from var(--brand) 0.9238 0.0365 h);
+  --foreground: oklch(from var(--brand) 0.3 0.04 h);
+  --card: oklch(from var(--brand) 0.96 0.079 h);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: hsl(30, 89%, 55%);
-  --primary-foreground: var(--foreground);
-  --chord: hsl(30 89% 30%);
-  --secondary: color-mix(in oklab, var(--primary) 14%, var(--background));
-  --secondary-foreground: var(--foreground);
-  --muted: hsl(51.429 17.073% 91.961%);
-  --muted-foreground: hsl(30 14% 36%);
-  --accent: var(--secondary);
-  --accent-foreground: var(--secondary-foreground);
-  --destructive: hsl(7.429 46.256% 55.49%);
-  --destructive-foreground: hsl(8.571 43.75% 6.275%);
-  --success: hsl(143.077 47.445% 26.863%);
-  --warning: hsl(35.798 83.217% 28.039%);
-  --info: hsl(213.882 45.946% 36.275%);
-  --border: color-mix(in oklab, var(--primary) 40%, transparent);
+  /* The brand as used on screen: fills, borders, text, icons and chords. On a
+     light background the brand itself is too pale, so light mode uses a
+     deeper shade of it; dark mode uses the brand as is. Text on a primary
+     fill uses the background color. */
+  --primary: oklch(from var(--brand) 0.38 0.0869 h);
+  --primary-foreground: var(--background);
+  --accent: color-mix(in oklab, var(--brand) 20%, transparent);
+  --accent-foreground: var(--foreground);
+  --secondary: var(--accent);
+  --secondary-foreground: var(--accent-foreground);
+  --muted: oklch(from var(--brand) 0.95 0.008 h);
+  --muted-foreground: oklch(from var(--brand) 0.48 0.03 h);
+  /* Status colors are independent of the brand and share one lightness and
+     chroma per mode. Red gets more chroma, or it looks brown; the other hues
+     (yellow above all) cannot go much higher without leaving sRGB. */
+  --status-l: 0.55;
+  --status-c: 0.1;
+  --success: oklch(var(--status-l) var(--status-c) 153);
+  --warning: oklch(var(--status-l) var(--status-c) 75);
+  --info: oklch(var(--status-l) var(--status-c) 256);
+  --destructive: oklch(var(--status-l) calc(var(--status-c) * 1.4) 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: color-mix(in oklab, var(--brand) 20%, transparent);
   --input: var(--muted-foreground);
   --ring: var(--primary);
   --radius: 0.5rem;
-  --sidebar: var(--card);
-  --sidebar-foreground: var(--card-foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
 
-  --glass: var(--background);
-  --control-tint: 8%;
-  --control-border-opacity: 30%;
+  /* Translucent surface for panels floating over the illustration. */
+  --glass: color-mix(in oklab, var(--background) 80%, transparent);
+  /* Laid over the blurred illustration behind the song view. */
+  --illustration-tint: color-mix(in oklab, var(--background) 75%, transparent);
 }
 
 /* 2. HIGH CONTRAST LIGHT THEME */
-.high-contrast {
+.high-contrast,
+.high-contrast body {
   --background: hsl(0 0% 100%);
-  --button-background: hsl(0 0% 100%);
   --foreground: hsl(0 0% 0%);
   --card: var(--background);
-  --secondary: hsl(0 0% 90%);
-  --secondary-foreground: var(--foreground);
-  --muted: var(--secondary);
-  --muted-foreground: hsl(0 0% 15%);
-  --accent: var(--secondary);
+  --accent: hsl(0 0% 90%);
   --accent-foreground: var(--foreground);
+  --muted: var(--accent);
+  --muted-foreground: hsl(0 0% 15%);
   --border: var(--primary);
   --input: var(--border);
 }
 
-.high-contrast:not(.dark) {
-  --primary: var(--chord);
-  --primary-foreground: var(--card);
+.high-contrast:not(.dark),
+.high-contrast:not(.dark) body {
+  --status-l: 0.48;
 }
 
 /* 3. STANDARD DARK THEME */
-.dark {
-  --chord: var(--primary);
-  --background: hsl(30, 50%, 10%);
-  --button-background: hsl(30 50% 5%);
-  --foreground: hsl(30 5% 90%);
-  --primary-foreground: hsl(30, 50%, 5%);
-  --card: hsl(30 50% 10%);
-  --popover: var(--background);
-  --secondary: hsl(31, 16%, 37%);
-  --secondary-foreground: hsl(0 0% 100%);
-  --muted: hsl(-8 30% 25%);
-  --muted-foreground: hsl(30 5% 75%);
-  --accent: hsl(30, 63%, 20%);
-  --accent-foreground: var(--foreground);
-  --destructive: hsl(355, 67%, 40%);
-  --destructive-foreground: hsl(30 5% 90%);
-  --success: hsl(141.176 37.778% 64.706%);
-  --warning: hsl(39.375 74.419% 66.275%);
-  --info: hsl(215.556 64.8% 75.49%);
+.dark,
+.dark body {
+  --background: oklch(from var(--brand) 0.2 0.035 h);
+  --foreground: oklch(from var(--brand) 0.9 0.005 h);
+  --card: oklch(from var(--brand) 0.27 0.04 h);
+  --primary: var(--brand);
+  --accent: color-mix(in oklab, var(--brand) 20%, var(--card));
+  --muted: oklch(from var(--brand) 0.22 0.02 h);
+  --muted-foreground: oklch(from var(--brand) 0.8 0.01 h);
+  --status-l: 0.75;
+  --status-c: 0.1;
+  --destructive-foreground: oklch(0.17 0.02 25);
   --input: var(--border);
 
-  --glass: hsl(0 0% 0%);
-  --control-tint: 18%;
+  --glass: color-mix(in oklab, hsl(0 0% 0%) 65%, transparent);
+  --illustration-tint: color-mix(in oklab, hsl(0 0% 0%) 50%, transparent);
+  --border: color-mix(in oklab, var(--brand) 40%, transparent);
 }
 
 /* 4. HIGH CONTRAST DARK THEME */
-.dark.high-contrast {
+.dark.high-contrast,
+.dark.high-contrast body {
   --background: hsl(0 0% 0%);
-  --button-background: hsl(0 0% 0%);
   --foreground: hsl(0 0% 100%);
   --card: var(--background);
-  --secondary: hsl(0 0% 20%);
+  --accent: hsl(0 0% 20%);
   --muted: hsl(0 0% 15%);
   --muted-foreground: hsl(0 0% 85%);
-  --accent: var(--secondary);
-  --ring: hsl(30 100% 60%);
+  --ring: oklch(from var(--brand) 0.77 0.12 h);
+  --status-l: 0.8;
+  /* status-c * 1.4 leaves sRGB at this lightness. */
+  --destructive: oklch(var(--status-l) 0.114 25);
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-button-background: var(--button-background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -127,6 +148,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -145,21 +167,10 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 
   --color-glass: var(--glass);
-  --color-control-surface-solid: color-mix(in oklab, var(--primary) var(--control-tint), var(--button-background));
-  --color-control-surface: color-mix(in oklab, color-mix(in oklab, var(--primary) var(--control-tint), var(--button-background)) 90%, transparent);
-  --color-control-hover: color-mix(in oklab, color-mix(in oklab, var(--primary) 28%, var(--button-background)) 90%, transparent);
-  --color-control-active-hover: color-mix(in oklab, var(--primary) 90%, var(--button-background));
-  --color-control-border: color-mix(in oklab, var(--primary) var(--control-border-opacity), transparent);
+  --color-illustration-tint: var(--illustration-tint);
+  --color-control-surface: color-mix(in oklab, var(--card) 90%, transparent);
 }
 
 @layer base {
@@ -176,14 +187,6 @@ body {
   touch-action: pan-x pan-y;
 }
 
-:root:not(.dark, .high-contrast) #toolbar {
-  --primary-foreground: var(--card);
-}
-
-:root:not(.dark, .high-contrast) #toolbar button[data-slot="button"][data-active="true"] {
-  outline: 2px solid var(--primary-foreground);
-  outline-offset: -2px;
-}
 
 /* Hide scrollbar for Chrome, Safari and Opera */
 /* .no-scrollbar::-webkit-scrollbar * {

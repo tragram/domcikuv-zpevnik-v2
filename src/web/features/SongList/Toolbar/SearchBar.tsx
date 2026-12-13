@@ -91,9 +91,9 @@ function SearchBar() {
           </Button>
           <div
             className={cn(
-              "absolute left-0 top-0 flex h-full items-center overflow-hidden transition-[width,opacity,box-shadow] duration-300 ease-in-out bg-control-surface-solid rounded-full",
+              "absolute left-0 top-0 flex h-full items-center overflow-hidden transition-[width,opacity,box-shadow] duration-300 ease-in-out bg-control-surface rounded-full",
               isExpanded
-                ? "opacity-100 outline-border outline-2 shadow-[0_0_12px_8px_var(--color-control-surface-solid)]"
+                ? "opacity-100 outline-border outline-2 shadow-[0_0_12px_8px_var(--color-control-surface)]"
                 : "opacity-0",
             )}
             style={{ width: isExpanded ? `calc(100vw - 32px)` : "0" }}

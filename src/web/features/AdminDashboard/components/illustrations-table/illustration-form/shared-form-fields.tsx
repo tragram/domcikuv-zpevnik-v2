@@ -113,7 +113,7 @@ export function IllustrationPromptOptions({
   const headingId = useId();
 
   return (
-    <div className="space-y-4 rounded-lg border bg-muted/20 p-4">
+    <div className="space-y-4 rounded-lg border bg-muted p-4">
       <p id={headingId} className="text-base font-semibold">Illustration Prompt</p>
       <RadioGroup aria-labelledby={headingId} value={value} onValueChange={onValueChange}>
         <RadioGroupOption value="existing" label={`Use an existing prompt (${promptCount})`} disabled={promptCount === 0} />

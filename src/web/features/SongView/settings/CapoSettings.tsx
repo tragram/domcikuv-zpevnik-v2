@@ -58,7 +58,7 @@ const CapoControl: React.FC<CapoControlProps> = ({
         side="bottom"
         align="end"
         sideOffset={12}
-        className="w-fit p-3 rounded-2xl bg-glass/80 dark:bg-glass/30 backdrop-blur-md outline-primary dark:outline-primary/30 outline-2 border-none shadow-lg"
+        className="w-fit p-3 rounded-2xl bg-glass dark:bg-glass/50 backdrop-blur-md outline-primary dark:outline-border outline-2 border-none shadow-lg"
       >
         <div className="flex flex-col items-center gap-2">
           <span className="text-sm font-medium"><Trans>Capo</Trans></span>

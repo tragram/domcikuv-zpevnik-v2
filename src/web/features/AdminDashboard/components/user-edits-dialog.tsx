@@ -64,7 +64,7 @@ export function UserEditsDialog({
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-[850px] p-0 overflow-hidden flex flex-col max-h-[85vh]">
-        <div className="p-6 bg-muted/30 border-b shrink-0">
+        <div className="p-6 bg-muted border-b shrink-0">
           <DialogTitle className="text-2xl font-bold flex items-center gap-2">
             <History className="w-6 h-6 text-primary" />
             Edits by {user.nickname || user.name}
@@ -101,7 +101,7 @@ export function UserEditsDialog({
             </div>
           ) : (
             <Table>
-              <TableHeader className="bg-muted/30 sticky top-0">
+              <TableHeader className="bg-muted sticky top-0">
                 <TableRow>
                   <TableHead>Song</TableHead>
                   <TableHead className="whitespace-nowrap">Status</TableHead>
@@ -113,7 +113,7 @@ export function UserEditsDialog({
               </TableHeader>
               <TableBody>
                 {userVersions.map((version) => (
-                  <TableRow key={version.id} className="hover:bg-accent/30">
+                  <TableRow key={version.id} className="hover:bg-accent">
                     <TableCell>
                       <div className="flex flex-col">
                         <span className="font-semibold">{version.title}</span>

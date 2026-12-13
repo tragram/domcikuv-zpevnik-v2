@@ -13,6 +13,9 @@ const BackgroundImage: React.FC<BackgroundImageProps> = ({
   id,
   className,
 }) => {
+  const url = songData.backgroundURL();
+  // Source-themed songs have no image: the themed background shows instead.
+  if (!url) return null;
   // the image has to be slightly larger than necessary to avoid vignetting - that is the reason for the outer wrapper
   return (
     <div className="absolute top-0 left-0 h-full w-full overflow-clip -z-20 hc:hidden">
@@ -22,9 +25,9 @@ const BackgroundImage: React.FC<BackgroundImageProps> = ({
           className,
         )}
         id={id}
-        style={{ backgroundImage: `url("${songData.thumbnailURL()}")` }}
+        style={{ backgroundImage: `url("${url}")` }}
       >
-        <div className="w-full h-full bg-background/80 dark:bg-glass/50"></div>
+        <div className="w-full h-full bg-illustration-tint"></div>
       </div>
     </div>
   );

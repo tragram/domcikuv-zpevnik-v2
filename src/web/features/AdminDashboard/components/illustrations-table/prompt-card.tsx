@@ -71,7 +71,7 @@ export function PromptCard({ prompt }: PromptCardProps) {
             </div>
           </div>
 
-          <div className="bg-muted/30 p-2 rounded border border-muted text-xs text-muted-foreground max-h-52 overflow-y-auto whitespace-pre-wrap font-mono">
+          <div className="bg-muted p-2 rounded border border-muted text-xs text-muted-foreground max-h-52 overflow-y-auto whitespace-pre-wrap font-mono">
             {prompt.text}
           </div>
         </div>

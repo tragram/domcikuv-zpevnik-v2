@@ -57,7 +57,7 @@ function RadioGroupOption({
   return (
     <Label
       htmlFor={id}
-      className="cursor-pointer items-start gap-3 rounded-lg border border-border bg-background/30 p-3 leading-snug has-[[data-state=checked]]:border-primary/60 has-[[data-state=checked]]:bg-primary/10 has-disabled:cursor-not-allowed has-disabled:opacity-60"
+      className="cursor-pointer items-start gap-3 rounded-lg border border-border bg-background/30 p-3 leading-snug has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-accent has-disabled:cursor-not-allowed has-disabled:opacity-60"
     >
       <RadioGroupItem
         id={id}

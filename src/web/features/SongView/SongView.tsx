@@ -11,6 +11,7 @@ import { SongViewLayout } from "./components/SongViewLayout";
 import { FeedStatus } from "./hooks/useSessionSync";
 import { SongbookOverride } from "./hooks/songTransposeMath";
 import { useSongTranspose } from "./hooks/useSongTranspose";
+import { useSourceTheme } from "./hooks/useSourceTheme";
 import { useViewSettingsStore } from "./hooks/viewSettingsStore";
 import { Toolbar } from "./settings/Toolbar";
 import type { VersionSelection } from "./utils/versionDetails";
@@ -61,6 +62,8 @@ export const SongView = ({
   const fullScreenHandle = useFullScreenHandle();
   const gestureContainerRef = useRef<HTMLDivElement>(null);
   const { layout: layoutSettings } = useViewSettingsStore();
+  // External songs borrow their source's color scheme while open.
+  useSourceTheme(songData.sourceThemeColor);
 
   // Master broadcast: push the *displayed* transpose to followers, read from the
   // hook's resolved value (not the raw store), so a saved key broadcasts even

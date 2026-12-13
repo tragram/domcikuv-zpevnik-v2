@@ -68,7 +68,7 @@ const directiveMatcher = new MatchDecorator({
   regexp:
     /\{(?!(?:title|t|artist|capo|key|tempo|language|range|startmelody)\s*:)(.*?)\}/gi,
   decoration: Decoration.mark({
-    class: "text-primary/70 bg-primary/5 font-semibold",
+    class: "text-primary/70 bg-accent font-semibold",
   }),
 });
 

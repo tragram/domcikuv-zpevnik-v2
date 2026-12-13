@@ -76,7 +76,7 @@ export function IllustrationPopup({
 
         <DialogContent
           animate={false}
-          className="w-full max-w-[512px] rounded-lg backdrop-blur-sm p-0 avatar-modal-dialog overflow-hidden content-radix bg-glass/15 dark:bg-glass/50 gap-0 flex flex-col duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-5 data-[state=open]:zoom-in-5"
+          className="w-full max-w-[512px] rounded-lg backdrop-blur-sm p-0 avatar-modal-dialog overflow-hidden content-radix bg-glass/20 dark:bg-glass/80 gap-0 flex flex-col duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-5 data-[state=open]:zoom-in-5"
           style={{
             // Apply the dynamic calculation
             transformOrigin: `calc(50% + ${originOffset.x}px) calc(50% + ${originOffset.y}px)`,

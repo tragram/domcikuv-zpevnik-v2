@@ -25,7 +25,7 @@ const CollapsibleMainArea: React.FC<CollapsibleMainAreaProps> = ({ panelId, titl
     }, []);
     return (isCollapsed ?
         <div className='flex flex-col  w-full h-fit md:h-full md:w-fit '>
-            <div className='flex h-full font-extrabold p-2 border-primary border-4 rounded-md hover:bg-primary/30'>
+            <div className='flex h-full font-extrabold p-2 border-primary border-4 rounded-md hover:bg-accent'>
                 <h1 className="font-extrabold w-full text-2xl text-center text-primary md:[writing-mode:vertical-rl] md:rotate-180" onClick={() => { setIsCollapsed(false); setIsHovered(false) }}>
                     {title}
                 </h1>

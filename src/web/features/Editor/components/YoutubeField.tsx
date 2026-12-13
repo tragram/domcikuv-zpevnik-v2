@@ -106,7 +106,7 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
           href={youtubeWatchUrl(videoId)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-center gap-2 rounded-md border border-primary/30 bg-primary/5 p-1.5 hover:bg-primary/10"
+          className="group flex items-center gap-2 rounded-md border border-border bg-card p-1.5 hover:bg-accent"
         >
           <img
             src={youtubeThumbnailUrl(videoId)}

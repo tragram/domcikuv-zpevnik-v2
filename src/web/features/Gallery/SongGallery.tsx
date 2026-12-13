@@ -42,7 +42,7 @@ function CardThatHides({ song }: { song: SongData }) {
         ></div>
         <div
           className={
-            "image-overlay absolute overflow-hidden rounded-lg z-10 border-1 border-glass/30 backdrop-blur-lg bg-primary/30 " +
+            "image-overlay absolute overflow-hidden rounded-lg z-10 border-1 border-glass/40 backdrop-blur-lg bg-brand/30 " +
             ("opacity-" + overlayOpacity)
           }
           onMouseOver={() => setOverlayOpacity(100)}

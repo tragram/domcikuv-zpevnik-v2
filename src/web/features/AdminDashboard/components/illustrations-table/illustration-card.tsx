@@ -278,8 +278,8 @@ export function PendingIllustrationCard({
   isGenerating?: boolean;
 }) {
   return (
-    <div className="border-2 rounded-lg p-1 md:p-3 space-y-2 border-primary/40 bg-primary/5 animate-pulse shadow-sm">
-      <div className="relative w-full aspect-square bg-muted/40 rounded flex flex-col items-center justify-center gap-3">
+    <div className="border-2 rounded-lg p-1 md:p-3 space-y-2 border-border bg-accent animate-pulse shadow-sm">
+      <div className="relative w-full aspect-square bg-muted rounded flex flex-col items-center justify-center gap-3">
         <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full"></div>
         <p className="text-sm font-medium text-primary/80">
           {isGenerating ? "Generating Image..." : "Uploading Image..."}

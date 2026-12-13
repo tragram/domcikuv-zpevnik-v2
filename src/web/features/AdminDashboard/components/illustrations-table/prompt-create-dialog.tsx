@@ -156,7 +156,7 @@ export function PromptCreateDialog({
 
           {/* AI GENERATED TAB */}
           <TabsContent value="ai" className="space-y-4 py-4">
-            <fieldset className="grid min-w-0 grid-cols-2 gap-4 rounded-lg border bg-muted/20 p-3">
+            <fieldset className="grid min-w-0 grid-cols-2 gap-4 rounded-lg border bg-muted p-3">
               <legend className="px-1 text-sm font-medium">New prompt settings</legend>
               <div className="space-y-2">
                 <Label>Summary Model</Label>

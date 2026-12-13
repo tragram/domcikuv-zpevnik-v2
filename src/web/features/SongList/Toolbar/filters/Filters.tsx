@@ -198,7 +198,7 @@ const Filtering = ({
   return (
     <>
       {/* Desktop View */}
-      <div className="hidden lg:flex outline-border rounded-full outline-2">
+      <div className="hidden lg:flex outline-border rounded-full outline-2 shadow-md">
         {controls}
       </div>
 

@@ -446,8 +446,8 @@ function SongVersionItem({
     <div
       className={`flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border transition-all ${
         isCurrentActive
-          ? "border-primary shadow-md bg-primary/5"
-          : "border-border hover:border-border/80 bg-card hover:bg-accent/40"
+          ? "border-primary shadow-md bg-accent"
+          : "border-border bg-card hover:bg-accent"
       }`}
     >
       <div className="flex min-w-0 grow basis-80 items-center gap-4">
@@ -460,8 +460,8 @@ function SongVersionItem({
           title={isCurrentActive ? "Clear official selection" : needsRevision ? "Save a revision before making this import official" : "Make official"}
           className={`flex items-center justify-center w-8 h-8 rounded-full transition-colors enabled:cursor-pointer ${
             isCurrentActive
-              ? "bg-primary/20 text-primary enabled:hover:bg-primary/30"
-              : "bg-muted text-muted-foreground/30 enabled:hover:bg-primary/10 enabled:hover:text-primary"
+              ? "bg-primary text-primary-foreground enabled:hover:bg-primary/90"
+              : "bg-muted text-muted-foreground/30 enabled:hover:bg-accent enabled:hover:text-primary"
           }`}
         >
           <Star
@@ -654,7 +654,7 @@ function VersionHistoryTimeline({
     .filter((version) => version.status !== "deleted" || showDeleted);
 
   return (
-    <div className="p-6 pl-14 border-l-4 border-primary/60 my-2 mx-4 bg-background rounded-r-xl shadow-inner overflow-x-auto">
+    <div className="p-6 pl-14 border-l-4 border-border my-2 mx-4 bg-background rounded-r-xl shadow-inner overflow-x-auto">
       <h4 className="font-semibold mb-4 flex items-center gap-2 text-primary/80">
         <Clock className="h-4 w-4" />
         Version Timeline
@@ -803,8 +803,8 @@ function SongTableRow({
   return (
     <React.Fragment>
       <TableRow
-        className={`cursor-pointer hover:bg-accent/50 transition-colors ${
-          isExpanded ? "bg-accent/30 border-b-transparent" : ""
+        className={`cursor-pointer hover:bg-accent transition-colors ${
+          isExpanded ? "bg-muted border-b-transparent" : ""
         }`}
         onClick={(event) => {
           if (event.ctrlKey || event.metaKey) {
@@ -959,7 +959,7 @@ function SongTableRow({
       </TableRow>
 
       {isExpanded && (
-        <TableRow className="bg-accent/20">
+        <TableRow className="bg-muted">
           <TableCell colSpan={visibleColumnCount} className="p-0">
             <VersionHistoryTimeline
               adminApi={adminApi}
@@ -1018,7 +1018,7 @@ function SongsTableSettingsBar({
       searchPosition="bottom"
     >
       <div className="p-4">
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-5 gap-y-3 bg-muted/40 px-4 py-2.5 rounded-lg border border-border/50">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-5 gap-y-3 bg-muted px-4 py-2.5 rounded-lg border border-border/50">
           <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
             Options
           </span>
@@ -1398,7 +1398,7 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
       title={key === "widthOpportunity"
         ? `Sort by width above ${COMFORTABLE_ROW_WIDTH_EM} em weighted by the percentage saved`
         : undefined}
-      className="cursor-pointer whitespace-nowrap hover:bg-muted/50 transition-colors"
+      className="cursor-pointer whitespace-nowrap hover:bg-accent transition-colors"
     >
       <div className="flex items-center">
         {label}
@@ -1538,7 +1538,7 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
       <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <Table className="min-w-[600px]">
-            <TableHeader className="bg-muted/30">
+            <TableHeader className="bg-muted">
               <TableRow>
                 <TableHead className="w-12 text-center"></TableHead>
                 {renderHeader("Title", "title")}

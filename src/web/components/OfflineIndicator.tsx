@@ -44,7 +44,7 @@ export function OfflineInlineNote({ message }: { message: string }) {
   if (isOnline) return null;
   return (
     <div
-      className="flex items-center justify-center gap-2 rounded-md border-2 border-primary/60 bg-primary/10 px-3 py-2 text-sm text-foreground/90"
+      className="flex items-center justify-center gap-2 rounded-md border-2 border-border bg-accent px-3 py-2 text-sm text-foreground/90"
       role="status"
     >
       <WifiOff className="h-4 w-4 shrink-0 text-primary" />

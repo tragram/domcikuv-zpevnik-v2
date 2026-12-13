@@ -87,7 +87,7 @@ export default function FancySwitch<T extends string | number>({
   return (
     <div
       className={cn(
-        "flex select-none rounded-full bg-control-surface font-bold shadow-xs outline-2 outline-border transition-all",
+        "flex select-none rounded-full bg-control-surface font-bold shadow-md outline-2 outline-border transition-all",
         "overflow-hidden",
         vertical ? "min-h-[40px] flex-col w-fit" : "h-[40px] flex-row",
         full && !vertical ? "w-full justify-center" : "w-fit",
@@ -129,8 +129,8 @@ export default function FancySwitch<T extends string | number>({
                 vertical ? "px-3" : "px-4",
                 roundedClassForOption(index),
                 isSelected && showHighlight
-                  ? "text-primary-foreground hover:bg-control-active-hover"
-                  : "hover:bg-control-hover",
+                  ? "text-primary-foreground hover:bg-primary/90"
+                  : "hover:bg-accent",
               )}
             >
               <div className="flex items-center justify-center gap-2">

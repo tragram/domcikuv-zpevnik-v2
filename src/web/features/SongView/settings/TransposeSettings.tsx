@@ -92,7 +92,7 @@ const TransposeButtons: React.FC<TransposeButtonsProps> = ({
         type="button"
         onClick={onReset}
         disabled={!canResetKeyAndCapo}
-        className="relative z-10 flex size-10 shrink-0 items-center justify-center border-l border-border text-primary transition-colors hover:bg-control-hover disabled:cursor-not-allowed disabled:opacity-35"
+        className="relative z-10 flex size-10 shrink-0 items-center justify-center border-l border-border text-primary transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-35"
         title={
           canResetKeyAndCapo
             ? t`Reset key and capo to the original song settings`
@@ -144,18 +144,18 @@ const TransposeDropdown: React.FC<TransposeDropdownProps> = ({
                 className={
                   "min-h-11 rounded-full border text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary " +
                   (selected === index
-                    ? "border-control-border bg-primary text-primary-foreground hover:bg-control-active-hover"
-                    : "border-control-border bg-control-surface text-primary hover:bg-control-hover")
+                    ? "border-border bg-primary text-primary-foreground hover:bg-primary/90"
+                    : "border-border bg-control-surface text-primary hover:bg-accent")
                 }
               >{key}</button>
             ))}
           </div>
-          <div className="border-t border-control-border pt-3">
+          <div className="border-t border-border pt-3">
             <button
               type="button"
               disabled={!canResetKeyAndCapo}
               onClick={() => onReset()}
-              className="flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-control-border bg-control-surface text-xs text-primary hover:bg-control-hover disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-primary"
+              className="flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-border bg-control-surface text-xs text-primary hover:bg-accent disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-primary"
             >
               <RotateCcw className="size-3.5" />
               <Trans>Reset key & capo</Trans>

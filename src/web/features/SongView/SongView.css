@@ -46,9 +46,15 @@
     max-width: 100vw;
 }
 
+/* In real fullscreen the wrapper is shown alone on a black backdrop; songs
+   without a background image (external, source-themed) need a fill. */
+.fullscreen-enabled {
+    background-color: var(--background);
+}
+
 .song-panel [data-slot="dropdown-menu-item"][data-variant="default"]:focus,
 .song-panel [data-slot="dropdown-menu-checkbox-item"]:focus {
-    @apply bg-control-hover;
+    @apply bg-accent;
     color: var(--popover-foreground);
 }
 
@@ -102,10 +108,10 @@
     /* Shared controls for the section bars and name badges. */
     --section-bar-width: 1.6em;
     --section-bar-radius: calc(var(--section-bar-width) / 2);
-    --section-bar-color: var(--chord);
+    --section-bar-color: var(--brand);
     --section-bar-opacity: 30%;
     --section-letter-size: 0.85em;
-    --section-letter-color: var(--chord);
+    --section-letter-color: var(--primary);
     --section-stacked-letter-spacing: -0.35em;
     --section-sideways-letter-spacing: 0.05em;
     --section-sideways-rotation: 180deg;
@@ -121,6 +127,8 @@
 }
 
 .high-contrast .chord-sheet {
+    /* A solid bar behind a background-colored letter: needs the dark primary. */
+    --section-bar-color: var(--primary);
     --section-bar-opacity: 100%;
     --section-letter-color: var(--background);
 }
@@ -177,7 +185,7 @@
 }
 
 .chord {
-    color: var(--chord);
+    color: var(--primary);
     font-weight: 800;
 }
 
@@ -188,7 +196,7 @@
 
 .chord-sheet .comment {
     font-style: italic;
-    color: var(--chord);
+    color: var(--primary);
     opacity: 80%;
     line-height: normal;
     white-space: pre;
@@ -240,7 +248,7 @@
 
 /* Section Titles */
 .section-title {
-    color: var(--chord);
+    color: var(--primary);
     font-weight: 700;
     margin-right: 0.2em;
 
@@ -365,7 +373,7 @@
 .paragraph.chorus {
     font-weight: bold;
     border-left: solid 0.2em;
-    border-color: var(--chord);
+    border-color: var(--primary);
     padding-left: 1em;
 }
 
@@ -488,7 +496,7 @@
 .repetition-count {
     display: inline-block;
     align-self: center;
-    color: var(--chord);
+    color: var(--primary);
     border: 2px solid currentColor;
     border-radius: 0.4em;
     padding: 0.08em 0.4em;
@@ -537,7 +545,7 @@
 }
 
 .repetition {
-    color: var(--chord);
+    color: var(--primary);
     font-size: inherit;
     font-weight: 100;
     vertical-align: baseline;

@@ -119,7 +119,7 @@ export function UsersTable({ adminApi }: UsersTableProps) {
   const renderHeader = (label: string, key: keyof UserDB) => (
     <TableHead
       onClick={() => requestSort(key)}
-      className="cursor-pointer whitespace-nowrap hover:bg-muted/50 transition-colors"
+      className="cursor-pointer whitespace-nowrap hover:bg-accent transition-colors"
     >
       <div className="flex items-center">
         {label}
@@ -205,7 +205,7 @@ export function UsersTable({ adminApi }: UsersTableProps) {
       >
         <div className="overflow-x-auto border-t">
           <Table className="min-w-[900px]">
-            <TableHeader className="bg-muted/30">
+            <TableHeader className="bg-muted">
               <TableRow>
                 {renderHeader("Name", "name")}
                 {renderHeader("Email", "email")}
@@ -242,7 +242,7 @@ export function UsersTable({ adminApi }: UsersTableProps) {
                 sortedUsers.map((user) => (
                   <TableRow
                     key={user.id}
-                    className="hover:bg-accent/30 transition-colors group"
+                    className="hover:bg-accent transition-colors group"
                   >
                     <TableCell className="font-semibold whitespace-nowrap">
                       <div className="flex flex-col">
@@ -350,7 +350,7 @@ export function UsersTable({ adminApi }: UsersTableProps) {
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="sm:max-w-[550px] p-0 overflow-hidden">
-          <div className="p-6 bg-muted/30 border-b">
+          <div className="p-6 bg-muted border-b">
             <DialogTitle className="text-2xl font-bold">
               Edit Account
             </DialogTitle>
@@ -440,7 +440,7 @@ function UserForm({
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             required
             disabled={isLoading}
-            className="bg-muted/20"
+            className="bg-muted"
           />
         </div>
         <div className="space-y-2.5">
@@ -459,7 +459,7 @@ function UserForm({
             }
             required
             disabled={isLoading}
-            className="bg-muted/20"
+            className="bg-muted"
           />
         </div>
         <div className="space-y-2.5 sm:col-span-2">
@@ -476,7 +476,7 @@ function UserForm({
               setFormData({ ...formData, nickname: e.target.value })
             }
             disabled={isLoading}
-            className="bg-muted/20"
+            className="bg-muted"
           />
         </div>
       </div>
@@ -485,8 +485,8 @@ function UserForm({
         <Label className="text-muted-foreground text-xs uppercase tracking-wider font-semibold mb-4 block">
           Permissions & Settings
         </Label>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-muted/10 p-4 rounded-xl border">
-          <Label className="flex items-center justify-between space-x-2 cursor-pointer p-2 hover:bg-muted/30 rounded-lg transition-colors">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-muted p-4 rounded-xl border">
+          <Label className="flex items-center justify-between space-x-2 cursor-pointer p-2 hover:bg-accent rounded-lg transition-colors">
             <span className="font-medium">Email Verified</span>
             <Switch
               checked={formData.emailVerified}
@@ -496,7 +496,7 @@ function UserForm({
               disabled={isLoading}
             />
           </Label>
-          <Label className="flex items-center justify-between space-x-2 cursor-pointer p-2 hover:bg-muted/30 rounded-lg transition-colors">
+          <Label className="flex items-center justify-between space-x-2 cursor-pointer p-2 hover:bg-accent rounded-lg transition-colors">
             <span className="font-medium text-info">Trusted User</span>
             <Switch
               checked={formData.isTrusted}
@@ -506,7 +506,7 @@ function UserForm({
               disabled={isLoading}
             />
           </Label>
-          <Label className="flex items-center justify-between space-x-2 cursor-pointer p-2 hover:bg-muted/30 rounded-lg transition-colors">
+          <Label className="flex items-center justify-between space-x-2 cursor-pointer p-2 hover:bg-accent rounded-lg transition-colors">
             <span className="font-medium text-primary">System Admin</span>
             <Switch
               checked={formData.isAdmin}
@@ -514,7 +514,7 @@ function UserForm({
               disabled={isLoading}
             />
           </Label>
-          <Label className="flex items-center justify-between space-x-2 cursor-pointer p-2 hover:bg-muted/30 rounded-lg transition-colors">
+          <Label className="flex items-center justify-between space-x-2 cursor-pointer p-2 hover:bg-accent rounded-lg transition-colors">
             <span className="font-medium">Public Favorites</span>
             <Switch
               checked={formData.isFavoritesPublic}
@@ -603,7 +603,7 @@ function PasswordSection({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             disabled={isLoading}
-            className="bg-muted/20"
+            className="bg-muted"
             placeholder="At least 8 characters"
           />
           {tooShort && (
@@ -623,7 +623,7 @@ function PasswordSection({
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
             disabled={isLoading}
-            className="bg-muted/20"
+            className="bg-muted"
           />
           {mismatch && (
             <p className="text-xs text-destructive">Passwords do not match.</p>

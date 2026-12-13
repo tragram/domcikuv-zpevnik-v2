@@ -390,7 +390,7 @@ function SongList({
         {/* SECTION 3: Unified Empty State */}
         {showUnifiedEmptyState && (
           <div className="flex flex-col h-full w-full items-center justify-center">
-            <div className="text-primary text-center text-xl font-bold sm:text-2xl border bg-muted/20 border-dashed p-8 rounded-lg m-6 w-[80%] max-w-[800px] items-center justify-center leading-[1.7] lg:p-16">
+            <div className="text-primary text-center text-xl font-bold sm:text-2xl border border-dashed p-8 rounded-lg m-6 w-[80%] max-w-[800px] items-center justify-center leading-[1.7] lg:p-16">
               <p><Trans>No songs fulfill all the filters set!</Trans></p>
               {hasTriggeredExternalSearch && !hasExternalResults && (
                 <p className="text-sm font-normal text-muted-foreground">

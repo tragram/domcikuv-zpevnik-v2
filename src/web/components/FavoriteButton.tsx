@@ -22,7 +22,7 @@ import { KeyCapo } from "~/features/SongView/hooks/songTransposeMath";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
-const songbookActionClassName = "h-auto min-h-8 min-w-0 rounded-full bg-control-surface px-2 py-1 text-center text-xs leading-tight whitespace-normal text-primary hover:bg-control-hover focus-visible:outline-2 focus-visible:outline-primary";
+const songbookActionClassName = "h-auto min-h-8 min-w-0 rounded-full bg-control-surface px-2 py-1 text-center text-xs leading-tight whitespace-normal text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary";
 
 /**
  * Shared add/remove-favorite mutation with optimistic cache updates. Used by
@@ -201,7 +201,7 @@ export const FavoriteButton = ({
           isLoading && "animate-pulse",
           isFavorite
             ? "fill-current text-primary"
-            : "text-primary dark:text-white/70 dark:hover:text-primary",
+            : "text-primary dark:text-muted-foreground dark:hover:text-primary",
         )}
       />
     </button>
@@ -220,7 +220,7 @@ function SaveDisplayedVersionButton({ songId, userId, versionId, isOnline }: {
       type="button"
       size="sm"
       variant="ghost"
-      className={cn(songbookActionClassName, "bg-primary/15")}
+      className={cn(songbookActionClassName, "bg-accent")}
       disabled={!isOnline || save.isPending}
       aria-busy={save.isPending}
       onClick={() => save.mutate(versionId)}

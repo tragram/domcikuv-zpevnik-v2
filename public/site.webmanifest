@@ -72,7 +72,7 @@
       "label": "Song view on iPhone"
     }
   ],
-  "theme_color": "#F28C28",
-  "background_color": "#faf7f1",
+  "theme_color": "#F99003",
+  "background_color": "#FEFBF9",
   "display": "standalone"
 }

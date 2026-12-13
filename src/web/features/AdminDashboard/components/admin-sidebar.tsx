@@ -52,12 +52,12 @@ export function AdminSidebar({ activeTab, setActiveTab }: AdminSidebarProps) {
     <Sidebar collapsible="offcanvas">
       <SidebarHeader>
         <div className="flex items-center gap-2 px-2 py-2">
-          <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+          <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Database className="size-4" />
           </div>
           <div className="flex flex-col gap-0.5 leading-none">
             <span className="font-semibold">Admin Panel</span>
-            <span className="text-xs text-sidebar-foreground/70">
+            <span className="text-xs text-card-foreground/70">
               Domčíkův Zpěvník
             </span>
           </div>

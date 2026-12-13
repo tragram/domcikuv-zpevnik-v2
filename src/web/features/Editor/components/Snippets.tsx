@@ -149,7 +149,7 @@ export const SnippetButtonSection: React.FC<{
       )}
     >
       <div className="flex justify-center">{children}</div>
-      <div className="text-center font-semibold text-background text-xs">{label}</div>
+      <div className="text-center font-semibold text-primary-foreground text-xs">{label}</div>
     </div>
   );
 };
@@ -174,7 +174,7 @@ export const SnippetButton: React.FC<SnippetButtonProps> = ({
           <button
             onClick={() => onInsert(snippetKey)}
             className={cn(
-              "text-base font-bold py-1 px-2 text-background rounded-md hover:bg-background/20 grow max-w-16",
+              "text-base font-bold py-1 px-2 text-primary-foreground rounded-md hover:bg-background/20 grow max-w-16",
               className,
             )}
           >

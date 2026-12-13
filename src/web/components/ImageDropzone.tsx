@@ -48,8 +48,8 @@ export function ImageDropzone({
       className={cn(
         "relative group cursor-pointer border-2 border-dashed rounded-lg transition-all duration-200 flex flex-col items-center justify-center min-h-[150px] p-4",
         isDragging
-          ? "border-primary bg-primary/5 scale-[1.01]"
-          : "border-muted-foreground/25 hover:border-primary/50",
+          ? "border-primary bg-accent scale-[1.01]"
+          : "border-muted-foreground/25 hover:border-border",
         className,
       )}
       onClick={() => document.getElementById(`file-upload-${label}`)?.click()}

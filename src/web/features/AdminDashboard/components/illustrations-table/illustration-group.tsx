@@ -129,7 +129,7 @@ export function SongIllustrationsGroup({
       <Collapsible open={isExpanded} onOpenChange={onToggleExpanded}>
         <div
           className={cn(
-            "flex items-center justify-between p-3 rounded-lg border hover:bg-muted/50 transition-colors gap-2",
+            "flex items-center justify-between p-3 rounded-lg border hover:bg-accent transition-colors gap-2",
             someActive ? "" : "border-destructive border-2",
           )}
         >
@@ -251,7 +251,7 @@ export function SongIllustrationsGroup({
               </div>
 
               {songPrompts.length === 0 ? (
-                <div className="p-6 text-center text-muted-foreground border-2 border-dashed rounded-lg bg-muted/20">
+                <div className="p-6 text-center text-muted-foreground border-2 border-dashed rounded-lg bg-muted">
                   <p className="text-sm">No prompts generated yet.</p>
                 </div>
               ) : (
@@ -292,7 +292,7 @@ export function SongIllustrationsGroup({
               </div>
 
               {filteredIllustrations.length === 0 && !isLoading ? (
-                <div className="p-8 text-center text-muted-foreground border-2 border-dashed rounded-lg bg-muted/20">
+                <div className="p-8 text-center text-muted-foreground border-2 border-dashed rounded-lg bg-muted">
                   <p className="text-sm">No illustrations yet</p>
                   <p className="text-xs mt-1">
                     Click the + button above to create one

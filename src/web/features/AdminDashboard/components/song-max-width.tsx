@@ -40,7 +40,7 @@ export function SongMaxWidth({
         <TooltipTrigger asChild>
           <span
             tabIndex={0}
-            className="inline-flex items-baseline gap-1.5 whitespace-nowrap rounded px-1.5 py-0.5 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex items-baseline gap-1.5 whitespace-nowrap rounded px-1.5 py-0.5 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={description}
           >
             <span className="font-mono text-sm font-semibold tabular-nums">
@@ -71,7 +71,7 @@ export function SongMaxWidth({
       <TooltipTrigger asChild>
         <span
           tabIndex={0}
-          className="inline-flex min-w-16 items-baseline gap-1 whitespace-nowrap rounded px-1.5 py-0.5 transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex min-w-16 items-baseline gap-1 whitespace-nowrap rounded px-1.5 py-0.5 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label={description}
         >
           <span className="font-mono text-sm font-semibold tabular-nums text-foreground/90">

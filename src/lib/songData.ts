@@ -7,6 +7,7 @@ import type {
 } from "src/lib/contracts/api-types";
 import type { ExternalSearchResult } from "src/lib/contracts/external-search-schema";
 import { songBaseId, to_ascii } from "src/lib/song-ids";
+import type { SongSourceId } from "src/lib/contracts/song-sources";
 
 const generateFallbackLogo = (bgColor: string, fgColor: string): string => {
   const svgString = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
@@ -21,6 +22,36 @@ const generateFallbackLogo = (bgColor: string, fgColor: string): string => {
 
   // encodeURIComponent is crucial here so that the '#' in hex codes doesn't break the URL
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`;
+};
+
+/**
+ * Fallback logo colors (background, foreground) for songs without an
+ * illustration: sRGB hex of --brand in main.css, oklch(0.74 0.17 62), and a
+ * light tint of it. Keep in sync with --brand, like theme_color in
+ * public/site.webmanifest and public/icons/favicon.svg.
+ */
+const BRAND_LOGO: [string, string] = ["#fcc494", "#f99003"];
+
+/**
+ * Colors of each external source:
+ * - logo: the source's own brand colors (background, foreground) for the
+ *   fallback pick logo.
+ * - theme: the --brand used to re-theme the song view. It is the source's
+ *   main brand color (in the comment) converted to OKLCH, kept as accurate as
+ *   the dark theme allows: dark mode shows --brand as is, so lightness is
+ *   raised only as far as needed for 4.5:1 on the dark background (and to
+ *   0.85 at most), and chroma is lowered only to stay within sRGB. Light mode
+ *   takes just the hue (see --primary in main.css).
+ */
+export const SOURCE_COLORS: Record<SongSourceId, { logo: [string, string]; theme: string }> = {
+  // #578DC5, exact
+  "pisnicky-akordy": { logo: ["#7BAADF", "#578DC5"], theme: "oklch(0.63 0.1 251)" },
+  // #ff7800, exact
+  cifraclub: { logo: ["#ffb940", "#ff7800"], theme: "oklch(0.72 0.19 50)" },
+  // #9917DA is oklch(0.53 0.26 309): lightened
+  "zpevnik-skorepova": { logo: ["#9917DA", "#3B0A54"], theme: "oklch(0.66 0.24 309)" },
+  // #B51614 is oklch(0.49 0.19 28): lightened
+  "akordy-kytary": { logo: ["#B51614", "#E0E0E0"], theme: "oklch(0.65 0.19 28)" },
 };
 
 export class SongData {
@@ -229,20 +260,28 @@ export class SongData {
     return this.id ? `/song/${this.id}` : undefined;
   }
 
+  private get sourceColors() {
+    const sourceId = this.sourceAttribution?.sourceId;
+    return sourceId ? SOURCE_COLORS[sourceId] : undefined;
+  }
+
   /** Fallback logo for external sources without a generated illustration yet. */
   private sourceFallbackLogo(): string | undefined {
-    switch (this.sourceAttribution?.sourceId) {
-      case "pisnicky-akordy":
-        return generateFallbackLogo("#7BAADF", "#578DC5");
-      case "cifraclub":
-        return generateFallbackLogo("#ffb940", "#ff7800");
-      case "zpevnik-skorepova":
-        return generateFallbackLogo("#9917DA", "#3B0A54");
-      case "akordy-kytary":
-        return generateFallbackLogo("#B51614", "#E0E0E0");
-      default:
-        return undefined;
-    }
+    const logo = this.sourceColors?.logo;
+    return logo ? generateFallbackLogo(...logo) : undefined;
+  }
+
+  /**
+   * Theme brand color of the source for external songs (search previews and
+   * imports); the song view re-themes around it (see useSourceTheme).
+   */
+  get sourceThemeColor(): string | undefined {
+    return this.sourceColors?.theme;
+  }
+
+  /** Song view background: the thumbnail, or none when source-themed. */
+  backgroundURL(): string | undefined {
+    return this.sourceThemeColor ? undefined : this.thumbnailURL();
   }
 
   // Image URL methods
@@ -254,7 +293,7 @@ export class SongData {
     }
     return (
       this.currentIllustration?.thumbnailURL ??
-      generateFallbackLogo("#ffc48c", "#f28c28")
+      generateFallbackLogo(BRAND_LOGO[0], BRAND_LOGO[1])
     );
   }
 
@@ -266,7 +305,7 @@ export class SongData {
     }
     return (
       this.currentIllustration?.imageURL ??
-      generateFallbackLogo("#ffc48c", "#f28c28")
+      generateFallbackLogo(BRAND_LOGO[0], BRAND_LOGO[1])
     );
   }
 

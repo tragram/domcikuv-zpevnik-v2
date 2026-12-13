@@ -45,8 +45,8 @@ function StatCard({
       className={cn(
         "relative flex items-center gap-3 bg-card border rounded-xl p-3 shadow-sm flex-1 min-w-35 text-left transition-all",
         interactive &&
-          "cursor-pointer hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        active && "border-primary ring-2 ring-primary/30 bg-primary/5",
+          "cursor-pointer hover:border-border hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        active && "border-primary ring-2 ring-border bg-accent",
         dimmed && "opacity-55 hover:opacity-100",
       )}
     >

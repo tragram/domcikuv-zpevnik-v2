@@ -376,7 +376,7 @@ function ProfilePictureSection({
             <AvatarWithFallback
               avatarSrc={displayAvatar || undefined}
               fallbackStr={userProfile.name || ""}
-              avatarClassName="h-24 w-24 border-4 border-background shadow-lg transition-all group-hover:border-primary/50"
+              avatarClassName="h-24 w-24 border-4 border-background shadow-lg transition-all group-hover:border-border"
               fallbackClassName="text-xl font-semibold"
             />
             <div className="absolute inset-0 bg-black/50 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">

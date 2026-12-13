@@ -14,13 +14,13 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         "destructive-outline":
-          "border border-destructive/60 bg-button-background text-destructive shadow-xs hover:bg-destructive/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destructive",
+          "border border-destructive/60 bg-card text-destructive shadow-xs hover:bg-destructive/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destructive",
         outline:
-          "border bg-button-background shadow-xs hover:bg-control-hover hover:text-accent-foreground dark:border-input",
+          "border bg-card shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input",
         secondary:
           "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
         ghost:
-          "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
+          "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         toolbar: "focus-visible:outline-2 focus-visible:-outline-offset-2",
         circular:
@@ -33,9 +33,9 @@ const buttonVariants = cva(
         icon: "size-10",
       },
       isActive: {
-        true: "bg-primary text-primary-foreground hover:bg-control-active-hover outline-background",
+        true: "bg-primary text-primary-foreground hover:bg-primary/90 outline-border dark:outline-background",
         false:
-          "bg-control-surface text-primary hover:bg-control-hover outline-border",
+          "bg-control-surface text-primary hover:bg-accent outline-border",
       },
     },
     compoundVariants: [

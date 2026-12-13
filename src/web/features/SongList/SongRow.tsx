@@ -144,7 +144,7 @@ const SongRow = memo(
     const hasVideo = !!song.youtubeId;
 
     const linkClassName =
-      "song-row bg-glass/60 hover:bg-glass/90 relative flex h-12 w-full rounded-full backdrop-blur-lg";
+      "song-row bg-glass/80 dark:bg-glass hover:bg-background dark:hover:bg-black/90 relative flex h-12 w-full rounded-full backdrop-blur-lg";
 
     const linkInnerContent = (
       <>
@@ -223,7 +223,7 @@ const SongRow = memo(
                 {hasVideo ? (
                   <div
                     className={cn(
-                      "absolute inset-0 flex items-center justify-center rounded-full bg-primary/60 transition-opacity",
+                      "absolute inset-0 flex items-center justify-center rounded-full bg-brand/60 transition-opacity",
                       isSelected ? "opacity-100" : "opacity-0",
                     )}
                   >
@@ -269,7 +269,7 @@ const SongRow = memo(
                   title={t`No YouTube video — can't add to the playlist`}
                   className={cn(
                     linkClassName,
-                    "cursor-not-allowed opacity-40 hover:bg-glass/60",
+                    "cursor-not-allowed opacity-40 hover:bg-glass/80 dark:hover:bg-glass",
                   )}
                 >
                   {linkInnerContent}

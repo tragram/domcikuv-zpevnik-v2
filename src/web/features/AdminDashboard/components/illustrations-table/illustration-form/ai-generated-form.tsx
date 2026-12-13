@@ -235,7 +235,7 @@ function AIGeneratedForm({
 
       <div className="space-y-3">
         {illustrationExists && (
-          <div className="flex items-center justify-center gap-2 text-muted-foreground text-[11px] bg-muted/50 py-2 rounded-md border border-dashed">
+          <div className="flex items-center justify-center gap-2 text-muted-foreground text-[11px] bg-muted py-2 rounded-md border border-dashed">
             <History className="w-3.5 h-3.5" />
             This specific combination already exists in the gallery.
           </div>
