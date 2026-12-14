@@ -9,9 +9,10 @@ versions:
     youtubeId: '-Jj4s9I-53g'
   v2:
     id: simon_garfunkel-scarborough_fair_ver.2_1790887167566
+    label: buržoázní
     createdAt: '2026-10-01T20:39:27.000Z'
-    updatedAt: '2026-11-22T11:16:29.000Z'
-    revision: 4
+    updatedAt: '2026-12-14T01:47:21.000Z'
+    revision: 5
     youtubeId: '-Jj4s9I-53g'
 prompts:
   - id: simon_garfunkel-scarborough_fair_gpt-4o-mini_v1
