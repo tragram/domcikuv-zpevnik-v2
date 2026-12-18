@@ -5,5 +5,7 @@ export const activeSessionsQueryOptions = () =>
   queryOptions({
     queryKey: ["activeSessions"],
     queryFn: fetchActiveSessions,
-    staleTime: 60_000,
+    // Short: a session someone just started should show up promptly. The
+    // endpoint is a single indexed D1 read, so frequent refetches are cheap.
+    staleTime: 10_000,
   });

@@ -39,7 +39,7 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
   const { data: sessions, isPending } = useQuery({
     ...activeSessionsQueryOptions(),
     enabled: isOnline,
-    refetchInterval: isOpen ? 60_000 : false,
+    refetchInterval: isOpen ? 10_000 : false,
   });
   const activeSessions = sessions?.map((session) => ({
     ...session,
@@ -70,7 +70,12 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
     setIsOpen(open);
     if (open) {
       setCurrentTime(Date.now());
-      if (isOnline) void queryClient.prefetchQuery(activeSessionsQueryOptions());
+      // Always refetch on open: prefetchQuery would no-op while the cached list
+      // is still "fresh", showing a list that predates a just-started session.
+      if (isOnline)
+        void queryClient.invalidateQueries({
+          queryKey: activeSessionsQueryOptions().queryKey,
+        });
     }
   };
 
