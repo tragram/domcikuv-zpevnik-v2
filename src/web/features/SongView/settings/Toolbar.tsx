@@ -6,7 +6,6 @@ import {
   Fullscreen,
   Heart,
   Pencil,
-  PictureInPicture2,
   Undo2,
   Play,
 } from "lucide-react";
@@ -107,7 +106,7 @@ export const Toolbar: FC<ToolbarProps> = ({
           aria-label={youtubeTitle}
           title={youtubeTitle}
         >
-          <PictureInPicture2 />
+          <Play />
         </Button>
 
         {!feedStatus || !feedStatus.enabled || feedStatus.isMaster ? (
