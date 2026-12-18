@@ -175,8 +175,41 @@
     text-wrap: nowrap;
 }
 
+/* Wrapper of a word split by a chord, added by postProcessing
+   (groupSplitWords): transparent in the fitted layouts, where rows never wrap. */
+.word {
+    display: contents;
+}
+
+/* --- ZOOMED-IN LINE WRAPPING (fit-screen-none) ---
+   Rows flow as inline content instead of a wrapping flexbox, so that a line
+   that is too long:
+   - breaks between words (one column each), never between a chord and its
+     syllable, nor inside a .word (a word split by a chord, "lo[G]ve") unless
+     that word alone is wider than the screen,
+   - is split into lines of similar length (balance) rather than leaving a
+     dangling word; balancing never adds lines.
+   No hanging indent: at zoomed-in sizes it costs every continuation line
+   enough width to push words onto extra lines. */
 .fit-screen-none .row {
-    flex-wrap: wrap;
+    display: block;
+    white-space: normal;
+    text-wrap: balance;
+}
+
+/* An inline-block rather than white-space: nowrap, so that a word wider than
+   the screen wraps instead of overflowing and getting clipped. */
+.fit-screen-none .word {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: bottom;
+}
+
+/* Stays a flex box inside (chord above lyrics, or beside them when inline);
+   bottom alignment reproduces the row's former align-items: flex-end. */
+.fit-screen-none .column {
+    display: inline-flex;
+    vertical-align: bottom;
 }
 
 .fit-screen-none .lyrics {
@@ -232,8 +265,10 @@
     /* Adjust this value for your desired spacing */
 }
 
-/* remove the margin from the very last column in a row */
-.column:has(.lyrics:empty):last-child {
+/* remove the margin from the very last column in a row (also when it is
+   wrapped in the row's last .word) */
+.row > .column:has(.lyrics:empty):last-child,
+.row > .word:last-child > .column:has(.lyrics:empty):last-child {
     margin-right: 0;
 }
 
@@ -354,11 +389,6 @@
 
 .repeated-chords-hidden .repeated-chords .chord {
     display: none;
-}
-
-/* --- MISC DISPLAY MODES --- */
-.fit-screen-none .row {
-    flex-wrap: wrap;
 }
 
 

@@ -31,6 +31,57 @@ function renderDocument(chordpro: string) {
   return new DOMParser().parseFromString(processed, "text/html");
 }
 
+describe("line-wrapping groups (via postProcessChordPro)", () => {
+  const texts = (doc: Document, selector: string) =>
+    Array.from(doc.querySelectorAll(selector), (group) =>
+      Array.from(group.querySelectorAll(".lyrics"), (l) => l.textContent).join("|"),
+    );
+
+  it("gives every word a column and groups words split by a chord", () => {
+    const doc = renderDocument("[C]Hello my lo[G]ve, [Am]we will st[F]ay[C]ed on");
+    expect(texts(doc, ".row")).toEqual(["Hello |my |lo|ve, |we |will |st|ay|ed |on"]);
+    expect(texts(doc, ".row > .word")).toEqual(["lo|ve, ", "st|ay|ed "]);
+  });
+
+  it("groups a split word with its own pieces only, not the phrase before it", () => {
+    const doc = renderDocument("[Am]Nevěděli, co to vlastně zn[C]amená");
+    expect(texts(doc, ".row > .word")).toEqual(["zn|amená"]);
+    expect(texts(doc, ".row")).toEqual(["Nevěděli, |co |to |vlastně |zn|amená"]);
+  });
+
+  it("does not split lyrics that contain markup", () => {
+    const html = postProcessChordPro(
+      '<div class="row"><div class="column"><div class="chord">G</div>' +
+        '<div class="lyrics">x <span class="repetition">𝄆</span> y z</div></div></div>',
+    );
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.querySelectorAll(".lyrics")).toHaveLength(1);
+  });
+
+  it("keeps a trailing chord without a syllable with the last word", () => {
+    const doc = renderDocument("[C]co se dělat může [Hm7]");
+    const word = doc.querySelector(".row > .word");
+    expect(word?.querySelector(".chord:not(:empty)")?.textContent).toBe("Hm7");
+    expect(word?.querySelector(".lyrics")?.textContent).toBe("může ");
+  });
+
+  it("does not group words when chords stand between them", () => {
+    const doc = renderDocument("[C]Hello [G]world [Am] [F]again");
+    expect(doc.querySelector(".word")).toBeNull();
+  });
+
+  it("keeps a section marker with the first word", () => {
+    const doc = renderDocument(`
+{start_of_chorus: R}
+[C]Only one [G]line
+{end_of_chorus}
+    `);
+    const word = doc.querySelector(".row > .word");
+    expect(word?.querySelector(".section-marker")).not.toBeNull();
+    expect(word?.querySelector(".lyrics")?.textContent).toBe("Only ");
+  });
+});
+
 it.each([
   { directive: "bridge", name: "B1", sideways: false },
   { directive: "chorus", name: "R1", sideways: false },
@@ -141,7 +192,7 @@ Only line
 
   const heading = doc.querySelector(".verse .section-repeat-heading");
   expect(heading?.querySelector(".repetition-count")?.textContent).toBe("×2");
-  expect(heading?.nextElementSibling?.querySelector(".lyrics")?.textContent).toBe("Only line");
+  expect(heading?.nextElementSibling?.textContent).toBe("Only line");
 });
 
 it("styles the count before the opening sign of a multiline lyric repeat", () => {
