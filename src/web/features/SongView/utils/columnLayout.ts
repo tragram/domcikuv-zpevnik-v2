@@ -36,6 +36,12 @@ export function fitSong(
   const smart = layout.multiColumns && layout.smartColumns;
   if (mode === "none") {
     if (!smart) sheet.style.columnCount = layout.multiColumns ? "2" : "1";
+    // Zoomed in, the lines wrap at the screen edge; zoomed out, the song is
+    // narrower and centered. Measured without the flush section bars, whose
+    // narrower gutter would otherwise influence the outcome.
+    delete content.dataset.fitLimit;
+    content.dataset.fitLimit =
+      content.getBoundingClientRect().width >= width - 1 ? "width" : "none";
     return;
   }
   if (mode === "fitXY" && height <= 0) return;
@@ -57,8 +63,14 @@ export function fitSong(
     // Fixed gaps and heading margins do not scale with the font. Correct the
     // estimate once at its new size, without repeating the column search.
     for (let pass = 0; pass < 2; pass++) {
-      const scale = mode === "fitX" ? width / bounds.width
-        : Math.min(width / bounds.width, height / bounds.height);
+      const widthScale = width / bounds.width;
+      const heightScale = height / bounds.height;
+      const widthLimited = mode === "fitX" || widthScale <= heightScale;
+      const scale = widthLimited ? widthScale : heightScale;
+      // Whether the song spans the full width (SongView.css lets the section
+      // bars bleed to the screen edge then). Set before re-measuring, so the
+      // correction pass sees the gutter that comes with it.
+      content.dataset.fitLimit = widthLimited ? "width" : "height";
       const size = getFontSizeInRange(scale * fontSize);
       if (Math.abs(size - fontSize) <= 0.1) break;
       setElementFontSize(content, size);

@@ -519,6 +519,63 @@
     }
 }
 
+/* --- MOBILE: SECTION BARS FLUSH WITH THE SCREEN EDGE ---
+   On narrow screens the bars bleed into #auto-text-size-wrapper's left
+   padding (p-4 = 1rem) and lose their rounding on that side, so the lyrics
+   only lose the part of the bar that sticks out of the padding.
+   Only when the song spans the full width, i.e. the width limits it
+   (data-fit-limit, set by fitSong): fitted to the width, or zoomed in so that
+   lines wrap at the screen edge. A height-limited or zoomed-out song is
+   narrower and centered, with no edge to attach to. Single column only: in
+   further columns the bleed would run into the column gap. */
+@media (width < theme('screens.sm')) {
+    /* The width is measured with the regular bars: a song that just filled it
+       can end up a little narrower with the flush ones. Keep it at the left
+       edge, where the bars are, instead of centering that slack. */
+    #content-wrapper[data-fit-limit="width"] {
+        margin-inline-end: auto;
+    }
+
+    /* Declared on .chord-sheet, where --section-bar-width is defined. */
+    [data-fit-limit="width"] #song-content-wrapper:not([style*="column-count: 2"], [style*="column-count: 3"], [style*="column-count: 4"]) .chord-sheet {
+        --section-bleed: 1rem;
+        /* The lyric gap is kept even when the bar is narrower than the bleed. */
+        --section-bar-visible: max(0px, calc(var(--section-bar-width) - var(--section-bleed)));
+        /* Full drawn width of the bar, from the screen edge to the lyric gap. */
+        --section-bar-drawn: calc(var(--section-bar-visible) + var(--section-bleed));
+        --section-flush-radius: 0 var(--section-bar-radius) var(--section-bar-radius) 0;
+
+        @supports (top: anchor(top)) and (anchor-scope: --section-marker) {
+            .paragraph:has(.section-marker--single) {
+                --section-gutter: calc(var(--section-bar-visible) + var(--section-lyric-gap));
+
+                &::after {
+                    left: calc(-1 * var(--section-bleed));
+                    inline-size: var(--section-bar-drawn);
+                    border-radius: var(--section-flush-radius);
+                }
+
+                .section-marker {
+                    left: calc(-1 * (var(--section-gutter) + var(--section-bleed)));
+                    inline-size: var(--section-bar-drawn);
+                    margin-right: calc(-1 * var(--section-bar-drawn));
+                }
+            }
+        }
+
+        .paragraph:has(> .section-marker--stacked) {
+            grid-template-columns: var(--section-bar-visible) minmax(0, 1fr);
+        }
+
+        .section-marker--stacked {
+            margin-left: calc(-1 * var(--section-bleed));
+            inline-size: var(--section-bar-drawn);
+            min-inline-size: 0;
+            border-radius: var(--section-flush-radius);
+        }
+    }
+}
+
 .section-repeat-heading {
     padding-block-end: 0.2em;
 }
