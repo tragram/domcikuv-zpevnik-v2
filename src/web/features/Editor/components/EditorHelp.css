@@ -1,0 +1,160 @@
+/* The editor help dialog: Markdown rendered by react-markdown, restyled
+   because Tailwind's preflight strips headings, lists and spacing. */
+
+.editor-help {
+    color: var(--foreground);
+    line-height: 1.5;
+    /* DialogContent is a grid with gaps by default */
+    display: block !important;
+}
+
+/* ---- Layout: one .help-block per section, its group heading included ---- */
+
+.editor-help h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.editor-help .help-block:not(:first-child)>h1 {
+    margin-top: 1.5rem;
+}
+
+/* Keep clear of the dialog's close button */
+.editor-help .help-block:first-child>h1 {
+    padding-right: 2rem;
+}
+
+/* Wider screens: as many ~26rem columns as fit, at most 3, balanced by the
+   browser; a section is never split between columns */
+.editor-help .help-columns {
+    columns: 26rem 3;
+    column-gap: 2rem;
+}
+
+.editor-help .help-columns .help-block {
+    break-inside: avoid;
+    padding-bottom: 1rem;
+}
+
+.editor-help h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Phones: each accordion item is the last child of its block, so the item's own
+   last:border-b-0 hides every divider; draw them between blocks instead */
+.editor-help .help-block:not(:last-child)>[data-slot="accordion-item"] {
+    border-bottom: 1px solid var(--border);
+}
+
+/* Sections open and close instantly */
+.editor-help [data-slot="accordion-content"],
+.editor-help [data-slot="accordion-trigger"]>svg {
+    animation: none;
+    transition: none;
+}
+
+/* ---- Text ---- */
+
+.editor-help p {
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+}
+
+.editor-help h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+.editor-help ul,
+.editor-help ol {
+    font-size: 0.95rem;
+    padding-left: 1.25rem;
+    margin-top: 0.5rem;
+}
+
+.editor-help ul {
+    list-style: disc;
+}
+
+.editor-help ol {
+    list-style: decimal;
+}
+
+.editor-help li+li {
+    margin-top: 0.35rem;
+}
+
+.editor-help li::marker {
+    color: var(--muted-foreground);
+}
+
+.editor-help strong {
+    font-weight: 700;
+}
+
+.editor-help em {
+    color: var(--muted-foreground);
+}
+
+/* ---- Tables (remark-gfm) ---- */
+
+.editor-help table {
+    width: 100%;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    border-collapse: collapse;
+}
+
+.editor-help th,
+.editor-help td {
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+}
+
+.editor-help th {
+    font-weight: 600;
+    color: var(--muted-foreground);
+}
+
+/* Symbol column: keep `D` `U` `W` `M` `X` on one line */
+.editor-help td:first-child {
+    white-space: nowrap;
+}
+
+/* ---- Code ---- */
+
+.editor-help code {
+    background-color: var(--muted);
+    padding: 0.15em 0.3em;
+    border-radius: 0.25rem;
+    font-size: 0.85em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Short inline code (`-u`, `---`) must not break mid-token */
+.editor-help :not(pre)>code {
+    white-space: nowrap;
+}
+
+.editor-help pre {
+    background-color: var(--muted);
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+    overflow-x: auto;
+    border: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+    margin: 0.5rem 0;
+}
+
+.editor-help pre code {
+    background-color: transparent;
+    padding: 0;
+    color: var(--foreground);
+}

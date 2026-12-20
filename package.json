@@ -74,6 +74,7 @@
     "react-markdown": "^10.1.0",
     "react-screen-wake-lock": "^3.1.1",
     "react-scroll": "^1.9.3",
+    "remark-gfm": "^4.0.1",
     "sonner": "^2.0.5",
     "tailwind-merge": "^2.6.0",
     "tailwindcss": "^4.1.4",
