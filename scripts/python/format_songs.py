@@ -25,8 +25,13 @@ def replace_repetitions(chordpro_content: str):
 def capitalize_lyrics(text):
     import re
 
-    # Pattern to match the tab sections
-    tab_pattern = re.compile(r"\{start_of_tab\}.*?\{end_of_tab\}", re.DOTALL)
+    # Pattern to match the tab sections, and interludes, whose strumming
+    # patterns use upper case for accents
+    tab_pattern = re.compile(
+        r"\{start_of_tab\}.*?\{end_of_tab\}"
+        r"|\{start_of_interlude\b[^}]*\}.*?\{end_of_interlude\}",
+        re.DOTALL,
+    )
     # Pattern to match chords/directives and lyrics
     pattern = re.compile(
         r"((?:^|\n)\s*(?:\{[^}]*\}\s*|\n)\s*)(\[[A-Ha-h0-9#mi\s]*\])?([^\n]*)"

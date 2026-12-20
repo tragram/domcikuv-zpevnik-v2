@@ -26,6 +26,7 @@ const untranslatedFiles = [
   // Language names and switch prompts are written in their own language.
   "src/web/lib/i18n.ts",
   "src/web/features/SongView/utils/!(versionDetails).ts",
+  "src/web/features/SongView/utils/postProcessing/*.ts",
 ];
 
 export default tseslint.config(

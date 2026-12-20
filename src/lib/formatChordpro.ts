@@ -44,12 +44,22 @@ const replaceRepetitions = (content: string): string =>
 // Matches leading whitespace, directives {...}, chords [...], or musical repetition markers 𝄆 / 𝄇
 const LINE_PREFIX_PATTERN = /^((?:\s|\{[^}]*\}|\[[^\]]*\]|𝄆|𝄇)*)(.*)$/;
 
+// Interludes hold strumming patterns, where upper case means an accent, so
+// capitalizing "d du" would change the pattern.
+const INTERLUDE_START = /^\s*\{\s*(?:start_of_interlude|soi)\b[^}]*\}\s*$/i;
+const INTERLUDE_END = /^\s*\{\s*(?:end_of_interlude|eoi)\s*\}\s*$/i;
+
 const capitalizeLyrics = (text: string): string => {
   let isStartOfParagraph = true;
+  let inInterlude = false;
 
   return text
     .split("\n")
     .map((line) => {
+      if (INTERLUDE_START.test(line)) inInterlude = true;
+      else if (INTERLUDE_END.test(line)) inInterlude = false;
+      else if (inInterlude) return line;
+
       // An empty line resets the paragraph capitalization tracker
       if (line.trim() === "") {
         isStartOfParagraph = true;

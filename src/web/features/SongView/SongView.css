@@ -239,6 +239,12 @@
     overflow-y: clip;
 }
 
+/* warnings are prose: they wrap to the song's width instead of scrolling */
+.chord-sheet .comment.comment--warning {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .tab {
     overflow-x: auto;
     overflow-y: clip;
@@ -249,6 +255,134 @@
     font-family: monospace;
     font-size: 0.9em;
     scrollbar-width: none;
+}
+
+/* --- STRUMMING PATTERNS (interlude lines, built by postProcessing) ---
+   Chords stay on the text line (level with the section marker) and the
+   strumming runs below them. Every stroke cell has a chord line, empty or
+   not, so arrows and counts line up. Measures wrap as a whole; inside a beat
+   the cells share the width evenly. */
+.strum-row,
+.fit-screen-none .strum-row {
+    --strum-chord-line: 1.3em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: 0.3em;
+    white-space: nowrap;
+}
+
+.strum-measure,
+.strum-beat {
+    display: flex;
+    align-items: flex-start;
+}
+
+.strum-beat {
+    min-width: calc(var(--strum-beat-length, 1) * 1.6em);
+    margin-inline-end: 0.15em;
+}
+
+/* Everything starts at the cell's left edge, so a chord begins right above
+   its stroke. The stroke and the count are centred in boxes of the same
+   width (0.8em of the row's font). */
+.strum-slot {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0.8em;
+}
+
+.strum-slot > .chord,
+.strum-slot > .chord:empty {
+    display: block;
+    /* a fixed height, so superscripts (D♭, maj7) do not push the arrow down */
+    height: var(--strum-chord-line);
+    line-height: var(--strum-chord-line);
+    margin-inline-end: 0.2em;
+}
+
+/* keeps superscripts from growing the line box, which would push such
+   chords below the plain ones */
+.strum-slot > .chord sup {
+    line-height: 0;
+}
+
+/* strokes are small SVG drawings (built in postProcessing), in the text colour */
+.strum-stroke {
+    display: flex;
+    justify-content: center;
+    width: 0.8em;
+}
+
+.strum-stroke svg {
+    display: block;
+    width: 0.65em;
+    height: 1.2em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+    overflow: visible;
+}
+
+.strum-stroke circle {
+    fill: currentColor;
+    stroke: none;
+}
+
+.strum-slot--rest .strum-stroke {
+    opacity: 40%;
+}
+
+/* accents: colour and a heavier line, nothing that takes up room */
+.strum-slot--accented .strum-stroke {
+    color: var(--primary);
+}
+
+.strum-slot--accented .strum-stroke svg {
+    stroke-width: 2.6;
+}
+
+.strum-count {
+    width: calc(0.8em / 0.6);
+    min-height: 1.2em;
+    font-size: 0.6em;
+    line-height: 1.2;
+    text-align: center;
+    opacity: 60%;
+}
+
+/* a bar line is just a wider gap between measures */
+.strum-bar {
+    width: 1em;
+}
+
+/* repeat signs, counts and the time signature sit in the strumming line,
+   below the chord line */
+
+.strum-repeat {
+    margin-block-start: var(--strum-chord-line);
+    margin-inline: 0.05em 0.25em;
+    font-size: 1.3em;
+    line-height: 1;
+}
+
+.strum-row .repetition-count {
+    margin-block-start: calc(var(--strum-chord-line) + 0.2em);
+    margin-inline-end: 0.3em;
+}
+
+.strum-time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-block-start: var(--strum-chord-line);
+    margin-inline-end: 0.4em;
+    font-weight: 800;
+    line-height: 0.9;
 }
 
 .empty-line {
@@ -503,6 +637,15 @@
         text-orientation: sideways;
         letter-spacing: var(--section-sideways-letter-spacing);
         rotate: var(--section-sideways-rotation);
+    }
+}
+
+/* An inline badge is followed by the same gap as a section bar, not a space. */
+.section-title:has(> .section-marker--horizontal) {
+    margin-inline-end: var(--section-lyric-gap);
+
+    &::after {
+        content: none;
     }
 }
 

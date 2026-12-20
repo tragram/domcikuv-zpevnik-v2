@@ -13,6 +13,13 @@ import {
   SHORTHAND_SECTION_DIRECTIVE,
   variantHandlers,
 } from "./variantHandlers";
+import {
+  describeStrumIssue,
+  parseInterludeLine,
+  parseTimeSignature,
+  type StrumIssue,
+  type TimeSignature,
+} from "src/lib/strumPattern";
 export const SECTION_TITLE_COMMENT = (
   repeatKey: string | null,
   consecutiveModifier: string | null,
@@ -22,6 +29,18 @@ const NESTED_TAB_POSITION_COMMENT = (id: number) =>
   `{comment: %nested_tab_position: ${id}%}`;
 const NESTED_TAB_SOURCE_COMMENT = (id: number) =>
   `{comment: %nested_tab_source: ${id}%}`;
+/**
+ * Carries an interlude's time signature to post-processing, which shows it
+ * at the start of the interlude's first strumming line.
+ */
+export const TIME_SIGNATURE_COMMENT = ({ beats, unit }: TimeSignature) =>
+  `{comment: %time_signature: ${beats}/${unit}%}`;
+
+const strumWarning = (issue: StrumIssue, line?: string) => {
+  const text = `${describeStrumIssue(issue)}${line ? ` (${line.trim()})` : ""}`;
+  // braces would end the comment directive early
+  return `{comment: Warning: ${text.replace(/[{}]/g, "")}}`;
+};
 
 /**
  * ChordSheetJS supports tab sections, but cannot nest sections: opening a tab
@@ -35,6 +54,8 @@ const NESTED_TAB_SOURCE_COMMENT = (id: number) =>
 const DEFAULT_SECTION_DIRECTIVES = ["chorus", "bridge", "verse", "interlude"];
 const DEFAULT_SECTION_LABELS = ["R", "B", "", "I"];
 const DEFAULT_SECTION_SHORTHANDS = ["R", "B", "V", "I"];
+/** The section that holds strumming patterns and takes a time signature. */
+const STRUM_SECTION = "interlude";
 
 // ==================== DIRECTIVE PROCESSING ====================
 
@@ -127,8 +148,12 @@ export function preparseDirectives(
     directive,
     label: labels[i],
     shortHand: shortHands[i],
+    // Interludes may carry a time signature for their strumming patterns:
+    // {start_of_interlude 4/4: I1}
     startRegex: new RegExp(
-      `^\\{start_of_${directive}(?::\\s*([\\w\\-_+. \\p{L}]+))?\\}`,
+      `^\\{start_of_${directive}${
+        directive === STRUM_SECTION ? "(?:\\s+(?<args>[^:}]*?))?\\s*" : ""
+      }(?::\\s*(?<label>[\\w\\-_+. \\p{L}]+))?\\}`,
       "u",
     ),
     endRegex: new RegExp(`^\\{end_of_${directive}\\}`, "u"),
@@ -146,6 +171,25 @@ export function preparseDirectives(
   let currentDirective: string | null = null;
   let currentContent: string[] | null = null;
   let currentKey: string | null = null;
+  // Time signature of the open interlude, for checking its measure lengths
+  let currentTimeSignature: TimeSignature | null = null;
+  // Warnings about the open section's content. They go at the end of the
+  // emitted definition (above the section, ChordSheetJS would merge them into
+  // its paragraph and lose the section type) and not into the stored copy,
+  // so recalls do not repeat them.
+  let sectionWarnings: string[] = [];
+  const takeSectionWarnings = () => {
+    const warnings = sectionWarnings;
+    sectionWarnings = [];
+    return warnings;
+  };
+  /** The emitted definition: the section with its warnings before the end directive. */
+  const withSectionWarnings = (content: string[]) => {
+    const warnings = takeSectionWarnings();
+    return warnings.length === 0
+      ? content
+      : [...content.slice(0, -1), ...warnings, content[content.length - 1]];
+  };
   let currentVariationType: string | null = null;
   let currentVariationArgs: string[] = [];
   let currentVariationContent: string[] | null = null;
@@ -285,12 +329,28 @@ export function preparseDirectives(
               SECTION_TITLE_COMMENT(previousKey, ""),
             );
           }
-          processedLines.push(emittedContent.join("\n"));
+          processedLines.push(withSectionWarnings(emittedContent).join("\n"));
         }
 
         currentDirective = directive;
-        currentKey = startMatch[1] || label || defaultKey;
-        currentContent = [line];
+        const sectionLabel = startMatch.groups?.label;
+        currentKey = sectionLabel || label || defaultKey;
+        // ChordSheetJS must not see the time signature
+        currentContent = [
+          `{start_of_${directive}${sectionLabel ? `: ${sectionLabel}` : ""}}`,
+        ];
+        currentTimeSignature = null;
+        const args = startMatch.groups?.args?.trim();
+        if (args) {
+          currentTimeSignature = parseTimeSignature(args);
+          if (currentTimeSignature) {
+            currentContent.push(TIME_SIGNATURE_COMMENT(currentTimeSignature));
+          } else {
+            sectionWarnings.push(
+              strumWarning({ type: "invalidTimeSignature", value: args }),
+            );
+          }
+        }
         directiveMaps[directive] ??= new Map();
         directiveMatched = true;
         break;
@@ -341,7 +401,7 @@ export function preparseDirectives(
           );
         }
 
-        processedLines.push(emittedContent.join("\n"));
+        processedLines.push(withSectionWarnings(emittedContent).join("\n"));
         currentDirective = null;
         currentContent = null;
         currentKey = null;
@@ -498,6 +558,16 @@ export function preparseDirectives(
     // Add regular lines
     if (!directiveMatched) {
       if (currentContent !== null) {
+        if (currentDirective === STRUM_SECTION && line.trim()) {
+          const { kind, issues } = parseInterludeLine(line, currentTimeSignature);
+          // one warning for a line with forbidden content, whatever its measures
+          const shown = kind === "invalid"
+            ? issues.filter((issue) => issue.type === "unknownText").slice(0, 1)
+            : issues;
+          for (const issue of shown) {
+            sectionWarnings.push(strumWarning(issue, line));
+          }
+        }
         currentContent.push(line);
       } else if (line !== null && line !== undefined) {
         processedLines.push(line);
@@ -521,6 +591,7 @@ export function preparseDirectives(
     processedLines.push(
       [
         ...currentContent,
+        ...takeSectionWarnings(),
         "{comment: Warning: Unclosed section at the end of the song.}",
         `{end_of_${currentDirective}}`,
       ].join("\n"),

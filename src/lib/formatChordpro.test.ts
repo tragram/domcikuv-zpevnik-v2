@@ -165,4 +165,20 @@ and continue here`;
       expect(formatChordpro(input)).toBe(expected);
     });
   });
+
+  describe("Interludes", () => {
+    it("does not capitalize strumming, where upper case means an accent", () => {
+      const input =
+        "{start_of_interlude 4/4: I1}\n[C]d du xu du\n{end_of_interlude}\nlyrics";
+      expect(formatChordpro(input)).toBe(
+        "{start_of_interlude 4/4: I1}\n[C]d du xu du\n{end_of_interlude}\nLyrics",
+      );
+    });
+
+    it("still converts repeat signs in interludes", () => {
+      expect(
+        formatChordpro("{start_of_interlude}\n|: [C] d du :| (2x)\n{end_of_interlude}"),
+      ).toBe("{start_of_interlude}\n𝄆 [C]d du 𝄇 (2x)\n{end_of_interlude}");
+    });
+  });
 });

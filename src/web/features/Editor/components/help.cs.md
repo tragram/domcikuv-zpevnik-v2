@@ -44,6 +44,33 @@ Instrumentální části (jen akordy, bez textu) můžeš obalit do sekce mezihr
 ```
 Dají se označit a zopakovat stejně jako ostatní části (např. `{interlude}`). Čtenáři si mohou mezihry skrýt v nastavení akordů a při skrytí akordů zmizí automaticky.
 
+Mezihra smí obsahovat jen akordy, rytmus úhozů, značky opakování (`|: :|` s počtem jako `(4x)`) a komentáře. U čehokoli jiného, třeba textu, se zobrazí varování. Když se přes mezihru něco zpívá nebo pokřikuje, napiš to jako komentář v jazyce písně:
+```chordpro
+{start_of_interlude}
+|: [Ami][C][G] :| (4x)
+{comment: Pokřikuje se: Hop hop hop}
+{end_of_interlude}
+```
+Název mezihry (třeba Riff) patří do jejího označení: `{start_of_interlude: Riff}`.
+
+### Rytmus úhozů
+Mezihra může ukázat i to, jak hrát. Akord platí pro úhoz hned za ním. Takt v úvodní direktivě je nepovinný:
+```chordpro
+{start_of_interlude 4/4}
+|: [C]d du -u du | [G]D dU ux du :| (2x)
+{end_of_interlude}
+```
+Každá skupina oddělená mezerami je **jedna doba** a její úhozy ji rovnoměrně rozdělí: `du` jsou dvě osminy, `udu` triola, `dudu` čtyři šestnáctiny.
+
+- `d` / `u`: dolů / nahoru
+- `w` / `m`: dolů / nahoru přes utlumené struny (levá ruka na nich jen leží)
+- `x`: dusítko, pravá ruka struny zastaví. Hned za `d` nebo `u` tento úhoz ukončí: `dx` / `ux` je jeden úhoz, hned zadušený.
+- `D` `U` `W` `M` `X`: totéž s důrazem
+- `-`: pauza. Uvnitř skupiny je to jeden tichý úsek (`-u` = pauza a pak nahoru na „a“). Samostatně je to pauza na celou dobu; `--` na půl doby, `---` na čtvrt doby.
+- `|`: taktová čára (značky opakování a nový řádek taky začínají nový takt)
+
+Když zadáš takt, zkontroluje se, že má každý takt správný počet dob.
+
 ## Varianty částí
 Často se refrén opakuje jen s drobnou změnou na konci. Aby ho nebylo nutné psát celý znovu, můžeš definovat jeho variantu:
 ```

@@ -65,7 +65,7 @@ const isAutofillable = (text: string): boolean => {
   if (!hasAnyChords) return false;
 
   const sectionSplitRegex =
-    /(\{(?:sov|start_of_verse|soc|start_of_chorus|sob|start_of_bridge|soi|start_of_interlude|v|c|b|verse|chorus|bridge|interlude)(?::.*)?\})/i;
+    /(\{(?:sov|start_of_verse|soc|start_of_chorus|sob|start_of_bridge|soi|start_of_interlude|v|c|b|verse|chorus|bridge|interlude)(?:[\s:][^}]*)?\})/i;
   const parts = text.split(sectionSplitRegex);
 
   for (let i = 1; i < parts.length; i += 2) {

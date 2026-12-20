@@ -20,6 +20,40 @@ B|-777
     expect(result).not.toContain("E|-797");
   });
 
+  describe("interludes", () => {
+    it("moves the time signature out of the directive into a marker", () => {
+      expect(
+        preparseDirectives(
+          "{start_of_interlude 6/8: I1}\n[C]d du du du du du\n{end_of_interlude}",
+        ),
+      ).toBe(
+        [
+          "{start_of_interlude}",
+          "{comment: %section_title: I1%}",
+          "{comment: %time_signature: 6/8%}",
+          "[C]d du du du du du",
+          "{end_of_interlude}",
+        ].join("\n"),
+      );
+    });
+
+    it("warns about an invalid time signature and forbidden content", () => {
+      const result = preparseDirectives(
+        "{start_of_interlude 4}\n[C]Hop hop\n{end_of_interlude}",
+      );
+      expect(result).toContain(
+        '{comment: Warning: Invalid time signature "4" (expected e.g. 4/4).}',
+      );
+      // a single warning for the whole line
+      expect(result.match(/Warning: An interlude/g)).toHaveLength(1);
+      expect(result).toContain(
+        "{comment: Warning: An interlude may contain only chords, strumming (d u w m x - D U W M X |), repeat signs and comments. Write lyrics as a comment. ([C]Hop hop)}",
+      );
+      // the line itself is kept
+      expect(result).toContain("[C]Hop hop");
+    });
+  });
+
   describe("should correctly store and recall", () => {
     it("a basic verse with both expanded and shorthand formats", () => {
       const input = `
