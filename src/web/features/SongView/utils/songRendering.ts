@@ -7,7 +7,11 @@ import memoize from "memoize-one";
 import { SongData } from "src/lib/songData";
 import { convertHTMLChordNotation } from "./chordNotation";
 import { postProcessChordPro } from "./postProcessing";
-import { czechToEnglish, preparseDirectives } from "./preparseChordpro";
+import {
+  czechToEnglish,
+  preparseDirectives,
+  type PreparseOptions,
+} from "./preparseChordpro";
 import { formatChordpro } from "src/lib/formatChordpro";
 import { Key, KeyMode } from "src/lib/musicTypes";
 
@@ -27,11 +31,17 @@ const memoizedCzechToEnglish = memoize(czechToEnglish);
  * @param transposeSteps - Number of semitones to transpose
  * @returns Parsed song object
  */
-function parseChordPro(chordProContent: string) {
+function parseChordPro(chordProContent: string, options: PreparseOptions) {
   const withEnglishChords = memoizedCzechToEnglish(chordProContent);
 
   // Process the directive sections
-  const preparsedContent = preparseDirectives(withEnglishChords);
+  const preparsedContent = preparseDirectives(
+    withEnglishChords,
+    undefined,
+    undefined,
+    undefined,
+    options,
+  );
 
   // Parse using ChordSheetJS
   const parser = new ChordProParser();
@@ -86,6 +96,7 @@ export function guessKey(chordProContent: string): Key | undefined {
  * @param transposeSteps - Number of semitones to transpose
  * @param centralEuropeanNotation - Whether to use Central European notation (H/B system)
  * @param fallbackKey - Key to use when songData has no explicit key (songData.key wins)
+ * @param options - showEditorWarnings: also show authoring warnings (editor preview only)
  * @returns Rendered HTML
  */
 export function renderSong(
@@ -93,9 +104,12 @@ export function renderSong(
   transposeSteps: number,
   centralEuropeanNotation: boolean,
   fallbackKey?: Key,
+  { showEditorWarnings = false }: PreparseOptions = {},
 ): string {
   // Parse and process the chord pro content
-  let song = parseChordPro(formatChordpro(songData.chordpro));
+  let song = parseChordPro(formatChordpro(songData.chordpro), {
+    showEditorWarnings,
+  });
   // Inject known key to help the transposer pick sharp/flat accidentals properly
   const effectiveKey = songData.key ?? fallbackKey;
   if (effectiveKey) {

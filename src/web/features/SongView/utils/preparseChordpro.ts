@@ -36,11 +36,29 @@ const NESTED_TAB_SOURCE_COMMENT = (id: number) =>
 export const TIME_SIGNATURE_COMMENT = ({ beats, unit }: TimeSignature) =>
   `{comment: %time_signature: ${beats}/${unit}%}`;
 
-const strumWarning = (issue: StrumIssue, line?: string) => {
-  const text = `${describeStrumIssue(issue)}${line ? ` (${line.trim()})` : ""}`;
+/**
+ * Warnings come in two kinds:
+ * - authoring warnings: the song still renders as meant, either because the
+ *   problem was fixed automatically (unclosed section, missing recall with a
+ *   fallback) or because only the notation is off (strumming). Only the editor
+ *   shows them; readers have nothing to act on.
+ * - reader warnings ("Warning:" and "Error:" comments emitted unconditionally):
+ *   some of the song's text could not be placed and is shown raw, so every
+ *   view explains why.
+ */
+export interface PreparseOptions {
+  /** Emit authoring warnings too. */
+  showEditorWarnings?: boolean;
+}
+
+const warningComment = (text: string) =>
   // braces would end the comment directive early
-  return `{comment: Warning: ${text.replace(/[{}]/g, "")}}`;
-};
+  `{comment: Warning: ${text.replace(/[{}]/g, "")}}`;
+
+const strumWarning = (issue: StrumIssue, line?: string) =>
+  warningComment(
+    `${describeStrumIssue(issue)}${line ? ` (${line.trim()})` : ""}`,
+  );
 
 /**
  * ChordSheetJS supports tab sections, but cannot nest sections: opening a tab
@@ -119,6 +137,7 @@ function detectConsecutiveRecalls(
  * @param directives - Array of directive names to process
  * @param labels - Array of labels corresponding to directives shown when expanded
  * @param shortHands - Array of shorthand identifiers corresponding to directives shown when collapsed
+ * @param options - Which warnings to emit; all of them by default
  * @returns Processed song with expanded directives and compressed recalls
  */
 export function preparseDirectives(
@@ -126,7 +145,11 @@ export function preparseDirectives(
   directives: string[] = DEFAULT_SECTION_DIRECTIVES,
   labels: string[] = DEFAULT_SECTION_LABELS,
   shortHands: string[] = DEFAULT_SECTION_SHORTHANDS,
+  { showEditorWarnings = true }: PreparseOptions = {},
 ): string {
+  /** An authoring warning, as the lines to emit (none outside the editor). */
+  const editorWarning = (text: string): string[] =>
+    showEditorWarnings ? [warningComment(text)] : [];
   // Validate inputs
   if (
     directives.length !== labels.length ||
@@ -166,6 +189,9 @@ export function preparseDirectives(
   // Default key for when none is specified
   // make the default key hopefully weird enough that no chordpro file will include it
   const defaultKey = "a4c0d35c95a63a805915367dcfe6b751";
+  /** How a section key is named in messages: never the internal default key. */
+  const keyName = (key: string, directive: string) =>
+    key === defaultKey ? `unlabelled ${directive}` : key;
 
   // Track current state
   let currentDirective: string | null = null;
@@ -309,7 +335,9 @@ export function preparseDirectives(
           const previousDirective = currentDirective;
           const previousKey: string = currentKey || defaultKey;
           currentContent.push(
-            `{comment: Warning: Section "${directive}" was started before "${previousDirective}" was closed. Closing "${previousDirective}" automatically.}`,
+            ...editorWarning(
+              `Section "${directive}" was started before "${previousDirective}" was closed. Closing "${previousDirective}" automatically.`,
+            ),
             `{end_of_${previousDirective}}`,
           );
           directiveMaps[previousDirective] ??= new Map();
@@ -345,7 +373,7 @@ export function preparseDirectives(
           currentTimeSignature = parseTimeSignature(args);
           if (currentTimeSignature) {
             currentContent.push(TIME_SIGNATURE_COMMENT(currentTimeSignature));
-          } else {
+          } else if (showEditorWarnings) {
             sectionWarnings.push(
               strumWarning({ type: "invalidTimeSignature", value: args }),
             );
@@ -448,7 +476,9 @@ export function preparseDirectives(
             : undefined;
           if (fallbackKey && fallbackContent) {
             processedLines.push(
-              `{comment: Warning: Recalled part "${directiveKey}" not found. Using "${fallbackKey}" instead.}`,
+              ...editorWarning(
+                `Recalled part "${keyName(directiveKey, directive)}" not found. Using "${keyName(fallbackKey, directive)}" instead.`,
+              ),
             );
             directiveKey = fallbackKey;
             contentToInsert = [...fallbackContent];
@@ -558,7 +588,11 @@ export function preparseDirectives(
     // Add regular lines
     if (!directiveMatched) {
       if (currentContent !== null) {
-        if (currentDirective === STRUM_SECTION && line.trim()) {
+        if (
+          showEditorWarnings &&
+          currentDirective === STRUM_SECTION &&
+          line.trim()
+        ) {
           const { kind, issues } = parseInterludeLine(line, currentTimeSignature);
           // one warning for a line with forbidden content, whatever its measures
           const shown = kind === "invalid"
@@ -592,7 +626,7 @@ export function preparseDirectives(
       [
         ...currentContent,
         ...takeSectionWarnings(),
-        "{comment: Warning: Unclosed section at the end of the song.}",
+        ...editorWarning("Unclosed section at the end of the song."),
         `{end_of_${currentDirective}}`,
       ].join("\n"),
     );

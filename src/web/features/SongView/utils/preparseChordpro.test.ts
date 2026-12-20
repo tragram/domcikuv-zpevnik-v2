@@ -489,6 +489,62 @@ Chorus line
       expect(preparseDirectives(input)).toBe(expected);
     });
 
+    it("name unlabelled sections in the fallback warning, not by their internal key", () => {
+      expect(
+        preparseDirectives("{start_of_verse: V1}\nA\n{end_of_verse}\n{verse}"),
+      ).toContain(
+        '{comment: Warning: Recalled part "unlabelled verse" not found. Using "V1" instead.}',
+      );
+      expect(
+        preparseDirectives("{start_of_verse}\nA\n{end_of_verse}\n{verse: V9}"),
+      ).toContain(
+        '{comment: Warning: Recalled part "V9" not found. Using "unlabelled verse" instead.}',
+      );
+    });
+
+    describe("outside the editor", () => {
+      const readerView = (input: string) =>
+        preparseDirectives(input, undefined, undefined, undefined, {
+          showEditorWarnings: false,
+        });
+
+      it("hide warnings about problems that were fixed automatically", () => {
+        expect(
+          readerView(
+            "{start_of_verse}\nA\n{start_of_verse}\nB\n{end_of_verse}",
+          ),
+        ).toBe(
+          "{start_of_verse}\nA\n{end_of_verse}\n{start_of_verse}\nB\n{end_of_verse}",
+        );
+        expect(readerView("{start_of_verse}\nA")).toBe(
+          "{start_of_verse}\nA\n{end_of_verse}",
+        );
+        expect(
+          readerView(
+            "{start_of_chorus: R1}\nA\n{end_of_chorus}\n{chorus: R9}",
+          ),
+        ).not.toContain("Warning");
+      });
+
+      it("hide strumming warnings", () => {
+        const result = readerView(
+          "{start_of_interlude 4}\n[C]Hop hop\n{end_of_interlude}",
+        );
+        expect(result).not.toContain("Warning");
+        expect(result).toContain("[C]Hop hop");
+      });
+
+      it("keep warnings that explain text shown raw", () => {
+        expect(
+          readerView(
+            "{start_of_chorus}\nA\n{end_of_chorus}\n{start_of_variant: replace_last_line}\nB\n{end_of_variant}",
+          ),
+        ).toContain(
+          "{comment: Warning: Unapplied variant contents found at the end of the song.}",
+        );
+      });
+    });
+
     it("throw when directive config arrays have different lengths", () => {
       expect(() => preparseDirectives("", ["verse"], [], [])).toThrow();
     });

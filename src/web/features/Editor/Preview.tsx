@@ -22,6 +22,8 @@ const Preview: React.FC<PreviewProps> = ({ editorState }) => {
       songData,
       0, // transposeSteps
       true,
+      undefined,
+      { showEditorWarnings: true },
     );
   } catch (error) {
     console.error("Error rendering song:", error);
