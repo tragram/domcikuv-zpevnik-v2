@@ -112,6 +112,10 @@ msgstr "Probíhající živá sdílení"
 msgid "Active versions and submissions"
 msgstr "Aktivní verze a příspěvky"
 
+#: src/web/features/Editor/Editor.tsx
+msgid "Add a new song"
+msgstr "Přidat další píseň"
+
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "Add new language"
 msgstr "Přidat nový jazyk"
@@ -276,6 +280,10 @@ msgstr "Avatar bude odstraněn po uložení změn."
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "Awaiting approval"
 msgstr "Čeká na schválení"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Back to admin dashboard"
+msgstr "Zpět do administrace"
 
 #: src/web/routes/import.tsx
 msgid "Back to Home"
@@ -893,6 +901,10 @@ msgstr "Zpět"
 msgid "Go to Existing Song"
 msgstr "Přejít na existující píseň"
 
+#: src/web/features/Editor/Editor.tsx
+msgid "Go to song list"
+msgstr "Přejít na seznam písní"
+
 #: src/web/components/ThemeToggle.tsx
 msgid "Good choice!"
 msgstr "Dobrá volba!"
@@ -1393,6 +1405,10 @@ msgstr "Otevřít playlist"
 #: src/web/features/SongList/Toolbar/SearchBar.tsx
 msgid "Open search"
 msgstr "Otevřít hledání"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Open the song"
+msgstr "Otevřít píseň"
 
 #: src/web/routes/(auth)/login.tsx
 #: src/web/routes/(auth)/signup.tsx
@@ -2368,6 +2384,10 @@ msgstr "Zobrazit {lowerTitle} z {createdAt}"
 msgid "View in Editor"
 msgstr "Zobrazit v editoru"
 
+#: src/web/features/Editor/Editor.tsx
+msgid "View my submissions"
+msgstr "Zobrazit moje příspěvky"
+
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "View opens another version without changing this songbook."
 msgstr "Tlačítko Zobrazit otevře jinou verzi, aniž by se změnil tento zpěvník."
@@ -2379,14 +2399,6 @@ msgstr "Tlačítko Zobrazit načte náhled dané verze. Kliknutím na srdíčko 
 #: src/web/components/FavoriteButton.tsx
 msgid "View saved version"
 msgstr "Zobrazit uloženou verzi"
-
-#: src/web/features/Editor/Editor.tsx
-msgid "View song"
-msgstr "Zobrazit píseň"
-
-#: src/web/features/Editor/Editor.tsx
-msgid "View submissions"
-msgstr "Zobrazit příspěvky"
 
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "Viewing"
@@ -2424,6 +2436,10 @@ msgid "We couldn’t open this page. Try again or return to the songbook."
 msgstr "Tuto stránku se nepodařilo otevřít. Zkus to znovu, nebo se vrať do zpěvníku."
 
 #: src/web/features/Editor/Editor.tsx
+msgid "What would you like to do next?"
+msgstr "Co chceš dělat dál?"
+
+#: src/web/features/Editor/Editor.tsx
 msgid "When importing songs from other sources, chords are often in separate lines above the lyrics. This will format them into the inline ChordPro format used by this website."
 msgstr "Písně importované z jiných zdrojů mívají akordy na samostatných řádcích nad textem. Tato funkce je převede do formátu ChordPro s akordy v textu, který používá tento web."
 
@@ -2458,10 +2474,6 @@ msgstr "Ty"
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "You are viewing a different version from the current official one."
 msgstr "Prohlížíš si jinou verzi, než je momentálně ta oficiální."
-
-#: src/web/features/Editor/Editor.tsx
-msgid "You can safely close this tab."
-msgstr "Tuto kartu teď můžeš klidně zavřít."
 
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "You can view other versions without signing in. Sign in to save your own choice."

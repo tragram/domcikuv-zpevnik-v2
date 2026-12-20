@@ -20,10 +20,12 @@ export const Route = createFileRoute("/edit/$songId")({
 
 function RouteComponent() {
   const { versionId, songData } = Route.useLoaderData();
+  const { from } = Route.useSearch();
   return (
     <Editor
       songData={songData}
       versionId={versionId ?? songData.versionId}
+      fromAdmin={from === "admin"}
     />
   );
 }

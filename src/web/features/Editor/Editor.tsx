@@ -1,6 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "~/components/ui/button";
-import { ExternalLink, FileInput, Sparkles } from "lucide-react";
+import {
+  CircleCheck,
+  ExternalLink,
+  FileInput,
+  House,
+  LayoutDashboard,
+  ListChecks,
+  Music,
+  Plus,
+  Sparkles,
+} from "lucide-react";
 import React, {
   useCallback,
   useEffect,
@@ -35,7 +45,7 @@ import { useEditorValidation } from "./components/use-editor-validation";
 import ContentEditor, { ContentEditorRef } from "./ContentEditor";
 import "./Editor.css";
 import { DEFAULT_EDITOR_SETTINGS, EditorSettings } from "./EditorSettings";
-import EditorToolbar from "./EditorToolbar";
+import EditorToolbar, { type SavedSubmission } from "./EditorToolbar";
 import { editorStateFromSong, parseMetadataFromChordPro } from "./editor-state";
 import MetadataEditor from "./MetadataEditor";
 import Preview from "./Preview";
@@ -179,9 +189,60 @@ const SMART_FEATURES: SmartFeature[] = [
 interface EditorProps {
   songData?: SongData;
   versionId?: string;
+  /** Opened from the admin dashboard: offer a way back there after saving. */
+  fromAdmin?: boolean;
 }
 
-const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
+// `versionId` is absent on receipts stored in history by older builds.
+type Receipt = Omit<SavedSubmission, "versionId"> & { versionId?: string; editorKey: string };
+
+const SubmissionReceipt = ({ receipt, fromAdmin, isAdmin, onAddNew }: {
+  receipt: Receipt;
+  fromAdmin: boolean;
+  isAdmin: boolean;
+  onAddNew: () => void;
+}) => (
+  <main className="mx-auto flex min-h-svh max-w-md flex-col items-center justify-center gap-6 p-4 text-center">
+    <div className="space-y-2">
+      <CircleCheck className="mx-auto size-12 text-primary" aria-hidden />
+      <h1 className="text-2xl font-bold">
+        {receipt.pending ? <Trans>Changes submitted for approval</Trans> : <Trans>Song saved</Trans>}
+      </h1>
+      <p className="text-muted-foreground"><Trans>What would you like to do next?</Trans></p>
+    </div>
+    <nav className="flex w-full flex-col gap-2">
+      <Button asChild>
+        <Link
+          to="/song/$songId"
+          params={{ songId: receipt.songId }}
+          search={receipt.versionId ? { version: receipt.versionId } : {}}
+        >
+          <Music /><Trans>Open the song</Trans>
+        </Link>
+      </Button>
+      <Button asChild variant="outline">
+        <Link to="/edit" search={fromAdmin ? { from: "admin" } : {}} onClick={onAddNew}>
+          <Plus /><Trans>Add a new song</Trans>
+        </Link>
+      </Button>
+      {fromAdmin && isAdmin && (
+        <Button asChild variant="outline">
+          <Link to="/admin"><LayoutDashboard /><Trans>Back to admin dashboard</Trans></Link>
+        </Button>
+      )}
+      {!isAdmin && (
+        <Button asChild variant="outline">
+          <Link to="/submissions"><ListChecks /><Trans>View my submissions</Trans></Link>
+        </Button>
+      )}
+      <Button asChild variant="outline">
+        <Link to="/"><House /><Trans>Go to song list</Trans></Link>
+      </Button>
+    </nav>
+  </main>
+);
+
+const Editor: React.FC<EditorProps> = ({ songData, versionId, fromAdmin = false }) => {
   const contentEditorRef = useRef<ContentEditorRef>(null);
   const { userData } = useUserData();
   const isOnline = useIsOnline();
@@ -235,7 +296,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
   } | null>(null);
   // Field errors stay hidden while the user is still editing; only surface
   // them (red borders) once they've tried to submit.
-  const [receipt, setReceipt] = useState<{ songId: string; pending: boolean; editorKey: string } | undefined>(
+  const [receipt, setReceipt] = useState<Receipt | undefined>(
     () => window.history.state?.editorReceipt,
   );
   const [submitAttempted, setSubmitAttempted] = useState(false);
@@ -436,15 +497,14 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
     !!userData?.profile.isAdmin && songData?.versionStatus === "pending";
 
   const toolbarTop = true;
-  const finishSubmission = (savedHere?: { songId: string; pending: boolean }) => {
+  const finishSubmission = (saved: SavedSubmission) => {
     setDraft(null);
     setSubmitAttempted(false);
-    if (savedHere) {
-      const confirmed = { ...savedHere, editorKey: editorStateKey };
-      // Keep confirmation on this history entry across the coordinated reload.
-      window.history.replaceState({ ...window.history.state, editorReceipt: confirmed }, "");
-      setReceipt(confirmed);
-    }
+    const confirmed = { ...saved, editorKey: editorStateKey };
+    // Keep the confirmation on this history entry, so it survives a
+    // coordinated app reload and coming back here with the browser's Back.
+    window.history.replaceState({ ...window.history.state, editorReceipt: confirmed }, "");
+    setReceipt(confirmed);
   };
 
   const canBeSubmitted =
@@ -454,13 +514,12 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
 
   if (receipt?.editorKey === editorStateKey) {
     return (
-      <main className="mx-auto flex min-h-svh max-w-md flex-col items-center justify-center gap-4 p-4 text-center">
-        <h1 className="text-2xl font-bold">{receipt.pending ? <Trans>Changes submitted for approval</Trans> : <Trans>Song saved</Trans>}</h1>
-        <p><Trans>You can safely close this tab.</Trans></p>
-        <Button asChild>{userData?.profile.isAdmin
-          ? <Link to="/song/$songId" params={{ songId: receipt.songId }}><Trans>View song</Trans></Link>
-          : <Link to="/submissions"><Trans>View submissions</Trans></Link>}</Button>
-      </main>
+      <SubmissionReceipt
+        receipt={receipt}
+        fromAdmin={fromAdmin}
+        isAdmin={!!userData?.profile.isAdmin}
+        onAddNew={() => setReceipt(undefined)}
+      />
     );
   }
   return (

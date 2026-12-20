@@ -89,7 +89,7 @@ export function AdminSidebar({ activeTab, setActiveTab }: AdminSidebarProps) {
                 </Link>
               </SidebarMenuItem>
               <SidebarMenuItem key="Editor">
-                <Link to="/edit">
+                <Link to="/edit" search={{ from: "admin" }}>
                   <SidebarMenuButton>
                     <Pencil className="size-4" /> Editor
                   </SidebarMenuButton>

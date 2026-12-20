@@ -44,6 +44,12 @@ import { refreshSongVersions } from "~/services/version-service";
 import { OfflineToolbarBadge } from "~/components/OfflineIndicator";
 import { EditorSubmitDialog, type EditorSaveChoice } from "./EditorSubmitDialog";
 
+export interface SavedSubmission {
+  songId: string;
+  versionId: string;
+  pending: boolean;
+}
+
 interface EditorToolbarProps {
   editorState: EditorState;
   songData?: SongData;
@@ -56,7 +62,7 @@ interface EditorToolbarProps {
   validationErrors: string[]; // <-- Added validation errors prop
   onBackupAndInitialize: () => void;
   onLoadBackup: () => void;
-  onSubmitSuccess: (savedHere?: { songId: string; pending: boolean }) => void;
+  onSubmitSuccess: (saved: SavedSubmission) => void;
   onAttemptSubmit?: () => void;
   onUploadClick: () => void;
   userData: UserData;
@@ -192,7 +198,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
     }
 
     const releaseReload = holdAppReload();
-    let saved: { songId: string; pending: boolean } | undefined;
+    let saved: SavedSubmission | undefined;
     try {
       const response = await submitSongVersion(parsedState, songData?.id, {
         addToFavorites: choice?.addToFavorites,
@@ -200,7 +206,11 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
       });
 
       const version = response.version;
-      saved = { songId: response.song.id, pending: version.status === "pending" };
+      saved = {
+        songId: response.song.id,
+        versionId: version.id,
+        pending: version.status === "pending",
+      };
       const isUpdate =
         new Date(version.createdAt).getTime() !==
         new Date(version.updatedAt).getTime();
@@ -227,12 +237,13 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
       }
 
       // Await + force a refetch (not just "active" queries) so the caches are
-      // fresh before we navigate. The song list + favorites feed buildSongDB
-      // (favorites now carries the resolved pinned-draft song); submissions
-      // feeds the editor's own drafts list. Without this, ensureQueryData hands
-      // back the stale pre-edit version regardless of invalidation.
+      // fresh before the user picks where to go next. The song list +
+      // favorites feed buildSongDB (favorites now carries the resolved
+      // pinned-draft song); submissions feeds the editor's own drafts list.
+      // Without this, ensureQueryData hands back the stale pre-edit version
+      // regardless of invalidation.
       // A second tab can stage an update while the editor remains open.
-      // Acknowledgement of the write must not depend on loading another route.
+      // Acknowledgement of the write must not wait on that refresh.
       if (await hasPendingAppUpdate()) {
         onSubmitSuccess(saved);
         void refreshSongVersions(queryClient, response.song.id).catch((error) =>
@@ -240,26 +251,11 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
         return;
       }
       await refreshSongVersions(queryClient, response.song.id);
-      if (await hasPendingAppUpdate()) {
-        onSubmitSuccess(saved);
-        return;
-      }
-
-      if (userData && userData.profile.isAdmin) {
-        await navigate({
-          to: "/song/$songId",
-          params: { songId: response.song.id },
-        });
-      } else {
-        await navigate({ to: "/submissions" });
-      }
-
-      // Clear the persisted draft only *after* navigating away
-      onSubmitSuccess();
+      onSubmitSuccess(saved);
     } catch (e) {
       if (saved) {
         onSubmitSuccess(saved);
-        console.warn("Could not open the page after saving", e);
+        console.warn("Could not refresh the song after saving", e);
         return;
       }
       toast.error(t`Something went wrong during submission`, {

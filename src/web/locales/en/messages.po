@@ -112,6 +112,10 @@ msgstr "Active sessions"
 msgid "Active versions and submissions"
 msgstr "Active versions and submissions"
 
+#: src/web/features/Editor/Editor.tsx
+msgid "Add a new song"
+msgstr "Add a new song"
+
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "Add new language"
 msgstr "Add new language"
@@ -276,6 +280,10 @@ msgstr "Avatar will be removed when you save changes."
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "Awaiting approval"
 msgstr "Awaiting approval"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Back to admin dashboard"
+msgstr "Back to admin dashboard"
 
 #: src/web/routes/import.tsx
 msgid "Back to Home"
@@ -893,6 +901,10 @@ msgstr "Go Back"
 msgid "Go to Existing Song"
 msgstr "Go to Existing Song"
 
+#: src/web/features/Editor/Editor.tsx
+msgid "Go to song list"
+msgstr "Go to song list"
+
 #: src/web/components/ThemeToggle.tsx
 msgid "Good choice!"
 msgstr "Good choice!"
@@ -1393,6 +1405,10 @@ msgstr "Open playlist"
 #: src/web/features/SongList/Toolbar/SearchBar.tsx
 msgid "Open search"
 msgstr "Open search"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Open the song"
+msgstr "Open the song"
 
 #: src/web/routes/(auth)/login.tsx
 #: src/web/routes/(auth)/signup.tsx
@@ -2368,6 +2384,10 @@ msgstr "View {lowerTitle} from {createdAt}"
 msgid "View in Editor"
 msgstr "View in Editor"
 
+#: src/web/features/Editor/Editor.tsx
+msgid "View my submissions"
+msgstr "View my submissions"
+
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "View opens another version without changing this songbook."
 msgstr "View opens another version without changing this songbook."
@@ -2379,14 +2399,6 @@ msgstr "View previews a version. Select the heart to save the displayed version 
 #: src/web/components/FavoriteButton.tsx
 msgid "View saved version"
 msgstr "View saved version"
-
-#: src/web/features/Editor/Editor.tsx
-msgid "View song"
-msgstr "View song"
-
-#: src/web/features/Editor/Editor.tsx
-msgid "View submissions"
-msgstr "View submissions"
 
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "Viewing"
@@ -2424,6 +2436,10 @@ msgid "We couldn’t open this page. Try again or return to the songbook."
 msgstr "We couldn’t open this page. Try again or return to the songbook."
 
 #: src/web/features/Editor/Editor.tsx
+msgid "What would you like to do next?"
+msgstr "What would you like to do next?"
+
+#: src/web/features/Editor/Editor.tsx
 msgid "When importing songs from other sources, chords are often in separate lines above the lyrics. This will format them into the inline ChordPro format used by this website."
 msgstr "When importing songs from other sources, chords are often in separate lines above the lyrics. This will format them into the inline ChordPro format used by this website."
 
@@ -2458,10 +2474,6 @@ msgstr "You"
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "You are viewing a different version from the current official one."
 msgstr "You are viewing a different version from the current official one."
-
-#: src/web/features/Editor/Editor.tsx
-msgid "You can safely close this tab."
-msgstr "You can safely close this tab."
 
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "You can view other versions without signing in. Sign in to save your own choice."
