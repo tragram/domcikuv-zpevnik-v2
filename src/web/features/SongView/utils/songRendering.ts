@@ -144,7 +144,23 @@ export function renderSong(
   // This HTML is injected via dangerouslySetInnerHTML, and chordsheetjs does NOT
   // escape lyrics/comments/titles — so a crafted chordpro (which can reach other
   // users via shared songbooks, pinned drafts, and live sessions) could inject
-  // active markup. Sanitize to strip <script>, event handlers, and javascript:
-  // URLs while preserving the div/span/sup/sub + class structure the CSS needs.
-  return DOMPurify.sanitize(html);
+  // markup. DOMPurify's defaults stop scripts but still let through <style>,
+  // links, images and forms, so allow only what the pipeline itself emits.
+  return DOMPurify.sanitize(html, SONG_HTML_ALLOWLIST);
 }
+
+/**
+ * Everything the render pipeline emits: chordsheetjs (div, h1-h3, and br
+ * between the lines of tab blocks), chordNotation (sup, span), postProcessing
+ * (div, span, and the stroke icons' svg). A new element or attribute there
+ * must be added here, or it is silently stripped.
+ */
+const SONG_HTML_ALLOWLIST = {
+  ALLOWED_TAGS: [
+    "#text", "div", "span", "sup", "br", "h1", "h2", "h3",
+    "svg", "g", "path", "circle",
+  ],
+  ALLOWED_ATTR: [
+    "class", "viewBox", "aria-hidden", "transform", "d", "cx", "cy", "r",
+  ],
+};
