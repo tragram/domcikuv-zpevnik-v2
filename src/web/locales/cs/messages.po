@@ -1055,8 +1055,8 @@ msgid "Link copied to clipboard"
 msgstr "Odkaz zkopírován do schránky"
 
 #: src/web/features/Editor/components/YoutubeField.tsx
-msgid "Link to a YouTube video. Use Auto-search to find it from the title and artist."
-msgstr "Odkaz na video na YouTube. Tlačítkem Vyhledat ho najdeš podle názvu a interpreta."
+msgid "Link to a YouTube video. Use Auto-search to find it from the title and artist. The video should match the song, including its key and capo."
+msgstr "Odkaz na video na YouTube. Tlačítkem Vyhledat ho najdeš podle názvu a interpreta. Video by mělo odpovídat písni, včetně tóniny a kapa."
 
 #: src/web/features/Editor/Editor.tsx
 msgid "Loaded your unsaved draft. Use “Reload song” to load the current version."

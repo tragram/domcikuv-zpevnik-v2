@@ -73,7 +73,7 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
         placeholder={t`Paste a link or auto-search`}
         value={value}
         modified={modified}
-        description={t`Link to a YouTube video. Use Auto-search to find it from the title and artist.`}
+        description={t`Link to a YouTube video. Use Auto-search to find it from the title and artist. The video should match the song, including its key and capo.`}
         error={error}
         action={
           <Button
