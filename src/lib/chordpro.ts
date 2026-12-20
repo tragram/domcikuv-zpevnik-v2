@@ -4,6 +4,7 @@ export const preambleKeywords = [
   "key",
   "capo",
   "tempo",
+  "time",
   "language",
 ];
 
@@ -97,8 +98,13 @@ export function normalizeWhitespace(content: string): string {
       continue;
     }
 
-    // Add empty line before start_of directives and other directives (except at the start)
-    if ((isStartDirective || isOtherDirective) && processed.length > 0) {
+    // Separate top-level blocks with an empty line (except at the start).
+    // Inside a section a directive is one of its lines, e.g. a comment: an
+    // empty line there would render as a gap in the section.
+    if (
+      (isStartDirective || (isOtherDirective && !inSection)) &&
+      processed.length > 0
+    ) {
       processed.push("");
     }
 

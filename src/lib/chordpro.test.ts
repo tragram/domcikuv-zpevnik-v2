@@ -82,6 +82,18 @@ describe("normalizeWhitespace", () => {
     );
   });
 
+  it("does not add empty lines before directives inside a section", () => {
+    const content =
+      "{start_of_verse}\n{comment: Riff}\nline1\n{comment: softly}\nline2\n{end_of_verse}";
+    expect(normalizeWhitespace(content)).toBe(content);
+  });
+
+  it("separates a top-level directive from the section before it", () => {
+    expect(
+      normalizeWhitespace("{start_of_verse}\nline\n{end_of_verse}\n{comment: Solo}"),
+    ).toBe("{start_of_verse}\nline\n{end_of_verse}\n\n{comment: Solo}");
+  });
+
   it("preserves empty lines within a section body", () => {
     const content = "{start_of_verse}\nline1\n\nline2\n{end_of_verse}";
     expect(normalizeWhitespace(content)).toBe(
