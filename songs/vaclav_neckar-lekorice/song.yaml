@@ -1,0 +1,29 @@
+songId: vaclav_neckar-lekorice
+official: v1
+versions:
+  v1:
+    id: 118f533a-476d-42bc-8c96-6b2a7c6380ef
+    createdAt: '2026-12-18T10:33:32.000Z'
+    updatedAt: '2026-12-19T10:29:01.000Z'
+    revision: 5
+    youtubeId: bIdxgGnA8u0
+prompts:
+  - id: vaclav_neckar-lekorice_gemini-3.5-flash-lite_v9
+    songId: vaclav_neckar-lekorice
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Whimsical and slightly melancholic comic book illustration style. A cozy,
+      rustic European cottage completely overgrown with thick, vibrant green
+      licorice plants with dark roots and purple flowers, blocking the windows
+      and doors. In the foreground, a wistful man sits on a wooden barrel,
+      holding a steaming mug of spiced wine with a cinnamon stick floating in
+      it. Warm, late-afternoon golden hour lighting, muted earthy tones with
+      rich greens and deep burgundies, legible and charming at small sizes.
+    createdAt: 2026-12-19T10:29:04.000Z
+    updatedAt: 2026-12-19T10:29:04.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1797676154000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

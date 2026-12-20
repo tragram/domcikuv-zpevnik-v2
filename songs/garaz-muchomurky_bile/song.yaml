@@ -1,0 +1,28 @@
+songId: garaz-muchomurky_bile
+official: v1
+versions:
+  v1:
+    id: fbefc336-e5f3-4433-9dff-d1b49f48bdc6
+    createdAt: '2026-12-17T14:12:46.000Z'
+    updatedAt: '2026-12-19T10:09:47.000Z'
+    revision: 3
+    youtubeId: tw-yTtV4Xos
+prompts:
+  - id: garaz-muchomurky_bile_gemini-3.5-flash-lite_v9
+    songId: garaz-muchomurky_bile
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      A surreal and melancholic 3D claymation art piece depicting a solitary,
+      desperate figure in a dark, enchanted forest gathering glowing white death
+      cap mushrooms ("muchomůrky bílé") that shine brighter than snow. Eerie yet
+      whimsical mood, dim moonlight filtering through twisted tree branches,
+      creating long shadows. Stylized stop-motion aesthetic with rich textures,
+      dark blues and contrasting stark white and silver tones.
+    createdAt: 2026-12-19T10:09:53.000Z
+    updatedAt: 2026-12-19T10:09:53.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1797675002000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp
