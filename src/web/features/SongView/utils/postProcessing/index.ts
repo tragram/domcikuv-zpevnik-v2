@@ -1,4 +1,4 @@
-import { markStandaloneComments, markWarningComments } from "./comments";
+import { markWarningComments } from "./comments";
 import { formatExplicitRepeatCounts } from "./repeatCounts";
 import { detectRepeatedChordPatterns } from "./repeatedChords";
 import {
@@ -20,7 +20,7 @@ export { compareChordLists } from "./repeatedChords";
  *   paragraphs; section markers once strum rows exist, laid out once tabs and
  *   repeated chords are known
  * - strumming: interlude lines with strokes become strum rows
- * - comments, tabs: warnings, standalone comments, nested tabs put back
+ * - comments, tabs: warnings, nested tabs put back
  * - repeatedChords: marks chords that repeat an earlier section
  * - repeatCounts: "(2x)" next to lyric repeat signs becomes a badge
  * - words: must run last, it wraps columns that earlier steps expect in rows
@@ -37,7 +37,6 @@ export function postProcessChordPro(
   markWarningComments(doc);
   processSectionTitles(doc);
   doc = restoreNestedTabs(doc);
-  doc = markStandaloneComments(doc);
   doc = detectRepeatedChordPatterns(doc, classNames);
   layOutSectionNames(doc);
   formatExplicitRepeatCounts(doc);

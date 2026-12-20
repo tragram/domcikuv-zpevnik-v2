@@ -1,15 +1,13 @@
-/** Adds spacing only to comments that are outside a recognised song section. */
-export function markStandaloneComments(doc: Document): Document {
-  for (const element of Array.from(doc.querySelectorAll(".comment"))) {
-    const paragraph = element.closest(".paragraph");
-    if (
-      paragraph?.matches(".verse, .chorus, .bridge, .interlude")
-    ) {
-      continue;
-    }
-    element.closest(".row")?.classList.add("standalone-comment");
-  }
-  return doc;
+/** A row that holds only comments: no lyrics, chords, tabs or section marker. */
+export function isCommentOnlyRow(row: Element): boolean {
+  return (
+    row.matches(".row") &&
+    row.querySelector(".comment") !== null &&
+    row.querySelector(".section-title, .tab") === null &&
+    !Array.from(row.querySelectorAll(".lyrics, .chord")).some((cell) =>
+      cell.textContent?.trim(),
+    )
+  );
 }
 
 /** Warnings are prose that should wrap, unlike comments, which scroll. */

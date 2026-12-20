@@ -3,6 +3,7 @@ import {
   EXPANDED_SECTION_DIRECTIVE,
   SHORTHAND_SECTION_DIRECTIVE,
 } from "../variantHandlers";
+import { isCommentOnlyRow } from "./comments";
 import { createRepetitionCount } from "./dom";
 
 export const SECTION_TYPES = ["verse", "chorus", "bridge", "interlude"];
@@ -193,9 +194,21 @@ export function layOutSectionNames(doc: Document): void {
     const titleRow = titleColumn?.parentElement;
     const songRow = getInlineMarkerRow(paragraph, nameLength === 1 ? titleRow : undefined);
     if (songRow) {
-      if (titleColumn && titleRow !== songRow && !titleRow?.classList.contains("section-repeat-heading")) {
+      if (titleColumn && titleRow && titleRow !== songRow && !titleRow.classList.contains("section-repeat-heading")) {
+        // Comment lines between the name and the line it moves to belong to
+        // the section: left there, they would sit above its name.
+        let between: Element[] = [];
+        let row: Element | null = titleRow;
+        for (; row && row !== songRow; row = row.nextElementSibling) between.push(row);
+        if (row !== songRow) between = [];
         songRow.insertBefore(titleColumn, songRow.firstChild);
-        if (titleRow?.childElementCount === 0) titleRow.remove();
+        if (titleRow.childElementCount === 0) titleRow.remove();
+        const afterSongRow = songRow.nextSibling;
+        for (const comment of between) {
+          if (comment.parentNode === songRow.parentNode && isCommentOnlyRow(comment)) {
+            songRow.parentNode?.insertBefore(comment, afterSongRow);
+          }
+        }
       }
       marker.classList.add("section-marker--horizontal");
       continue;

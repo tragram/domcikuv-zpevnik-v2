@@ -117,13 +117,16 @@
     --section-sideways-rotation: 180deg;
     --section-lyric-gap: 0.6em;
     --section-bar-fill: color-mix(in srgb, var(--section-bar-color) var(--section-bar-opacity), transparent);
+    /* Space between a comment and the section it introduces. */
+    --note-gap: 0.35em;
+    --paragraph-gap: 1em;
 
     line-height: 1;
     white-space: nowrap;
     display: flex;
     flex-direction: column;
     height: fit-content;
-    gap: 1em;
+    gap: var(--paragraph-gap);
 }
 
 .high-contrast .chord-sheet {
@@ -144,11 +147,25 @@
     margin-top: 0.1em;
 }
 
-/* Top-level comments separate song parts, so give their rows additional
-   breathing room. This remains effective when ChordSheetJS merges a comment
-   with the section that follows it into one paragraph. */
-.standalone-comment {
-    margin-block: 0.5em;
+/* Comments outside any section (wrapped in a note section by preparsing)
+   introduce the section below them: they sit close above it, outside its bar,
+   and move to the next column with it. At the end of the song there is
+   nothing below, so they close the last section instead. A comment inside a
+   section is one of its lines and needs nothing extra. */
+.paragraph.note {
+    margin-bottom: calc(var(--note-gap) - var(--paragraph-gap));
+    break-after: avoid-column;
+}
+
+.paragraph.note:last-child {
+    margin-bottom: 0;
+    margin-top: calc(var(--note-gap) - var(--paragraph-gap));
+}
+
+/* An inline section badge is taller than its line: keep a comment below it
+   clear of the pill. */
+.row:has(.section-marker--horizontal) + .row {
+    margin-top: 0.45em;
 }
 
 .row {
@@ -231,7 +248,7 @@
     font-style: italic;
     color: var(--primary);
     opacity: 80%;
-    line-height: normal;
+    line-height: 1.2;
     white-space: pre;
     min-width: 0;
     max-width: 100%;

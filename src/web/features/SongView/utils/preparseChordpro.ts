@@ -25,6 +25,9 @@ export const SECTION_TITLE_COMMENT = (
   consecutiveModifier: string | null,
 ) => `{comment: %section_title: ${consecutiveModifier}${repeatKey}%}`;
 export const EMPTY_LINE = "{comment: %empty_line%}";
+/** Section that wraps comment lines outside any section; post-processing styles it. */
+export const NOTE_SECTION = "note";
+const STANDALONE_COMMENT = /^\s*\{(?:c|comment|ci|comment_italic):[^}]*\}\s*$/;
 const NESTED_TAB_POSITION_COMMENT = (id: number) =>
   `{comment: %nested_tab_position: ${id}%}`;
 const NESTED_TAB_SOURCE_COMMENT = (id: number) =>
@@ -603,6 +606,21 @@ export function preparseDirectives(
           }
         }
         currentContent.push(line);
+      } else if (STANDALONE_COMMENT.test(line)) {
+        // ChordSheetJS would merge a loose comment into the paragraph of the
+        // section that follows and lose that section's type: a section of its
+        // own keeps it apart. Consecutive comments share one.
+        const previous = processedLines[processedLines.length - 1];
+        if (previous?.startsWith(`{start_of_${NOTE_SECTION}}`)) {
+          processedLines[processedLines.length - 1] = previous.replace(
+            `\n{end_of_${NOTE_SECTION}}`,
+            `\n${line}\n{end_of_${NOTE_SECTION}}`,
+          );
+        } else {
+          processedLines.push(
+            `{start_of_${NOTE_SECTION}}\n${line}\n{end_of_${NOTE_SECTION}}`,
+          );
+        }
       } else if (line !== null && line !== undefined) {
         processedLines.push(line);
       }

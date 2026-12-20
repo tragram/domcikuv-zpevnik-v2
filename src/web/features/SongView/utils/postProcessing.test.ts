@@ -367,39 +367,98 @@ Unmatched 𝄇 (5x)
 });
 
 describe("detectRepeatedChordPatterns (via postProcessChordPro)", () => {
-  it("adds spacing only to comments outside sections", () => {
+  it("keeps a comment before a section out of it, and one inside it in", () => {
     const parse = (chordpro: string) => {
       const song = new ChordProParser().parse(preparseDirectives(chordpro));
       const html = postProcessChordPro(new HtmlDivFormatter().format(song));
       return new DOMParser().parseFromString(html, "text/html");
     };
+    const commentParagraphs = (doc: Document) =>
+      Array.from(doc.querySelectorAll(".comment"), (comment) =>
+        comment.closest(".paragraph")?.className,
+      );
 
-    const standalone = parse(`
-{comment: Intro}
+    const before = parse(`
+{comment: Riff (4x)}
+{comment: Fast}
 {start_of_verse}
 [C]First line
 {end_of_verse}
     `.trim());
-    expect(
-      standalone
-        .querySelector(".comment")
-        ?.closest(".row")
-        ?.classList.contains("standalone-comment"),
-    ).toBe(true);
+    // both comments share one note; the verse keeps its type
+    expect(commentParagraphs(before)).toEqual(["paragraph note", "paragraph note"]);
+    expect(before.querySelectorAll(".paragraph.verse")).toHaveLength(1);
 
-    const withinSection = parse(`
+    const inside = parse(`
 {start_of_verse}
+{comment: Riff (4x)}
 [C]First line
-{comment: Sing softly}
-[G]Second line
 {end_of_verse}
     `.trim());
+    expect(commentParagraphs(inside)).toEqual(["paragraph verse"]);
+  });
+
+  it("hides the chords of a repeated verse with a comment before it", () => {
+    const doc = new DOMParser().parseFromString(
+      postProcessChordPro(
+        new HtmlDivFormatter().format(
+          new ChordProParser().parse(
+            preparseDirectives(`
+{start_of_verse}
+[G]One [Em]two [D]three [G]four
+{end_of_verse}
+
+{comment: Riff (4x)}
+
+{start_of_verse}
+[G]Five [Em]six [D]seven [G]eight
+{end_of_verse}
+            `.trim()),
+          ),
+        ),
+      ),
+      "text/html",
+    );
+    const verses = doc.querySelectorAll(".paragraph.verse");
+    expect(verses).toHaveLength(2);
+    expect(verses[1].classList.contains("repeated-chords")).toBe(true);
+  });
+
+  it("puts a comment after the line that a section name leads", () => {
+    const song = new ChordProParser().parse(
+      preparseDirectives(`
+{start_of_interlude: Intro}
+{comment: Riff (6x)}
+[D]
+{end_of_interlude}
+      `.trim()),
+    );
+    const doc = new DOMParser().parseFromString(
+      postProcessChordPro(new HtmlDivFormatter().format(song)),
+      "text/html",
+    );
+    const rows = Array.from(doc.querySelectorAll(".paragraph > .row"));
+    expect(rows.map((row) => row.textContent?.trim())).toEqual([
+      "IntroD",
+      "Riff (6x)",
+    ]);
+
+    // a comment before the section stays above it
+    const before = new ChordProParser().parse(
+      preparseDirectives(`
+{comment: Careful}
+{start_of_chorus}
+Cestu [G]znám
+{end_of_chorus}
+      `.trim()),
+    );
+    const beforeDoc = new DOMParser().parseFromString(
+      postProcessChordPro(new HtmlDivFormatter().format(before)),
+      "text/html",
+    );
     expect(
-      withinSection
-        .querySelector(".comment")
-        ?.closest(".row")
-        ?.classList.contains("standalone-comment"),
-    ).toBe(false);
+      beforeDoc.querySelector(".paragraph > .row")?.textContent?.trim(),
+    ).toBe("Careful");
   });
 
   it("keeps tabs inside their enclosing section", () => {
