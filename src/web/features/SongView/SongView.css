@@ -239,10 +239,16 @@
     overflow-y: clip;
 }
 
-/* warnings are prose: they wrap to the song's width instead of scrolling */
+/* Warnings are prose: they wrap to the song's width instead of scrolling.
+   They must not set that width either, yet must not wrap at zero width while
+   the song is measured (a character per line would make the song seem far
+   taller than it is, and auto columns would pick too many): a percentage
+   min-width adds nothing to the song's intrinsic width, but fills it later. */
 .chord-sheet .comment.comment--warning {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    width: 0;
+    min-width: 100%;
 }
 
 .tab {

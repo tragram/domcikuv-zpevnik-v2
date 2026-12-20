@@ -35,4 +35,16 @@ describe("SongView comment layout", () => {
       "overflow-y": "clip",
     });
   });
+
+  it("wraps warnings to the song's width without setting it or collapsing to zero while measured", () => {
+    // width 0 alone made a warning a column of single characters during the
+    // fit, so auto columns chose four columns at a tiny font
+    expect(
+      declarationsFor(".chord-sheet .comment.comment--warning"),
+    ).toMatchObject({
+      "white-space": "pre-wrap",
+      width: "0",
+      "min-width": "100%",
+    });
+  });
 });
