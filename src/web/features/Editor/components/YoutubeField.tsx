@@ -1,4 +1,4 @@
-import { ExternalLink, Loader2, Search } from "lucide-react";
+import { ExternalLink, Loader2, Play, Search } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { t } from "@lingui/core/macro";
@@ -7,6 +7,7 @@ import { Trans } from "@lingui/react/macro";
 import { useIsOnline } from "~/hooks/use-is-online";
 import {
   parseYoutubeId,
+  youtubeEmbedUrl,
   youtubeThumbnailUrl,
   youtubeWatchUrl,
 } from "src/lib/youtube";
@@ -36,6 +37,8 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
 }) => {
   const isOnline = useIsOnline();
   const [isSearching, setIsSearching] = useState(false);
+  // The video whose player is open; a new link shows its thumbnail again.
+  const [playingId, setPlayingId] = useState<string>();
 
   const query = `${artist} ${title}`.trim();
   const canSearch = isOnline && query.length > 1 && !isSearching;
@@ -102,22 +105,46 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
         }
       />
       {videoId && (
-        <a
-          href={youtubeWatchUrl(videoId)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex items-center gap-2 rounded-md border border-border bg-card p-1.5 hover:bg-accent"
-        >
-          <img
-            src={youtubeThumbnailUrl(videoId)}
-            alt={t`Video thumbnail`}
-            className="h-9 w-16 shrink-0 rounded object-cover"
-          />
-          <span className="flex min-w-0 flex-1 items-center gap-1 text-xs text-primary/80 group-hover:text-primary">
+        <div className="overflow-hidden rounded-md border border-border bg-card">
+          {playingId === videoId ? (
+            <iframe
+              className="block aspect-video w-full"
+              src={youtubeEmbedUrl(videoId)}
+              title={t`YouTube video player`}
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            // Loads the player only on demand: an iframe per editor open would
+            // be heavy, and it would start fetching from YouTube for nothing.
+            <button
+              type="button"
+              onClick={() => setPlayingId(videoId)}
+              aria-label={t`Play video`}
+              className="group relative block aspect-video w-full cursor-pointer"
+            >
+              <img
+                src={youtubeThumbnailUrl(videoId)}
+                alt=""
+                className="size-full object-cover"
+              />
+              <span className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover:bg-black/10">
+                <span className="flex size-12 items-center justify-center rounded-full bg-black/70 text-white">
+                  <Play className="ml-0.5 size-5 fill-current" />
+                </span>
+              </span>
+            </button>
+          )}
+          <a
+            href={youtubeWatchUrl(videoId)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-end gap-1 px-2 py-1 text-xs text-primary/80 hover:text-primary"
+          >
             <ExternalLink className="h-3 w-3 shrink-0" />
             <Trans>Open on YouTube</Trans>
-          </span>
-        </a>
+          </a>
+        </div>
       )}
     </div>
   );

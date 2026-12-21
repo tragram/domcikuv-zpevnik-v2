@@ -1456,6 +1456,10 @@ msgstr "Kvůli aktivním filtrům vybírám z {poolSize} z {relevantSongCount} p
 msgid "Place chords precisely above the syllable where they belong."
 msgstr "Akordy umísti přesně nad slabiku, ke které patří."
 
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Play video"
+msgstr "Přehrát video"
+
 #: src/web/features/SongList/SongList.tsx
 msgid "Playlist name"
 msgstr "Název playlistu"
@@ -2367,10 +2371,6 @@ msgstr "Název verze"
 msgid "Version saved to your songbook"
 msgstr "Verze uložena do zpěvníku"
 
-#: src/web/features/Editor/components/YoutubeField.tsx
-msgid "Video thumbnail"
-msgstr "Náhled videa"
-
 #: src/web/features/Gallery/SongGallery.tsx
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "View"
@@ -2584,6 +2584,7 @@ msgstr "Vyhledávání na YouTube se nezdařilo. Zkus to prosím znovu."
 msgid "YouTube video"
 msgstr "Video na YouTube"
 
+#: src/web/features/Editor/components/YoutubeField.tsx
 #: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
 msgid "YouTube video player"
 msgstr "Přehrávač videí YouTube"

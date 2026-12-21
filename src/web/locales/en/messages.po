@@ -1456,6 +1456,10 @@ msgstr "Picking from {poolSize} of {relevantSongCount} songs due to active filte
 msgid "Place chords precisely above the syllable where they belong."
 msgstr "Place chords precisely above the syllable where they belong."
 
+#: src/web/features/Editor/components/YoutubeField.tsx
+msgid "Play video"
+msgstr "Play video"
+
 #: src/web/features/SongList/SongList.tsx
 msgid "Playlist name"
 msgstr "Playlist name"
@@ -2367,10 +2371,6 @@ msgstr "Version name"
 msgid "Version saved to your songbook"
 msgstr "Version saved to your songbook"
 
-#: src/web/features/Editor/components/YoutubeField.tsx
-msgid "Video thumbnail"
-msgstr "Video thumbnail"
-
 #: src/web/features/Gallery/SongGallery.tsx
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "View"
@@ -2584,6 +2584,7 @@ msgstr "YouTube search failed. Please try again."
 msgid "YouTube video"
 msgstr "YouTube video"
 
+#: src/web/features/Editor/components/YoutubeField.tsx
 #: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
 msgid "YouTube video player"
 msgstr "YouTube video player"
