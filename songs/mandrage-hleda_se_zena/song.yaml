@@ -4,8 +4,8 @@ versions:
   v1:
     id: mandrage-hleda_se_zena_1783796053805
     createdAt: '2026-07-11T18:54:13.000Z'
-    updatedAt: '2026-07-15T16:25:12.000Z'
-    revision: 4
+    updatedAt: '2026-12-20T10:25:56.000Z'
+    revision: 5
     youtubeId: u6cljH9cT6I
 prompts:
   - id: mandrage-hleda_se_zena_gpt-5.4-mini_v7

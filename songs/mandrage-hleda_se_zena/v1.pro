@@ -36,8 +36,8 @@ raději [F]žádná, nežli [G]vadná.
 Tady je [Ami]každá [C]rada velmi [G]drahá.[E7]
 {end_of_bridge}
 
-{start_of_interlude}
-Riff [Am][G][E]
+{start_of_interlude: Riff}
+[Am][G][E]
 {end_of_interlude}
 
 {start_of_verse}

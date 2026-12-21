@@ -4,8 +4,8 @@ versions:
   v1:
     id: divokej_bill-plakala_1744581600000
     createdAt: '2025-04-13T22:00:00.000Z'
-    updatedAt: '2026-09-10T08:34:15.000Z'
-    revision: 2
+    updatedAt: '2026-12-20T10:51:33.000Z'
+    revision: 3
     youtubeId: hr7qgmpt60o
 prompts:
   - id: divokej_bill-plakala_gpt-4o-mini_v2

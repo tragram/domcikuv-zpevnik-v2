@@ -29,8 +29,8 @@
 [Asus2]Jsme černí andělé a [D]ty jsi byla [G]prvá holka
 {end_of_verse}
 
-{start_of_interlude: Mezihra}
-𝄆 [A][A][G][D] 𝄇 A. I. D.
+{start_of_interlude: A. I. D.}
+𝄆 [A][A][G][D] 𝄇
 {end_of_interlude}
 
 {start_of_verse}
@@ -44,8 +44,8 @@ Sex [Asus2]je náš dělá [G]dobře mně i [D]tobě
 [Asus2]Jsme černí andělé a [D]ty jsi byla [G]prvá, holka
 {end_of_verse}
 
-{start_of_interlude: Mezihra}
-𝄆 [A][A][G][D] 𝄇 A. I. D. S.
+{start_of_interlude: A. I. D. S.}
+𝄆 [A][A][G][D] 𝄇
 {end_of_interlude}
 
 {start_of_verse}

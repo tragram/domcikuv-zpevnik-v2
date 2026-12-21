@@ -8,14 +8,14 @@
 {promptId: vaclav_neckar-lekorice_gemini-3.5-flash-lite_v9}
 
 {start_of_verse: Intro}
-
 {comment: Hrát jen na první}
-[E]Láska, to je nemoc zlá, [E]každý na ní svůj lék má,
-[H7]poslech[H7]něte [H7]jak jsem [H7]na to [H7]od le[H7]sa šel [H7]jááá.
+[E]Láska, to je nemoc zlá,
+[E]každý na ní svůj lék má,
+[H7]poslech[H7]něte [H7]jak jsem [H7]na to
+[H7]od le[H7]sa šel [H7]jááá.
 {end_of_verse}
 
 {start_of_verse}
-
 {comment: Rytmus: 6/8 - hrát vše dolů}
 Rozhod [E]jsem se, léčit lásku, [A]lékoři[E]cí,
 objed[H7]nám si, aspoň tisíc, odno[E]ží, o-o-[H7]ou.
@@ -24,15 +24,15 @@ a poč[H7]kám až, se ten plevel, rozmno[E]ží. [E7]
 {end_of_verse}
 
 {start_of_chorus: R}
-[A]Lékořicí, cesta ke mně Ti zaroste [E]jednou pro vždyc[E7]ky,
-[A]lékořicí, - po víně se skořicí, [E]bývám cynický, [Gbm7]ale faktic[H]ky.
+[A]Lékořicí, cesta ke mně Ti zaroste
+[E]jednou pro vždyc[E7]ky,
+[A]lékořicí, - po víně se skořicí,
+[E]bývám cynický, [Gbm7]ale faktic[H]ky.
 {end_of_chorus}
 
 {start_of_verse}
 I své [E]okno, nechám zarůst, [A]lékoři[E]cí,
 neuvi[H7]díš jak se trápím nelids[E]ky. [C7]
-
-
 {comment: transpozice o půl tónu výš}
 Lala[F]lala, lalalala, [B]lááááála[F]lala
 lala[C7]lala, lalalala, lala[F]lááá, o-o-[C7]ou.
@@ -41,8 +41,10 @@ lala[C7]lala, lalalala, lala[F]lááá. [F7]
 {end_of_verse}
 
 {start_of_chorus: R.}
-[B]Lékořicí, cesta ke mně Ti zaroste [F]jednou pro vždyc[F7]ky,
-[B]lékořicí, jsi mé prokletí naprosté, [F]což je nelidský,
+[B]Lékořicí, cesta ke mně Ti zaroste
+[F]jednou pro vždyc[F7]ky,
+[B]lékořicí, jsi mé prokletí naprosté,
+[F]což je nelidský,
 [Gm7]ale prakti[C7]cky.
 {end_of_chorus}
 
