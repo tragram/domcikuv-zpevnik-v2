@@ -41,7 +41,7 @@
 {end_of_chorus}
 
 {start_of_interlude: Mezihra}
-[Dm][C][Dm][C][Gm/B][C][Dm][C](sloka)
+[Dm][C][Dm][C][Gm/B][C][Dm][C]
 {end_of_interlude}
 
 {start_of_verse}

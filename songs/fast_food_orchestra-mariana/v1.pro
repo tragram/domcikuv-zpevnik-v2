@@ -7,7 +7,7 @@
 {promptId: fast_food_orchestra-mariana_gpt-5.4-mini_v7}
 
 {start_of_interlude}
-[Em][C][Am][C][H]Mariáno!
+[Em][C][Am][C][H]{comment: Mariáno!}
 [Em][C][Am][C][H][Em]
 {end_of_interlude}
 

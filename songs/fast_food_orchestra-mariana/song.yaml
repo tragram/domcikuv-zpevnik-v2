@@ -4,8 +4,8 @@ versions:
   v1:
     id: fast_food_orchestra-mariana_1785180233830
     createdAt: '2026-07-27T19:23:53.000Z'
-    updatedAt: '2026-07-27T19:23:53.000Z'
-    revision: 1
+    updatedAt: '2026-12-20T11:01:15.000Z'
+    revision: 2
     youtubeId: jTKXB-e_Rh4
 prompts:
   - id: fast_food_orchestra-mariana_gpt-5.4-mini_v7

@@ -22,9 +22,9 @@
 [Ami]moje milá [C]plakala[G]a
 {end_of_verse}
 
-{start_of_interlude}
+{start_of_verse: Mezihra}
 𝄆 [Am][C][G]Hop hop hop hop.... 𝄇 (4x) [Am]
-{end_of_interlude}
+{end_of_verse}
 
 {start_of_verse}
 [Ami]Modlila se, hlásila se vo svý práva
@@ -51,4 +51,4 @@
 
 {chorus}
 
-{interlude}
+{verse: Mezihra}
