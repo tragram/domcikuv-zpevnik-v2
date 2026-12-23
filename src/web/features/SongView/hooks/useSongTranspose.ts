@@ -1,22 +1,27 @@
 import { t } from "@lingui/core/macro";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import client from "src/worker/api-client";
 import type { SongbookEntryApi } from "src/lib/contracts/api-types";
+import { makeApiRequest } from "src/lib/contracts/jsend";
 
 import { SongData } from "src/lib/songData";
 import { getIsOnline } from "~/hooks/use-is-online";
 import {
   UserData,
+  favoritesQueryOptions,
   patchFavoriteEntry,
   useSongbookEntry,
 } from "~/hooks/use-user-data";
+import { createDebouncedSave } from "~/lib/debounced-save";
 import { FeedStatus } from "./useSessionSync";
 import {
+  KeyCapo,
   SongTranspose,
   SongbookOverride,
   mod12,
+  songKeyBasis,
   soundingKeyToSteps,
   useSongKeyBasis,
 } from "./songTransposeMath";
@@ -43,6 +48,19 @@ function useFollowerSteps(songId: string, feedStatus?: FeedStatus) {
   }
 
   return { isFollower, steps: override ?? masterSteps ?? 0, setOverride };
+}
+
+/**
+ * The key/capo this device shows for a song that isn't in the songbook yet: the
+ * local override, else the song's original. Not reactive, so read it on click.
+ */
+export function getUnsavedKeyCapo(song: SongData): KeyCapo {
+  const { originalKeyIndex, originalCapo } = songKeyBasis(song);
+  const { transpositions, capos } = useViewSettingsStore.getState();
+  return {
+    keyIndex: mod12(originalKeyIndex + (transpositions[song.id] ?? 0)),
+    capo: capos[song.id] ?? originalCapo,
+  };
 }
 
 /**
@@ -75,11 +93,21 @@ function useOwnKeyCapo(
   return { transposeSteps, soundingKeyIndex, capo };
 }
 
+const SAVE_DELAY_MS = 2000;
+
+type PendingKeyCapo = {
+  songId: string;
+  userId: string | undefined;
+  keyIndex: number;
+  capo: number;
+};
+
 /**
  * Debounced auto-save of key/capo back to the songbook (own mode only), with an
  * optimistic cache write so favorites-first precedence updates instantly. A
  * no-op unless the song is liked — liking is the only gate, there's no save
- * button.
+ * button. A waiting save is sent early when the user leaves the song, hides the
+ * app or closes the page, so the delay can't lose it.
  */
 function useAutoSaveKeyCapo(
   songId: string,
@@ -87,27 +115,54 @@ function useAutoSaveKeyCapo(
   canPersist: boolean,
 ) {
   const queryClient = useQueryClient();
-  const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(saveTimer.current), []);
+  const [saver] = useState(() =>
+    createDebouncedSave<PendingKeyCapo>(({ songId, userId, keyIndex, capo }) => {
+      // The endpoint upserts, so saving after an unlike would re-add the song.
+      const favorites = queryClient.getQueryData<SongbookEntryApi[]>(
+        favoritesQueryOptions(userId).queryKey,
+      );
+      if (favorites && !favorites.some((e) => e.songId === songId)) return;
+      // A favorites refetch during the delay may have restored the old value.
+      patchFavoriteEntry(queryClient, userId, songId, { keyIndex, capo });
+
+      makeApiRequest(() =>
+        client.api.favorites[":songId"].$patch(
+          { param: { songId }, json: { keyIndex, capo } },
+          // Lets the request finish even if the page is closing.
+          { init: { keepalive: true } },
+        ),
+      ).catch(() => {
+        // The value is already in the persisted local cache, so offline don't
+        // show a scary error. Only surface a genuine online failure
+        // (probe-aware, since navigator.onLine lies on a network with no real
+        // internet).
+        if (getIsOnline()) toast.error(t`Couldn't save your key & capo`);
+      });
+    }, SAVE_DELAY_MS),
+  );
+
+  // Runs on song change and unmount.
+  useEffect(() => () => saver.flush(), [saver, songId]);
+
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === "hidden") saver.flush();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", saver.flush);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", saver.flush);
+    };
+  }, [saver]);
 
   return useCallback(
-    (keyIndex: number | null, capo: number | null) => {
+    (keyIndex: number, capo: number) => {
       if (!canPersist) return;
       patchFavoriteEntry(queryClient, userId, songId, { keyIndex, capo });
-      clearTimeout(saveTimer.current);
-      saveTimer.current = setTimeout(() => {
-        client.api.favorites[":songId"]
-          .$patch({ param: { songId }, json: { keyIndex, capo } })
-          .catch(() => {
-            // The value was already written to the persisted local cache above,
-            // so offline it isn't actually lost — don't show a scary error.
-            // Only surface a genuine online failure (probe-aware, since
-            // navigator.onLine lies on a network with no real internet).
-            if (getIsOnline()) toast.error(t`Couldn't save your key & capo`);
-          });
-      }, 500);
+      saver.schedule({ songId, userId, keyIndex, capo });
     },
-    [songId, userId, canPersist, queryClient],
+    [songId, userId, canPersist, queryClient, saver],
   );
 }
 
@@ -222,9 +277,9 @@ export function useSongTranspose(
     setStoreTranspose(songData.id, 0);
     setStoreCapo(songData.id, originalCapo);
     if (follower.isFollower) follower.setOverride(0);
-    // Store no override instead of duplicating the source values. This keeps a
-    // reset stable if the song's canonical key or capo changes later.
-    autoSave(null, null);
+    // Save the actual values, not "no override": a song in the songbook must keep
+    // its key and capo even if the song's own change later.
+    autoSave(originalKeyIndex, originalCapo);
   };
 
   return {

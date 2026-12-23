@@ -19,6 +19,7 @@ import { cn } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
 import { songPanelClassName } from "~/features/SongView/components/songPanel";
 import { KeyCapo } from "~/features/SongView/hooks/songTransposeMath";
+import { getUnsavedKeyCapo } from "~/features/SongView/hooks/useSongTranspose";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
@@ -32,8 +33,8 @@ const songbookActionClassName = "h-auto min-h-8 min-w-0 rounded-full bg-control-
 export function useToggleFavorite(
   song: SongData,
   userId: string,
-  // Key/capo to capture when the song is added to the songbook (e.g. from the
-  // song view). Omitted in lists, where the song is added with no override.
+  // Key/capo to capture when the song is added to the songbook. Defaults to what
+  // opening the song on this device would show (used by lists).
   personalization?: KeyCapo,
 ) {
   const { t } = useLingui();
@@ -49,19 +50,18 @@ export function useToggleFavorite(
   const pinnedVersionId = song.versionId;
 
   const addFavorite = useMutation({
-    mutationFn: () => makeApiRequest(() =>
+    mutationFn: (keyCapo: KeyCapo) => makeApiRequest(() =>
       client.api.favorites.$post({
-        json: { songId: song.id, ...(personalization ?? {}), pinnedVersionId },
+        json: { songId: song.id, ...keyCapo, pinnedVersionId },
       }),
     ),
-    onMutate: async () => {
+    onMutate: async (keyCapo) => {
       await queryClient.cancelQueries({ queryKey });
       const previous = queryClient.getQueryData<SongbookEntryApi[]>(queryKey);
       addFavoriteEntry(queryClient, userId, {
         songId: song.id,
         pinnedVersionId: pinnedVersionId ?? null,
-        keyIndex: personalization?.keyIndex ?? null,
-        capo: personalization?.capo ?? null,
+        ...keyCapo,
       });
       return { previous };
     },
@@ -93,7 +93,9 @@ export function useToggleFavorite(
     pinnedVersionId: entry?.pinnedVersionId,
     isLoading: addFavorite.isPending || removeFavorite.isPending,
     toggle: () =>
-      isFavorite ? removeFavorite.mutate() : addFavorite.mutate(),
+      isFavorite
+        ? removeFavorite.mutate()
+        : addFavorite.mutate(personalization ?? getUnsavedKeyCapo(song)),
   };
 }
 

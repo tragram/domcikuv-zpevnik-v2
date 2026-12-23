@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { Key, Note } from "src/lib/musicTypes";
 import { SongData } from "src/lib/songData";
-import { guessKey } from "../utils/songRendering";
+import { guessKey } from "../utils/guessKey";
 
 /** Wrap any integer into the 0..11 pitch-class range. */
 export const mod12 = (n: number) => (((n % 12) + 12) % 12);
@@ -69,19 +69,24 @@ export interface SongKeyBasis {
   originalCapo: number;
 }
 
-/**
- * The song's immutable key/capo basis: derived once from the song so the
- * key-math lives in exactly one place.
- */
-export function useSongKeyBasis(songData: SongData): SongKeyBasis {
-  const effectiveKey = useMemo(
-    () => songData.key ?? guessKey(songData.chordpro),
-    [songData.key, songData.chordpro],
+/** The song's own key/capo, derived in exactly one place. */
+export function songKeyBasis(
+  song: Pick<SongData, "key" | "chordpro" | "capo">,
+): SongKeyBasis {
+  const effectiveKey = song.key ?? guessKey(song.chordpro);
+  return {
+    effectiveKey,
+    originalKeyIndex: effectiveKey?.note
+      ? new Note("C").semitonesBetween(effectiveKey.note)
+      : 0,
+    originalCapo: song.capo ?? 0,
+  };
+}
+
+/** Memoized `songKeyBasis` for rendering. */
+export function useSongKeyBasis({ key, chordpro, capo }: SongData): SongKeyBasis {
+  return useMemo(
+    () => songKeyBasis({ key, chordpro, capo }),
+    [key, chordpro, capo],
   );
-  const originalKeyIndex = useMemo(
-    () =>
-      effectiveKey?.note ? new Note("C").semitonesBetween(effectiveKey.note) : 0,
-    [effectiveKey],
-  );
-  return { effectiveKey, originalKeyIndex, originalCapo: songData.capo ?? 0 };
 }

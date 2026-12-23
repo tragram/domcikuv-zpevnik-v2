@@ -2,7 +2,7 @@ import { Chord } from "chordsheetjs";
 import { convertChordNotation } from "src/lib/utils";
 import { Key, Note, SongRange } from "src/lib/musicTypes";
 import type { EditorState } from "~/types/types";
-import { guessKey } from "../SongView/utils/songRendering";
+import { guessKey } from "../SongView/utils/guessKey";
 import { parseMetadataFromChordPro } from "./editor-state";
 
 function transposeCapo(capo: number, steps: number) {

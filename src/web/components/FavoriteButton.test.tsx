@@ -83,11 +83,11 @@ it.each([
   }
 });
 
-it.each([true, false])("the heart pins the displayed ID when official=%s", async (isOfficial) => {
+it.each([true, false])("the heart saves the displayed ID, key and capo when official=%s", async (isOfficial) => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const cache = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
   cache.setQueryData(["favorites", "viewer"], []);
-  const song = new SongData({ id: "song", versionId: "displayed", title: "Song", artist: "Artist", chordpro: "Lyrics",
+  const song = new SongData({ id: "song", versionId: "displayed", title: "Song", artist: "Artist", chordpro: "[D]Lyrics", capo: 2,
     externalSource: null, createdAt: "2026-01-01", updatedAt: "2026-01-01", isOfficial });
   const fetch = vi.fn<typeof globalThis.fetch>(async (_url, init) => new Response(JSON.stringify({ status: "success",
     data: init?.method === "POST" ? {} : [{ songId: "song", pinnedVersionId: "displayed", keyIndex: null, capo: null }],
@@ -103,7 +103,7 @@ it.each([true, false])("the heart pins the displayed ID when official=%s", async
     await act(async () => root.render(withI18n(<QueryClientProvider client={cache}><Harness /></QueryClientProvider>)));
     await act(async () => { container.querySelector("button")!.click(); await new Promise((resolve) => setTimeout(resolve, 10)); });
     const post = fetch.mock.calls.find(([, init]) => init?.method === "POST")!;
-    expect(JSON.parse(post[1]!.body as string)).toMatchObject({ songId: "song", pinnedVersionId: "displayed" });
+    expect(JSON.parse(post[1]!.body as string)).toEqual({ songId: "song", pinnedVersionId: "displayed", keyIndex: 2, capo: 2 });
     expect(cache.getQueryData(["favorites", "viewer"])).toEqual([{ songId: "song", pinnedVersionId: "displayed", keyIndex: null, capo: null }]);
   } finally {
     await act(async () => root.unmount());

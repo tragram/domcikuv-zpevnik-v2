@@ -20,7 +20,7 @@ import SelectOrEditList from "~/components/SelectOrEditList";
 import { Button } from "~/components/ui/button";
 import { useSongDB } from "~/hooks/use-songDB";
 import { EditorState } from "~/types/types";
-import { guessKey } from "../SongView/utils/songRendering";
+import { guessKey } from "../SongView/utils/guessKey";
 import MetadataField from "./components/MetadataField";
 import { VersionDetailsFields } from "./components/VersionDetailsFields";
 import YoutubeField from "./components/YoutubeField";
