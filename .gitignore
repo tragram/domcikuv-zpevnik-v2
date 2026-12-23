@@ -34,8 +34,6 @@ secrets.yaml
 
 # YouTube backfill review file (local working data)
 scripts/youtube-backfill/youtube-links.json
-# Favorites capo backup (local working data)
-scripts/favorites-capo/capo-backup.json
 # Audio analysis working data (song export, results, review CSV, audio cache)
 scripts/audio-analysis/songs.json
 scripts/audio-analysis/results.jsonl

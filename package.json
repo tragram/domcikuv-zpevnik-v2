@@ -167,8 +167,6 @@
     "audio:lookup": "tsx scripts/audio-analysis/lookup-reference.ts",
     "audio:report": "tsx scripts/audio-analysis/report.ts",
     "audio:apply": "tsx scripts/audio-analysis/apply.ts",
-    "capo:backup": "tsx scripts/favorites-capo/backup.ts",
-    "capo:apply": "tsx scripts/favorites-capo/apply.ts",
     "test": "vitest",
     "i18n:extract": "lingui extract --clean"
   }
