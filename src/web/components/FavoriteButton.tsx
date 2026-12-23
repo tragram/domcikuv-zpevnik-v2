@@ -49,7 +49,9 @@ export function useToggleFavorite(
   // Both the song heart and the version picker save the displayed version ID.
   const pinnedVersionId = song.versionId;
 
+  const addMutationKey = ["add-favorite", userId];
   const addFavorite = useMutation({
+    mutationKey: addMutationKey,
     mutationFn: (keyCapo: KeyCapo) => makeApiRequest(() =>
       client.api.favorites.$post({
         json: { songId: song.id, ...keyCapo, pinnedVersionId },
@@ -69,7 +71,12 @@ export function useToggleFavorite(
       if (ctx?.previous) queryClient.setQueryData(queryKey, ctx.previous);
       toast.error(t`Failed to add to songbook`);
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey, refetchType: "all" }),
+    // Liking several songs quickly reloads the songbook once, after the last one.
+    // Also runs on errors: a rollback can drop likes made after the failed one.
+    onSettled: () => {
+      if (queryClient.isMutating({ mutationKey: addMutationKey }) > 1) return;
+      return queryClient.invalidateQueries({ queryKey, refetchType: "all" });
+    },
   });
 
   const removeFavorite = useMutation({

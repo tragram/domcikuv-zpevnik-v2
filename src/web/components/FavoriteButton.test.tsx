@@ -112,6 +112,46 @@ it.each([true, false])("the heart saves the displayed ID, key and capo when offi
   }
 });
 
+it.each([true, false])("reloads the songbook once after several quick likes (first one succeeds: %s)", async (firstSucceeds) => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const cache = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
+  cache.setQueryData(["favorites", "viewer"], []);
+  const songs = ["a", "b"].map((id) => new SongData({ id, versionId: id, title: id, artist: "Artist", chordpro: "[C]Lyrics",
+    externalSource: null, createdAt: "2026-01-01", updatedAt: "2026-01-01" }));
+  const saved = (firstSucceeds ? ["a", "b"] : ["b"]).map((id) => ({ songId: id, pinnedVersionId: id, keyIndex: 0, capo: 0 }));
+  const posts: ((response: Response) => void)[] = [];
+  const fetch = vi.fn<typeof globalThis.fetch>((_url, init) => init?.method === "POST"
+    ? new Promise((resolve) => posts.push(resolve))
+    : Promise.resolve(Response.json({ status: "success", data: saved })));
+  vi.stubGlobal("fetch", fetch);
+  const reloads = () => fetch.mock.calls.filter(([, init]) => init?.method !== "POST").length;
+  function Heart({ song }: { song: SongData }) {
+    const favorite = useToggleFavorite(song, "viewer");
+    return <button onClick={favorite.toggle}>{favorite.isFavorite ? "Saved" : "Save"}</button>;
+  }
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  const tick = () => new Promise((resolve) => setTimeout(resolve, 10));
+  try {
+    await act(async () => root.render(withI18n(<QueryClientProvider client={cache}>{songs.map((song) => <Heart key={song.id} song={song} />)}</QueryClientProvider>)));
+    await act(async () => { container.querySelectorAll("button").forEach((button) => button.click()); await tick(); });
+    expect(posts).toHaveLength(2);
+    await act(async () => {
+      posts[0](firstSucceeds ? Response.json({ status: "success", data: null })
+        : Response.json({ status: "fail", failData: { message: "No" } }, { status: 400 }));
+      await tick();
+    });
+    expect(reloads()).toBe(0);
+    await act(async () => { posts[1](Response.json({ status: "success", data: null })); await tick(); });
+    expect(reloads()).toBe(1);
+    expect(cache.getQueryData(["favorites", "viewer"])).toEqual(saved);
+  } finally {
+    await act(async () => root.unmount());
+    cache.clear();
+    vi.unstubAllGlobals();
+  }
+});
+
 it("restores the cached favorite when the server rejects removal", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const cache = new QueryClient({ defaultOptions: { queries: { staleTime: 60 * 60_000 } } });
