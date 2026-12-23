@@ -4,6 +4,7 @@ import { illustrationPrompt, songIllustration } from "src/lib/db/schema";
 import { z } from "zod";
 import {
   getSongbooks,
+  retrievePendingSongs,
   retrieveSingleSong,
   retrieveSongs,
 } from "../helpers/song-helpers";
@@ -121,6 +122,12 @@ export const songDBRoutes = buildApp()
   .get("/songbooks", async (c) =>
     successJSendRaw<SongbookDataApi[]>(c, await snapshot(c, "songbooks", () => getSongbooks(c.var.db))),
   )
+  // Submissions with no published version yet, offered by search as a fallback.
+  .get("/pending", async (c) => {
+    if (!c.var.USER)
+      return failJSend(c, "Authentication required", 401, "AUTH_REQUIRED");
+    return successJSend(c, await retrievePendingSongs(c.var.db));
+  })
   .get("/versions/:songId", zValidatorJSend("query", z.object({ shownVersionId: z.string().optional() })), async (c) => {
     const versions = await retrieveVersionSummaries(
       c.var.db,

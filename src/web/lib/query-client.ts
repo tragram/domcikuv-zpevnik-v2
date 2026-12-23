@@ -80,7 +80,7 @@ async function setupPersistence() {
     dehydrateOptions: {
       shouldDehydrateQuery: (query) => {
         const [root, kind] = query.queryKey;
-        if (root === "externalSearch" || (root === "song" && kind === "feed")) return false;
+        if (root === "externalSearch" || root === songQueryKeys.pendingSongs[0] || (root === "song" && kind === "feed")) return false;
         if (root === songQueryKeys.catalog[0] && query.state.data !== undefined) return true;
         return defaultShouldDehydrateQuery(query) || (isSheetQuery(query.queryKey) &&
           query.state.status === "error" && (query.state.data !== undefined || unavailableSheet(query.state.error)));

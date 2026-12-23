@@ -285,6 +285,7 @@ msgstr "Avatar will be removed"
 msgid "Avatar will be removed when you save changes."
 msgstr "Avatar will be removed when you save changes."
 
+#: src/web/features/SongList/SongList.tsx
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "Awaiting approval"
 msgstr "Awaiting approval"

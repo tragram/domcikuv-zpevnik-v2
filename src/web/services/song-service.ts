@@ -193,6 +193,14 @@ export const fetchFeed = async (
   return liveState;
 };
 
+export const pendingSongsQueryOptions = (userId?: string) =>
+  queryOptions({
+    queryKey: [...songQueryKeys.pendingSongs, userId],
+    queryFn: async () =>
+      (await makeApiRequest(() => client.api.songs.pending.$get())) as SongDataApi[],
+    staleTime: 60 * 60_000,
+  });
+
 // Returns the raw API rows so callers can cache plain data; building SongData
 // instances is left to a `select` (a persisted class instance would rehydrate
 // as a method-less plain object).

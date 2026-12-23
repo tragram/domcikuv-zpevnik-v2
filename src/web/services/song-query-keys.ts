@@ -10,6 +10,7 @@ export const songQueryKeys = {
   songbooks: ["songbookEntries"] as const,
   publicSongbooks: ["publicSongbooks"] as const,
   submissions: ["submissions"] as const,
+  pendingSongs: ["pendingSongs"] as const,
   adminVersions: ["versionsAdmin"] as const,
   adminSongs: ["songsAdmin"] as const,
   adminCatalog: ["songDBAdmin"] as const,
@@ -29,5 +30,5 @@ export const songQueryKeys = {
 export const versionRefreshKeys = (songId: string) => [
   songQueryKeys.catalog, songQueryKeys.sheet(songId), [...songQueryKeys.versions, songId], [...songQueryKeys.revisions, songId],
   songQueryKeys.favorites, songQueryKeys.songbooks, songQueryKeys.publicSongbooks,
-  songQueryKeys.submissions, songQueryKeys.adminVersions, songQueryKeys.adminSongs, songQueryKeys.adminCatalog,
+  songQueryKeys.submissions, songQueryKeys.pendingSongs, songQueryKeys.adminVersions, songQueryKeys.adminSongs, songQueryKeys.adminCatalog,
 ];

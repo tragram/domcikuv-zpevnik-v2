@@ -285,6 +285,7 @@ msgstr "Avatar bude odstraněn"
 msgid "Avatar will be removed when you save changes."
 msgstr "Avatar bude odstraněn po uložení změn."
 
+#: src/web/features/SongList/SongList.tsx
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "Awaiting approval"
 msgstr "Čeká na schválení"

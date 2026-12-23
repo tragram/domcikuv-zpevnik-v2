@@ -108,6 +108,8 @@ interface SongRowProps {
   // Owner userId when this list is filtered to a single other user's songbook;
   // opens the song in that owner's key/capo/version context.
   songbookOwner?: string;
+  // Link to exactly this version, for sheets the catalog can't resolve by song id.
+  linkToVersion?: boolean;
   // Playlist-building mode: the avatar becomes a checkbox and clicking the row
   // toggles selection instead of navigating to the song.
   playlistMode?: boolean;
@@ -121,6 +123,7 @@ const SongRow = memo(
     userData,
     externalSearch = false,
     songbookOwner,
+    linkToVersion = false,
     playlistMode = false,
     isSelected = false,
     onToggleSelect,
@@ -308,7 +311,11 @@ const SongRow = memo(
               <Link
                 to="/song/$songId"
                 params={{ songId: song.id }}
-                search={songbookOwner ? { songbook: songbookOwner } : {}}
+                search={
+                  linkToVersion
+                    ? { version: song.versionId }
+                    : songbookOwner ? { songbook: songbookOwner } : {}
+                }
                 preload="intent"
                 className={linkClassName}
               >

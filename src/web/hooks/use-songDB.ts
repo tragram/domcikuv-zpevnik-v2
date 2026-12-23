@@ -109,6 +109,8 @@ export const getSongDB = async (queryClient: QueryClient) => {
 export const refreshAll = (queryClient: QueryClient, userId?: string) =>
   Promise.all([
     refreshSongDB(queryClient),
+    // Refetched now only if a search is using it, otherwise on its next use.
+    queryClient.invalidateQueries({ queryKey: songQueryKeys.pendingSongs }),
     ...(userId
       ? [
           queryClient.invalidateQueries({

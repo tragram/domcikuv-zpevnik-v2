@@ -11,8 +11,10 @@ import {
   inArray,
   isNotNull,
   isNull,
+  notInArray,
   or,
   sql,
+  type SQL,
 } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 import {
@@ -269,20 +271,11 @@ function sheetVersionMetadata(versions: Pick<SongVersionDB, "id" | "status" | "m
   };
 }
 
-/** Load only the sheets a songbook cannot get from the official catalog. */
-export async function getPinnedAlternatives(db: AppDatabase, ownerId: string) {
-  const pins = db.select({ id: userFavoriteSongs.pinnedVersionId })
-    .from(userFavoriteSongs)
-    .innerJoin(song, eq(song.id, userFavoriteSongs.songId))
-    .where(and(
-      eq(userFavoriteSongs.userId, ownerId),
-      isNotNull(userFavoriteSongs.pinnedVersionId),
-      eq(song.deleted, false),
-      or(isNull(song.currentVersionId), ne(userFavoriteSongs.pinnedVersionId, song.currentVersionId)),
-    ));
-
+/** Resolve specific versions, whatever their status, to displayable sheets. */
+async function loadVersionSheets(db: AppDatabase, where: SQL | undefined): Promise<SongDataApi[]> {
   const versions = await db.query.songVersion.findMany({
-    where: and(inArray(songVersion.id, pins), ne(songVersion.status, "deleted")),
+    where,
+    orderBy: [desc(songVersion.createdAt), desc(songVersion.id)],
     with: {
       songImport: true,
       submission: true,
@@ -298,16 +291,62 @@ export async function getPinnedAlternatives(db: AppDatabase, ownerId: string) {
   });
 
   const editedImportVersionIds = await importVersionIdsWithSheetChanges(db, versions);
-  const sheets = new Map<string, SongDataApi>();
-  for (const { song: parent, ...version } of versions) {
-    if (parent.deleted || parent.currentVersionId === version.id) continue;
-    sheets.set(version.id, {
+  return versions
+    .filter(({ song: parent, id }) => !parent.deleted && parent.currentVersionId !== id)
+    .map(({ song: parent, ...version }) => ({
       ...transformSongToApi({ ...parent, currentVersion: version }, editedImportVersionIds),
       ...customMetaOf(null, version),
       ...sheetVersionMetadata(parent.version, version.id),
+    }));
+}
+
+/** Load only the sheets a songbook cannot get from the official catalog. */
+export async function getPinnedAlternatives(db: AppDatabase, ownerId: string) {
+  const pins = db.select({ id: userFavoriteSongs.pinnedVersionId })
+    .from(userFavoriteSongs)
+    .innerJoin(song, eq(song.id, userFavoriteSongs.songId))
+    .where(and(
+      eq(userFavoriteSongs.userId, ownerId),
+      isNotNull(userFavoriteSongs.pinnedVersionId),
+      eq(song.deleted, false),
+      or(isNull(song.currentVersionId), ne(userFavoriteSongs.pinnedVersionId, song.currentVersionId)),
+    ));
+
+  const sheets = await loadVersionSheets(
+    db, and(inArray(songVersion.id, pins), ne(songVersion.status, "deleted")),
+  );
+  return new Map(sheets.map((sheet) => [sheet.versionId!, sheet]));
+}
+
+/**
+ * Songs that exist only as a submission awaiting approval, for the search
+ * fallback. Limited to authors with a public songbook and at least one published
+ * version. One row per song (the newest submission), without the sheet text:
+ * opening a result fetches that exact version.
+ */
+export async function retrievePendingSongs(db: AppDatabase): Promise<SongDataApi[]> {
+  const published = and(eq(songVersion.status, "published"), isNull(songVersion.mergedIntoVersionId));
+  const publishedSongs = db.select({ id: songVersion.songId }).from(songVersion).where(published);
+  const publishedAuthors = db.select({ id: songVersion.userId }).from(songVersion).where(published);
+  const authors = db.select({ id: user.id }).from(user)
+    .where(and(eq(user.isFavoritesPublic, true), inArray(user.id, publishedAuthors)));
+
+  const sheets = await loadVersionSheets(db, and(
+    eq(songVersion.status, "pending"),
+    inArray(songVersion.userId, authors),
+    notInArray(songVersion.songId, publishedSongs),
+  ));
+  const newest = new Map<string, SongDataApi>();
+  for (const sheet of sheets) {
+    if (newest.has(sheet.id)) continue;
+    newest.set(sheet.id, {
+      ...sheet,
+      chordpro: "",
+      importOriginalContent: undefined,
+      externalSource: sheet.externalSource && { ...sheet.externalSource, originalContent: "" },
     });
   }
-  return sheets;
+  return [...newest.values()];
 }
 
 export const getSongBase = async (

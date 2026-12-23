@@ -1,0 +1,64 @@
+import { useQuery } from "@tanstack/react-query";
+import Fuse from "fuse.js";
+import { useMemo } from "react";
+
+import type { UserData } from "~/hooks/use-user-data";
+import { useIsOnline } from "~/hooks/use-is-online";
+import { pendingSongsQueryOptions } from "~/services/song-service";
+import type { SongDataApi } from "src/lib/contracts/api-types";
+import { to_ascii } from "src/lib/song-ids";
+import { SongData } from "src/lib/songData";
+import { useQueryStore } from "./searchStore";
+
+const MIN_QUERY_LENGTH = 3;
+
+const toSongData = (rows: SongDataApi[]) => rows.map((row) => new SongData(row));
+
+/**
+ * Songs that exist only as a submission awaiting approval. They are a fallback
+ * between the local list and external search: offered only once the query is
+ * long enough and has no close local match, and never part of browsing.
+ *
+ * @param localSongs current local results; a pending song already among them
+ *   (e.g. pinned in the viewer's songbook) isn't repeated.
+ * @param bestLocalScore best local fuzzy match from useDisplayedSongs.
+ */
+export function usePendingSearch(
+  userData: UserData,
+  localSongs: SongData[],
+  bestLocalScore: number,
+) {
+  const query = useQueryStore((state) => state.query).trim();
+  // Online-only: opening a result has to fetch its sheet.
+  const isOnline = useIsOnline();
+  const enabled =
+    isOnline && !!userData && query.length >= MIN_QUERY_LENGTH && bestLocalScore > 0.05;
+
+  const { data, isLoading } = useQuery({
+    ...pendingSongsQueryOptions(userData?.profile.id),
+    select: toSongData,
+    enabled,
+  });
+
+  const fuse = useMemo(() => new Fuse(data ?? [], {
+    includeScore: true,
+    keys: ["title_for_search", "artist_for_search"],
+    ignoreLocation: true,
+    // Stricter than the local list: a fallback shouldn't add more vague matches.
+    threshold: 0.3,
+  }), [data]);
+
+  const matches = useMemo(() => {
+    if (!enabled) return [];
+    const localIds = new Set(localSongs.map((song) => song.id));
+    return fuse.search(to_ascii(query).toLowerCase())
+      .filter((match) => !localIds.has(match.item.id));
+  }, [enabled, fuse, localSongs, query]);
+  const pendingSongs = useMemo(() => matches.map((match) => match.item), [matches]);
+
+  return {
+    pendingSongs,
+    bestPendingScore: matches[0]?.score ?? Infinity,
+    isLoadingPending: isLoading,
+  };
+}

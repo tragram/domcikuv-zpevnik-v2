@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import {
   CheckCheck,
+  Clock,
   Globe,
   Loader2,
   RefreshCw,
@@ -31,6 +32,7 @@ import SongRow from "./SongRow";
 import Toolbar from "./Toolbar/Toolbar";
 import { useDisplayedSongs } from "./useDisplayedSongs";
 import { useExternalSearch } from "./useExternalSearch";
+import { usePendingSearch } from "./usePendingSearch";
 import { useYoutubeExport } from "./useYoutubeExport";
 import { YOUTUBE_PLAYLIST_MAX } from "src/lib/youtube";
 
@@ -54,13 +56,18 @@ function SongList({
     songDB,
     userData,
   );
+  const { pendingSongs, bestPendingScore, isLoadingPending } = usePendingSearch(
+    userData,
+    songs,
+    bestLocalScore,
+  );
   const {
     externalSongs,
     isLoadingExternal,
     triggerExternalSearch,
     hasTriggeredExternalSearch,
     canSearchExternal,
-  } = useExternalSearch(userData, bestLocalScore);
+  } = useExternalSearch(userData, Math.min(bestLocalScore, bestPendingScore));
 
   const { t } = useLingui();
   const { resetFilters } = useFilterSettingsStore();
@@ -175,17 +182,22 @@ function SongList({
   // --- Derived State ---
   const hasInternalResults = songs.length > 0;
   const hasExternalResults = externalSongs.length > 0;
+  // Playlists are built from the regular list only.
+  const hasPendingResults = !playlistMode && pendingSongs.length > 0;
 
   const showExternalSeparator =
-    hasInternalResults &&
+    (hasInternalResults || hasPendingResults) &&
     canSearchExternal &&
     hasTriggeredExternalSearch &&
     hasExternalResults;
 
-  const showSearchTrigger = canSearchExternal && !hasTriggeredExternalSearch;
+  // Wait for pending songs, so they don't push the button away under the cursor.
+  const showSearchTrigger =
+    canSearchExternal && !hasTriggeredExternalSearch && !isLoadingPending;
 
   const showUnifiedEmptyState =
     !hasInternalResults &&
+    !hasPendingResults &&
     (!canSearchExternal ||
       (hasTriggeredExternalSearch &&
         !isLoadingExternal &&
@@ -329,7 +341,30 @@ function SongList({
         {/* SECTION 1: Internal Songs */}
         {hasInternalResults && renderInternalSongs()}
 
-        {/* SECTION 2: External Search Trigger & Results */}
+        {/* SECTION 2: Songs awaiting approval, when nothing local matches well */}
+        {hasPendingResults && (
+          <div className="container mx-auto max-w-3xl flex flex-col gap-2 pb-2">
+            <div className="my-6 flex items-center gap-4">
+              <div className="h-px bg-border flex-1" />
+              <div className="flex items-center gap-2 px-4 text-xs font-medium text-primary uppercase tracking-wider whitespace-nowrap">
+                <Clock className="w-3 h-3" />
+                <Trans>Awaiting approval</Trans>
+              </div>
+              <div className="h-px bg-border flex-1" />
+            </div>
+            {pendingSongs.map((song) => (
+              <SongRow
+                key={song.id}
+                song={song}
+                maxRange={songDB.maxRange}
+                userData={userData}
+                linkToVersion
+              />
+            ))}
+          </div>
+        )}
+
+        {/* SECTION 3: External Search Trigger & Results */}
         <div
           className={cn(
             "container mx-auto max-w-3xl flex flex-col gap-2 pb-2",
@@ -349,7 +384,7 @@ function SongList({
 
           {showSearchTrigger && (
             <div className="flex flex-col items-center justify-center py-6 gap-3">
-              {!hasInternalResults && (
+              {!hasInternalResults && !hasPendingResults && (
                 <p className="text-muted-foreground text-sm">
                   <Trans>No local songs found.</Trans>
                 </p>
@@ -387,7 +422,7 @@ function SongList({
             ))}
         </div>
 
-        {/* SECTION 3: Unified Empty State */}
+        {/* SECTION 4: Unified Empty State */}
         {showUnifiedEmptyState && (
           <div className="flex flex-col h-full w-full items-center justify-center">
             <div className="text-primary text-center text-xl font-bold sm:text-2xl border border-dashed p-8 rounded-lg m-6 w-[80%] max-w-[800px] items-center justify-center leading-[1.7] lg:p-16">
