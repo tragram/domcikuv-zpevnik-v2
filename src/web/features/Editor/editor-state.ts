@@ -34,6 +34,7 @@ export const parseMetadataFromChordPro = (content: string): Partial<EditorState>
       }
       else if (key === "key") extracted.key = value;
       else if (key === "tempo") extracted.tempo = value;
+      else if (key === "time") extracted.timeSignature = value;
       else if (key === "language") extracted.language = value;
       else if (key === "range") extracted.range = value;
       else if (key === "startmelody") extracted.startMelody = value;

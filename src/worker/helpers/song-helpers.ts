@@ -109,6 +109,7 @@ const transformSongToApi = (
     startMelody: version?.startMelody ?? undefined,
     language: version?.language ?? undefined,
     tempo: version?.tempo ? parseInt(version.tempo) : undefined,
+    timeSignature: version?.timeSignature ?? undefined,
     capo: version?.capo ?? undefined,
     range: version?.range ?? undefined,
     youtubeId: version?.youtubeId ?? undefined,

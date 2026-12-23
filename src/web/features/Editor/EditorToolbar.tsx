@@ -78,6 +78,7 @@ const stripMetadataDirectives = (content: string): string => {
     "capo",
     "key",
     "tempo",
+    "time",
     "language",
     "range",
     "startmelody",
@@ -185,6 +186,8 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
       parsedState.startMelody = editorState.startMelody;
     if (editorState.tempo?.toString().trim())
       parsedState.tempo = String(editorState.tempo);
+    if (editorState.timeSignature?.trim())
+      parsedState.timeSignature = editorState.timeSignature;
     // Omitted when empty so the server clears it (schema transforms undefined -> null).
     if (editorState.youtubeId?.trim())
       parsedState.youtubeId = editorState.youtubeId;

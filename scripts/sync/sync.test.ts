@@ -230,7 +230,7 @@ describe("parallel version snapshots", () => {
     const version = {
       songId: "song", title: "Song", artist: "Artist", key: "C", chordpro: "[C]Lyrics",
       createdAt: new Date("2026-10-01T01:00:00Z"), updatedAt: new Date("2026-10-01T02:00:00Z"),
-      language: "other", tempo: null, capo: 2, range: null, startMelody: null,
+      language: "other", tempo: null, timeSignature: "3/4", capo: 2, range: null, startMelody: null,
       id: "alternate", label: "Jednodušší akordy", description: "A {simpler} sheet", youtubeId: "abcdefghijk", revision: 3,
     };
     write(alternate, renderSnapshotSheet(version));
@@ -267,6 +267,7 @@ describe("parallel version snapshots", () => {
         "0008_sturdy_morgan_stark.sql",
         "0009_living_snowbird.sql",
         "0012_unique_import_copies.sql",
+        "0018_time_signature.sql",
       ]) {
         sqlite.exec(fs.readFileSync(path.join("drizzle", file), "utf8"));
       }
@@ -280,6 +281,7 @@ describe("parallel version snapshots", () => {
       expect(sqlite.prepare("SELECT * FROM song_version WHERE id = 'alternate'").get()).toMatchObject({
         song_id: "song", chordpro: "[C]Lyrics", label: version.label,
         description: version.description, youtube_id: version.youtubeId, revision: version.revision, status: "published",
+        time_signature: "3/4",
       });
     } finally {
       sqlite.close();

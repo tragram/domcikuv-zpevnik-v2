@@ -13,6 +13,9 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import useLocalStorageState from "use-local-storage-state";
 
 import { UserData } from "src/web/hooks/use-user-data";
+import { parseYoutubeId } from "src/lib/youtube";
+import { metronomeBeatNote } from "src/lib/time-signature";
+import NoteGlyph from "~/components/NoteGlyph";
 import SelectOrEditList from "~/components/SelectOrEditList";
 import { Button } from "~/components/ui/button";
 import { useSongDB } from "~/hooks/use-songDB";
@@ -21,6 +24,7 @@ import { guessKey } from "../SongView/utils/songRendering";
 import MetadataField from "./components/MetadataField";
 import { VersionDetailsFields } from "./components/VersionDetailsFields";
 import YoutubeField from "./components/YoutubeField";
+import TapTempo from "./components/TapTempo";
 import TransposeControl from "./components/TransposeControl";
 import SmartFeatures from "./components/SmartFeatures";
 import type { EvaluatedFeature, SmartFeature } from "./Editor";
@@ -201,6 +205,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
     metadata.key,
     capo != null && t`Capo ${capo}`,
     metadata.tempo && `${metadata.tempo} BPM`,
+    metadata.timeSignature,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -288,6 +293,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
           fieldErrors.key ||
           fieldErrors.capo ||
           fieldErrors.tempo ||
+          fieldErrors.timeSignature ||
           fieldErrors.range ||
           fieldErrors.startMelody
         }
@@ -315,7 +321,8 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
             </Button>
           }
         />
-        <div className="grid gap-2 @[10rem]:grid-cols-2">
+        {/* Pairs stay side by side at every panel width. */}
+        <div className="grid grid-cols-2 gap-2">
           <MetadataField
             {...fieldProps("capo")}
             label={t`Capo`}
@@ -324,28 +331,46 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
             placeholder="0"
           />
           <MetadataField
-            {...fieldProps("tempo")}
-            label={t`Tempo`}
-            description={t`Song tempo in beats per minute.`}
-            inputMode="numeric"
-            placeholder="96"
-            unit="BPM"
-          />
-        </div>
-        <div className="grid gap-2 @[19rem]:grid-cols-2">
-          <MetadataField
             {...fieldProps("range")}
             label={t`Vocal range`}
             description={t`Lowest and highest sung notes with octave numbers, e.g. c1-g2. Used by the vocal range filter.`}
             placeholder={t`e.g. c1-g2`}
           />
+          {/* Meter first: it decides which note the tempo counts. */}
           <MetadataField
-            {...fieldProps("startMelody")}
-            label={t`Start melody`}
-            description={t`The opening notes in order, e.g. c# d e. This optional field has no fixed notation.`}
-            placeholder={EXAMPLE_START_MELODY}
+            {...fieldProps("timeSignature")}
+            // Short label so it fits on one line at half width.
+            label={t`Meter`}
+            description={t`Time signature: beats per bar and beat unit, e.g. 4/4, 3/4 or 6/8.`}
+            placeholder="4/4"
+          />
+          <MetadataField
+            {...fieldProps("tempo")}
+            label={t`Tempo`}
+            description={t`Beats per minute of the note shown in the field, which follows the meter: a quarter in 4/4 or 3/4, a dotted quarter (the felt beat) in 6/8 or 12/8.`}
+            inputMode="numeric"
+            placeholder="96"
+            prefix={
+              <>
+                <NoteGlyph note={metronomeBeatNote(metadata.timeSignature)} />
+                <span aria-hidden>=</span>
+              </>
+            }
+            unit="BPM"
+          />
+          <TapTempo
+            className="col-span-2"
+            onTempo={(bpm) => updateMetadata("tempo", bpm)}
+            disabled={extractedMetadata.tempo !== undefined}
+            hasVideo={!!parseYoutubeId(metadata.youtubeId)}
           />
         </div>
+        <MetadataField
+          {...fieldProps("startMelody")}
+          label={t`Start melody`}
+          description={t`The opening notes in order, e.g. c# d e. This optional field has no fixed notation.`}
+          placeholder={EXAMPLE_START_MELODY}
+        />
         <TransposeControl
           content={metadata.chordpro}
           isProcessing={isProcessing}

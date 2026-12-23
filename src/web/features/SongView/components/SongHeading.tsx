@@ -13,6 +13,7 @@ import type { VersionSelection } from "../utils/versionDetails";
 import type { FeedStatus } from "../hooks/useSessionSync";
 import type { SongTranspose } from "../hooks/songTransposeMath";
 import CapoControl from "../settings/CapoSettings";
+import TempoMeta from "./TempoMeta";
 
 interface SongHeadingProps {
   songData: SongData;
@@ -49,6 +50,8 @@ const SongHeading: React.FC<SongHeadingProps> = ({
   const setCapo = transpose?.setCapo;
   const songbookPersonalization = transpose?.songbookPersonalization;
   const canEditCapo = !!userData && !!setCapo;
+  const showCapo = canEditCapo || capo > 0;
+  const showRange = !songData.sourceAttribution && !!songData.range;
   const sourceName = songData.sourceAttribution && SONG_SOURCES_PRETTY[songData.sourceAttribution.sourceId];
   const containerRef = useRef<HTMLDivElement>(null);
   const [isWrapped, setIsWrapped] = useState(false);
@@ -126,16 +129,32 @@ const SongHeading: React.FC<SongHeadingProps> = ({
               isWrapped && "gap-1",
             )}
           >
-            {(canEditCapo || capo > 0) && (
-              <CapoControl
-                capo={capo}
-                setCapo={setCapo ?? (() => {})}
-                originalCapo={originalCapo}
-                editable={canEditCapo}
-                className="text-[0.6em] leading-tight text-nowrap dark:text-muted-foreground"
-              />
+            {/* Capo and range share a line, like tempo and time signature. */}
+            {(showCapo || showRange) && (
+              <div className="flex items-center gap-[0.4em] text-[0.6em] leading-[1.8] text-nowrap">
+                {showCapo && (
+                  <CapoControl
+                    capo={capo}
+                    setCapo={setCapo ?? (() => {})}
+                    originalCapo={originalCapo}
+                    editable={canEditCapo}
+                    className="leading-tight dark:text-muted-foreground"
+                  />
+                )}
+                {showCapo && showRange && <span aria-hidden>·</span>}
+                {showRange && (
+                  <h3 className="whitespace-nowrap sub-sup-container">
+                    {formatChords(songData.range!.toString(transposeSteps, true))}
+                  </h3>
+                )}
+              </div>
             )}
-            {songData.sourceAttribution ? (
+            <TempoMeta
+              tempo={songData.tempo}
+              timeSignature={songData.timeSignature}
+              className="text-[0.6em] leading-tight dark:text-muted-foreground"
+            />
+            {songData.sourceAttribution && (
               <Link
                 className="text-[0.55em] leading-tight dark:text-muted-foreground"
                 to={songData.sourceAttribution.url}
@@ -143,10 +162,6 @@ const SongHeading: React.FC<SongHeadingProps> = ({
               >
                 <Trans>Imported from {sourceName}</Trans>
               </Link>
-            ) : songData.range && (
-              <h3 className="shrink-0 whitespace-nowrap text-[0.6em] leading-[1.8] sub-sup-container">
-                {formatChords(songData.range.toString(transposeSteps, true))}
-              </h3>
             )}
 
           </div>

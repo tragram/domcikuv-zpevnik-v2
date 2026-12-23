@@ -18,7 +18,10 @@ const CF_API_TOKEN = requireEnv("CF_API_TOKEN");
 
 export const db = drizzle(
   async (sql, params, method) => {
-    const url = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/d1/database/${CF_DATABASE_ID}/query`;
+    // The /raw endpoint returns rows as positional arrays. /query returns objects
+    // keyed by column name, which silently drops duplicate names in joins (e.g.
+    // song.id + song_version.id) and shifts every later column.
+    const url = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/d1/database/${CF_DATABASE_ID}/raw`;
     const response = await fetch(url, {
       method: "POST",
       headers: {
@@ -33,15 +36,12 @@ export const db = drizzle(
     const data = (await response.json()) as {
       success: boolean;
       errors?: { message: string }[];
-      result: { success: boolean; results: Record<string, unknown>[] }[];
+      result: { success: boolean; results?: { columns: string[]; rows: unknown[][] } }[];
     };
     if (!data.success || !data.result?.[0]?.success) {
       throw new Error(`D1 query failed: ${JSON.stringify(data.errors ?? [])}`);
     }
-    const results = data.result[0]?.results ?? [];
-    // sqlite-proxy expects rows as positional arrays; D1 returns objects whose
-    // key order matches the SELECT column order.
-    const rows = results.map((row) => Object.values(row));
+    const rows = data.result[0]?.results?.rows ?? [];
     return { rows: method === "get" ? rows[0]! : rows };
   },
   { schema },

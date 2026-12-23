@@ -67,6 +67,10 @@ msgstr "{since}<0/>ago"
 msgid "{stuck, plural, one {⚠ Relay loop detected — # session stuck. Pick a different song to break it. ⚠} other {⚠ Relay loop detected — # sessions stuck. Pick a different song to break it. ⚠}}"
 msgstr "{stuck, plural, one {⚠ Relay loop detected — # session stuck. Pick a different song to break it. ⚠} other {⚠ Relay loop detected — # sessions stuck. Pick a different song to break it. ⚠}}"
 
+#: src/web/features/Editor/components/TapTempo.tsx
+msgid "{taps} taps"
+msgstr "{taps} taps"
+
 #: src/web/features/Editor/components/AutofillReviewPanel.tsx
 msgid "<0>Check carefully:</0> AI occasionally rewrites a word or moves a chord. Red highlights in the diff mean something was removed — make sure it’s only chord syntax, not lyrics."
 msgstr "<0>Check carefully:</0> AI occasionally rewrites a word or moves a chord. Red highlights in the diff mean something was removed — make sure it’s only chord syntax, not lyrics."
@@ -82,6 +86,10 @@ msgstr "<0>Log in</0> to share your session!"
 #: src/web/features/SongList/Toolbar/SessionView.tsx
 msgid "<0>Set a nickname</0> to share your session."
 msgstr "<0>Set a nickname</0> to share your session."
+
+#: src/web/components/NoteGlyph.tsx
+msgid "1/{value} note"
+msgstr "1/{value} note"
 
 #: src/web/features/SongView/components/SongVersionBadge.tsx
 msgid "A different version is official. View it below, then select the heart to update your songbook."
@@ -314,6 +322,10 @@ msgstr "Bans reset at 3 AM"
 #: src/web/routes/(auth)/profile.tsx
 msgid "Basic Information"
 msgstr "Basic Information"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Beats per minute of the note shown in the field, which follows the meter: a quarter in 4/4 or 3/4, a dotted quarter (the felt beat) in 6/8 or 12/8."
+msgstr "Beats per minute of the note shown in the field, which follows the meter: a quarter in 4/4 or 3/4, a dotted quarter (the felt beat) in 6/8 or 12/8."
 
 #: src/web/features/Editor/components/Snippets.tsx
 msgid "Bridge"
@@ -639,6 +651,18 @@ msgstr "Don’t have an account?"
 msgid "Don’t worry, the song data has been saved!"
 msgstr "Don’t worry, the song data has been saved!"
 
+#: src/web/components/NoteGlyph.tsx
+msgid "dotted eighth note"
+msgstr "dotted eighth note"
+
+#: src/web/components/NoteGlyph.tsx
+msgid "dotted half note"
+msgstr "dotted half note"
+
+#: src/web/components/NoteGlyph.tsx
+msgid "dotted quarter note"
+msgstr "dotted quarter note"
+
 #: src/web/features/Editor/components/TransposeControl.tsx
 msgid "Down"
 msgstr "Down"
@@ -690,6 +714,10 @@ msgstr "Editor Help"
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "Editor tools"
 msgstr "Editor tools"
+
+#: src/web/components/NoteGlyph.tsx
+msgid "eighth note"
+msgstr "eighth note"
 
 #: src/web/routes/(auth)/login.tsx
 #: src/web/routes/(auth)/signup.tsx
@@ -917,6 +945,10 @@ msgstr "Google didn't grant YouTube access — playlist export needs it. Please 
 msgid "Guess key"
 msgstr "Guess key"
 
+#: src/web/components/NoteGlyph.tsx
+msgid "half note"
+msgstr "half note"
+
 #: src/web/routes/feed/$masterNickname.tsx
 msgid "Having trouble connecting but I’ll keep trying in the background. ;-)"
 msgstr "Having trouble connecting but I’ll keep trying in the background. ;-)"
@@ -1019,6 +1051,10 @@ msgstr "JPG, PNG, or GIF up to 5 MB."
 #: src/web/components/ToolbarSettings.tsx
 msgid "Keep screen on"
 msgstr "Keep screen on"
+
+#: src/web/features/Editor/components/TapTempo.tsx
+msgid "Keep tapping…"
+msgstr "Keep tapping…"
 
 #: src/web/features/Editor/MetadataEditor.tsx
 #: src/web/lib/song-content-labels.ts
@@ -1176,6 +1212,10 @@ msgstr "Menu and settings"
 #: src/web/features/Editor/Editor.tsx
 msgid "Metadata"
 msgstr "Metadata"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Meter"
+msgstr "Meter"
 
 #: src/web/features/Editor/ContentEditor.tsx
 msgid "Misc"
@@ -1456,6 +1496,14 @@ msgstr "Picking from {poolSize} of {relevantSongCount} songs due to active filte
 msgid "Place chords precisely above the syllable where they belong."
 msgstr "Place chords precisely above the syllable where they belong."
 
+#: src/web/features/SongView/components/TempoMeta.tsx
+msgid "Play metronome"
+msgstr "Play metronome"
+
+#: src/web/features/SongView/components/TempoMeta.tsx
+msgid "Play metronome at {tempo} BPM"
+msgstr "Play metronome at {tempo} BPM"
+
 #: src/web/features/Editor/components/YoutubeField.tsx
 msgid "Play video"
 msgstr "Play video"
@@ -1539,6 +1587,10 @@ msgstr "Published"
 #: src/web/routes/(auth)/profile.tsx
 msgid "QR code"
 msgstr "QR code"
+
+#: src/web/components/NoteGlyph.tsx
+msgid "quarter note"
+msgstr "quarter note"
 
 #: src/web/features/SongView/settings/CapoSettings.tsx
 msgid "Raise capo"
@@ -2030,10 +2082,6 @@ msgstr "Song not found"
 msgid "Song saved"
 msgstr "Song saved"
 
-#: src/web/features/Editor/MetadataEditor.tsx
-msgid "Song tempo in beats per minute."
-msgstr "Song tempo in beats per minute."
-
 #: src/web/features/SongView/components/SongVersionBadge.tsx
 msgid "Song version details"
 msgstr "Song version details"
@@ -2083,6 +2131,10 @@ msgstr "Status changed from {previousStatus} to {newStatus}"
 msgid "Status:"
 msgstr "Status:"
 
+#: src/web/features/SongView/components/TempoMeta.tsx
+msgid "Stop metronome"
+msgstr "Stop metronome"
+
 #: src/web/routes/(auth)/route.tsx
 msgid "Submissions"
 msgstr "Submissions"
@@ -2123,6 +2175,22 @@ msgstr "Switching to the compact layout also enters fullscreen"
 #: src/web/features/Editor/components/Snippets.tsx
 msgid "Tabs"
 msgstr "Tabs"
+
+#: src/web/features/Editor/components/TapTempo.tsx
+msgid "Tap here, or click and press any key, to the beat · Esc resets"
+msgstr "Tap here, or click and press any key, to the beat · Esc resets"
+
+#: src/web/features/Editor/components/TapTempo.tsx
+msgid "Tap here, or click and press any key, to the beat · Esc resets · play the video below"
+msgstr "Tap here, or click and press any key, to the beat · Esc resets · play the video below"
+
+#: src/web/features/Editor/components/TapTempo.tsx
+msgid "Tap tempo"
+msgstr "Tap tempo"
+
+#: src/web/features/Editor/components/TapTempo.tsx
+msgid "Tap tempo: tap repeatedly to the beat to set the tempo"
+msgstr "Tap tempo: tap repeatedly to the beat to set the tempo"
 
 #: src/web/components/CustomError.tsx
 msgid "Technical details"
@@ -2208,6 +2276,14 @@ msgstr "This song is already in the catalog."
 #: src/web/features/Editor/Editor.tsx
 msgid "This song was not imported from a different source."
 msgstr "This song was not imported from a different source."
+
+#: src/web/lib/song-content-labels.ts
+msgid "Time signature"
+msgstr "Time signature"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Time signature: beats per bar and beat unit, e.g. 4/4, 3/4 or 6/8."
+msgstr "Time signature: beats per bar and beat unit, e.g. 4/4, 3/4 or 6/8."
 
 #: src/web/features/Editor/MetadataEditor.tsx
 #: src/web/features/SongList/Toolbar/SortMenu.tsx

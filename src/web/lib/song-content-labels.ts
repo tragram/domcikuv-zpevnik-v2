@@ -14,6 +14,7 @@ export const songContentLabelMessages: Record<(typeof songContentFields)[number]
   range: msg`Vocal range`,
   startMelody: msg`Start melody`,
   tempo: msg`Tempo`,
+  timeSignature: msg`Time signature`,
   youtubeId: msg`YouTube video`,
   label: msg`Version name`,
   description: msg`Description`,

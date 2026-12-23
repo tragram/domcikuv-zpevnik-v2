@@ -148,6 +148,7 @@ export const externalRoutes = buildApp()
         range: null,
         startMelody: null,
         tempo: null,
+        timeSignature: null,
         youtubeId: null,
       };
 

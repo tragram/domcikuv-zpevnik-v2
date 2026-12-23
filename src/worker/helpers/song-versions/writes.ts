@@ -91,6 +91,7 @@ export async function saveSongVersion(
     range: input.range,
     startMelody: input.startMelody,
     tempo: input.tempo,
+    timeSignature: input.timeSignature,
     youtubeId: input.youtubeId,
     label: input.label === undefined ? (base?.label ?? null) : input.label,
     description:

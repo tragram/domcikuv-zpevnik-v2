@@ -2,6 +2,7 @@
 // validates requests with it; the client uses it for pre-submit form validation.
 import { z } from "zod";
 import { parseYoutubeId } from "src/lib/youtube";
+import { normalizeTimeSignature } from "src/lib/time-signature";
 
 const shortText = (limit: number) =>
   z
@@ -76,6 +77,24 @@ export const editorSubmitSchema = z.object({
     .or(z.literal(""))
     .transform((x) => (x ? String(x) : null)),
 
+  // Stored in canonical "n/d" form; spaces around the slash are accepted.
+  timeSignature: z
+    .string()
+    .optional()
+    .or(z.literal(""))
+    .transform((x, ctx) => {
+      if (!x || !x.trim()) return null;
+      const normalized = normalizeTimeSignature(x);
+      if (!normalized) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Time signature must look like 4/4, 3/4 or 6/8",
+        });
+        return z.NEVER;
+      }
+      return normalized;
+    }),
+
   // Accepts a pasted YouTube URL or a bare video id; stored as the canonical
   // 11-char id. Empty clears it; anything non-empty that isn't a YouTube link
   // is a validation error.
@@ -118,6 +137,7 @@ export const editorContentPatchSchema = z.object({
   range: patchField(editorSubmitSchema.shape.range.nullable()),
   startMelody: patchField(editorSubmitSchema.shape.startMelody.nullable()),
   tempo: patchField(editorSubmitSchema.shape.tempo.nullable()),
+  timeSignature: patchField(editorSubmitSchema.shape.timeSignature.nullable()),
   youtubeId: patchField(editorSubmitSchema.shape.youtubeId.nullable()),
 });
 

@@ -81,6 +81,8 @@ export class SongData {
   startMelody?: string;
   language?: SongLanguage;
   tempo?: int;
+  /** "beats/unit", e.g. "3/4". See src/lib/time-signature.ts. */
+  timeSignature?: string;
   capo?: int;
   range?: SongRange;
   /** Canonical 11-char YouTube video id, or undefined. See src/lib/youtube.ts. */
@@ -136,6 +138,7 @@ export class SongData {
     this.startMelody = songFromDB.startMelody || undefined;
     this.language = songFromDB.language as SongLanguage | undefined;
     this.tempo = songFromDB.tempo || undefined;
+    this.timeSignature = songFromDB.timeSignature || undefined;
 
     // Safely assign 0 if it exists, otherwise undefined (not forcing 0 for empty states)
     this.capo = songFromDB.capo !== null ? songFromDB.capo : undefined;
@@ -340,6 +343,7 @@ export class SongData {
       startMelody: this.startMelody,
       language: this.language,
       tempo: this.tempo,
+      timeSignature: this.timeSignature,
       capo: this.capo,
       range: this.range?.toString(),
       youtubeId: this.youtubeId,
@@ -364,9 +368,10 @@ export class SongData {
     ] as (keyof SongData)[];
     const preamble = directives
       .filter((d) => this[d] !== undefined && this[d] !== null)
-      .map((d) => `{${d}: ${this[d]}}`)
-      .join("\n");
-    return preamble + "\n" + this.chordpro;
+      .map((d) => `{${d}: ${this[d]}}`);
+    // Standard ChordPro spells the meter directive "time".
+    if (this.timeSignature) preamble.push(`{time: ${this.timeSignature}}`);
+    return preamble.join("\n") + "\n" + this.chordpro;
   }
 
   toCustomChordpro(): string {
@@ -387,6 +392,7 @@ export class SongData {
         (d) => this[d] !== undefined && this[d] !== null && this[d] !== "",
       )
       .map((d) => `{${d}: ${this[d]}}`);
+    if (this.timeSignature) preamble.push(`{time: ${this.timeSignature}}`);
 
     if (this.currentIllustration?.illustrationId) {
       preamble.push(

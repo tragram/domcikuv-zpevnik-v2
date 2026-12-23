@@ -49,7 +49,7 @@ export function sameContent(a: SongRevisionContent, b: SongRevisionContent) {
 }
 
 const sheetFields = [
-  "title", "artist", "chordpro", "key", "language", "capo", "range", "startMelody", "tempo",
+  "title", "artist", "chordpro", "key", "language", "capo", "range", "startMelody", "tempo", "timeSignature",
 ] as const satisfies readonly (keyof SongRevisionContent)[];
 
 export async function importVersionIdsWithSheetChanges(db: AppDatabase, versions: readonly Pick<SongVersionDB, "id" | "importId" | "revision">[]) {

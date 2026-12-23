@@ -42,6 +42,8 @@ async function main() {
       youtubeId: songVersion.youtubeId,
       key: songVersion.key,
       capo: songVersion.capo,
+      tempo: songVersion.tempo,
+      timeSignature: songVersion.timeSignature,
     })
     .from(song)
     .innerJoin(songVersion, eq(song.currentVersionId, songVersion.id))
@@ -61,6 +63,8 @@ async function main() {
       youtubeId: s.youtubeId ?? null,
       key: s.key ?? null,
       capo: s.capo ?? null,
+      tempo: s.tempo ?? null,
+      timeSignature: s.timeSignature ?? null,
     }),
   );
 

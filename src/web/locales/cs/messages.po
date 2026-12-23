@@ -67,6 +67,10 @@ msgstr "před<0/>{since}"
 msgid "{stuck, plural, one {⚠ Relay loop detected — # session stuck. Pick a different song to break it. ⚠} other {⚠ Relay loop detected — # sessions stuck. Pick a different song to break it. ⚠}}"
 msgstr "{stuck, plural, one {⚠ Zjištěna smyčka sdílení — # relace uvízla. Zvol jinou píseň, aby se přerušila. ⚠} few {⚠ Zjištěna smyčka sdílení — # relace uvízly. Zvol jinou píseň, aby se přerušila. ⚠} many {⚠ Zjištěna smyčka sdílení — uvízlo # relace. Zvol jinou píseň, aby se přerušila. ⚠} other {⚠ Zjištěna smyčka sdílení — uvízlo # relací. Zvol jinou píseň, aby se přerušila. ⚠}}"
 
+#: src/web/features/Editor/components/TapTempo.tsx
+msgid "{taps} taps"
+msgstr "{taps} ťuknutí"
+
 #: src/web/features/Editor/components/AutofillReviewPanel.tsx
 msgid "<0>Check carefully:</0> AI occasionally rewrites a word or moves a chord. Red highlights in the diff mean something was removed — make sure it’s only chord syntax, not lyrics."
 msgstr "<0>Pečlivě zkontroluj:</0> AI občas přepíše slovo nebo posune akord. Červeně zvýrazněná místa v porovnání značí, že se něco odstranilo — ověř, že jde jen o zápis akordů, ne o text."
@@ -82,6 +86,10 @@ msgstr "<0>Přihlas se</0> a sdílej živě!"
 #: src/web/features/SongList/Toolbar/SessionView.tsx
 msgid "<0>Set a nickname</0> to share your session."
 msgstr "<0>Nastav si přezdívku</0> a sdílej živě."
+
+#: src/web/components/NoteGlyph.tsx
+msgid "1/{value} note"
+msgstr "nota 1/{value}"
 
 #: src/web/features/SongView/components/SongVersionBadge.tsx
 msgid "A different version is official. View it below, then select the heart to update your songbook."
@@ -314,6 +322,10 @@ msgstr "Seznam se vynuluje ve 3 ráno"
 #: src/web/routes/(auth)/profile.tsx
 msgid "Basic Information"
 msgstr "Základní údaje"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Beats per minute of the note shown in the field, which follows the meter: a quarter in 4/4 or 3/4, a dotted quarter (the felt beat) in 6/8 or 12/8."
+msgstr "Počet dob za minutu v notě zobrazené v poli, která se řídí taktem: čtvrťová ve 4/4 nebo 3/4, čtvrťová s tečkou (vnímaná doba) v 6/8 nebo 12/8."
 
 #: src/web/features/Editor/components/Snippets.tsx
 msgid "Bridge"
@@ -639,6 +651,18 @@ msgstr "Ještě nemáš účet?"
 msgid "Don’t worry, the song data has been saved!"
 msgstr "Neboj, data písně jsou uložená!"
 
+#: src/web/components/NoteGlyph.tsx
+msgid "dotted eighth note"
+msgstr "osminová nota s tečkou"
+
+#: src/web/components/NoteGlyph.tsx
+msgid "dotted half note"
+msgstr "půlová nota s tečkou"
+
+#: src/web/components/NoteGlyph.tsx
+msgid "dotted quarter note"
+msgstr "čtvrťová nota s tečkou"
+
 #: src/web/features/Editor/components/TransposeControl.tsx
 msgid "Down"
 msgstr "Dolů"
@@ -690,6 +714,10 @@ msgstr "Nápověda k editoru"
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "Editor tools"
 msgstr "Nástroje editoru"
+
+#: src/web/components/NoteGlyph.tsx
+msgid "eighth note"
+msgstr "osminová nota"
 
 #: src/web/routes/(auth)/login.tsx
 #: src/web/routes/(auth)/signup.tsx
@@ -917,6 +945,10 @@ msgstr "Google neudělil přístup k YouTube — export playlistu ho potřebuje.
 msgid "Guess key"
 msgstr "Odhadnout tóninu"
 
+#: src/web/components/NoteGlyph.tsx
+msgid "half note"
+msgstr "půlová nota"
+
 #: src/web/routes/feed/$masterNickname.tsx
 msgid "Having trouble connecting but I’ll keep trying in the background. ;-)"
 msgstr "S připojením jsou potíže, ale budu to dál zkoušet na pozadí. ;-)"
@@ -1019,6 +1051,10 @@ msgstr "JPG, PNG nebo GIF do 5 MB."
 #: src/web/components/ToolbarSettings.tsx
 msgid "Keep screen on"
 msgstr "Nezhasínat obrazovku"
+
+#: src/web/features/Editor/components/TapTempo.tsx
+msgid "Keep tapping…"
+msgstr "Ťukej dál…"
 
 #: src/web/features/Editor/MetadataEditor.tsx
 #: src/web/lib/song-content-labels.ts
@@ -1176,6 +1212,10 @@ msgstr "Menu a nastavení"
 #: src/web/features/Editor/Editor.tsx
 msgid "Metadata"
 msgstr "Metadata"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Meter"
+msgstr "Takt"
 
 #: src/web/features/Editor/ContentEditor.tsx
 msgid "Misc"
@@ -1456,6 +1496,14 @@ msgstr "Kvůli aktivním filtrům vybírám z {poolSize} z {relevantSongCount} p
 msgid "Place chords precisely above the syllable where they belong."
 msgstr "Akordy umísti přesně nad slabiku, ke které patří."
 
+#: src/web/features/SongView/components/TempoMeta.tsx
+msgid "Play metronome"
+msgstr "Spustit metronom"
+
+#: src/web/features/SongView/components/TempoMeta.tsx
+msgid "Play metronome at {tempo} BPM"
+msgstr "Spustit metronom na {tempo} BPM"
+
 #: src/web/features/Editor/components/YoutubeField.tsx
 msgid "Play video"
 msgstr "Přehrát video"
@@ -1539,6 +1587,10 @@ msgstr "Zveřejněno"
 #: src/web/routes/(auth)/profile.tsx
 msgid "QR code"
 msgstr "QR kód"
+
+#: src/web/components/NoteGlyph.tsx
+msgid "quarter note"
+msgstr "čtvrťová nota"
 
 #: src/web/features/SongView/settings/CapoSettings.tsx
 msgid "Raise capo"
@@ -2030,10 +2082,6 @@ msgstr "Píseň nenalezena"
 msgid "Song saved"
 msgstr "Píseň uložena"
 
-#: src/web/features/Editor/MetadataEditor.tsx
-msgid "Song tempo in beats per minute."
-msgstr "Tempo písně v BPM."
-
 #: src/web/features/SongView/components/SongVersionBadge.tsx
 msgid "Song version details"
 msgstr "Podrobnosti o verzi písně"
@@ -2083,6 +2131,10 @@ msgstr "Stav změněn z {previousStatus} na {newStatus}"
 msgid "Status:"
 msgstr "Stav:"
 
+#: src/web/features/SongView/components/TempoMeta.tsx
+msgid "Stop metronome"
+msgstr "Zastavit metronom"
+
 #: src/web/routes/(auth)/route.tsx
 msgid "Submissions"
 msgstr "Příspěvky"
@@ -2123,6 +2175,22 @@ msgstr "Při přepnutí na kompaktní rozložení se zapne i celá obrazovka"
 #: src/web/features/Editor/components/Snippets.tsx
 msgid "Tabs"
 msgstr "Taby"
+
+#: src/web/features/Editor/components/TapTempo.tsx
+msgid "Tap here, or click and press any key, to the beat · Esc resets"
+msgstr "Ťukej sem, nebo klikni a mačkej libovolnou klávesu, do rytmu · Esc začne znovu"
+
+#: src/web/features/Editor/components/TapTempo.tsx
+msgid "Tap here, or click and press any key, to the beat · Esc resets · play the video below"
+msgstr "Ťukej sem, nebo klikni a mačkej libovolnou klávesu, do rytmu · Esc začne znovu · pusť si video níže"
+
+#: src/web/features/Editor/components/TapTempo.tsx
+msgid "Tap tempo"
+msgstr "Vyťukej tempo"
+
+#: src/web/features/Editor/components/TapTempo.tsx
+msgid "Tap tempo: tap repeatedly to the beat to set the tempo"
+msgstr "Vyťukat tempo: ťukej opakovaně do rytmu a tempo se nastaví"
 
 #: src/web/components/CustomError.tsx
 msgid "Technical details"
@@ -2208,6 +2276,14 @@ msgstr "Tato píseň už v katalogu je."
 #: src/web/features/Editor/Editor.tsx
 msgid "This song was not imported from a different source."
 msgstr "Tato píseň nebyla importována z jiného zdroje."
+
+#: src/web/lib/song-content-labels.ts
+msgid "Time signature"
+msgstr "Takt"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "Time signature: beats per bar and beat unit, e.g. 4/4, 3/4 or 6/8."
+msgstr "Počet dob v taktu a jejich hodnota, např. 4/4, 3/4 nebo 6/8."
 
 #: src/web/features/Editor/MetadataEditor.tsx
 #: src/web/features/SongList/Toolbar/SortMenu.tsx

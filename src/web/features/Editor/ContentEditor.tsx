@@ -43,7 +43,7 @@ export const chordPlugin = ViewPlugin.fromClass(
 // 2. Highlight Directives: e.g. {start_of_chorus}
 const metadataMatcher = new MatchDecorator({
   regexp:
-    /\{(?:title|t|artist|capo|key|tempo|language|range|startmelody)\s*:.*?\}/gi,
+    /\{(?:title|t|artist|capo|key|tempo|time|language|range|startmelody)\s*:.*?\}/gi,
   decoration: Decoration.mark({
     // Using opacity and muted text to visually "grey out" the metadata
     class: "opacity-50 text-muted-foreground",
@@ -66,7 +66,7 @@ export const metadataPlugin = ViewPlugin.fromClass(
 const directiveMatcher = new MatchDecorator({
   // Uses negative lookahead to match any {...} that is NOT a metadata key
   regexp:
-    /\{(?!(?:title|t|artist|capo|key|tempo|language|range|startmelody)\s*:)(.*?)\}/gi,
+    /\{(?!(?:title|t|artist|capo|key|tempo|time|language|range|startmelody)\s*:)(.*?)\}/gi,
   decoration: Decoration.mark({
     class: "text-primary/70 bg-accent font-semibold",
   }),

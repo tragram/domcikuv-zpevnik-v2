@@ -30,6 +30,12 @@
     font-size: 0.75rem;
 }
 
+/* Tap tempo pad: the hand icon presses down on each tap. */
+@keyframes tap-press {
+    from { transform: scale(0.7); }
+    to { transform: scale(1); }
+}
+
 .metadata-field-action:enabled:hover {
     text-decoration: underline;
     text-underline-offset: 0.2em;

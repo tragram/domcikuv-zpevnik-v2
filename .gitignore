@@ -36,6 +36,15 @@ secrets.yaml
 scripts/youtube-backfill/youtube-links.json
 # Favorites capo backup (local working data)
 scripts/favorites-capo/capo-backup.json
+# Audio analysis working data (song export, results, review CSV, audio cache)
+scripts/audio-analysis/songs.json
+scripts/audio-analysis/results.jsonl
+scripts/audio-analysis/suggestions.csv
+scripts/audio-analysis/audio-cache/
+scripts/audio-analysis/reference.jsonl
+scripts/audio-analysis/review-notes.json
+scripts/audio-analysis/__pycache__/
+scripts/youtube-backfill/backup.json
 
 # DB gets rebuilt on both dev and build
 public/songDB.json

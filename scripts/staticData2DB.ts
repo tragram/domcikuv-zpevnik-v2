@@ -198,6 +198,7 @@ export async function processAndMigrateSongs(
         title: metadata.title, artist: metadata.artist,
         key: metadata.key || null, language: metadata.language || "other",
         capo: parseInt(metadata.capo) || 0, tempo: metadata.tempo || null,
+        timeSignature: metadata.time || null,
         range: metadata.range || null, startMelody: metadata.startMelody || null,
         label: label ?? null, description: description ?? null,
         youtubeId: youtubeId ?? null, revision,

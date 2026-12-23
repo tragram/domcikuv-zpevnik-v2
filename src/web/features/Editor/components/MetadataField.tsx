@@ -23,6 +23,8 @@ interface MetadataFieldProps {
   renderInput?: (props: FieldControlProps) => React.ReactNode;
   modified: boolean;
   unit?: string;
+  /** Shown inside the input, before the value (e.g. "♩ ="). */
+  prefix?: React.ReactNode;
   inputMode?: "numeric";
   action?: React.ReactNode;
   disabled?: boolean;
@@ -42,6 +44,7 @@ const MetadataField: React.FC<MetadataFieldProps> = ({
   modified,
   action,
   unit,
+  prefix,
   inputMode,
   disabled = false,
   suggestions = [],
@@ -80,8 +83,9 @@ const MetadataField: React.FC<MetadataFieldProps> = ({
             setSuggestionsDismissed(false);
             onChange(e.target.value);
           }}
-          className={cn("h-10 rounded-lg border-input/50 bg-card px-3 shadow-none hover:border-foreground/60 focus-visible:border-ring focus-visible:ring-2 dark:bg-card", unit && "pr-11")}
+          className={cn("h-10 rounded-lg border-input/50 bg-card px-3 shadow-none hover:border-foreground/60 focus-visible:border-ring focus-visible:ring-2 dark:bg-card", unit && "pr-10", prefix != null && "pl-[2.4rem]")}
         />
+        {prefix != null && <span className="pointer-events-none absolute inset-y-0 left-2 flex items-center gap-1 text-sm text-muted-foreground">{prefix}</span>}
         {unit && <span className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-xs text-muted-foreground">{unit}</span>}
       </div>
   );

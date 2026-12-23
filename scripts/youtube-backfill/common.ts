@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { normalizeTimeSignature } from "../../src/lib/time-signature";
 import { parseYoutubeId, youtubeThumbnailUrl } from "../../src/lib/youtube";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -40,6 +41,8 @@ export type BackfillItem = {
   dbYoutubeId: string | null;
   dbKey: string | null;
   dbCapo: number | null;
+  dbTempo: string | null;
+  dbTimeSignature: string | null;
 
   youtubeId: string | null;
   youtubeSaved: boolean;
@@ -47,7 +50,21 @@ export type BackfillItem = {
   keySaved: boolean;
   capo: number | null;
   capoSaved: boolean;
+  tempo: string | null;
+  tempoSaved: boolean;
+  timeSignature: string | null;
+  timeSignatureSaved: boolean;
+
+  /** Detected values `yt:push` wrote to the DB unreviewed; cleared once reviewed. */
+  autoTempo?: string | null;
+  autoTimeSignature?: string | null;
 };
+
+/** The DB tempo came from the detection and nobody has confirmed it yet. */
+export const tempoUnverified = (i: BackfillItem): boolean =>
+  !i.tempoSaved && !!i.dbTempo && i.dbTempo === i.autoTempo;
+
+export type BackfillField = "youtube" | "key" | "capo" | "tempo" | "timeSignature";
 
 export type BackfillFile = {
   generatedAt: string;
@@ -62,6 +79,8 @@ export type SongRow = {
   youtubeId: string | null;
   key: string | null;
   capo: number | null;
+  tempo: string | null;
+  timeSignature: string | null;
 };
 
 /**
@@ -75,6 +94,8 @@ export function mergeItem(prev: Partial<BackfillItem> | undefined, db: SongRow):
   const dbYoutubeId = db.youtubeId ?? null;
   const dbKey = db.key ?? null;
   const dbCapo = db.capo ?? null;
+  const dbTempo = db.tempo ?? null;
+  const dbTimeSignature = db.timeSignature ?? null;
 
   const item: BackfillItem = {
     songId: db.songId,
@@ -85,6 +106,8 @@ export function mergeItem(prev: Partial<BackfillItem> | undefined, db: SongRow):
     dbYoutubeId,
     dbKey,
     dbCapo,
+    dbTempo,
+    dbTimeSignature,
     // Defaults: nothing saved, take from the DB. A song that already has a link
     // counts as "done" for the video.
     youtubeId: dbYoutubeId,
@@ -93,6 +116,10 @@ export function mergeItem(prev: Partial<BackfillItem> | undefined, db: SongRow):
     keySaved: false,
     capo: dbCapo,
     capoSaved: false,
+    tempo: dbTempo,
+    tempoSaved: false,
+    timeSignature: dbTimeSignature,
+    timeSignatureSaved: false,
   };
 
   // New per-field format only: keep saved fields, refresh unsaved from the DB.
@@ -103,8 +130,45 @@ export function mergeItem(prev: Partial<BackfillItem> | undefined, db: SongRow):
     item.key = item.keySaved ? prev.key ?? null : dbKey;
     item.capoSaved = prev.capoSaved ?? false;
     item.capo = item.capoSaved ? prev.capo ?? null : dbCapo;
+    item.tempoSaved = prev.tempoSaved ?? false;
+    item.tempo = item.tempoSaved ? prev.tempo ?? null : dbTempo;
+    item.timeSignatureSaved = prev.timeSignatureSaved ?? false;
+    item.timeSignature = item.timeSignatureSaved ? prev.timeSignature ?? null : dbTimeSignature;
   }
 
+  // A pushed detection stays "unverified" only while the DB still holds it
+  // (an edit in the app makes it someone's choice).
+  item.autoTempo = prev?.autoTempo && prev.autoTempo === dbTempo ? prev.autoTempo : null;
+  item.autoTimeSignature =
+    prev?.autoTimeSignature && prev.autoTimeSignature === dbTimeSignature ? prev.autoTimeSignature : null;
+
+  // A save that already reached the DB (after `yt:push`) hands the field back to
+  // the DB, so a later push can't revert edits made in the app since then. It
+  // also confirms a pushed detection.
+  const pushedTempo = item.tempo ? String(Math.round(Number(item.tempo))) : null;
+  if (item.tempoSaved && pushedTempo === dbTempo) {
+    item.tempoSaved = false;
+    item.autoTempo = null;
+  }
+  const pushedTime = item.timeSignature ? normalizeTimeSignature(item.timeSignature) : null;
+  if (item.timeSignatureSaved && pushedTime === dbTimeSignature) {
+    item.timeSignatureSaved = false;
+    item.autoTimeSignature = null;
+  }
+  if (item.keySaved && item.key === dbKey) item.keySaved = false;
+  if (item.capoSaved && item.capo === dbCapo) item.capoSaved = false;
+
+  return item;
+}
+
+/** Fills fields added after a review file was written (tempo, time signature). */
+function withDefaults(item: BackfillItem): BackfillItem {
+  item.dbTempo ??= null;
+  item.dbTimeSignature ??= null;
+  item.tempoSaved ??= false;
+  item.tempo ??= item.dbTempo;
+  item.timeSignatureSaved ??= false;
+  item.timeSignature ??= item.dbTimeSignature;
   return item;
 }
 
@@ -112,7 +176,9 @@ export const DATA_PATH = path.resolve(__dirname, "youtube-links.json");
 
 export function loadData(): BackfillFile | null {
   if (!fs.existsSync(DATA_PATH)) return null;
-  return JSON.parse(fs.readFileSync(DATA_PATH, "utf-8")) as BackfillFile;
+  const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf-8")) as BackfillFile;
+  data.items.forEach(withDefaults);
+  return data;
 }
 
 export function saveData(data: BackfillFile): void {

@@ -86,7 +86,7 @@ export function assignSnapshotVersions(versions: SnapshotVersion[], previous: Re
   return { versions: active, reserved: Object.keys(reserved).length ? reserved : undefined };
 }
 
-const headers = new Set(["title", "artist", "key", "capo", "tempo", "range", "language",
+const headers = new Set(["title", "artist", "key", "capo", "tempo", "time", "range", "language",
   "startMelody", "createdAt", "updatedAt", "illustrationId", "promptId"]);
 export function parseSnapshotSheet(content: string) {
   const lines = content.split("\n");

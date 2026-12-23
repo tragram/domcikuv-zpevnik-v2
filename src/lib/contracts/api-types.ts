@@ -100,6 +100,7 @@ export type SongDataApi = {
   startMelody?: string;
   language?: string;
   tempo?: number;
+  timeSignature?: string;
   capo?: number;
   range?: string;
   youtubeId?: string;
@@ -161,6 +162,7 @@ export type SongVersionApi = Omit<
   | "range"
   | "startMelody"
   | "tempo"
+  | "timeSignature"
   | "youtubeId"
   | "approvedBy"
   | "approvedAt"
@@ -178,6 +180,7 @@ export type SongVersionApi = Omit<
   range?: string | null;
   startMelody?: string | null;
   tempo?: string | null;
+  timeSignature?: string | null;
   youtubeId?: string | null;
   approvedBy?: string | null;
   approvedAt?: Date | string | null;

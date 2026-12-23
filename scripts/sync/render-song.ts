@@ -4,7 +4,7 @@ import { SongData } from "../../src/lib/songData";
 
 type SnapshotSheet = Pick<SongVersionDB,
   "songId" | "title" | "artist" | "key" | "createdAt" | "updatedAt" | "startMelody" |
-  "language" | "tempo" | "capo" | "range" | "chordpro"
+  "language" | "tempo" | "timeSignature" | "capo" | "range" | "chordpro"
 >;
 
 export function renderSnapshotSheet(
@@ -21,6 +21,7 @@ export function renderSnapshotSheet(
     startMelody: version.startMelody || undefined,
     language: version.language || "other",
     tempo: version.tempo ? Number(version.tempo) : undefined,
+    timeSignature: version.timeSignature || undefined,
     capo: version.capo || 0,
     range: version.range || undefined,
     chordpro: version.chordpro,

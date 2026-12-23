@@ -401,6 +401,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId, fromAdmin = false 
           key: parsed.key || prevState.key,
           capo: parsed.capo ? Number(parsed.capo) : prevState.capo,
           tempo: parsed.tempo || prevState.tempo,
+          timeSignature: parsed.time || prevState.timeSignature,
           language: parsed.language || prevState.language,
           chordpro: parsed.chordpro,
         }));

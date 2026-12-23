@@ -504,6 +504,11 @@ function SongVersionItem({
                 BPM: {version.tempo}
               </span>
             )}
+            {version.timeSignature !== null && (
+              <span className="bg-muted px-1.5 py-0.5 rounded">
+                {version.timeSignature}
+              </span>
+            )}
             <SongMaxWidth
               versionId={version.id}
               chordpro={version.chordpro}

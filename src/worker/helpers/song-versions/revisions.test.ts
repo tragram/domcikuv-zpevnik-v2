@@ -43,6 +43,7 @@ beforeEach(async () => {
   sqlite.exec(readFileSync("drizzle/0008_sturdy_morgan_stark.sql", "utf8"));
   sqlite.exec(readFileSync("drizzle/0009_living_snowbird.sql", "utf8"));
   sqlite.exec(readFileSync("drizzle/0012_unique_import_copies.sql", "utf8"));
+  sqlite.exec(readFileSync("drizzle/0018_time_signature.sql", "utf8"));
   sqlite.exec("PRAGMA foreign_keys = ON");
   const proxy = drizzle(
     async (query, params, method) => {
@@ -821,6 +822,27 @@ describe("submitted revision history", () => {
       expect(
         legacy.prepare("SELECT current_version_id FROM song").get(),
       ).toMatchObject({ current_version_id: "legacy-version" });
+    } finally {
+      legacy.close();
+    }
+  });
+  it("gives older snapshots an explicit null time signature and records it in new ones", () => {
+    const legacy = new DatabaseSync(":memory:");
+    try {
+      legacy.exec(versionHistoryFixture);
+      legacy.exec(`INSERT INTO user (id,name,email,email_verified,created_at,updated_at,last_login) VALUES ('legacy','Legacy','legacy@example.test',0,1,1,1);
+        INSERT INTO song (id,created_at,updated_at) VALUES ('legacy-song',1,1);
+        INSERT INTO song_version (id,song_id,status,title,artist,user_id,created_at,updated_at,chordpro) VALUES ('legacy-version','legacy-song','published','Legacy song','Artist','legacy',1,2,'Legacy sheet');`);
+      legacy.exec(readFileSync("drizzle/0008_sturdy_morgan_stark.sql", "utf8"));
+      legacy.exec(readFileSync("drizzle/0018_time_signature.sql", "utf8"));
+      const contentOfRevision = (number: number) =>
+        JSON.parse(
+          (legacy.prepare("SELECT content FROM song_revision WHERE number = ?").get(number) as { content: string }).content,
+        );
+      expect(contentOfRevision(1)).toHaveProperty("timeSignature", null);
+      legacy.exec("UPDATE song_version SET time_signature = '3/4', revision = 2");
+      expect(contentOfRevision(2)).toMatchObject({ timeSignature: "3/4", chordpro: "Legacy sheet" });
+      expect(() => legacy.exec("UPDATE song_revision SET status = 'x'")).toThrow(/immutable/);
     } finally {
       legacy.close();
     }
