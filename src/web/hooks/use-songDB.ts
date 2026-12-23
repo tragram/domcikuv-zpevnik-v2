@@ -19,11 +19,13 @@ import {
   indexSongbookEntries,
 } from "./use-user-data";
 
+export const CATALOG_STALE_TIME = 24 * 60 * 60_000;
+
 export const songsQueryOptions = () =>
   queryOptions({
     queryKey: songQueryKeys.catalog,
     queryFn: ({ client }) => fetchSongs(client),
-    staleTime: import.meta.env.DEV ? 0 : 24 * 60 * 60_000,
+    staleTime: import.meta.env.DEV ? 0 : CATALOG_STALE_TIME,
   });
 
 export const publicSongbooksQueryOptions = () =>

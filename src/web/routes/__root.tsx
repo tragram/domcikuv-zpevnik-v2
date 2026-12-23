@@ -4,11 +4,11 @@ import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { cacheRestored } from "src/web/lib/query-client";
 import { CustomError } from "~/components/CustomError";
 import { NotFound } from "~/components/NotFound";
-import { songsQueryOptions } from "~/hooks/use-songDB";
+import { CATALOG_STALE_TIME, songsQueryOptions } from "~/hooks/use-songDB";
 import { RouterContext } from "~/main";
 import { sessionQueryOptions } from "../hooks/use-user-data";
 
-let initialSessionCheckStarted = false;
+let initialChecksStarted = false;
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   notFoundComponent: NotFound,
@@ -20,10 +20,16 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     // can never hang the app.
     await cacheRestored;
 
-    const songsPromise = context.queryClient.prefetchQuery(songsQueryOptions());
+    // This also runs when a song link preloads on hover/touch, so past the first
+    // load dev must not treat the catalog as stale: each hover would refetch it.
+    const songsPromise = context.queryClient.prefetchQuery(
+      initialChecksStarted
+        ? { ...songsQueryOptions(), staleTime: CATALOG_STALE_TIME }
+        : songsQueryOptions(),
+    );
     // OAuth returns via a full page load and can leave a different cached user.
-    if (!initialSessionCheckStarted) {
-      initialSessionCheckStarted = true;
+    if (!initialChecksStarted) {
+      initialChecksStarted = true;
       void context.queryClient.prefetchQuery({ ...sessionQueryOptions(), staleTime: 0 });
     }
 
