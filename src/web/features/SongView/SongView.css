@@ -90,6 +90,9 @@
 #content-wrapper.measuring-container {
     /* allow the content wrapper grow too large so that a correction can be made */
     max-width: none !important;
+    /* it is a flex item: sections with a stacked marker (a minmax(0, 1fr) grid)
+       would let it shrink to the screen width and hide the overflow */
+    flex-shrink: 0;
 }
 
 /* Tabs and comments own their horizontal overflow, so their intrinsic text
