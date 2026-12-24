@@ -120,17 +120,15 @@ async function displayed(catalog: SongDataApi[], query: string) {
   state.query = query;
   const cache = new QueryClient();
   const db = buildSongDB(catalog, [], null);
-  let result!: ReturnType<typeof useDisplayedSongs>;
-  function List() {
-    result = useDisplayedSongs(db, null);
-    return null;
-  }
+  const seen = vi.fn<(result: ReturnType<typeof useDisplayedSongs>) => null>(() => null);
+  const List = () => seen(useDisplayedSongs(db, null));
   const root = createRoot(document.createElement("div"));
   await act(async () => root.render(<QueryClientProvider client={cache}><List /></QueryClientProvider>));
   await act(async () => root.unmount());
   cache.clear();
   state.query = "";
   vi.unstubAllGlobals();
+  const [result] = seen.mock.lastCall!;
   return { ...result, titles: result.songs.map((song) => song.title) };
 }
 
