@@ -49,7 +49,9 @@ const SongHeading: React.FC<SongHeadingProps> = ({
   const originalCapo = transpose?.originalCapo ?? songData.capo ?? 0;
   const setCapo = transpose?.setCapo;
   const songbookPersonalization = transpose?.songbookPersonalization;
-  const canEditCapo = !!userData && !!setCapo;
+  // Also without a login: like the key, the capo is then kept on this device.
+  // Shown even at 0, otherwise there would be nothing to click to set one.
+  const canEditCapo = !!setCapo;
   const showCapo = canEditCapo || capo > 0;
   const showRange = !songData.sourceAttribution && !!songData.range;
   const sourceName = songData.sourceAttribution && SONG_SOURCES_PRETTY[songData.sourceAttribution.sourceId];

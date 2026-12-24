@@ -17,14 +17,14 @@ interface CapoControlProps {
   setCapo: (capo: number) => void;
   // The song's original ("main") capo, used for the reset hint.
   originalCapo: number;
-  // When false (e.g. logged-out), just shows the capo as static text.
+  // When false (the editor preview), just shows the capo as static text.
   editable: boolean;
   className?: string;
 }
 
 /**
- * The "Capo: N" shown in the song heading. For logged-in users it's a button
- * that opens a small +/- stepper; otherwise it's plain text. The capo is purely
+ * The "Capo: N" shown in the song heading. In the song view it's a button
+ * that opens a small +/- stepper; in the editor preview it's plain text. The capo is purely
  * a cosmetic note the user keeps for themselves — changing it never re-spells
  * chords or moves the key.
  */
