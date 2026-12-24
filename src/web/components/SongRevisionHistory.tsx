@@ -22,6 +22,7 @@ import {
   revisionsQueryOptions,
 } from "~/services/version-service";
 import { songContentFields } from "src/lib/song-content";
+import { errorMessage } from "~/lib/error-message";
 import { songContentLabelMessages } from "~/lib/song-content-labels";
 import { versionStatusLabel } from "~/features/SongView/utils/versionDetails";
 import type { SongData } from "src/lib/songData";
@@ -83,9 +84,7 @@ export function SongRevisionHistory({
       toast.success(t`Content restored as a new revision`);
       setOpen(false);
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : t`Could not restore revision`,
-      );
+      toast.error(errorMessage(error, t`Could not restore revision`));
     } finally {
       setRestoring(false);
     }
@@ -114,7 +113,7 @@ export function SongRevisionHistory({
           </p>
           {history.isError && (
             <p role="alert">
-              <Trans>Could not load history.</Trans>{" "}
+              <Trans>Could not load history.</Trans> {errorMessage(history.error)}{" "}
               <button onClick={() => void history.refetch()}><Trans>Try again</Trans></button>
             </p>
           )}

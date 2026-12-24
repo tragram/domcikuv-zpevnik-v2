@@ -19,6 +19,7 @@ import { songPanelClassName } from "./songPanel";
 import { SongVersionHistory } from "./SongVersionHistory";
 import { songVersionsQueryOptions } from "~/services/song-service";
 import { useIsOnline } from "~/hooks/use-is-online";
+import { errorMessage } from "~/lib/error-message";
 import { versionLabel, versionBadgeLabel } from "~/lib/version-label";
 import { refreshSongVersions, versionAction } from "~/services/version-service";
 import { selectableVersionIds } from "src/lib/song-selection";
@@ -79,7 +80,7 @@ export function SongVersionBadge({
       await refreshSongVersions(queryClient, songData.id);
       await router.invalidate();
       toast.success(t`Official version selected`);
-    } catch (error) { toast.error(error instanceof Error ? error.message : t`Could not select official version`); }
+    } catch (error) { toast.error(errorMessage(error, t`Could not select official version`)); }
     finally { setMakingOfficial(false); }
   }
 

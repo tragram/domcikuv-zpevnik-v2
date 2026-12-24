@@ -42,12 +42,13 @@ const emptySongbooks: Songbook[] = [];
 const deriveSongDB = memoizeOne(buildSongDB);
 
 export function useSongDB(userData: UserData) {
-  const { data: songs = emptyCatalog, isFetching: isSongsSyncing } =
+  const { data: songs = emptyCatalog, isFetching: isSongsSyncing, isLoadingError, error } =
     useQuery(songsQueryOptions());
 
   const {
     data: publicSongbooks = emptySongbooks,
     isFetched: songbooksFetched,
+    isError: songbooksFailed,
   } = useQuery(publicSongbooksQueryOptions());
 
   const songDB = deriveSongDB(songs, publicSongbooks, userData);
@@ -56,9 +57,12 @@ export function useSongDB(userData: UserData) {
     songDB,
     catalog: songs,
     isSyncing: isSongsSyncing,
+    // Set only when there are no songs to show at all, not after a failed refresh.
+    loadError: isLoadingError ? error : null,
     // Whether the public-songbooks list has settled (resolved or errored) at least
     // once — distinct from `isSyncing`, which tracks only the songs query.
     songbooksFetched,
+    songbooksFailed,
   };
 }
 // Force a re-sync of the song DB regardless of staleTime. `refetchType: "all"`
@@ -105,6 +109,10 @@ export const getSongDB = async (queryClient: QueryClient) => {
 
   return buildSongDB(songs, publicSongbooks ?? [], userData);
 };
+
+/** Why the last download of the songs failed; `refreshAll` itself never rejects. */
+export const refreshError = (queryClient: QueryClient) =>
+  queryClient.getQueryState(songQueryKeys.catalog)?.error ?? null;
 
 export const refreshAll = (queryClient: QueryClient, userId?: string) =>
   Promise.all([

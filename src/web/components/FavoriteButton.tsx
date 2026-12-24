@@ -52,6 +52,7 @@ export function useToggleFavorite(
   const addMutationKey = ["add-favorite", userId];
   const addFavorite = useMutation({
     mutationKey: addMutationKey,
+    meta: { showsOwnError: true },
     mutationFn: (keyCapo: KeyCapo) => makeApiRequest(() =>
       client.api.favorites.$post({
         json: { songId: song.id, ...keyCapo, pinnedVersionId },
@@ -80,6 +81,7 @@ export function useToggleFavorite(
   });
 
   const removeFavorite = useMutation({
+    meta: { showsOwnError: true },
     mutationFn: () => makeApiRequest(() =>
       client.api.favorites.$delete({ json: { songId: song.id } }),
     ),

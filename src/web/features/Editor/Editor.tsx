@@ -33,6 +33,7 @@ import { Trans } from "@lingui/react/macro";
 
 import useLocalStorageState from "use-local-storage-state";
 import { convertToChordPro } from "src/lib/chords2chordpro";
+import { errorMessage } from "~/lib/error-message";
 import { cn } from "~/lib/utils";
 import { holdAppReload } from "~/services/app-updates";
 import { autofillChordpro } from "~/services/editor-service";
@@ -367,15 +368,19 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId, fromAdmin = false 
       versionId,
       true,
     );
-    if (backup || legacyBackup) {
-      const restored = backup ? JSON.parse(backup) as EditorState : legacyBackup!;
-      if (versionId && restored.expectedRevision == null) {
-        localStorage.removeItem(getEditorBackupKey(editorStateKey));
-        return;
-      }
-      setEditorState(restored);
-      setSubmitAttempted(false);
+    let restored: EditorState | null | undefined;
+    try {
+      restored = backup ? JSON.parse(backup) as EditorState : legacyBackup;
+    } catch (error) {
+      console.error("Unreadable editor backup:", error);
     }
+    if (!restored || (versionId && restored.expectedRevision == null)) {
+      if (backup) localStorage.removeItem(getEditorBackupKey(editorStateKey));
+      toast.info(t`There’s nothing to bring back.`);
+      return;
+    }
+    setEditorState(restored);
+    setSubmitAttempted(false);
   }, [editorStateKey, setEditorState, songData?.id, versionId]);
 
   const handleBackupAndInitialize = useCallback(() => {
@@ -390,9 +395,19 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId, fromAdmin = false 
       const reader = new FileReader();
       reader.onload = (e) => {
         const content = e.target?.result as string;
-        if (!content) return;
+        if (!content?.trim()) {
+          toast.error(t`The file is empty`);
+          return;
+        }
 
-        const parsed = parseChordPro(content);
+        let parsed: ReturnType<typeof parseChordPro>;
+        try {
+          parsed = parseChordPro(content);
+        } catch (error) {
+          console.error("Parsing the uploaded file failed:", error);
+          toast.error(t`Couldn’t read the file`);
+          return;
+        }
         backupEditorState(editorState);
         setEditorState((prevState) => ({
           ...prevState,
@@ -405,6 +420,10 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId, fromAdmin = false 
           language: parsed.language || prevState.language,
           chordpro: parsed.chordpro,
         }));
+      };
+      reader.onerror = () => {
+        console.error("Reading the uploaded file failed:", reader.error);
+        toast.error(t`Couldn’t read the file`);
       };
       reader.readAsText(file);
     }
@@ -446,6 +465,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId, fromAdmin = false 
       setEditorState(next);
     } catch (error) {
       console.error("Transpose failed:", error);
+      toast.error(t`Couldn’t transpose the song`, { description: errorMessage(error) });
     }
   };
 
@@ -478,10 +498,18 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId, fromAdmin = false 
             originalContent: previousContent,
             newContent,
           });
+        } else {
+          toast.info(t`The AI found no chords to add.`);
         }
       }
     } catch (error) {
       console.error(`Feature ${featureId} failed:`, error);
+      toast.error(
+        featureId === "autofill_chords"
+          ? t`Couldn’t fill in the missing chords`
+          : t`Couldn’t change the song’s text`,
+        { description: errorMessage(error) },
+      );
     } finally {
       setIsProcessing(false);
     }

@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import { queryOptions } from "@tanstack/react-query";
 import type { API } from "src/worker/api-client";
 import type { SongDataApi } from "src/lib/contracts/api-types";
@@ -19,7 +20,7 @@ export function feedSongQueryOptions(api: API, state?: Pick<SessionSyncState, "s
         : await api.songs.fetch[":id"].$get({ param: { id: songId! } });
       const sheet = await handleApiResponse<{ data: SongDataApi }>(response);
       if (state?.versionRevision != null && sheet.versionRevision !== state.versionRevision)
-        throw new Error("Waiting for the host to refresh this sheet");
+        throw new Error(t`Waiting for the host to refresh this sheet`);
       return sheet;
     },
     select: (data: SongDataApi): SongData => new SongData(data),

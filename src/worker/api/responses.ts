@@ -3,7 +3,7 @@ import { ContentfulStatusCode } from "hono/utils/http-status";
 
 import { zValidator } from "@hono/zod-validator";
 import { ValidationTargets } from "hono";
-import { ZodSchema } from "zod";
+import type { ZodError, ZodSchema } from "zod";
 
 export const successJSend = <T>(
   c: Context,
@@ -79,11 +79,23 @@ export const errorFail = (c: Context, error: Error) => {
 export const notLoggedInFail = (c: Context) => {
   return failJSend(
     c,
-    "Cannot add favorite song - no user logged in!",
+    "Log in to change your songbook",
     401,
     "NOT_LOGGED_IN",
   );
 };
+
+/** One readable line for all problems found by zod. */
+export const validationMessage = (
+  error: Pick<ZodError, "issues">,
+  target = "",
+) =>
+  error.issues
+    .map(({ path, message }) => {
+      const field = path.join(".") || target;
+      return field ? `${field}: ${message}` : message;
+    })
+    .join("; ");
 
 // convert zod responses to JSend
 export const zValidatorJSend = ((
@@ -92,11 +104,12 @@ export const zValidatorJSend = ((
 ) => {
   return zValidator(target, schema, (result, c) => {
     if (!result.success) {
-      const errorMessage = result.error.issues
-        .map((e) => `${e.path.join(".") || target}: ${e.message}`)
-        .join("; ");
-
-      return failJSend(c, errorMessage, 400, "VALIDATION_ERROR");
+      return failJSend(
+        c,
+        validationMessage(result.error, target),
+        400,
+        "VALIDATION_ERROR",
+      );
     }
   });
 }) as unknown as typeof zValidator;

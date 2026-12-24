@@ -2,6 +2,7 @@ import { ApiException } from "src/lib/contracts/jsend";
 import { VersionActionButton } from "~/components/VersionActionButton";
 import { useQueryClient } from "@tanstack/react-query";
 import { useIsOnline } from "~/hooks/use-is-online";
+import { errorMessage } from "~/lib/error-message";
 import { refreshSongVersions, versionAction, type VersionMutationInput } from "~/services/version-service";
 import { Link, useRouter } from "@tanstack/react-router";
 import {
@@ -424,7 +425,7 @@ function SongVersionItem({
   async function archive() {
     setArchiving(true);
     try { await versionAction(song.id, version.id, "archive", version.revision); await refreshSongVersions(cache, song.id); }
-    catch (error) { toast.error(error instanceof Error ? error.message : "Could not archive version"); }
+    catch (error) { toast.error(errorMessage(error)); }
     finally { setArchiving(false); }
   }
   const reviewState = `${version.revision}:${parentVersion?.revision}:${song.currentVersionId}`;
@@ -1170,8 +1171,8 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
     });
 
   // Queries
-  const { data: songs, isLoading: songsLoading } = useSongsAdmin(adminApi);
-  const { data: versions, isLoading: versionsLoading } =
+  const { data: songs, isLoading: songsLoading, error: songsError } = useSongsAdmin(adminApi);
+  const { data: versions, isLoading: versionsLoading, error: versionsError } =
     useVersionsAdmin(adminApi);
 
   // Mutations
@@ -1189,7 +1190,7 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
       onSuccess: () => { setLegacyRestore(null); toast.success("Version restored"); },
       onError: (error) => {
         if (error instanceof ApiException && error.status === 422) setLegacyRestore(input);
-        else { setLegacyRestore(null); toast.error(error.message); }
+        else { setLegacyRestore(null); toast.error(errorMessage(error)); }
       },
     });
   }
@@ -1349,7 +1350,12 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
   ]);
 
   if (songsLoading || versionsLoading) return <div>Loading...</div>;
-  if (!songs || !versions) return <div>Error loading data.</div>;
+  if (!songs || !versions)
+    return (
+      <div role="alert" className="text-destructive">
+        Could not load the songs. {errorMessage(songsError ?? versionsError)}
+      </div>
+    );
 
   const totalPages = Math.max(
     1,
@@ -1378,13 +1384,9 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
           toast.success("Version approved and published");
           if (autoGenerateIllustration && hasNoIllustration) {
             toast.info("Auto-generating illustration...");
-            generateIllustrationMutation.mutate(
-              { songId, setAsActive: true },
-              { onError: (error) => toast.error(error.message) },
-            );
+            generateIllustrationMutation.mutate({ songId, setAsActive: true });
           }
         },
-        onError: (error) => toast.error(error.message),
       },
     );
   };
@@ -1537,7 +1539,9 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
         hiddenColumns={validHiddenColumns}
         onColumnVisibilityChange={setColumnVisibility}
         isResetPending={resetDBMutation.isPending}
-        onResetDB={() => resetDBMutation.mutate()}
+        onResetDB={() => resetDBMutation.mutate(undefined, {
+          onSuccess: () => toast.success("Song database version reset"),
+        })}
       />
 
       <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
@@ -1615,7 +1619,6 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
                               ? "Version deleted. It stays visible because deleted items are shown."
                               : "Version deleted",
                           ),
-                          onError: (error) => toast.error(error.message),
                         },
                       )
                     }
@@ -1625,7 +1628,6 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
                         {
                           onSuccess: () =>
                             toast.success(input.clearOfficial ? "Official selection cleared" : "Official version selected"),
-                          onError: (error) => toast.error(error.message),
                         },
                       )
                     }
@@ -1638,7 +1640,6 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
                         },
                         {
                           onSuccess: () => toast.success("YouTube link updated"),
-                          onError: () => toast.error("Failed to update YouTube link"),
                         },
                       )
                     }

@@ -1,13 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { UserData, useUserData } from "src/web/hooks/use-user-data";
 import { API } from "src/worker/api-client";
 
+import { ApiException } from "src/lib/contracts/jsend";
 import type { SessionSyncState } from "src/lib/contracts/session-sync";
 import { OfflineNotice } from "~/components/OfflineIndicator";
+import { Button } from "~/components/ui/button";
 import { useIsOnline } from "~/hooks/use-is-online";
+import { errorMessage } from "~/lib/error-message";
 import { useMasterRelay } from "~/features/SongView/hooks/useMasterRelay";
 import { useShareSessionToggle } from "~/features/SongView/hooks/useShareSessionToggle";
 import SongView from "~/features/SongView/SongView";
@@ -20,11 +23,15 @@ export const Route = createFileRoute("/feed/$masterNickname")({
     // A live feed is online-only, but don't let an offline/failed initial fetch
     // error the whole route — render with no live state and let the component
     // show a graceful offline message (and reconnect when back online).
-    const liveState = await fetchFeed(params.masterNickname).catch(
-      () => undefined,
-    );
+    // An unknown nickname is final, though: there is nobody to wait for.
+    let unknownUser = false;
+    const liveState = await fetchFeed(params.masterNickname).catch((error: unknown) => {
+      unknownUser = error instanceof ApiException && error.status === 404;
+      return undefined;
+    });
     return {
       masterNickname: params.masterNickname,
+      unknownUser,
       liveState,
       api: context.api,
     };
@@ -32,9 +39,19 @@ export const Route = createFileRoute("/feed/$masterNickname")({
 });
 
 function RouteComponent() {
-  const { liveState, masterNickname, api } = Route.useLoaderData();
+  const { liveState, masterNickname, unknownUser, api } = Route.useLoaderData();
 
   const { userData } = useUserData();
+  if (unknownUser) {
+    return (
+      <div className="flex h-screen flex-col items-center justify-center gap-4 p-4 text-center">
+        <p className="text-lg"><Trans>There’s no user with the nickname “{masterNickname}”.</Trans></p>
+        <Button variant="outline" asChild>
+          <Link to="/"><Trans>Back to songbook</Trans></Link>
+        </Button>
+      </div>
+    );
+  }
   return (
     <FeedView
       masterNickname={masterNickname}
@@ -94,7 +111,9 @@ function FeedView({ liveState, masterNickname, userData, api }: FeedViewProps) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [currentSongId]);
-  const { data: songData } = useQuery(feedSongQueryOptions(api, feedStatus.sessionState));
+  const { data: songData, error: songError, isFetching, refetch } = useQuery(
+    feedSongQueryOptions(api, feedStatus.sessionState),
+  );
 
   if (!feedStatus.sessionState) {
     // Offline there's nothing to connect to — say so instead of spinning forever.
@@ -116,6 +135,16 @@ function FeedView({ liveState, masterNickname, userData, api }: FeedViewProps) {
             </p>
           )}
         </div>
+      </div>
+    );
+  }
+
+  if (!songData && songError && feedStatus.sessionState.songId) {
+    return (
+      <div className="flex h-screen flex-col items-center justify-center gap-4 p-4 text-center">
+        <p className="text-lg"><Trans>Couldn’t load the song {masterNickname} is playing.</Trans></p>
+        <p className="text-sm text-muted-foreground">{errorMessage(songError)}</p>
+        <Button disabled={isFetching} onClick={() => void refetch()}><Trans>Try again</Trans></Button>
       </div>
     );
   }

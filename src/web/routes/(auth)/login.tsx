@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { LoaderCircle } from "lucide-react";
 import { useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { errorMessage } from "~/lib/error-message";
 import { APP_NAME } from "~/lib/i18n";
 import { signIn } from "src/web/lib/auth-client";
 import { refreshUserData } from "~/hooks/use-user-data";
@@ -27,9 +28,13 @@ function LoginForm() {
   const isOnline = useIsOnline();
 
   const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | undefined>(
-    undefined,
-  );
+  const [loginError, setLoginError] = useState<string>();
+  // Also the `.catch` of each request: the auth client reports the server's
+  // refusals through `onError`, but a lost connection rejects the promise.
+  const showError = (error: unknown) => {
+    setLoginError(errorMessage(error));
+    setIsLoading(false);
+  };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -41,7 +46,7 @@ function LoginForm() {
     if (!email || !password) return;
 
     setIsLoading(true);
-    setErrorMessage("");
+    setLoginError(undefined);
 
     signIn.email(
       {
@@ -50,8 +55,7 @@ function LoginForm() {
       },
       {
         onError: (ctx) => {
-          setErrorMessage(ctx.error.message);
-          setIsLoading(false);
+          showError(ctx.error);
         },
         onSuccess: async () => {
           // Fetch the user's data (session, favorites, submissions) before
@@ -61,7 +65,7 @@ function LoginForm() {
           navigate({ to: redirectURL });
         },
       },
-    );
+    ).catch(showError);
   };
 
   return (
@@ -104,9 +108,9 @@ function LoginForm() {
               {isLoading ? <Trans>Logging in...</Trans> : <Trans>Log in</Trans>}
             </Button>
           </div>
-          {errorMessage && (
-            <span className="text-destructive text-center text-sm">
-              {errorMessage}
+          {loginError && (
+            <span role="alert" className="text-destructive text-center text-sm">
+              {loginError}
             </span>
           )}
           <div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
@@ -129,17 +133,16 @@ function LoginForm() {
                   {
                     onRequest: () => {
                       setIsLoading(true);
-                      setErrorMessage("");
+                      setLoginError(undefined);
                     },
                     onSuccess: async () => {
                       navigate({ to: redirectURL });
                     },
                     onError: (ctx) => {
-                      setIsLoading(false);
-                      setErrorMessage(ctx.error.message);
+                      showError(ctx.error);
                     },
                   },
-                )
+                ).catch(showError)
               }
             >
               <GithubIcon />
@@ -159,17 +162,16 @@ function LoginForm() {
                   {
                     onRequest: () => {
                       setIsLoading(true);
-                      setErrorMessage("");
+                      setLoginError(undefined);
                     },
                     onSuccess: async () => {
                       navigate({ to: redirectURL });
                     },
                     onError: (ctx) => {
-                      setIsLoading(false);
-                      setErrorMessage(ctx.error.message);
+                      showError(ctx.error);
                     },
                   },
-                )
+                ).catch(showError)
               }
             >
               <GoogleIcon />

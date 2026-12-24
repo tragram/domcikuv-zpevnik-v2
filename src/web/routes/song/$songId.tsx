@@ -31,7 +31,7 @@ export const Route = createFileRoute("/song/$songId")({
   pendingMs: 200,
   pendingMinMs: 0, // A genuine cache miss should not add an artificial 1s delay.
   pendingComponent: SongPendingComponent,
-  errorComponent: (props) => assetLoadError.test(props.error.message) ? <CustomError {...props} /> : <SongLoaderErrorComponent from="/song/$songId" />,
+  errorComponent: (props) => assetLoadError.test(props.error.message) ? <CustomError {...props} /> : <SongLoaderErrorComponent from="/song/$songId" error={props.error} />,
 });
 
 function RouteComponent() {

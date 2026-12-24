@@ -3,6 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { NICKNAME_MAX_LENGTH } from "src/lib/nickname";
+import { errorMessage } from "~/lib/error-message";
 import { localizedNicknameError, nicknameRulesMessage } from "~/lib/nickname-messages";
 import { Button } from "~/components/ui/button";
 import {
@@ -91,11 +92,9 @@ export function SetNicknameDialog({
       onSaved?.(trimmed);
     } catch (err) {
       if (err instanceof ApiException && err.code === "NICKNAME_TAKEN") {
-        setError(err.message);
+        setError(t`Nickname is already taken`);
       } else {
-        setError(
-          err instanceof Error ? err.message : t`Failed to save nickname`,
-        );
+        setError(errorMessage(err, t`Failed to save nickname`));
       }
     } finally {
       setSaving(false);

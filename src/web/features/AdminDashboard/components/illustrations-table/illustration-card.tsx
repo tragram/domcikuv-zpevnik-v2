@@ -33,7 +33,6 @@ import {
 import DeletePrompt from "~/components/dialogs/delete-prompt";
 import type { IllustrationSong } from "~/services/illustration-service";
 import type { IllustrationModifySchema } from "src/lib/contracts/api-types";
-import { ApiException } from "src/lib/contracts/jsend";
 
 interface IllustrationCardProps {
   song: IllustrationSong;
@@ -65,10 +64,8 @@ export function IllustrationCard({
       await updateMutation.mutateAsync({ id, data: illustrationData });
       toast.success("Illustration updated successfully");
       setIsEditDialogOpen(false);
-    } catch (error) {
-      if (error instanceof ApiException)
-        toast.error(error?.message || "Failed to update illustration");
-      console.error("Update error:", error);
+    } catch {
+      /* the shared mutation toast already reported it */
     }
   };
 
@@ -76,10 +73,8 @@ export function IllustrationCard({
     try {
       await deleteMutation.mutateAsync(illustration.id);
       toast.success("Illustration deleted successfully");
-    } catch (error) {
-      if (error instanceof ApiException)
-        toast.error(error?.message || "Failed to update illustration");
-      console.error("Delete error:", error);
+    } catch {
+      /* the shared mutation toast already reported it */
     }
   };
 
@@ -87,10 +82,8 @@ export function IllustrationCard({
     try {
       await restoreMutation.mutateAsync(illustration.id);
       toast.success("Illustration restored successfully");
-    } catch (error) {
-      if (error instanceof ApiException)
-        toast.error(error?.message || "Failed to update illustration");
-      console.error("Restore error:", error);
+    } catch {
+      /* the shared mutation toast already reported it */
     }
   };
 
@@ -103,10 +96,8 @@ export function IllustrationCard({
       toast.success(
         isActive ? "Illustration deactivated" : "Illustration activated",
       );
-    } catch (error) {
-      if (error instanceof ApiException)
-        toast.error(error?.message || "Failed to update illustration");
-      console.error("Toggle active error:", error);
+    } catch {
+      /* the shared mutation toast already reported it */
     }
   };
 

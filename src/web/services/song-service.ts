@@ -20,7 +20,7 @@ import {
   SongLanguage,
 } from "~/types/types";
 import { UserData } from "../hooks/use-user-data";
-import { makeApiRequest } from "src/lib/contracts/jsend";
+import { handleApiResponse, makeApiRequest } from "src/lib/contracts/jsend";
 import { QueryClient, queryOptions } from "@tanstack/react-query";
 import { getIsOnline } from "~/hooks/use-is-online";
 import { songbookSheet } from "src/lib/song-selection";
@@ -156,12 +156,19 @@ export const findOrFetchSong = async (
       : songs.find((song) => song.id === songId);
     if (cached) return cached instanceof SongData ? cached : new SongData(cached);
   }
+  const options = singleSongQueryOptions(songId, versionId);
+  const previousError = queryClient.getQueryState(options.queryKey)?.error;
   const raw = await queryClient.fetchQuery({
-    ...singleSongQueryOptions(songId, versionId),
+    ...options,
     staleTime: 0,
     // A cache miss must fail promptly offline instead of pausing navigation.
     networkMode: "always",
     retry: false,
+  }).catch((error: unknown) => {
+    // Losing the connection doesn't undo a confirmed removal or denial.
+    if (unavailableSheet(previousError) && !unavailableSheet(error))
+      queryClient.getQueryCache().find({ queryKey: options.queryKey })?.setState({ error: previousError });
+    throw error;
   });
   if (raw.publishedVersionIds) {
     // A fresh sheet also carries fresh song-wide choices. Keep the badge's
@@ -183,14 +190,14 @@ export const fetchPublicSongbooks = async (): Promise<Songbook[]> => {
 
 export const fetchFeed = async (
   masterNickname: string,
-): Promise<SessionSyncState | undefined> => {
+): Promise<SessionSyncState> => {
   const response = await client.api.session[":masterNickname"].$get({
     param: { masterNickname },
     query: {},
   });
-  let liveState: SessionSyncState | undefined;
-  if (response.ok) liveState = (await response.json()) as SessionSyncState;
-  return liveState;
+  // The live state itself isn't wrapped in JSend, but errors are.
+  if (!response.ok) return handleApiResponse<{ data: never }>(response);
+  return (await response.json()) as SessionSyncState;
 };
 
 export const pendingSongsQueryOptions = (userId?: string) =>

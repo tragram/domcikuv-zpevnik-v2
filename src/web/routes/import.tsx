@@ -1,6 +1,7 @@
 import {
   createFileRoute,
   Link,
+  isRedirect,
   redirect,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
@@ -10,17 +11,21 @@ import { Button } from "~/components/ui/button";
 import { ApiException, makeApiRequest } from "src/lib/contracts/jsend";
 import { getIsOnline } from "~/hooks/use-is-online";
 import { useQueryStore } from "~/features/SongList/searchStore";
+import { errorMessage } from "~/lib/error-message";
 import { songQueryKeys } from "~/services/song-query-keys";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 
-class ImportError extends Error {
-  songId?: string;
+class ImportError extends Error {}
 
-  constructor(message: string, songId?: string) {
-    super(message);
-    this.songId = songId;
+/** Why the import failed, in the user's language where the cause is known. */
+function importErrorMessage(error: unknown): string {
+  if (error instanceof ApiException) {
+    if (error.status === 401) return t`You must be logged in to import songs`;
+    if (error.code === "SOURCE_UNAVAILABLE") return t`Failed to fetch song from source website`;
+    if (error.code === "IMPORT_ERROR") return t`Could not extract lyrics from the source`;
   }
+  return errorMessage(error);
 }
 
 export const Route = createFileRoute("/import")({
@@ -62,31 +67,11 @@ export const Route = createFileRoute("/import")({
         state: { externalImportPreview: true },
       });
     } catch (error) {
-      if (error instanceof Response) {
+      if (isRedirect(error)) {
         throw error;
       }
 
-      if (error instanceof ApiException) {
-        let userMessage = error.message;
-        let songId: string | undefined;
-
-        if (error.status === 401) {
-          userMessage = t`You must be logged in to import songs`;
-        } else if (error.status === 422) {
-          userMessage = t`This song already exists in the database`;
-          if (error.code && typeof error.code === "string") {
-            songId = error.code;
-          }
-        } else if (error.status === 502) {
-          userMessage = t`Failed to fetch song from source website`;
-        } else if (error.status === 500) {
-          userMessage = t`Could not extract lyrics from the source`;
-        }
-
-        throw new ImportError(userMessage, songId);
-      }
-
-      throw error;
+      throw new ImportError(importErrorMessage(error));
     }
   },
   pendingComponent: ImportPendingComponent,
@@ -103,30 +88,23 @@ function ImportPendingComponent() {
 }
 
 function ImportErrorComponent({ error }: ErrorComponentProps) {
-  const songId = error instanceof ImportError ? error.songId : undefined;
   const canReturnToSearch = useQueryStore((state) => state.externalSearchTriggered);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4">
       <div className="max-w-md w-full outline-primary outline-2 rounded-lg shadow-lg p-6">
         <h1 className="text-2xl font-bold text-primary"><Trans>Import Failed</Trans></h1>
-        <p className="text-700 mb-6">{error.message}</p>
+        <p className="text-700 mb-6">
+          {/* Anything else comes from the address: its parameters didn't validate. */}
+          {error instanceof ImportError ? error.message : t`This import link isn’t valid.`}
+        </p>
 
         <div className="flex flex-wrap gap-2">
-          {(canReturnToSearch || !songId) && (
-            <Button variant="outline" asChild>
-              <Link to="/" replace={canReturnToSearch}>
-                {canReturnToSearch ? <Trans>Back to search</Trans> : <Trans>Back to Home</Trans>}
-              </Link>
-            </Button>
-          )}
-          {songId && (
-            <Button variant="outline" asChild>
-              <Link to="/song/$songId" params={{ songId }}>
-                <Trans>Go to Existing Song</Trans>
-              </Link>
-            </Button>
-          )}
+          <Button variant="outline" asChild>
+            <Link to="/" replace={canReturnToSearch}>
+              {canReturnToSearch ? <Trans>Back to search</Trans> : <Trans>Back to Home</Trans>}
+            </Link>
+          </Button>
         </div>
       </div>
     </div>

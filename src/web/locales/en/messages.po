@@ -178,10 +178,6 @@ msgstr "All"
 msgid "Already have an account?"
 msgstr "Already have an account?"
 
-#: src/web/routes/(auth)/profile.tsx
-msgid "An unexpected error occurred while updating profile."
-msgstr "An unexpected error occurred while updating profile."
-
 #: src/web/components/CustomError.tsx
 msgid "Another songbook tab didn’t respond. Open it and retry. If it’s running an older version, finish your work there and close it."
 msgstr "Another songbook tab didn’t respond. Open it and retry. If it’s running an older version, finish your work there and close it."
@@ -305,6 +301,8 @@ msgstr "Back to search"
 #: src/web/components/CustomError.tsx
 #: src/web/components/NotFound.tsx
 #: src/web/features/SongView/settings/Toolbar.tsx
+#: src/web/routes/feed/$masterNickname.tsx
+#: src/web/services/song-loader.tsx
 msgid "Back to songbook"
 msgstr "Back to songbook"
 
@@ -547,17 +545,65 @@ msgstr "Could not restore revision"
 msgid "Could not select official version"
 msgstr "Could not select official version"
 
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "Couldn’t ask Google for access to YouTube"
+msgstr "Couldn’t ask Google for access to YouTube"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Couldn’t change the song’s text"
+msgstr "Couldn’t change the song’s text"
+
 #: src/web/services/app-updates.ts
 msgid "Couldn’t check for updates · Retry"
 msgstr "Couldn’t check for updates · Retry"
+
+#: src/web/lib/error-message.ts
+msgid "Couldn’t connect. Check your internet connection and try again."
+msgstr "Couldn’t connect. Check your internet connection and try again."
 
 #: src/web/features/SongList/useYoutubeExport.ts
 msgid "Couldn't create the playlist. Please try again."
 msgstr "Couldn't create the playlist. Please try again."
 
+#: src/web/features/Editor/Editor.tsx
+msgid "Couldn’t fill in the missing chords"
+msgstr "Couldn’t fill in the missing chords"
+
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "Couldn't load other versions."
 msgstr "Couldn't load other versions."
+
+#: src/web/routes/index.tsx
+msgid "Couldn’t load the list of songbooks. Please try again."
+msgstr "Couldn’t load the list of songbooks. Please try again."
+
+#: src/web/services/song-loader.tsx
+msgid "Couldn’t load the song"
+msgstr "Couldn’t load the song"
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "Couldn’t load the song {masterNickname} is playing."
+msgstr "Couldn’t load the song {masterNickname} is playing."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Couldn’t load the songs"
+msgstr "Couldn’t load the songs"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Couldn’t load the whole songbook. Some songs may be missing."
+msgstr "Couldn’t load the whole songbook. Some songs may be missing."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Couldn’t log out"
+msgstr "Couldn’t log out"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Couldn’t read the file"
+msgstr "Couldn’t read the file"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Couldn’t refresh the songs"
+msgstr "Couldn’t refresh the songs"
 
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "Couldn't refresh versions. Showing downloaded history."
@@ -570,6 +616,10 @@ msgstr "Couldn't save your key & capo"
 #: src/web/hooks/use-save-songbook-version.ts
 msgid "Couldn't save your version preference. Please try again."
 msgstr "Couldn't save your version preference. Please try again."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Couldn’t transpose the song"
+msgstr "Couldn’t transpose the song"
 
 #: src/web/features/Editor/EditorSubmitDialog.tsx
 msgid "Create a new version"
@@ -926,10 +976,6 @@ msgstr "Generate on upload and set as the active illustration."
 msgid "Go Back"
 msgstr "Go Back"
 
-#: src/web/routes/import.tsx
-msgid "Go to Existing Song"
-msgstr "Go to Existing Song"
-
 #: src/web/features/Editor/Editor.tsx
 msgid "Go to song list"
 msgstr "Go to song list"
@@ -1279,6 +1325,7 @@ msgstr "Nickname"
 msgid "Nickname can only contain letters, numbers, and the characters . _ -"
 msgstr "Nickname can only contain letters, numbers, and the characters . _ -"
 
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
 #: src/web/routes/(auth)/profile.tsx
 msgid "Nickname is already taken"
 msgstr "Nickname is already taken"
@@ -1331,6 +1378,10 @@ msgstr "No options found."
 #: src/web/features/SongList/SongList.tsx
 msgid "No results found in external libraries either."
 msgstr "No results found in external libraries either."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "No results found in external libraries."
+msgstr "No results found in external libraries."
 
 #: src/web/components/RandomSong.tsx
 msgid "No Songs Available"
@@ -1880,6 +1931,10 @@ msgid "Search..."
 msgstr "Search..."
 
 #: src/web/features/SongList/SongList.tsx
+msgid "Searching external sources failed."
+msgstr "Searching external sources failed."
+
+#: src/web/features/SongList/SongList.tsx
 msgid "Searching external sources…"
 msgstr "Searching external sources…"
 
@@ -2054,6 +2109,10 @@ msgstr "Something went wrong"
 msgid "Something went wrong during submission"
 msgstr "Something went wrong during submission"
 
+#: src/web/lib/error-message.ts
+msgid "Something went wrong. Please try again."
+msgstr "Something went wrong. Please try again."
+
 #: src/web/features/SongView/settings/Toolbar.tsx
 msgid "Song actions"
 msgstr "Song actions"
@@ -2203,8 +2262,16 @@ msgid "Tempo"
 msgstr "Tempo"
 
 #: src/web/features/Editor/Editor.tsx
+msgid "The AI found no chords to add."
+msgstr "The AI found no chords to add."
+
+#: src/web/features/Editor/Editor.tsx
 msgid "The content is already in ChordPro format or no convertible chords were detected."
 msgstr "The content is already in ChordPro format or no convertible chords were detected."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "The file is empty"
+msgstr "The file is empty"
 
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "the host"
@@ -2250,9 +2317,21 @@ msgstr "The version saved in {owner}'s songbook could not be loaded."
 msgid "The version saved in the owner's songbook could not be loaded."
 msgstr "The version saved in the owner's songbook could not be loaded."
 
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "There’s no user with the nickname “{masterNickname}”."
+msgstr "There’s no user with the nickname “{masterNickname}”."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "There’s nothing to bring back."
+msgstr "There’s nothing to bring back."
+
 #: src/web/features/Editor/EditorSubmitDialog.tsx
 msgid "This draft can only be edited by its author or an admin."
 msgstr "This draft can only be edited by its author or an admin."
+
+#: src/web/routes/import.tsx
+msgid "This import link isn’t valid."
+msgstr "This import link isn’t valid."
 
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "This link opens a specific version of the song."
@@ -2261,10 +2340,6 @@ msgstr "This link opens a specific version of the song."
 #: src/web/components/OfflineIndicator.tsx
 msgid "This page needs an internet connection. Reconnect and try again — your saved songs are still available offline."
 msgstr "This page needs an internet connection. Reconnect and try again — your saved songs are still available offline."
-
-#: src/web/routes/import.tsx
-msgid "This song already exists in the database"
-msgstr "This song already exists in the database"
 
 #: src/web/features/Editor/EditorSettings.tsx
 msgid "This song already has an illustration."
@@ -2318,7 +2393,10 @@ msgstr "Transposing..."
 
 #: src/web/components/CustomError.tsx
 #: src/web/components/SongRevisionHistory.tsx
+#: src/web/features/SongList/SongList.tsx
 #: src/web/features/SongView/components/SongVersionHistory.tsx
+#: src/web/routes/feed/$masterNickname.tsx
+#: src/web/services/song-loader.tsx
 msgid "Try again"
 msgstr "Try again"
 
@@ -2495,6 +2573,10 @@ msgstr "Vocal range filter slider"
 msgid "Waiting for {masterNickname} to select a song..."
 msgstr "Waiting for {masterNickname} to select a song..."
 
+#: src/web/services/feed-song.ts
+msgid "Waiting for the host to refresh this sheet"
+msgstr "Waiting for the host to refresh this sheet"
+
 #: src/web/features/SongView/settings/Toolbar.tsx
 msgid "Watch in picture-in-picture"
 msgstr "Watch in picture-in-picture"
@@ -2556,6 +2638,10 @@ msgstr "You are viewing a different version from the current official one."
 msgid "You can view other versions without signing in. Sign in to save your own choice."
 msgstr "You can view other versions without signing in. Sign in to save your own choice."
 
+#: src/web/services/song-loader.tsx
+msgid "You don’t have access to this song"
+msgstr "You don’t have access to this song"
+
 #: src/web/routes/import.tsx
 msgid "You must be logged in to import songs"
 msgstr "You must be logged in to import songs"
@@ -2571,6 +2657,10 @@ msgstr "You need to be online to use this feature"
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "You saved this version in your songbook."
 msgstr "You saved this version in your songbook."
+
+#: src/web/features/SongView/hooks/useShareSessionToggle.ts
+msgid "You stopped sharing, but it may still be listed for a while."
+msgstr "You stopped sharing, but it may still be listed for a while."
 
 #: src/web/components/OfflineIndicator.tsx
 #: src/web/routes/feed/$masterNickname.tsx

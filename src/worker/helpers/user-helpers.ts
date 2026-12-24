@@ -1,4 +1,5 @@
 import { and, count, desc, eq, like, or } from "drizzle-orm";
+import { HTTPException } from "hono/http-exception";
 import { AppDatabase } from "src/lib/db/database";
 import { user, UserDB } from "src/lib/db/schema";
 import { moveToTrashR2 } from "./illustration-helpers";
@@ -129,7 +130,7 @@ export const createUser = async (
       .limit(1);
 
     if (emailExists.length > 0) {
-      throw new Error("A user with this email already exists");
+      throw new HTTPException(409, { message: "A user with this email already exists" });
     }
   }
 
@@ -152,7 +153,7 @@ export const getUser = async (
 ): Promise<UserDB | undefined> => {
   // Basic UUID validation
   if (!userId || userId.length < 10) {
-    throw new Error("Invalid user ID format (must be >=10 characters)");
+    throw new HTTPException(400, { message: "Invalid user ID format" });
   }
 
   const userData = await db
@@ -172,20 +173,20 @@ export const updateUser = async (
 ): Promise<UserDB> => {
   // Basic UUID validation
   if (!userId || userId.length < 10) {
-    throw new Error("Invalid user ID format");
+    throw new HTTPException(400, { message: "Invalid user ID format" });
   }
 
   // Check if user exists
   const existingUser = await getUser(db, userId);
 
   if (!existingUser) {
-    throw new Error("User not found");
+    throw new HTTPException(404, { message: "User not found" });
   }
 
   // be careful about changing the user themselves
   if (userId === currentUserId) {
     if (userData.isAdmin !== undefined && !userData.isAdmin) {
-      throw new Error("Cannot remove your own admin priviledges!");
+      throw new HTTPException(403, { message: "You cannot remove your own admin privileges" });
     }
   }
 
@@ -198,7 +199,7 @@ export const updateUser = async (
       .limit(1);
 
     if (emailExists.length > 0 && emailExists[0].id !== userId) {
-      throw new Error("A user with this email already exists");
+      throw new HTTPException(409, { message: "A user with this email already exists" });
     }
   }
 
@@ -233,12 +234,12 @@ export const setUserPassword = async (
   newPassword: string,
 ): Promise<UserDB> => {
   if (!userId || userId.length < 10) {
-    throw new Error("Invalid user ID format");
+    throw new HTTPException(400, { message: "Invalid user ID format" });
   }
 
   const existingUser = await getUser(db, userId);
   if (!existingUser) {
-    throw new Error("User not found");
+    throw new HTTPException(404, { message: "User not found" });
   }
 
   const ctx = await authInstance.$context;
@@ -272,26 +273,26 @@ export const deleteUser = async (
 ): Promise<UserDB> => {
   // Basic UUID validation
   if (!userId || userId.length < 10) {
-    throw new Error("Invalid user ID format");
+    throw new HTTPException(400, { message: "Invalid user ID format" });
   }
 
   // Prevent self-deletion
   if (userId === currentUserId) {
-    throw new Error("You cannot delete your own account");
+    throw new HTTPException(403, { message: "You cannot delete your own account" });
   }
 
   // Check if user exists and get additional info
   const existingUser = await getUser(db, userId);
 
   if (!existingUser) {
-    throw new Error("User not found");
+    throw new HTTPException(404, { message: "User not found" });
   }
 
   // disallow deletion of admins
   if (existingUser.isAdmin) {
-    throw new Error(
-      "Cannot delete an administrator. Please remove admin priviledges first",
-    );
+    throw new HTTPException(403, {
+      message: "Cannot delete an administrator. Remove their admin privileges first",
+    });
   }
   await db.delete(user).where(eq(user.id, userId));
 

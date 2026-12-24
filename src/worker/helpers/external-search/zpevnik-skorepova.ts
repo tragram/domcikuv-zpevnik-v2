@@ -147,6 +147,9 @@ export async function searchZpevnikSkorepova(
     console.error("Failed to update cache", error);
   }
 
+  // Nothing was ever downloaded, so "no match" would be wrong.
+  if (!freshData.songs.length) throw new Error("Zpevnik Skorepova is not available");
+
   // 4. Perform a local, case-insensitive search on the data
   const normalizedQuery = query.toLowerCase();
   return freshData.songs

@@ -151,14 +151,10 @@ export const songRoutes = buildApp()
     return successJSend(c, versions as SongVersionAdminApi[]);
   })
   .get("/:songId", async (c) => {
-    try {
-      return successJSend(
-        c,
-        await findSongWithAllData(c.var.db, c.req.param("songId")),
-      );
-    } catch {
-      return songNotFoundFail(c);
-    }
+    return successJSend(
+      c,
+      await findSongWithAllData(c.var.db, c.req.param("songId")),
+    );
   })
   .patch(
     "/:songId",

@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { authClient } from "src/web/lib/auth-client";
 import { YOUTUBE_PLAYLIST_MAX, YOUTUBE_PLAYLIST_SCOPE } from "src/lib/youtube";
 import { ApiException } from "src/lib/contracts/jsend";
+import { errorMessage } from "~/lib/error-message";
 import { createYoutubePlaylist } from "~/services/editor-service";
 
 const PENDING_EXPORT_KEY = "pendingYoutubePlaylistExport";
@@ -86,19 +87,22 @@ export function useYoutubeExport() {
             scopes: [YOUTUBE_PLAYLIST_SCOPE],
             callbackURL: window.location.href,
           };
-          if (e.code === "AUTH_REQUIRED") {
-            await authClient.signIn.social(googleAuthOptions);
-          } else {
-            await authClient.linkSocial(googleAuthOptions);
+          try {
+            const { error } = e.code === "AUTH_REQUIRED"
+              ? await authClient.signIn.social(googleAuthOptions)
+              : await authClient.linkSocial(googleAuthOptions);
+            if (error) throw error;
+          } catch (error) {
+            sessionStorage.removeItem(PENDING_EXPORT_KEY);
+            console.error("Could not ask Google for YouTube access", error);
+            toast.error(t`Couldn’t ask Google for access to YouTube`, {
+              description: errorMessage(error),
+            });
           }
           return;
         }
         console.error("Failed to create YouTube playlist", e);
-        toast.error(
-          e instanceof ApiException
-            ? e.message
-            : t`Couldn't create the playlist. Please try again.`,
-        );
+        toast.error(errorMessage(e, t`Couldn't create the playlist. Please try again.`));
       } finally {
         exportingRef.current = false;
         setIsExporting(false);

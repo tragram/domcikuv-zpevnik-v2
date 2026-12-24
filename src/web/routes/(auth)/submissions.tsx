@@ -2,7 +2,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { needsRevisionToBecomeOfficial } from "src/lib/song-version-policy";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
-import { toast } from "sonner";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "~/components/ui/button";
 import SongVersionStatusBadge from "~/components/SongVersionStatusBadge";
@@ -58,7 +57,6 @@ function UserSubmissions() {
       await refreshSongVersions(cache, version.songId);
       await router.invalidate();
     },
-    onError: (error) => toast.error(error.message),
   });
   const displayed = versions
     .filter((v) =>

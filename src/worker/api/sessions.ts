@@ -1,8 +1,7 @@
 import { desc, eq, gte } from "drizzle-orm";
 import { syncSession, user } from "src/lib/db/schema";
-import { zValidator } from "@hono/zod-validator";
 import { z } from "zod";
-import { errorJSend, successJSend } from "./responses";
+import { errorJSend, successJSend, zValidatorJSend } from "./responses";
 import { ContentfulStatusCode } from "hono/utils/http-status";
 import { buildApp } from "./utils";
 
@@ -57,8 +56,8 @@ const sessionSyncApp = buildApp()
   })
   .post(
     "/:masterNickname",
-    zValidator("param", z.object({ masterNickname: z.string().min(1) })),
-    zValidator("json", z.object({ songId: z.string().nullable() })),
+    zValidatorJSend("param", z.object({ masterNickname: z.string().min(1) })),
+    zValidatorJSend("json", z.object({ songId: z.string().nullable() })),
     async (c) => {
       const { masterNickname } = c.req.valid("param");
       const authUser = c.var.USER;
@@ -99,8 +98,8 @@ const sessionSyncApp = buildApp()
   )
   .get(
     "/:masterNickname",
-    zValidator("param", z.object({ masterNickname: z.string().min(1) })),
-    zValidator("query", z.object({ role: z.enum(["master", "follower"]).optional() })),
+    zValidatorJSend("param", z.object({ masterNickname: z.string().min(1) })),
+    zValidatorJSend("query", z.object({ role: z.enum(["master", "follower"]).optional() })),
     async (c) => {
       const { masterNickname } = c.req.valid("param");
       const { role: requestedRole } = c.req.valid("query");

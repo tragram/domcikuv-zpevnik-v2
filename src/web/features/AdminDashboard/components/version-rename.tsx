@@ -17,6 +17,7 @@ import {
 } from "~/components/ui/dialog";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
+import { errorMessage } from "~/lib/error-message";
 import { useUpdateVersion } from "~/services/admin-hooks";
 
 export function VersionRename({
@@ -34,7 +35,7 @@ export function VersionRename({
     originalLabel: string | null;
     revision: number;
   } | null>(null);
-  const rename = useUpdateVersion(adminApi);
+  const rename = useUpdateVersion(adminApi, { showsOwnError: true });
   const label = editorSubmitSchema.shape.label.safeParse(draft?.name);
 
   return (
@@ -104,7 +105,7 @@ export function VersionRename({
                 <p id={`${id}-error`} className="text-sm text-destructive">{label.error.issues[0].message}</p>
               )}
               {rename.isError && (
-                <p role="alert" className="text-sm text-destructive">{rename.error.message}</p>
+                <p role="alert" className="text-sm text-destructive">{errorMessage(rename.error)}</p>
               )}
             </div>
             <DialogFooter>

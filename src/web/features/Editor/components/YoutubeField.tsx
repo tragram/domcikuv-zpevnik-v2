@@ -5,6 +5,7 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 
 import { useIsOnline } from "~/hooks/use-is-online";
+import { errorMessage } from "~/lib/error-message";
 import {
   parseYoutubeId,
   youtubeEmbedUrl,
@@ -58,11 +59,7 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
     } catch (e) {
       console.error("YouTube search failed:", e);
       // The worker returns a user-facing message (e.g. quota reached); show it.
-      toast.error(
-        e instanceof Error && e.message
-          ? e.message
-          : t`YouTube search failed. Please try again.`,
-      );
+      toast.error(errorMessage(e, t`YouTube search failed. Please try again.`));
     } finally {
       setIsSearching(false);
     }

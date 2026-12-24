@@ -21,7 +21,6 @@ import {
   errorJSend,
   failJSend,
   itemNotFoundFail,
-  songNotFoundFail,
   successJSend,
   zValidatorJSend,
 } from "../responses";
@@ -66,11 +65,7 @@ export const illustrationPromptRoutes = buildApp()
       const promptData = c.req.valid("json");
       const db = c.var.db;
 
-      try {
-        await getSongBase(db, promptData.songId);
-      } catch {
-        return songNotFoundFail(c);
-      }
+      await getSongBase(db, promptData.songId); // throws if missing
 
       const newId = defaultPromptId(
         promptData.songId,
@@ -101,12 +96,7 @@ export const illustrationPromptRoutes = buildApp()
         c.req.valid("json");
       const db = c.var.db;
 
-      let song: PopulatedSongDB;
-      try {
-        song = await getSongPopulated(db, songId);
-      } catch {
-        return songNotFoundFail(c);
-      }
+      const song: PopulatedSongDB = await getSongPopulated(db, songId);
 
       // Check if prompt already exists to prevent duplicate generation costs
       const expectedId = defaultPromptId(
@@ -163,7 +153,7 @@ export const illustrationPromptRoutes = buildApp()
     if (dependentIllustrations)
       return failJSend(
         c,
-        "Cannot delete that is referenced by illustrations",
+        "Cannot delete a prompt that illustrations still use",
         400,
         "PROMPT_IN_USE",
       );

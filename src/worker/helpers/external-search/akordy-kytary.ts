@@ -10,41 +10,34 @@ const SEPARATOR = " — ";
 export async function searchAkordyKytary(
   query: string,
 ): Promise<ExternalSearchResult[]> {
-  try {
-    const response = await fetch(
-      `${BASE_URL}/public/author-autocomplete?typedText=${encodeURIComponent(query)}`,
-      { headers: { Accept: "application/json" } },
-    );
-
-    if (!response.ok) {
-      console.error(`Akordy Kytary search failed: ${response.status}`);
-      return [];
-    }
-
-    const data = (await response.json()) as KytaryAutocomplete;
-
-    return Object.entries(data)
-      .filter(
-        ([path, label]) =>
-          path.startsWith("/song/") && label.startsWith(SONG_PREFIX),
-      )
-      .map(([path, label]): ExternalSearchResult => {
-        const text = label.slice(SONG_PREFIX.length);
-        // Split on the last separator in case the title itself contains " — "
-        const idx = text.lastIndexOf(SEPARATOR);
-
-        return {
-          id: `akordy.kytary.cz${path}`,
-          title: idx === -1 ? text : text.slice(0, idx),
-          artist: idx === -1 ? "Unknown Artist" : text.slice(idx + SEPARATOR.length),
-          url: `${BASE_URL}${path}`,
-          sourceId: "akordy-kytary",
-        };
-      });
-  } catch (error) {
-    console.error("Error searching Akordy Kytary:", error);
-    return [];
+  const response = await fetch(
+    `${BASE_URL}/public/author-autocomplete?typedText=${encodeURIComponent(query)}`,
+    { headers: { Accept: "application/json" } },
+  );
+  if (!response.ok) {
+    throw new Error(`Akordy Kytary search failed: ${response.status}`);
   }
+
+  const data = (await response.json()) as KytaryAutocomplete;
+
+  return Object.entries(data)
+    .filter(
+      ([path, label]) =>
+        path.startsWith("/song/") && label.startsWith(SONG_PREFIX),
+    )
+    .map(([path, label]): ExternalSearchResult => {
+      const text = label.slice(SONG_PREFIX.length);
+      // Split on the last separator in case the title itself contains " — "
+      const idx = text.lastIndexOf(SEPARATOR);
+
+      return {
+        id: `akordy.kytary.cz${path}`,
+        title: idx === -1 ? text : text.slice(0, idx),
+        artist: idx === -1 ? "Unknown Artist" : text.slice(idx + SEPARATOR.length),
+        url: `${BASE_URL}${path}`,
+        sourceId: "akordy-kytary",
+      };
+    });
 }
 
 const KNOWN_ENVS = new Set(["verse", "chorus", "bridge", "interlude"]);

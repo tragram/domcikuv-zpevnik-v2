@@ -36,6 +36,7 @@ import { Switch } from "~/components/ui/switch";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { redirectSearchSchema } from "~/types/types";
 import { ApiException, handleApiResponse } from "src/lib/contracts/jsend";
+import { errorMessage } from "~/lib/error-message";
 import { cn } from "~/lib/utils";
 type ProfileUpdateResponse = {
   status: string;
@@ -170,17 +171,12 @@ function RouteComponent() {
         navigate({ to: searchRedirect });
       }
     } catch (err) {
-      if (err instanceof ApiException) {
-        if (err.code === "NICKNAME_TAKEN") {
-          setFieldErrors((prev) => ({ ...prev, nickname: err.message }));
-          toast.error(t`Nickname is already taken`);
-        } else {
-          toast.error(err.message || t`Failed to update profile`);
-        }
-      } else if (err instanceof Error) {
-        toast.error(err.message || t`Failed to update profile`);
+      if (err instanceof ApiException && err.code === "NICKNAME_TAKEN") {
+        const message = t`Nickname is already taken`;
+        setFieldErrors((prev) => ({ ...prev, nickname: message }));
+        toast.error(message);
       } else {
-        toast.error(t`An unexpected error occurred while updating profile.`);
+        toast.error(errorMessage(err, t`Failed to update profile`));
       }
     } finally {
       setSaving(false);
@@ -302,7 +298,13 @@ function RouteComponent() {
           hasChanges={hasChanges()}
           onSave={handleSaveProfile}
           onLogout={async () => {
-            await logoutUser();
+            try {
+              await logoutUser();
+            } catch (error) {
+              console.error("Sign-out failed:", error);
+              toast.error(t`Couldn’t log out`, { description: errorMessage(error) });
+              return;
+            }
             navigate({
               to: typeof redirectURL === "string" ? redirectURL : "/",
             }).then(() => router.invalidate());

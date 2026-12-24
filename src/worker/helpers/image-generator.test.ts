@@ -45,3 +45,25 @@ it("logs the OpenAI image error with credentials redacted and propagates it", as
     message: "404 Key [redacted API key] cannot access this model.",
   });
 });
+
+it("names the provider and code when a prompt fails, without the provider's own text", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.stubGlobal("fetch", async () =>
+    Response.json(
+      { error: { message: "Incorrect API key: sk-example123", code: "invalid_api_key" } },
+      { status: 401 },
+    ),
+  );
+  const generator = new ImageGenerator({
+    imageModel: "gpt-image-2.6-flare",
+    openaiApiKey: "sk-example123",
+    promptVersion: "v7",
+    summaryModel: "gpt-6-luna",
+  });
+
+  await expect(generator.generatePrompt("la ".repeat(50))).rejects.toMatchObject({
+    status: 502,
+    message: "OpenAI could not complete the request (invalid_api_key)",
+  });
+  expect(JSON.stringify(log.mock.calls)).not.toContain("sk-example123");
+});

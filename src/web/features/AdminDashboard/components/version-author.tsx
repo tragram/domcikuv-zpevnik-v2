@@ -13,6 +13,7 @@ import {
 } from "~/components/ui/dialog";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
+import { errorMessage } from "~/lib/error-message";
 import { useChangeVersionAuthor, useUsersAdmin } from "~/services/admin-hooks";
 import { Pagination } from "./shared/pagination";
 
@@ -36,7 +37,7 @@ export function VersionAuthor({ adminApi, version, online, onClose }: {
         version={version}
         disabled={!online}
         saving={changeAuthor.isPending}
-        error={changeAuthor.error?.message}
+        error={changeAuthor.error ? errorMessage(changeAuthor.error) : undefined}
         onCancel={onClose}
         onSave={(userId) => changeAuthor.mutate({
           songId: version.songId,
@@ -85,7 +86,7 @@ function AuthorPicker({ adminApi, version, disabled, saving, error, onCancel, on
           setSelectedId("");
         }} />
         {users.isPending && <p role="status" className="text-sm text-muted-foreground">Loading users…</p>}
-        {users.isError && <p role="alert" className="text-sm text-destructive">{users.error.message}</p>}
+        {users.isError && <p role="alert" className="text-sm text-destructive">{errorMessage(users.error)}</p>}
         {users.data?.users.length === 0 && <p className="text-sm text-muted-foreground">No users found.</p>}
         {users.data && users.data.users.length > 0 && (
           <fieldset className="max-h-64 space-y-1 overflow-y-auto" disabled={saving}>

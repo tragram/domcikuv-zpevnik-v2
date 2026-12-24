@@ -28,6 +28,8 @@ export interface DisplayedSongs {
    * `?songbook=` link param on each row, so the two can never drift apart.
    */
   foreignSongbookOwner?: string;
+  /** That songbook couldn't be loaded, so only its official songs are listed. */
+  songbookFailed: boolean;
 }
 
 // Reuse the ordinary browse order across a trip into SongView.
@@ -66,7 +68,7 @@ export function useDisplayedSongs(
     selectedSongbookId && selectedSongbookId !== userData?.profile.id
       ? selectedSongbookId
       : undefined;
-  const { data: ownerEntries } = useQuery({
+  const { data: ownerEntries, isLoadingError: songbookFailed } = useQuery({
     ...songbookEntriesQueryOptions(foreignOwner ?? ""),
     enabled: !!foreignOwner,
   });
@@ -113,5 +115,6 @@ export function useDisplayedSongs(
     songs: results?.songs ?? browseSongs(baseSongs, songDB, userData, filters, sort, !!foreignOwner && !!ownerEntries),
     bestLocalScore: results?.bestLocalScore ?? Infinity,
     foreignSongbookOwner: foreignOwner,
+    songbookFailed: !!foreignOwner && songbookFailed,
   };
 }

@@ -1,4 +1,5 @@
-import { beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { handleApiResponse } from "src/lib/contracts/jsend";
 import { route } from "./index";
 
 const { getSession, handler } = vi.hoisted(() => ({
@@ -17,7 +18,8 @@ vi.mock("./helpers/snapshot-cache", () => ({
   cachedSnapshot: async ({ dataset }: { dataset: string }) => dataset === "catalog" ? `[{"id":"song"}]` : `[]`,
 }));
 
-beforeEach(() => vi.clearAllMocks());
+beforeEach(() => { vi.clearAllMocks(); getSession.mockResolvedValue(null); });
+afterEach(() => vi.restoreAllMocks());
 
 it("serves public catalog reads without looking up the visitor's session", async () => {
   const env = { DB: {}, KV: { get: async () => null } };
@@ -44,4 +46,51 @@ it("lets Better Auth handle its route directly and checks sessions for account d
 
   expect((await route.request("/api/favorites", undefined, env)).status).toBe(200);
   expect(getSession).toHaveBeenCalledOnce();
+});
+
+// Like the real runtime, a failed background task doesn't affect the response.
+const ctx = { waitUntil: (task: Promise<unknown>) => void task.catch(() => {}), passThroughOnException: () => {}, props: {} };
+const signedIn = () =>
+  getSession.mockResolvedValue({ session: {}, user: { id: "viewer" } } as never);
+/** A D1 binding whose queries all find nothing, or all fail with `error`. */
+const d1 = (error?: Error) => {
+  const run = async () => { if (error) throw error; return []; };
+  const statement = { bind: () => statement, raw: run, all: async () => ({ results: await run() }), run };
+  return { prepare: () => statement };
+};
+
+it("reports expected errors with their own message and status", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  signedIn();
+  const response = await route.request("/api/editor/missing", {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ title: "Song", artist: "Artist", chordpro: "[C]Lyrics" }),
+  }, { DB: d1() }, ctx);
+  await expect(handleApiResponse(response)).rejects.toMatchObject({ status: 404, message: "Song not found" });
+});
+
+it("names the invalid field when a profile is rejected", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  signedIn();
+  const body = new FormData();
+  body.set("name", "Name");
+  body.set("nickname", "not valid!");
+  const response = await route.request("/api/profile", { method: "PUT", body }, { DB: d1() }, ctx);
+  await expect(handleApiResponse(response)).rejects.toMatchObject({
+    status: 400, message: expect.stringMatching(/^nickname: Nickname can only contain/),
+  });
+});
+
+it("keeps the details of unexpected errors in the log", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  signedIn();
+  const response = await route.request("/api/favorites", undefined, { DB: d1(new Error("D1_ERROR: no such column secret")) }, ctx);
+  await expect(handleApiResponse(response)).rejects.toMatchObject({ status: 500, message: "Internal server error" });
+  expect(log).toHaveBeenCalled();
+});
+
+it("answers unknown addresses in the API's own format", async () => {
+  const response = await route.request("/api/nothing-here", undefined, { DB: {} });
+  await expect(handleApiResponse(response)).rejects.toMatchObject({ status: 404, message: "Unknown API address" });
 });

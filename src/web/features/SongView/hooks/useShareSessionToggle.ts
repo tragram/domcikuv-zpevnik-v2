@@ -1,5 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
+import { toast } from "sonner";
+import { t } from "@lingui/core/macro";
+import { errorMessage } from "~/lib/error-message";
 import { useUserData } from "~/hooks/use-user-data";
 import { makeApiRequest } from "src/lib/contracts/jsend";
 import { activeSessionsQueryOptions } from "~/hooks/use-active-sessions";
@@ -34,6 +37,11 @@ export function useShareSessionToggle() {
             );
           } catch (e) {
             console.error("Failed to end session on backend", e);
+            toast.error(t`You stopped sharing, but it may still be listed for a while.`, {
+              description: errorMessage(e),
+            });
+            // Undo the optimistic removal: the list still has the session.
+            void queryClient.invalidateQueries({ queryKey: activeSessionsQueryOptions().queryKey });
           }
         }
       }

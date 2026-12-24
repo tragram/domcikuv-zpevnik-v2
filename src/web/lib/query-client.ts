@@ -1,4 +1,4 @@
-import { defaultShouldDehydrateQuery, QueryClient } from "@tanstack/react-query";
+import { defaultShouldDehydrateQuery, MutationCache, QueryClient } from "@tanstack/react-query";
 import {
   PersistedClient,
   Persister,
@@ -6,11 +6,33 @@ import {
   persistQueryClientSubscribe,
 } from "@tanstack/react-query-persist-client";
 import { del, get, set } from "idb-keyval";
+import { toast } from "sonner";
+import { errorMessage } from "./error-message";
 import { isSheetQuery, unavailableSheet, watchDownloadedRevisions } from "./offline-sheets";
 import { songQueryKeys } from "../services/song-query-keys";
 import { shareCatalogAcrossTabs } from "./catalog-tab-sync";
 
+declare module "@tanstack/react-query" {
+  interface Register {
+    mutationMeta: {
+      /** The caller shows failures itself, so skip the shared error toast. */
+      showsOwnError?: boolean;
+    };
+  }
+}
+
+/** Every failed action says so, unless its own code already does. */
+export const createMutationCache = () =>
+  new MutationCache({
+    onError: (error, _variables, _context, mutation) => {
+      if (mutation.meta?.showsOwnError) return;
+      console.error("Action failed:", error);
+      toast.error(errorMessage(error));
+    },
+  });
+
 export const queryClient = new QueryClient({
+  mutationCache: createMutationCache(),
   defaultOptions: {
     queries: {
       gcTime: Infinity,

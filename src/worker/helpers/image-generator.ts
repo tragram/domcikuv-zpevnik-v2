@@ -1,10 +1,12 @@
 import { InferenceClient } from "@huggingface/inference";
+import { HTTPException } from "hono/http-exception";
 import OpenAI from "openai";
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import {
   SUMMARY_MODELS_API,
   SUMMARY_PROMPT_VERSIONS,
 } from "src/lib/contracts/image-generation";
+import { aiRequest } from "./ai-request";
 import type {
   AvailableImageModel,
   SummaryPromptVersion,
@@ -124,7 +126,7 @@ class OpenAIImageProvider implements ImageProvider {
     config: GenerationConfig,
   ): Promise<ArrayBuffer> {
     const apiKey = config.openaiApiKey;
-    if (!apiKey) throw new Error("OpenAI API key is required");
+    if (!apiKey) throw new HTTPException(500, { message: "The server has no API key for OpenAI" });
     const openai = new OpenAI({
       apiKey,
       organization: config.openaiOrgId,
@@ -154,12 +156,12 @@ class OpenAIImageProvider implements ImageProvider {
       });
 
     if (!response.data || response.data.length === 0) {
-      throw new Error("No image data returned from OpenAI");
+      throw new HTTPException(502, { message: "OpenAI returned no image" });
     }
 
     const base64 = response.data[0].b64_json;
     if (!base64) {
-      throw new Error("No base64 string returned from OpenAI");
+      throw new HTTPException(502, { message: "OpenAI returned no image" });
     }
 
     // Native fast decode using V8
@@ -175,17 +177,19 @@ class HuggingFaceImageProvider implements ImageProvider {
     config: GenerationConfig,
   ): Promise<ArrayBuffer> {
     if (!config.huggingFaceToken)
-      throw new Error("Hugging Face token is required");
+      throw new HTTPException(500, { message: "The server has no API key for Hugging Face" });
 
     const client = new InferenceClient(config.huggingFaceToken);
     const hfModel = PROVIDER_MODEL_NAMES[model as AvailableImageModel] || model;
 
-    const imageBlob = await client.textToImage({
-      model: hfModel,
-      inputs: prompt,
-      provider: "replicate",
-      parameters: { width: 512, height: 512 },
-    });
+    const imageBlob = await aiRequest("Hugging Face", () =>
+      client.textToImage({
+        model: hfModel,
+        inputs: prompt,
+        provider: "replicate",
+        parameters: { width: 512, height: 512 },
+      }),
+    );
 
     return await (imageBlob as unknown as Blob).arrayBuffer();
   }
@@ -197,28 +201,30 @@ class GoogleImageProvider implements ImageProvider {
     model: string,
     config: GenerationConfig,
   ): Promise<ArrayBuffer> {
-    if (!config.googleApiKey) throw new Error("Google API key is required");
+    if (!config.googleApiKey) throw new HTTPException(500, { message: "The server has no API key for Google" });
 
     const ai = new GoogleGenAI({ apiKey: config.googleApiKey });
     const googleModel =
       PROVIDER_MODEL_NAMES[model as AvailableImageModel] || model;
 
-    const response = await ai.models.generateContent({
-      model: googleModel,
-      contents: prompt,
-      config: {
-        imageConfig: {
-          aspectRatio: "1:1",
-          // imageSize left unset: the API only accepts "1K"/"2K"/"4K"
+    const response = await aiRequest("Google", () =>
+      ai.models.generateContent({
+        model: googleModel,
+        contents: prompt,
+        config: {
+          imageConfig: {
+            aspectRatio: "1:1",
+            // imageSize left unset: the API only accepts "1K"/"2K"/"4K"
+          },
         },
-      },
-    });
+      }),
+    );
 
     const parts = response.candidates?.[0]?.content?.parts;
     const imagePart = parts?.find((p) => p.inlineData?.data);
 
     if (!imagePart?.inlineData?.data) {
-      throw new Error("No image data returned from Google API");
+      throw new HTTPException(502, { message: "Google returned no image" });
     }
 
     // Native fast decode using V8
@@ -272,49 +278,53 @@ export class ImageGenerator {
       (version) => version === this.config.promptVersion,
     );
     if (!summaryModel || !promptVersion) {
-      throw new Error("This model and version can only reuse a saved prompt");
+      throw new HTTPException(400, { message: "This model and version can only reuse a saved prompt" });
     }
 
     if (lyrics.length < 100) {
-      throw new Error("Lyrics too short for meaningful prompt generation");
+      throw new HTTPException(400, { message: "The lyrics are too short to generate a prompt from" });
     }
 
     const instructions = PROMPTS[promptVersion];
     if (promptProvider(summaryModel) === "google") {
       if (!this.config.googleApiKey)
-        throw new Error("Google API key is required");
+        throw new HTTPException(500, { message: "The server has no API key for Google" });
       const google = new GoogleGenAI({ apiKey: this.config.googleApiKey });
-      const response = await google.models.generateContent({
-        model: summaryModel,
-        contents: lyrics,
-        config: {
-          systemInstruction: instructions,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
-        },
-      });
+      const response = await aiRequest("Google", () =>
+        google.models.generateContent({
+          model: summaryModel,
+          contents: lyrics,
+          config: {
+            systemInstruction: instructions,
+            thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
+          },
+        }),
+      );
       const prompt = response.text?.trim();
-      if (!prompt) throw new Error("Failed to generate prompt from Gemini");
+      if (!prompt) throw new HTTPException(502, { message: "Google returned an empty prompt" });
       return prompt;
     }
 
-    if (!this.config.openaiApiKey) throw new Error("OpenAI API key is required");
+    if (!this.config.openaiApiKey) throw new HTTPException(500, { message: "The server has no API key for OpenAI" });
     const openai = new OpenAI({
       apiKey: this.config.openaiApiKey,
       organization: this.config.openaiOrgId,
       project: this.config.openaiProjectId,
     });
 
-    const response = await openai.chat.completions.create({
-      model: summaryModel,
-      ...(summaryModel === "gpt-6-luna" && { reasoning_effort: "none" }),
-      messages: [
-        { role: "system", content: instructions },
-        { role: "user", content: lyrics },
-      ],
-    });
+    const response = await aiRequest("OpenAI", () =>
+      openai.chat.completions.create({
+        model: summaryModel,
+        ...(summaryModel === "gpt-6-luna" && { reasoning_effort: "none" }),
+        messages: [
+          { role: "system", content: instructions },
+          { role: "user", content: lyrics },
+        ],
+      }),
+    );
 
     const prompt = response.choices?.[0]?.message?.content;
-    if (!prompt) throw new Error("Failed to generate prompt from OpenAI");
+    if (!prompt) throw new HTTPException(502, { message: "OpenAI returned an empty prompt" });
 
     return prompt;
   }

@@ -19,6 +19,7 @@ import { getAutofillSettings } from "./admin/autofill";
 import { trustedUserMiddleware } from "./utils";
 import { EditorSubmissionResponse } from "src/lib/contracts/api-types";
 import { setSongbookEntry } from "../helpers/favorite-helpers";
+import { aiRequest } from "../helpers/ai-request";
 import {
   autofillChordproSchema,
   editorSubmitSchema,
@@ -124,7 +125,7 @@ const editorApp = buildApp()
       if (!apiKey) {
         return failJSend(
           c,
-          "Server configuration error",
+          "The server has no API key for the selected AI model",
           500,
           "MISSING_API_KEY",
         );
@@ -133,25 +134,29 @@ const editorApp = buildApp()
       let output: string | undefined;
       if (provider === "google") {
         const ai = new GoogleGenAI({ apiKey });
-        const response = await ai.models.generateContent({
-          model,
-          contents: chordpro,
-          config: {
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-            systemInstruction: AUTOFILL_INSTRUCTIONS,
-          },
-        });
+        const response = await aiRequest("Google", () =>
+          ai.models.generateContent({
+            model,
+            contents: chordpro,
+            config: {
+              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+              systemInstruction: AUTOFILL_INSTRUCTIONS,
+            },
+          }),
+        );
         output = response.text;
       } else {
         const client = new OpenAI({ apiKey });
-        const response = await client.responses.create({
-          model,
-          service_tier: "flex",
-          text: { format: { type: "text" }, verbosity: "low" },
-          reasoning: { effort: "none", summary: null },
-          instructions: AUTOFILL_INSTRUCTIONS,
-          input: chordpro,
-        });
+        const response = await aiRequest("OpenAI", () =>
+          client.responses.create({
+            model,
+            service_tier: "flex",
+            text: { format: { type: "text" }, verbosity: "low" },
+            reasoning: { effort: "none", summary: null },
+            instructions: AUTOFILL_INSTRUCTIONS,
+            input: chordpro,
+          }),
+        );
         output = response.output_text;
       }
 
@@ -163,8 +168,8 @@ const editorApp = buildApp()
       if (!filledChordpro) {
         return failJSend(
           c,
-          "AI returned empty response",
-          500,
+          "The AI returned an empty response",
+          502,
           "AI_EMPTY_RESPONSE",
         );
       }
@@ -188,8 +193,9 @@ const editorApp = buildApp()
       await setSongbookEntry(db, userId, result.newSong.id, {
         pinnedVersionId: result.newVersion.id,
       });
-    } catch {
-      /* non fatal */
+    } catch (error) {
+      // Non-fatal: the song itself is saved.
+      console.error("Could not pin the new song to the songbook:", error);
     }
     return successJSend(c, {
       song: result.newSong,
@@ -229,8 +235,9 @@ const editorApp = buildApp()
           || (ownsVersion && versionResult.status === "pending");
       try {
         await setSongbookEntry(db, userId, existingSong.id, pin ? { pinnedVersionId: versionResult.id } : {});
-      } catch {
-        /* non fatal */
+      } catch (error) {
+        // Non-fatal: the edit itself is saved.
+        console.error("Could not pin the saved version to the songbook:", error);
       }
     }
 

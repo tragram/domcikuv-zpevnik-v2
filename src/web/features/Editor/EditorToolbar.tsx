@@ -25,6 +25,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { errorMessage } from "~/lib/error-message";
 import { cn } from "~/lib/utils";
 import {
   generateSongIllustration,
@@ -262,7 +263,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
         return;
       }
       toast.error(t`Something went wrong during submission`, {
-        description: e instanceof Error ? e.message : String(e),
+        description: errorMessage(e),
       });
     } finally {
       setIsSubmitting(false);

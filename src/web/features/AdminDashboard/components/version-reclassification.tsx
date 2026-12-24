@@ -60,7 +60,6 @@ export function VersionReclassification({
       setOpen(false);
       toast.success("Applied as a correction to the parent; both histories preserved");
     },
-    onError: (error) => toast.error(error.message),
   });
   if (
     !target ||

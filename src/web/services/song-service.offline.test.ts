@@ -84,6 +84,22 @@ describe("offline version access", () => {
     await expect(findOrFetchSong([song], "song", "revision", cache)).rejects.toMatchObject({ status: 404 });
     cache.clear();
   });
+  it("remembers a confirmed removal when the next attempt can't reach the server", async () => {
+    vi.mocked(getIsOnline).mockReturnValue(true);
+    const cache = new QueryClient();
+    cache.setQueryData(singleSongQueryOptions("song", "revision").queryKey, song);
+    vi.stubGlobal("fetch", vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        status: "fail", failData: { message: "Version removed" },
+      }), { status: 404 }))
+      .mockRejectedValue(new TypeError("Failed to fetch")));
+    await expect(findOrFetchSong([song], "song", "revision", cache)).rejects.toMatchObject({ status: 404 });
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await expect(findOrFetchSong([song], "song", "revision", cache)).rejects.toThrow("Failed to fetch");
+      expect(getCachedSongVersion(cache, "song", "revision", [song])).toBeUndefined();
+    }
+    cache.clear();
+  });
   it("does not mask an online failure with stale history", async () => {
     vi.mocked(getIsOnline).mockReturnValue(true);
     const cache = new QueryClient();

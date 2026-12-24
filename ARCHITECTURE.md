@@ -89,10 +89,17 @@ A single global middleware:
 3. Fires-and-forgets a `lastLogin` timestamp update (`waitUntil`, doesn't
    block the request).
 
-A global `app.onError` handler turns `HTTPException`s and `ZodError`s into a
-consistent **JSend** envelope (`responses.ts`: `successJSend` / `failJSend`
-for expected 4xx / `errorJSend` for 5xx), so individual routes don't each
-reimplement error shaping.
+An `onError` handler on the exported `route` (not on `app`: `basePath()` returns
+a copy without it) turns `HTTPException`s and `ZodError`s into a consistent
+**JSend** envelope (`responses.ts`: `successJSend` / `failJSend` for expected
+4xx / `errorJSend` for 5xx), so individual routes don't each reimplement error
+shaping. Throw an `HTTPException` for anything the user should read; every other
+error is logged and answered with a generic "Internal server error".
+
+In the browser, failed mutations show a toast from the shared `MutationCache`
+(`query-client.ts`). A mutation that shows its own message sets
+`meta: { showsOwnError: true }`. Use `errorMessage()` (`lib/error-message.ts`)
+to turn any error into text for the user.
 
 Routes are mounted under `/api`:
 

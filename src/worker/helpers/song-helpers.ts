@@ -1,3 +1,4 @@
+import { HTTPException } from "hono/http-exception";
 import { versionNumbers } from "./song-versions/numbering";
 import { importVersionIdsWithSheetChanges } from "./song-versions/revisions";
 import { withSubmission } from "src/lib/song-submission";
@@ -353,7 +354,7 @@ export const getSongBase = async (
   songId: string,
 ): Promise<SongDataDB> => {
   const result = await db.query.song.findFirst({ where: eq(song.id, songId) });
-  if (!result) throw new Error("Song not found");
+  if (!result) throw new HTTPException(404, { message: "Song not found" });
   return result;
 };
 
@@ -365,7 +366,7 @@ export const getSongPopulated = async (db: AppDatabase, songId: string) => {
       currentIllustration: true,
     },
   });
-  if (!result) throw new Error("Song not found");
+  if (!result) throw new HTTPException(404, { message: "Song not found" });
   return result;
 };
 
@@ -380,7 +381,7 @@ export const findSongWithAllData = async (db: AppDatabase, songId: string) => {
     },
   });
 
-  if (!completeSong) throw new Error("Referenced song not found!");
+  if (!completeSong) throw new HTTPException(404, { message: "Song not found" });
   return completeSong;
 };
 
@@ -449,7 +450,10 @@ export const createSong = async (
   const now = new Date();
   const songId = songBaseId(submission.title, submission.artist);
 
-  const existingSong = await getSongBase(db, songId).catch(() => null);
+  const existingSong = await db.query.song.findFirst({
+    where: eq(song.id, songId),
+    columns: { id: true },
+  });
 
   if (!existingSong) {
     await db.insert(song).values({

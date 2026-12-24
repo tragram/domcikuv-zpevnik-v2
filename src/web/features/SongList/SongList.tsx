@@ -10,9 +10,10 @@ import {
   X,
   Youtube,
 } from "lucide-react";
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import useLocalStorageState from "use-local-storage-state";
 import { OfflineIndicator } from "~/components/OfflineIndicator";
 import { Button } from "~/components/ui/button";
@@ -20,9 +21,10 @@ import { Input } from "~/components/ui/input";
 import "~/features/SongList/SongList.css";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { usePullToRefresh } from "~/hooks/use-pull-to-refresh";
-import { refreshAll, refreshSongDB } from "~/hooks/use-songDB";
+import { refreshAll, refreshError } from "~/hooks/use-songDB";
 import { useScrollDirection } from "~/hooks/use-scroll-direction";
 import { UserData } from "~/hooks/use-user-data";
+import { errorMessage } from "~/lib/error-message";
 import { APP_NAME } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
@@ -41,10 +43,12 @@ const SCROLL_OFFSET_KEY = "scrollOffset";
 function SongList({
   songDB,
   songDBSyncing,
+  loadError,
   userData,
 }: {
   songDB: SongDB;
   songDBSyncing: boolean;
+  loadError: Error | null;
   userData: UserData;
 }) {
   const [scrollOffset, setScrollOffset] = useLocalStorageState<number>(
@@ -52,7 +56,7 @@ function SongList({
     { defaultValue: 0, storageSync: false },
   );
 
-  const { songs, bestLocalScore, foreignSongbookOwner } = useDisplayedSongs(
+  const { songs, bestLocalScore, foreignSongbookOwner, songbookFailed } = useDisplayedSongs(
     songDB,
     userData,
   );
@@ -67,9 +71,16 @@ function SongList({
     triggerExternalSearch,
     hasTriggeredExternalSearch,
     canSearchExternal,
+    externalSearchError,
+    retryExternalSearch,
   } = useExternalSearch(userData, Math.min(bestLocalScore, bestPendingScore));
 
   const { t } = useLingui();
+  useEffect(() => {
+    if (songbookFailed) {
+      toast.error(t`Couldn’t load the whole songbook. Some songs may be missing.`, { id: "songbook-failed" });
+    }
+  }, [songbookFailed, t]);
   const { resetFilters } = useFilterSettingsStore();
   const isToolbarVisible = useScrollDirection();
   const isOnline = useIsOnline();
@@ -86,7 +97,11 @@ function SongList({
     if (Date.now() - lastRefresh.current < 30_000) return;
     lastRefresh.current = Date.now();
     await refreshAll(queryClient, userId);
-  }, [queryClient, userId]);
+    const error = refreshError(queryClient);
+    if (!error) return;
+    lastRefresh.current = 0; // let the user try again at once
+    toast.error(t`Couldn’t refresh the songs`, { description: errorMessage(error) });
+  }, [queryClient, userId, t]);
   const refreshTarget = useRef<HTMLDivElement>(null);
   const { pullDistance, isReady } = usePullToRefresh(
     refreshTarget,
@@ -202,6 +217,13 @@ function SongList({
       (hasTriggeredExternalSearch &&
         !isLoadingExternal &&
         !hasExternalResults));
+
+  // Without this, a search that adds nothing to the local results looks ignored.
+  const showNoExternalResults =
+    hasTriggeredExternalSearch &&
+    !isLoadingExternal &&
+    !hasExternalResults &&
+    !externalSearchError;
 
   // --- Render Helpers ---
   const renderInternalSongs = () => (
@@ -409,6 +431,21 @@ function SongList({
             </div>
           )}
 
+          {externalSearchError && (
+            <div role="alert" className="flex flex-col items-center gap-3 py-6 text-center text-sm">
+              <p><Trans>Searching external sources failed.</Trans> {errorMessage(externalSearchError)}</p>
+              <Button variant="secondary" onClick={() => void retryExternalSearch()}>
+                <Trans>Try again</Trans>
+              </Button>
+            </div>
+          )}
+
+          {showNoExternalResults && !showUnifiedEmptyState && (
+            <p className="py-6 text-center text-sm text-muted-foreground">
+              <Trans>No results found in external libraries.</Trans>
+            </p>
+          )}
+
           {hasTriggeredExternalSearch &&
             hasExternalResults &&
             externalSongs.map((song) => (
@@ -423,11 +460,17 @@ function SongList({
         </div>
 
         {/* SECTION 4: Unified Empty State */}
-        {showUnifiedEmptyState && (
+        {loadError && !hasInternalResults && !songDBSyncing ? (
+          <div role="alert" className="flex flex-col items-center gap-4 p-6 text-center">
+            <p className="text-xl font-bold text-primary"><Trans>Couldn’t load the songs</Trans></p>
+            <p className="text-sm text-muted-foreground">{errorMessage(loadError)}</p>
+            <Button onClick={() => void refreshAll(queryClient, userId)}><Trans>Try again</Trans></Button>
+          </div>
+        ) : showUnifiedEmptyState && (
           <div className="flex flex-col h-full w-full items-center justify-center">
             <div className="text-primary text-center text-xl font-bold sm:text-2xl border border-dashed p-8 rounded-lg m-6 w-[80%] max-w-[800px] items-center justify-center leading-[1.7] lg:p-16">
               <p><Trans>No songs fulfill all the filters set!</Trans></p>
-              {hasTriggeredExternalSearch && !hasExternalResults && (
+              {showNoExternalResults && (
                 <p className="text-sm font-normal text-muted-foreground">
                   <Trans>No results found in external libraries either.</Trans>
                 </p>

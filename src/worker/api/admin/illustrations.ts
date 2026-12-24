@@ -1,4 +1,5 @@
 import { and, eq } from "drizzle-orm";
+import { HTTPException } from "hono/http-exception";
 import OpenAI from "openai";
 import { getSongPopulated } from "src/worker/helpers/song-helpers";
 import z from "zod";
@@ -88,12 +89,10 @@ export const coreGenerateIllustration = async (
   db: AppDatabase,
   illustrationData: IllustrationGenerateSchema,
 ) => {
-  let illustrationSong: PopulatedSongDB;
-  try {
-    illustrationSong = await getSongPopulated(db, illustrationData.songId);
-  } catch {
-    throw new Error("SONG_NOT_FOUND");
-  }
+  const illustrationSong: PopulatedSongDB = await getSongPopulated(
+    db,
+    illustrationData.songId,
+  );
 
   if (illustrationData.versionId) {
     const version = await db.query.songVersion.findFirst({
@@ -104,7 +103,8 @@ export const coreGenerateIllustration = async (
       ),
       with: { songImport: true, submission: true },
     });
-    if (!version || version.mergedIntoVersionId) throw new Error("SONG_NOT_FOUND");
+    if (!version || version.mergedIntoVersionId)
+      throw new HTTPException(404, { message: "Published version not found" });
     illustrationSong.currentVersion = version;
   }
 
@@ -113,8 +113,11 @@ export const coreGenerateIllustration = async (
     google: env.GOOGLE_API_KEY,
     huggingface: env.HUGGING_FACE_TOKEN,
   };
-  if (!imageKeys[MODEL_PROVIDERS[illustrationData.imageModel]]) {
-    throw new Error("MISSING_API_KEYS");
+  const imageProvider = MODEL_PROVIDERS[illustrationData.imageModel];
+  if (!imageKeys[imageProvider]) {
+    throw new HTTPException(500, {
+      message: `The server has no API key for ${imageProvider}`,
+    });
   }
 
   const generator = new ImageGenerator({
@@ -145,7 +148,9 @@ export const coreGenerateIllustration = async (
       illustrationData.imageModel,
     )
   ) {
-    throw new Error("DUPLICATE_ILLUSTRATION");
+    throw new HTTPException(409, {
+      message: "An illustration with this prompt and image model already exists",
+    });
   }
 
   const imageBuffer = await generator.generateImage(prompt.text);
@@ -216,12 +221,10 @@ export const illustrationRoutes = buildApp()
       const imageFile = validatedData.imageFile as File | null;
       const db = c.var.db;
 
-      let illustrationSong: PopulatedSongDB;
-      try {
-        illustrationSong = await getSongPopulated(db, validatedData.songId);
-      } catch {
-        return failJSend(c, "Referenced song not found", 400, "SONG_NOT_FOUND");
-      }
+      const illustrationSong: PopulatedSongDB = await getSongPopulated(
+        db,
+        validatedData.songId,
+      );
 
       let prompt;
       if (validatedData.promptId) {
@@ -262,7 +265,11 @@ export const illustrationRoutes = buildApp()
           validatedData.imageModel,
         )
       ) {
-        return failJSend(c, "Illustration exists", 400);
+        return failJSend(
+          c,
+          "An illustration with this prompt and image model already exists",
+          409,
+        );
       }
 
       const { imageURL, thumbnailURL } = await processAndUploadImages(
@@ -436,6 +443,7 @@ export const illustrationRoutes = buildApp()
       .set({ deleted: false, updatedAt: new Date() })
       .where(eq(songIllustration.id, c.req.param("id")))
       .returning();
+    if (!restored.length) return failJSend(c, "Illustration not found", 404);
     return successJSend(c, {
       restoredIllustration: restored[0] as SongIllustrationDB,
     });

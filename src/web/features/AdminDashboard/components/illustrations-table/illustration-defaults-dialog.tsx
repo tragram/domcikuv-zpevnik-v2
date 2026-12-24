@@ -16,6 +16,7 @@ import {
   DialogTrigger,
 } from "~/components/ui/dialog";
 import { Label } from "~/components/ui/label";
+import { errorMessage } from "~/lib/error-message";
 import {
   Select,
   SelectContent,
@@ -73,7 +74,7 @@ export function IllustrationDefaultsDialog({ adminApi }: { adminApi: AdminApi })
         >
           {defaults.isPending && <p role="status">Loading defaults…</p>}
           {defaults.isError && (
-            <p role="alert" className="text-destructive">Could not load defaults.</p>
+            <p role="alert" className="text-destructive">Could not load defaults. {errorMessage(defaults.error)}</p>
           )}
           <div className="space-y-2">
             <Label htmlFor="default-prompt-model">Prompt Model</Label>
@@ -114,7 +115,7 @@ export function IllustrationDefaultsDialog({ adminApi }: { adminApi: AdminApi })
             </Select>
           </div>
           {save.isError && (
-            <p role="alert" className="text-destructive">Could not save defaults.</p>
+            <p role="alert" className="text-destructive">Could not save defaults. {errorMessage(save.error)}</p>
           )}
           <DialogFooter>
             <Button type="button" variant="outline" disabled={save.isPending} onClick={() => changeOpen(false)}>

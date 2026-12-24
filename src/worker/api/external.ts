@@ -56,7 +56,13 @@ export const externalRoutes = buildApp()
 
       const newSongId = songBaseId(title, artist);
 
-      const response = await fetch(url);
+      const response = await fetch(url).catch((error: unknown) => {
+        console.error("Source unreachable", { url, error });
+        return null;
+      });
+      if (!response) {
+        return errorJSend(c, "Could not reach the source website", 502, "SOURCE_UNAVAILABLE");
+      }
       if (!response.ok) {
         const body = await response.text().catch(() => "");
         console.error("Source fetch failed", {
@@ -66,7 +72,12 @@ export const externalRoutes = buildApp()
           server: response.headers.get("server"),
           body: body.slice(0, 300),
         });
-        return errorJSend(c, "Source fetch failed", 502);
+        return errorJSend(
+          c,
+          `The source website refused the request (${response.status})`,
+          502,
+          "SOURCE_UNAVAILABLE",
+        );
       }
       
       let unparsedLyrics = "";
@@ -115,7 +126,7 @@ export const externalRoutes = buildApp()
       if (finishChordPro) unparsedLyrics = finishChordPro();
 
       if (!unparsedLyrics) {
-        return failJSend(c, "Error scraping song lyrics", 500, "IMPORT_ERROR");
+        return errorJSend(c, "No lyrics found on the source page", 502, "IMPORT_ERROR");
       }
 
       const chordPro = finishChordPro
@@ -163,7 +174,7 @@ export const externalRoutes = buildApp()
         newSongId,
         importedVersion.id,
       );
-      if (!existingSong) throw Error("Failed to create song!");
+      if (!existingSong) throw new Error("Imported version is missing right after its creation");
       await setSongbookEntry(db, user.id, existingSong.id, {
         pinnedVersionId: importedVersion.id,
       });

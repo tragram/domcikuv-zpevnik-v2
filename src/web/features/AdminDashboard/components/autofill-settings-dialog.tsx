@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select";
+import { errorMessage } from "~/lib/error-message";
 import {
   useAutofillSettings,
   useSaveAutofillSettings,
@@ -68,7 +69,7 @@ export function AutofillSettingsDialog({ adminApi }: { adminApi: AdminApi }) {
         >
           {settings.isPending && <p role="status">Loading settings…</p>}
           {settings.isError && (
-            <p role="alert" className="text-destructive">Could not load settings.</p>
+            <p role="alert" className="text-destructive">Could not load settings. {errorMessage(settings.error)}</p>
           )}
           <div className="space-y-2">
             <Label htmlFor="autofill-model">Model</Label>
@@ -88,7 +89,7 @@ export function AutofillSettingsDialog({ adminApi }: { adminApi: AdminApi }) {
             </Select>
           </div>
           {save.isError && (
-            <p role="alert" className="text-destructive">Could not save settings.</p>
+            <p role="alert" className="text-destructive">Could not save settings. {errorMessage(save.error)}</p>
           )}
           <DialogFooter>
             <Button type="button" variant="outline" disabled={save.isPending} onClick={() => changeOpen(false)}>

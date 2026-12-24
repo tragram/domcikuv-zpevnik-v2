@@ -12,6 +12,7 @@ export function useSaveSongbookVersion(songId: string, userId?: string) {
   const router = useRouter();
 
   return useMutation({
+    meta: { showsOwnError: true },
     mutationFn: (versionId: string) => makeApiRequest(() =>
       client.api.favorites[":songId"].$patch({
         param: { songId },

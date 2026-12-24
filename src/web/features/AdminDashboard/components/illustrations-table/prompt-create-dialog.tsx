@@ -28,7 +28,6 @@ import {
   useIllustrationOptions,
 } from "../../../../services/admin-hooks";
 import useLocalStorageState from "use-local-storage-state";
-import { ApiException } from "src/lib/contracts/jsend";
 import {
   AvailableSummaryModel,
   SummaryPromptVersion,
@@ -87,10 +86,8 @@ export function PromptCreateDialog({
       });
       toast.success("Prompt created successfully");
       resetAndClose();
-    } catch (err) {
-      if (err instanceof ApiException)
-        toast.error(err.message || "Failed to create prompt");
-      else toast.error("Failed to create prompt");
+    } catch {
+      /* the shared mutation toast already reported it */
     }
   };
 
@@ -103,10 +100,8 @@ export function PromptCreateDialog({
       });
       toast.success("Prompt generated successfully");
       resetAndClose();
-    } catch (err) {
-      if (err instanceof ApiException)
-        toast.error(err.message || "Failed to create prompt");
-      else toast.error("Failed to create prompt");
+    } catch {
+      /* the shared mutation toast already reported it */
     }
   };
 

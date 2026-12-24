@@ -17,7 +17,7 @@ import profileApp from "./api/userProfile";
 import { buildApp } from "./api/utils";
 import { HTTPException } from "hono/http-exception";
 import { z } from "zod";
-import { errorJSend, failJSend } from "./api/responses";
+import { errorJSend, failJSend, validationMessage } from "./api/responses";
 export { SessionSync } from "./durable-objects/SessionSync";
 import * as schema from "src/lib/db/schema";
 import { IllustrationGenerateSchema } from "src/lib/contracts/api-types"; // Or wherever your schema type lives
@@ -30,29 +30,6 @@ const publicReadPaths = new Set([
   "/api/songs/songbooks",
   "/api/session",
 ]);
-
-// 1. Centralized Error Handling
-// Catches all unhandled exceptions thrown in any downstream route
-app.onError((err, c) => {
-  console.error("Global Error Handler caught:", err);
-
-  // Handle expected HTTP errors (like 401, 404 thrown via new HTTPException)
-  if (err instanceof HTTPException) {
-    return errorJSend(c, err.message, err.status);
-  }
-
-  // Handle Zod validation errors globally so routes don't have to
-  if (err instanceof z.ZodError) {
-    return failJSend(c, err.flatten().formErrors[0] || "Validation error", 400);
-  }
-
-  // Fallback for unexpected errors
-  return errorJSend(
-    c,
-    err instanceof Error ? err.message : "Internal server error",
-    500,
-  );
-});
 
 export const route = app
   .basePath("/api")
@@ -86,7 +63,24 @@ export const route = app
     "/illustrations",
     buildApp().use(adminOrTrustedMiddleware).route("/", trustedGenerateRoute),
   )
-  .route("/session", sessionSyncApp);
+  .route("/session", sessionSyncApp)
+  // These must stay on the exported `route`: basePath() returns a copy of the
+  // app, so handlers registered on `app` itself would never run.
+  .notFound((c) => failJSend(c, "Unknown API address", 404))
+  .onError((err, c) => {
+    console.error("Global Error Handler caught:", err);
+
+    // Expected errors carry a message meant for the user.
+    if (err instanceof HTTPException) {
+      return errorJSend(c, err.message || "Request failed", err.status);
+    }
+    if (err instanceof z.ZodError) {
+      return failJSend(c, validationMessage(err), 400, "VALIDATION_ERROR");
+    }
+
+    // Anything else can contain SQL or other internals; those stay in the log.
+    return errorJSend(c, "Internal server error", 500);
+  });
 
 // Export the handlers for both HTTP and Queues
 export default {

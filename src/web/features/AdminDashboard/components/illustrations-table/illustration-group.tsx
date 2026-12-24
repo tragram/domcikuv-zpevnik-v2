@@ -75,11 +75,6 @@ export function SongIllustrationsGroup({
 
       if (!isExpanded) onToggleExpanded();
     },
-    onError: (error) => {
-      console.error("Create illustration error:", error);
-      // Ensure the specific server error message is shown
-      toast.error(error?.message || "Failed to create illustration");
-    },
   });
 
   const generateMutation = useMutation({
@@ -94,11 +89,6 @@ export function SongIllustrationsGroup({
       queryClient.invalidateQueries({ queryKey: ["songDBAdmin"] });
 
       if (!isExpanded) onToggleExpanded();
-    },
-    onError: (error) => {
-      console.error("Generate illustration error:", error);
-      // Ensure the specific server error message is shown
-      toast.error(error?.message || "Failed to generate illustration");
     },
   });
 
@@ -116,9 +106,8 @@ export function SongIllustrationsGroup({
           illustrationData as IllustrationGenerateSchema,
         );
       }
-    } catch (error) {
-      // Error handling is done in onError callbacks
-      console.error("Illustration creation/generation error:", error);
+    } catch {
+      /* the shared mutation toast already reported it */
     }
   };
 

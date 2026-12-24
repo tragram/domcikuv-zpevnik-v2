@@ -178,10 +178,6 @@ msgstr "Vše"
 msgid "Already have an account?"
 msgstr "Už máš účet?"
 
-#: src/web/routes/(auth)/profile.tsx
-msgid "An unexpected error occurred while updating profile."
-msgstr "Při úpravě profilu došlo k neočekávané chybě."
-
 #: src/web/components/CustomError.tsx
 msgid "Another songbook tab didn’t respond. Open it and retry. If it’s running an older version, finish your work there and close it."
 msgstr "Jiná záložka se zpěvníkem neodpověděla. Otevři ji a zkus to znovu. Pokud v ní běží starší verze, dokonči tam rozdělanou práci a zavři ji."
@@ -305,6 +301,8 @@ msgstr "Zpět na hledání"
 #: src/web/components/CustomError.tsx
 #: src/web/components/NotFound.tsx
 #: src/web/features/SongView/settings/Toolbar.tsx
+#: src/web/routes/feed/$masterNickname.tsx
+#: src/web/services/song-loader.tsx
 msgid "Back to songbook"
 msgstr "Zpět do zpěvníku"
 
@@ -547,17 +545,65 @@ msgstr "Revizi se nepodařilo obnovit"
 msgid "Could not select official version"
 msgstr "Oficiální verzi se nepodařilo zvolit"
 
+#: src/web/features/SongList/useYoutubeExport.ts
+msgid "Couldn’t ask Google for access to YouTube"
+msgstr "Google se nepodařilo požádat o přístup k YouTube"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Couldn’t change the song’s text"
+msgstr "Text písně se nepodařilo změnit"
+
 #: src/web/services/app-updates.ts
 msgid "Couldn’t check for updates · Retry"
 msgstr "Aktualizace se nepodařilo zkontrolovat · Zkusit znovu"
+
+#: src/web/lib/error-message.ts
+msgid "Couldn’t connect. Check your internet connection and try again."
+msgstr "Nepodařilo se připojit. Zkontroluj připojení k internetu a zkus to znovu."
 
 #: src/web/features/SongList/useYoutubeExport.ts
 msgid "Couldn't create the playlist. Please try again."
 msgstr "Playlist se nepodařilo vytvořit. Zkus to prosím znovu."
 
+#: src/web/features/Editor/Editor.tsx
+msgid "Couldn’t fill in the missing chords"
+msgstr "Chybějící akordy se nepodařilo doplnit"
+
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "Couldn't load other versions."
 msgstr "Ostatní verze se nepodařilo načíst."
+
+#: src/web/routes/index.tsx
+msgid "Couldn’t load the list of songbooks. Please try again."
+msgstr "Seznam zpěvníků se nepodařilo načíst. Zkus to prosím znovu."
+
+#: src/web/services/song-loader.tsx
+msgid "Couldn’t load the song"
+msgstr "Píseň se nepodařilo načíst"
+
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "Couldn’t load the song {masterNickname} is playing."
+msgstr "Píseň, kterou hraje {masterNickname}, se nepodařilo načíst."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Couldn’t load the songs"
+msgstr "Písně se nepodařilo načíst"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Couldn’t load the whole songbook. Some songs may be missing."
+msgstr "Zpěvník se nepodařilo načíst celý. Některé písně mohou chybět."
+
+#: src/web/routes/(auth)/profile.tsx
+msgid "Couldn’t log out"
+msgstr "Odhlášení se nepodařilo"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Couldn’t read the file"
+msgstr "Soubor se nepodařilo přečíst"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Couldn’t refresh the songs"
+msgstr "Písně se nepodařilo aktualizovat"
 
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "Couldn't refresh versions. Showing downloaded history."
@@ -570,6 +616,10 @@ msgstr "Tóninu a kapo se nepodařilo uložit"
 #: src/web/hooks/use-save-songbook-version.ts
 msgid "Couldn't save your version preference. Please try again."
 msgstr "Zvolenou verzi se nepodařilo uložit. Zkus to prosím znovu."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Couldn’t transpose the song"
+msgstr "Píseň se nepodařilo transponovat"
 
 #: src/web/features/Editor/EditorSubmitDialog.tsx
 msgid "Create a new version"
@@ -926,10 +976,6 @@ msgstr "Vytvoří se při odeslání a nastaví se jako aktivní ilustrace."
 msgid "Go Back"
 msgstr "Zpět"
 
-#: src/web/routes/import.tsx
-msgid "Go to Existing Song"
-msgstr "Přejít na existující píseň"
-
 #: src/web/features/Editor/Editor.tsx
 msgid "Go to song list"
 msgstr "Přejít na seznam písní"
@@ -1279,6 +1325,7 @@ msgstr "Přezdívka"
 msgid "Nickname can only contain letters, numbers, and the characters . _ -"
 msgstr "Přezdívka smí obsahovat jen písmena, číslice a znaky . _ -"
 
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
 #: src/web/routes/(auth)/profile.tsx
 msgid "Nickname is already taken"
 msgstr "Tahle přezdívka už je obsazená"
@@ -1331,6 +1378,10 @@ msgstr "Nic nenalezeno."
 #: src/web/features/SongList/SongList.tsx
 msgid "No results found in external libraries either."
 msgstr "Nic nenalezeno ani v externích knihovnách."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "No results found in external libraries."
+msgstr "V externích knihovnách nic nenalezeno."
 
 #: src/web/components/RandomSong.tsx
 msgid "No Songs Available"
@@ -1880,6 +1931,10 @@ msgid "Search..."
 msgstr "Hledat..."
 
 #: src/web/features/SongList/SongList.tsx
+msgid "Searching external sources failed."
+msgstr "Hledání v externích zdrojích se nepodařilo."
+
+#: src/web/features/SongList/SongList.tsx
 msgid "Searching external sources…"
 msgstr "Hledám v externích zdrojích…"
 
@@ -2054,6 +2109,10 @@ msgstr "Něco se pokazilo"
 msgid "Something went wrong during submission"
 msgstr "Při odesílání se něco pokazilo"
 
+#: src/web/lib/error-message.ts
+msgid "Something went wrong. Please try again."
+msgstr "Něco se pokazilo. Zkus to prosím znovu."
+
 #: src/web/features/SongView/settings/Toolbar.tsx
 msgid "Song actions"
 msgstr "Akce s písní"
@@ -2203,8 +2262,16 @@ msgid "Tempo"
 msgstr "Tempo"
 
 #: src/web/features/Editor/Editor.tsx
+msgid "The AI found no chords to add."
+msgstr "AI nenašla žádné akordy k doplnění."
+
+#: src/web/features/Editor/Editor.tsx
 msgid "The content is already in ChordPro format or no convertible chords were detected."
 msgstr "Obsah už je ve formátu ChordPro, nebo v něm nejsou žádné akordy k převodu."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "The file is empty"
+msgstr "Soubor je prázdný"
 
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "the host"
@@ -2250,9 +2317,21 @@ msgstr "Verzi uloženou ve zpěvníku uživatele {owner} se nepodařilo načíst
 msgid "The version saved in the owner's songbook could not be loaded."
 msgstr "Verzi uloženou ve zpěvníku vlastníka se nepodařilo načíst."
 
+#: src/web/routes/feed/$masterNickname.tsx
+msgid "There’s no user with the nickname “{masterNickname}”."
+msgstr "Uživatel s přezdívkou „{masterNickname}“ neexistuje."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "There’s nothing to bring back."
+msgstr "Není co obnovit."
+
 #: src/web/features/Editor/EditorSubmitDialog.tsx
 msgid "This draft can only be edited by its author or an admin."
 msgstr "Tento koncept může upravit jen jeho autor nebo administrátor."
+
+#: src/web/routes/import.tsx
+msgid "This import link isn’t valid."
+msgstr "Tento odkaz pro import není platný."
 
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "This link opens a specific version of the song."
@@ -2261,10 +2340,6 @@ msgstr "Tento odkaz otevírá konkrétní verzi písně."
 #: src/web/components/OfflineIndicator.tsx
 msgid "This page needs an internet connection. Reconnect and try again — your saved songs are still available offline."
 msgstr "Tahle stránka potřebuje internet. Připoj se a zkus to znovu — uložené písně máš dál k dispozici offline."
-
-#: src/web/routes/import.tsx
-msgid "This song already exists in the database"
-msgstr "Tahle píseň už v databázi je"
 
 #: src/web/features/Editor/EditorSettings.tsx
 msgid "This song already has an illustration."
@@ -2318,7 +2393,10 @@ msgstr "Transponuji..."
 
 #: src/web/components/CustomError.tsx
 #: src/web/components/SongRevisionHistory.tsx
+#: src/web/features/SongList/SongList.tsx
 #: src/web/features/SongView/components/SongVersionHistory.tsx
+#: src/web/routes/feed/$masterNickname.tsx
+#: src/web/services/song-loader.tsx
 msgid "Try again"
 msgstr "Zkusit znovu"
 
@@ -2495,6 +2573,10 @@ msgstr "Posuvník filtru hlasového rozsahu"
 msgid "Waiting for {masterNickname} to select a song..."
 msgstr "Čekám, až {masterNickname} zvolí píseň..."
 
+#: src/web/services/feed-song.ts
+msgid "Waiting for the host to refresh this sheet"
+msgstr "Čeká se, až správce aktualizuje tuto verzi písně"
+
 #: src/web/features/SongView/settings/Toolbar.tsx
 msgid "Watch in picture-in-picture"
 msgstr "Sledovat v obrazu v obraze"
@@ -2556,6 +2638,10 @@ msgstr "Prohlížíš si jinou verzi, než je momentálně ta oficiální."
 msgid "You can view other versions without signing in. Sign in to save your own choice."
 msgstr "Ostatní verze si můžeš prohlížet i bez přihlášení. Pro uložení vlastní volby se přihlas."
 
+#: src/web/services/song-loader.tsx
+msgid "You don’t have access to this song"
+msgstr "K této písni nemáš přístup"
+
 #: src/web/routes/import.tsx
 msgid "You must be logged in to import songs"
 msgstr "Pro import písní se musíš přihlásit"
@@ -2571,6 +2657,10 @@ msgstr "Tato funkce vyžaduje připojení k internetu"
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "You saved this version in your songbook."
 msgstr "Tuto verzi máš uloženou ve zpěvníku."
+
+#: src/web/features/SongView/hooks/useShareSessionToggle.ts
+msgid "You stopped sharing, but it may still be listed for a while."
+msgstr "Sdílení je vypnuté, ale ještě chvíli se může zobrazovat v seznamu."
 
 #: src/web/components/OfflineIndicator.tsx
 #: src/web/routes/feed/$masterNickname.tsx

@@ -187,6 +187,30 @@ describe("song version selection", () => {
     expect(findOrFetchSong).toHaveBeenCalledOnce();
   });
 
+  it("opens the downloaded copy of an exact link when the server can't be reached", async () => {
+    queryClient.setQueryData(["song", "fetch", "song", "linked"], { ...canonical, versionId: "linked" });
+    vi.mocked(findOrFetchSong).mockRejectedValue(new TypeError("Failed to fetch"));
+    expect((await load({ version: "linked" })).songData.versionId).toBe("linked");
+    await expect(load({ version: "never-downloaded" })).rejects.toThrow("Failed to fetch");
+    await expect(songLoader({
+      context: { queryClient }, params: { songId: "song" }, deps: { version: "linked" }, editing: true,
+    })).rejects.toThrow("Failed to fetch");
+  });
+
+  it.each([403, 404])("ignores the downloaded copy of an exact link after a confirmed %s", async (status) => {
+    queryClient.setQueryData(["song", "fetch", "song", "linked"], { ...canonical, versionId: "linked" });
+    vi.mocked(findOrFetchSong).mockRejectedValueOnce(new ApiException("No", status));
+    await expect(load({ version: "linked" })).rejects.toMatchObject({ status });
+  });
+
+  it("shows official when a saved sheet can't be downloaded", async () => {
+    queryClient.setQueryData(["favorites", "viewer"], [{ songId: "song", pinnedVersionId: "elsewhere" }]);
+    vi.mocked(findOrFetchSong).mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    const result = await load();
+    expect(result.songData.versionId).toBe("official");
+    expect(result.versionSelection.unavailable).toBe(true);
+  });
+
   it("gives an explicit version link precedence over songbook selection", async () => {
     vi.mocked(findOrFetchSong).mockResolvedValueOnce(new SongData({
       ...canonical, versionId: "linked",

@@ -37,6 +37,7 @@ import {
 } from "lucide-react";
 import { SongWithIllustrationsAndPrompts } from "~/services/illustration-service";
 import { AdminApi } from "src/worker/api-client";
+import { errorMessage } from "~/lib/error-message";
 import { cn } from "~/lib/utils";
 
 interface IllustrationsTableProps {
@@ -460,9 +461,7 @@ export function IllustrationsTable({ adminApi }: IllustrationsTableProps) {
             Error Loading Data
           </h3>
           <p className="text-sm opacity-90">
-            {error instanceof Error
-              ? error.message
-              : "An unexpected error occurred while fetching data."}
+            {errorMessage(error)}
           </p>
         </div>
       </div>

@@ -42,7 +42,7 @@ export function useExternalSearch(userData: UserData, bestLocalScore: number) {
     isOnline && !!userData && isQueryValidForExternal;
   const hasTriggeredExternalSearch = canSearchExternal && externalSearchTriggered;
 
-  const { data: externalSongData = [], isFetching: isLoadingExternal } = useQuery({
+  const { data: externalSongData = [], isFetching: isLoadingExternal, error, refetch } = useQuery({
     queryKey: ["externalSearch", query],
     queryFn: () => fetchExternalSearch(query),
     select: toSongData,
@@ -67,6 +67,8 @@ export function useExternalSearch(userData: UserData, bestLocalScore: number) {
   return {
     externalSongs,
     isLoadingExternal: hasTriggeredExternalSearch && isLoadingExternal,
+    externalSearchError: hasTriggeredExternalSearch && !isLoadingExternal ? error : null,
+    retryExternalSearch: refetch,
     triggerExternalSearch,
     hasTriggeredExternalSearch,
     canSearchExternal,

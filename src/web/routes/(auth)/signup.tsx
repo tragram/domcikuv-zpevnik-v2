@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { LoaderCircle } from "lucide-react";
 import { useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { errorMessage } from "~/lib/error-message";
 import { APP_NAME } from "~/lib/i18n";
 import { signIn, signUp } from "src/web/lib/auth-client";
 import { refreshUserData } from "~/hooks/use-user-data";
@@ -29,9 +30,13 @@ function SignupForm() {
   const safeRedirectURL = typeof redirectURL === "string" ? redirectURL : "/";
 
   const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | undefined>(
-    undefined,
-  );
+  const [signupError, setSignupError] = useState<string>();
+  const showError = (error: unknown) => {
+    setSignupError(errorMessage(error));
+    setIsLoading(false);
+  };
+  // The auth client returns the server's refusals, but a lost connection rejects.
+  const rejected = (error: unknown) => ({ error });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -46,23 +51,22 @@ function SignupForm() {
     if (!name || !email || !password || !confirmPassword) return;
 
     if (password !== confirmPassword) {
-      setErrorMessage(t`Passwords do not match`);
+      setSignupError(t`Passwords do not match`);
       return;
     }
 
     setIsLoading(true);
-    setErrorMessage("");
+    setSignupError(undefined);
 
     const { error } = await signUp.email({
       name,
       email,
       password,
       callbackURL: safeRedirectURL,
-    });
+    }).catch(rejected);
 
     if (error) {
-      setErrorMessage(error.message);
-      setIsLoading(false);
+      showError(error);
     } else {
       // Fetch the user's data (session, favorites, submissions) before
       // redirecting, so the destination renders complete instead of
@@ -133,9 +137,9 @@ function SignupForm() {
               {isLoading ? <Trans>Signing up...</Trans> : <Trans>Sign up</Trans>}
             </Button>
           </div>
-          {errorMessage && (
-            <span className="text-destructive text-center text-sm">
-              {errorMessage}
+          {signupError && (
+            <span role="alert" className="text-destructive text-center text-sm">
+              {signupError}
             </span>
           )}
 
@@ -153,15 +157,12 @@ function SignupForm() {
               disabled={isLoading || !isOnline}
               onClick={async () => {
                 setIsLoading(true);
-                setErrorMessage("");
+                setSignupError(undefined);
                 const { error } = await signIn.social({
                   provider: "github",
                   callbackURL: safeRedirectURL,
-                });
-                if (error) {
-                  setIsLoading(false);
-                  setErrorMessage(error.message);
-                }
+                }).catch(rejected);
+                if (error) showError(error);
               }}
             >
               <GithubIcon />
@@ -174,15 +175,12 @@ function SignupForm() {
               disabled={isLoading || !isOnline}
               onClick={async () => {
                 setIsLoading(true);
-                setErrorMessage("");
+                setSignupError(undefined);
                 const { error } = await signIn.social({
                   provider: "google",
                   callbackURL: safeRedirectURL,
-                });
-                if (error) {
-                  setIsLoading(false);
-                  setErrorMessage(error.message);
-                }
+                }).catch(rejected);
+                if (error) showError(error);
               }}
             >
               <GoogleIcon />

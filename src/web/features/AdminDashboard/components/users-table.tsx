@@ -43,6 +43,7 @@ import {
   useSetUserPassword,
 } from "../../../services/admin-hooks";
 import { AdminApi} from "src/worker/api-client";
+import { errorMessage } from "~/lib/error-message";
 import DeletePrompt from "../../../components/dialogs/delete-prompt";
 import { UserEditsDialog } from "./user-edits-dialog";
 import { UserDB } from "src/lib/db/schema";
@@ -141,7 +142,7 @@ export function UsersTable({ adminApi }: UsersTableProps) {
       <div className="space-y-4 p-8 text-center border-2 border-dashed border-destructive/40 bg-destructive/10 rounded-xl">
         <h3 className="text-lg font-bold text-destructive">Failed to load users</h3>
         <p className="text-foreground">
-          {error instanceof Error ? error.message : "Unknown error"}
+          {errorMessage(error)}
         </p>
       </div>
     );
@@ -572,10 +573,6 @@ function PasswordSection({
           setPassword("");
           setConfirm("");
         },
-        onError: (err) =>
-          toast.error(
-            err instanceof Error ? err.message : "Failed to set password",
-          ),
       },
     );
   };

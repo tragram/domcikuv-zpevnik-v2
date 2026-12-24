@@ -15,7 +15,9 @@ export interface StandardAuthResponse {
 }
 
 export async function logoutUser() {
-  await authClient.signOut();
+  // Without this, a failed sign-out looks done while the session is still valid.
+  const { error } = await authClient.signOut();
+  if (error) throw error;
 
   queryClient.removeQueries({ queryKey: ["favorites"] });
   queryClient.removeQueries({ queryKey: ["submissions"] });

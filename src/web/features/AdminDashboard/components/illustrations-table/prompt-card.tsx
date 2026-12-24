@@ -35,7 +35,7 @@ export function PromptCard({ prompt }: PromptCardProps) {
       toast.success("Prompt updated successfully");
       setIsEditDialogOpen(false);
     } catch {
-      toast.error("Failed to update prompt");
+      /* the shared mutation toast already reported it */
     }
   };
 
@@ -43,9 +43,8 @@ export function PromptCard({ prompt }: PromptCardProps) {
     try {
       await deleteMutation.mutateAsync(prompt.id);
       toast.success("Prompt deleted successfully");
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "";
-      toast.error(message || "Failed to delete prompt");
+    } catch {
+      /* the shared mutation toast already reported it */
     }
   };
 

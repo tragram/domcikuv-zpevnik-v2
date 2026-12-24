@@ -15,7 +15,7 @@ export const Route = createFileRoute("/edit/$songId")({
   pendingMs: 200,
   pendingMinMs: 1000, // keep visible for at least 1s
   pendingComponent: SongLoadingComponent,
-  errorComponent: (props) => assetLoadError.test(props.error.message) ? <CustomError {...props} /> : <SongLoaderErrorComponent from="/edit/$songId" />,
+  errorComponent: (props) => assetLoadError.test(props.error.message) ? <CustomError {...props} /> : <SongLoaderErrorComponent from="/edit/$songId" error={props.error} />,
 });
 
 function RouteComponent() {

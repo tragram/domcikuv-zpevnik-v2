@@ -21,6 +21,7 @@ import {
   TableRow,
 } from "~/components/ui/table";
 import { AdminApi } from "src/worker/api-client";
+import { errorMessage } from "~/lib/error-message";
 import { useVersionsAdmin } from "../../../services/admin-hooks";
 import { ImportedSourceBadge } from "./imported-source-badge";
 
@@ -40,7 +41,7 @@ export function UserEditsDialog({
   onClose,
 }: UserEditsDialogProps) {
   const navigate = useNavigate({ from: "/admin" });
-  const { data: versions, isLoading } = useVersionsAdmin(adminApi);
+  const { data: versions, isLoading, error } = useVersionsAdmin(adminApi);
 
   const userVersions = useMemo(
     () =>
@@ -72,7 +73,9 @@ export function UserEditsDialog({
           <DialogDescription className="mt-1">
             {isLoading
               ? "Loading edit history..."
-              : `${userVersions.length} song version${
+              : !versions
+                ? "Edit history unavailable."
+                : `${userVersions.length} song version${
                   userVersions.length === 1 ? "" : "s"
                 } submitted by this user.`}
           </DialogDescription>
@@ -94,6 +97,10 @@ export function UserEditsDialog({
           {isLoading ? (
             <div className="py-12 text-center text-muted-foreground">
               Loading edit history...
+            </div>
+          ) : !versions ? (
+            <div role="alert" className="py-12 text-center text-destructive">
+              Could not load the edit history. {errorMessage(error)}
             </div>
           ) : userVersions.length === 0 ? (
             <div className="py-12 text-center text-muted-foreground">

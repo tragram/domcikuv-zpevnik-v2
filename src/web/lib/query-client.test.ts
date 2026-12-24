@@ -84,3 +84,26 @@ it("keeps the downloaded catalog and its original timestamp after a failed sync"
     status: "success", data: songs, dataUpdatedAt: 123,
   });
 });
+
+it("shows failed actions once, unless the action shows them itself", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const { toast } = await import("sonner");
+  const { ApiException } = await import("src/lib/contracts/jsend");
+  const { createMutationCache } = await import("./query-client");
+  const show = vi.spyOn(toast, "error").mockReturnValue("");
+  const cache = new QueryClient({ mutationCache: createMutationCache() });
+  const fail = (error: Error, options = {}) => cache.getMutationCache()
+    .build(cache, { mutationFn: async () => { throw error; }, ...options }).execute(undefined).catch(() => {});
+
+  const rollback = vi.fn();
+  await fail(new ApiException("User not found", 404), { onError: rollback });
+  expect(rollback).toHaveBeenCalledOnce();
+  expect(show).toHaveBeenLastCalledWith("User not found");
+  await fail(new TypeError("Failed to fetch"));
+  expect(show).toHaveBeenLastCalledWith(expect.stringContaining("connect"));
+  expect(show).toHaveBeenCalledTimes(2);
+
+  await fail(new Error("Shown in the dialog"), { meta: { showsOwnError: true } });
+  expect(show).toHaveBeenCalledTimes(2);
+  vi.restoreAllMocks();
+});

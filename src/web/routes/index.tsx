@@ -40,7 +40,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { userData } = useUserData();
-  const { songDB, isSyncing, songbooksFetched } = useSongDB(userData);
+  const { songDB, isSyncing, loadError, songbooksFetched, songbooksFailed } = useSongDB(userData);
   const isOnline = useIsOnline();
   const { songbook: songbookSlug } = Route.useSearch();
   const setSelectedSongbook = useFilterSettingsStore(
@@ -64,6 +64,11 @@ function Index() {
       return;
     }
     const match = songDB.songbooks.find((s) => s.nickname === songbookSlug);
+    if (!match && isOnline && songbooksFailed) {
+      // Not remembered as applied, so a later successful load still selects it.
+      toast.error(t`Couldn’t load the list of songbooks. Please try again.`, { id: "songbooks-failed" });
+      return;
+    }
     appliedSlug.current = songbookSlug;
     if (match) {
       setSelectedSongbook(match.user);
@@ -75,12 +80,13 @@ function Index() {
   }, [
     songbookSlug,
     songbooksFetched,
+    songbooksFailed,
     songDB.songbooks,
     setSelectedSongbook,
     isOnline,
   ]);
 
   return (
-    <SongList songDB={songDB} songDBSyncing={isSyncing} userData={userData} />
+    <SongList songDB={songDB} songDBSyncing={isSyncing} loadError={loadError} userData={userData} />
   );
 }

@@ -50,7 +50,8 @@ export async function handleApiResponse<T>(
   try {
     json = await response.json();
   } catch {
-    throw new ApiException("Invalid JSON from server", response.status);
+    // Usually an HTML error page from in front of the server.
+    throw new ApiException(`Unexpected response from the server (${response.status})`, response.status);
   }
 
   const isJSend = (obj: unknown): obj is JSendParsed => {
@@ -63,7 +64,7 @@ export async function handleApiResponse<T>(
   };
 
   if (!isJSend(json)) {
-    throw new ApiException("Invalid JSend response structure", response.status);
+    throw new ApiException(`Unexpected response from the server (${response.status})`, response.status);
   }
 
   if (json.status === "success") {

@@ -158,9 +158,13 @@ export const useRestoreSong = (adminApi: AdminApi) => {
   });
 };
 
-export const useUpdateVersion = (adminApi: AdminApi) => {
+export const useUpdateVersion = (
+  adminApi: AdminApi,
+  meta?: { showsOwnError?: boolean },
+) => {
   const queryClient = useQueryClient();
   return useMutation({
+    meta,
     mutationFn: ({
       songId,
       versionId,
@@ -177,6 +181,7 @@ export const useUpdateVersion = (adminApi: AdminApi) => {
 export const useChangeVersionAuthor = (adminApi: AdminApi) => {
   const cache = useQueryClient();
   return useMutation({
+    meta: { showsOwnError: true }, // in the dialog
     mutationFn: ({ songId, versionId, expectedRevision, userId }: VersionMutationInput & { userId: string }) =>
       makeApiRequest(() => adminApi.songs[":songId"].versions[":versionId"].author.$patch({
         param: { songId, versionId },
@@ -201,6 +206,7 @@ export const useDeleteVersion = (adminApi: AdminApi) => {
 export const useRestoreVersion = (adminApi: AdminApi) => {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { showsOwnError: true }, // 422 asks for a status instead
     mutationFn: ({
       songId,
       versionId,
@@ -657,6 +663,7 @@ export const useIllustrationDefaults = (adminApi: AdminApi) =>
 export const useSaveIllustrationDefaults = (adminApi: AdminApi) => {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { showsOwnError: true }, // in the dialog
     mutationFn: (defaults: IllustrationDefaults) =>
       makeApiRequest(() => adminApi.illustrations.defaults.$put({ json: defaults })),
     onSuccess: (defaults) => {
@@ -676,6 +683,7 @@ export const useAutofillSettings = (adminApi: AdminApi) =>
 export const useSaveAutofillSettings = (adminApi: AdminApi) => {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { showsOwnError: true }, // in the dialog
     mutationFn: (settings: AutofillSettings) =>
       makeApiRequest(() => adminApi.autofill.$put({ json: settings })),
     onSuccess: (settings) => {
