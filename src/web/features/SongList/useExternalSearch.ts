@@ -39,7 +39,7 @@ export function useExternalSearch(userData: UserData, bestLocalScore: number) {
   // Online-only: the endpoint hits third-party libraries and importing a result
   // needs the network too, so hide the whole flow offline.
   const canSearchExternal =
-    isOnline && !!userData && isQueryValidForExternal;
+    isOnline && !!userData && !userData.loginExpired && isQueryValidForExternal;
   const hasTriggeredExternalSearch = canSearchExternal && externalSearchTriggered;
 
   const { data: externalSongData = [], isFetching: isLoadingExternal, error, refetch } = useQuery({

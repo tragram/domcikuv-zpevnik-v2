@@ -5,10 +5,19 @@ export function isSheetQuery(key: QueryKey) {
   return key[0] === "song" && key[1] === "fetch";
 }
 
-export function unavailableSheet(error: unknown): error is { status: 403 | 404 } {
+/**
+ * The server confirmed that the sheet is gone or not accessible. Its own code is
+ * required: a proxy or a Wi-Fi login page can answer 403/404 to anything.
+ */
+export function unavailableSheet(error: unknown): error is { status: 403 | 404; code: string } {
   return !!error && typeof error === "object" && "status" in error &&
-    (error.status === 403 || error.status === 404);
+    (error.status === 403 || error.status === 404) &&
+    "code" in error && typeof error.code === "string";
 }
+
+/** Drafts and rejected versions, which only their author and admins should see. */
+export const isPrivateSheet = (sheet?: SongDataApi) =>
+  sheet?.versionStatus !== undefined && !["published", "archived"].includes(sheet.versionStatus);
 
 function storesSheets(key: QueryKey) {
   return isSheetQuery(key) || ["songs", "favorites", "songbookEntries"].includes(String(key[0]));

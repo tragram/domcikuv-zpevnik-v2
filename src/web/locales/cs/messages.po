@@ -1182,6 +1182,7 @@ msgid "Loading…"
 msgstr "Načítám…"
 
 #: src/web/features/Editor/EditorToolbar.tsx
+#: src/web/lib/login-expired.ts
 #: src/web/routes/(auth)/login.tsx
 #: src/web/routes/(auth)/signup.tsx
 msgid "Log in"
@@ -1733,6 +1734,10 @@ msgstr "Odstranit"
 msgid "Remove from favorites"
 msgstr "Odebrat z oblíbených"
 
+#: src/web/routes/(auth)/login.tsx
+msgid "Remove it from this device"
+msgstr "Odebrat ho z tohoto zařízení"
+
 #: src/web/components/CustomError.tsx
 msgid "Repair and reload"
 msgstr "Opravit a načíst znovu"
@@ -1742,8 +1747,8 @@ msgid "Repair app"
 msgstr "Opravit aplikaci"
 
 #: src/web/components/CustomError.tsx
-msgid "Repair removes offline song data and reloads the app. Reopen any sheets you need while you’re online to save them again. Repair keeps your settings and saved drafts."
-msgstr "Oprava smaže offline data písní a znovu načte aplikaci. Písně, které budeš potřebovat, si pak znovu otevři, dokud jsi online, aby se znovu uložily. Nastavení a uložené koncepty zůstanou zachované."
+msgid "Repair downloads the songs and your songbook again, then reloads the app. Reopen any other sheets you need while you’re online to save them again. Repair keeps your settings and saved drafts."
+msgstr "Oprava znovu stáhne písně i tvůj zpěvník a znovu načte aplikaci. Ostatní verze písní, které budeš potřebovat, si pak znovu otevři, dokud jsi online, aby se znovu uložily. Nastavení a uložené koncepty zůstanou zachované."
 
 #: src/web/components/CustomError.tsx
 msgid "Repair the songbook?"
@@ -2309,6 +2314,10 @@ msgstr "Píseň s ID „{songId}“ (verze {version}) se nepodařilo najít."
 msgid "The song with ID “{songId}” could not be found."
 msgstr "Píseň s ID „{songId}“ se nepodařilo najít."
 
+#: src/web/routes/index.tsx
+msgid "The songbook you selected isn’t shared anymore. Showing all songs."
+msgstr "Zvolený zpěvník už není sdílený. Zobrazují se všechny písně."
+
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "The version saved in {owner}'s songbook could not be loaded."
 msgstr "Verzi uloženou ve zpěvníku uživatele {owner} se nepodařilo načíst."
@@ -2691,6 +2700,10 @@ msgstr "Jsi offline — vyhledávání vyžaduje připojení k internetu."
 msgid "You’re offline — your draft is saved locally. Reconnect to submit."
 msgstr "Jsi offline — koncept je uložený v prohlížeči. Pro odeslání se připoj k internetu."
 
+#: src/web/features/SongView/hooks/useSongTranspose.ts
+msgid "You’re offline, so the key and capo weren’t saved to your songbook."
+msgstr "Jsi offline, takže se tónina a kapo do tvého zpěvníku neuložily."
+
 #: src/web/components/CustomError.tsx
 msgid "You’re offline. Try opening the page again once you’re connected."
 msgstr "Jsi offline. Zkus stránku otevřít znovu, až budeš zase online."
@@ -2710,6 +2723,14 @@ msgstr "Tvůj stávající koncept se aktualizuje."
 #: src/web/features/SongView/settings/Toolbar.tsx
 msgid "Your key & capo for this song are saved here"
 msgstr "Tvoje tónina a kapo pro tuto píseň jsou uložené zde"
+
+#: src/web/lib/login-expired.ts
+msgid "Your login has expired. Log in again to change your songbook."
+msgstr "Tvoje přihlášení vypršelo. Přihlas se znovu, ať můžeš upravovat svůj zpěvník."
+
+#: src/web/routes/(auth)/login.tsx
+msgid "Your login has expired. The songbook of {expiredName} is still on this device."
+msgstr "Tvoje přihlášení vypršelo. V tomto zařízení je pořád uložený zpěvník uživatele {expiredName}."
 
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Your nickname is the link others use to watch your live session:"

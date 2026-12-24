@@ -27,7 +27,7 @@ describe("offline version access", () => {
     const options = singleSongQueryOptions("song", "revision");
     cache.setQueryData(options.queryKey, song);
     await cache.fetchQuery({ ...options, staleTime: 0, retry: false,
-      queryFn: async () => { throw new ApiException("Version removed", 404); },
+      queryFn: async () => { throw new ApiException("Version removed", 404, "SONG_NOT_FOUND"); },
     }).catch(() => {});
     expect(getCachedSongVersion(cache, "song", "revision", [song])).toBeUndefined();
     cache.clear();
@@ -79,7 +79,7 @@ describe("offline version access", () => {
     const cache = new QueryClient();
     cache.setQueryData(singleSongQueryOptions("song", "revision").queryKey, song);
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({
-      status: "fail", failData: { message: "Version removed" },
+      status: "fail", failData: { message: "Version removed", code: "SONG_NOT_FOUND" },
     }), { status: 404 })));
     await expect(findOrFetchSong([song], "song", "revision", cache)).rejects.toMatchObject({ status: 404 });
     cache.clear();
@@ -90,7 +90,7 @@ describe("offline version access", () => {
     cache.setQueryData(singleSongQueryOptions("song", "revision").queryKey, song);
     vi.stubGlobal("fetch", vi.fn()
       .mockResolvedValueOnce(new Response(JSON.stringify({
-        status: "fail", failData: { message: "Version removed" },
+        status: "fail", failData: { message: "Version removed", code: "SONG_NOT_FOUND" },
       }), { status: 404 }))
       .mockRejectedValue(new TypeError("Failed to fetch")));
     await expect(findOrFetchSong([song], "song", "revision", cache)).rejects.toMatchObject({ status: 404 });
@@ -100,16 +100,6 @@ describe("offline version access", () => {
     }
     cache.clear();
   });
-  it("does not mask an online failure with stale history", async () => {
-    vi.mocked(getIsOnline).mockReturnValue(true);
-    const cache = new QueryClient();
-    const options = songVersionsQueryOptions("song");
-    cache.setQueryData(options.queryKey, []);
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Server unavailable")));
-    await expect(cache.fetchQuery({ ...options, staleTime: 0, retry: false }))
-      .rejects.toThrow("Server unavailable");
-  });
-
   it("finds the canonical offline sheet even when the local list contains a personal pin", async () => {
     const cache = new QueryClient();
     cache.setQueryData(["songs"], [song]);
@@ -119,13 +109,13 @@ describe("offline version access", () => {
     expect(result.versionId).toBe("revision");
     expect(fetch).not.toHaveBeenCalled();
   });
-  it("retains successful history when its refresh fails", async () => {
+  it("reports a failed refresh of the history without losing the downloaded one", async () => {
     const cache = new QueryClient();
     const options = songVersionsQueryOptions("song");
     cache.setQueryData(options.queryKey, []);
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Offline")));
-    expect(await cache.fetchQuery({ ...options, staleTime: 0, retry: false })).toEqual([]);
-    expect(cache.getQueryState(options.queryKey)?.status).toBe("success");
+    await expect(cache.fetchQuery({ ...options, staleTime: 0, retry: false })).rejects.toThrow("Offline");
+    expect(cache.getQueryData(options.queryKey)).toEqual([]);
   });
 
   it("opens a previously downloaded revision without fetching it again", async () => {

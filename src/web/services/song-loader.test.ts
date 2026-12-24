@@ -4,7 +4,6 @@ import type { SongDataApi } from "src/lib/contracts/api-types";
 import { SongData } from "src/lib/songData";
 import { findOrFetchSong } from "./song-service";
 import songLoader from "./song-loader";
-import { getSessionUserId } from "~/hooks/use-user-data";
 import { getIsOnline } from "~/hooks/use-is-online";
 import { ApiException } from "src/lib/contracts/jsend";
 
@@ -14,7 +13,6 @@ vi.mock("~/hooks/use-songDB", () => ({
 }));
 vi.mock("~/hooks/use-user-data", async (importOriginal) => ({
   ...await importOriginal<typeof import("~/hooks/use-user-data")>(),
-  getSessionUserId: vi.fn(() => "viewer"),
   favoritesQueryOptions: (id: string) => ({ queryKey: ["favorites", id] }),
   songbookEntriesQueryOptions: (id: string) => ({ queryKey: ["songbookEntries", id] }),
 }));
@@ -50,7 +48,6 @@ let queryClient: QueryClient;
 beforeEach(() => {
   vi.clearAllMocks();
   vi.stubEnv("DEV", false);
-  vi.mocked(getSessionUserId).mockReturnValue("viewer");
   vi.mocked(getIsOnline).mockReturnValue(true);
   queryClient = new QueryClient();
   queryClient.setQueryData(["session"], { user: { id: "viewer" } });
@@ -83,7 +80,6 @@ describe("song version selection", () => {
 
   it("opens cached official songs immediately for a signed-out visitor", async () => {
     queryClient.setQueryData(["session"], null);
-    vi.mocked(getSessionUserId).mockReturnValue(undefined);
     expect((await load()).songData.versionId).toBe("official");
   });
 
@@ -109,7 +105,7 @@ describe("song version selection", () => {
     queryClient.setQueryData(["songbookEntries", "owner"], [{
       songId: "song", pinnedVersionId: "missing", keyIndex: null, capo: null,
     }]);
-    vi.mocked(findOrFetchSong).mockRejectedValueOnce(new ApiException("Removed", 404));
+    vi.mocked(findOrFetchSong).mockRejectedValueOnce(new ApiException("Removed", 404, "SONG_NOT_FOUND"));
     const result = await load({ songbook: "owner" });
     expect(result.songData.versionId).toBe("official");
     expect(result.versionSelection.unavailable).toBe(true);
@@ -140,7 +136,6 @@ describe("song version selection", () => {
 
   it("returns to the official sheet after leaving a foreign book for a guest", async () => {
     queryClient.setQueryData(["session"], null);
-    vi.mocked(getSessionUserId).mockReturnValue(undefined);
     queryClient.setQueryData(["songbookEntries", "owner"], [{
       songId: "song", pinnedVersionId: "owner-pin", song: { ...canonical, versionId: "owner-pin" }, keyIndex: 2, capo: 3,
     }]);
@@ -182,7 +177,7 @@ describe("song version selection", () => {
   });
 
   it("never substitutes official for an unavailable exact link", async () => {
-    vi.mocked(findOrFetchSong).mockRejectedValueOnce(new ApiException("Removed", 404));
+    vi.mocked(findOrFetchSong).mockRejectedValueOnce(new ApiException("Removed", 404, "SONG_NOT_FOUND"));
     await expect(load({ version: "gone" })).rejects.toMatchObject({ status: 404 });
     expect(findOrFetchSong).toHaveBeenCalledOnce();
   });
@@ -199,7 +194,7 @@ describe("song version selection", () => {
 
   it.each([403, 404])("ignores the downloaded copy of an exact link after a confirmed %s", async (status) => {
     queryClient.setQueryData(["song", "fetch", "song", "linked"], { ...canonical, versionId: "linked" });
-    vi.mocked(findOrFetchSong).mockRejectedValueOnce(new ApiException("No", status));
+    vi.mocked(findOrFetchSong).mockRejectedValueOnce(new ApiException("No", status, "SONG_NOT_FOUND"));
     await expect(load({ version: "linked" })).rejects.toMatchObject({ status });
   });
 

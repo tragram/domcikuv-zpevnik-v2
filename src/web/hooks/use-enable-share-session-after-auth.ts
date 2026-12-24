@@ -9,13 +9,13 @@ export function useEnableShareSessionAfterAuth(userData: UserData | undefined | 
   );
 
   useEffect(() => {
-    if (userData?.profile) {
+    if (userData && !userData.loginExpired) {
       if (localStorage.getItem("enableShareSessionAfterAuth") === "true") {
         localStorage.removeItem("enableShareSessionAfterAuth");
         if (!shareSession) setShareSession(true);
       }
     }
-  }, [userData?.profile, shareSession, setShareSession]);
+  }, [userData, shareSession, setShareSession]);
 
   const scheduleEnable = () => {
     localStorage.setItem("enableShareSessionAfterAuth", "true");

@@ -41,11 +41,11 @@ function RouteComponent() {
     personalizationOverride,
     versionSelection,
   } = Route.useLoaderData();
-  const { userData } = useUserData();
+  const { userData } = useUserData({ evenIfExpired: true });
   const shareSession = useViewSettingsStore((state) => state.shareSession);
 
   // Sessions are addressed by nickname only; without one the user cannot share.
-  const masterNickname = userData?.profile.nickname ?? undefined;
+  const masterNickname = (!userData?.loginExpired && userData?.profile.nickname) || undefined;
   const shouldShare = !!masterNickname && shareSession;
 
   const navigate = useNavigate();

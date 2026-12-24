@@ -2,7 +2,6 @@
 // the same roots so adding a dependent view cannot silently miss refreshes.
 export const songQueryKeys = {
   catalog: ["songs"] as const,
-  catalogMeta: ["songs-meta"] as const,
   sheets: ["song"] as const,
   versions: ["songVersions"] as const,
   revisions: ["songRevisions"] as const,

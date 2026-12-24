@@ -1182,6 +1182,7 @@ msgid "Loading…"
 msgstr "Loading…"
 
 #: src/web/features/Editor/EditorToolbar.tsx
+#: src/web/lib/login-expired.ts
 #: src/web/routes/(auth)/login.tsx
 #: src/web/routes/(auth)/signup.tsx
 msgid "Log in"
@@ -1733,6 +1734,10 @@ msgstr "Remove"
 msgid "Remove from favorites"
 msgstr "Remove from favorites"
 
+#: src/web/routes/(auth)/login.tsx
+msgid "Remove it from this device"
+msgstr "Remove it from this device"
+
 #: src/web/components/CustomError.tsx
 msgid "Repair and reload"
 msgstr "Repair and reload"
@@ -1742,8 +1747,8 @@ msgid "Repair app"
 msgstr "Repair app"
 
 #: src/web/components/CustomError.tsx
-msgid "Repair removes offline song data and reloads the app. Reopen any sheets you need while you’re online to save them again. Repair keeps your settings and saved drafts."
-msgstr "Repair removes offline song data and reloads the app. Reopen any sheets you need while you’re online to save them again. Repair keeps your settings and saved drafts."
+msgid "Repair downloads the songs and your songbook again, then reloads the app. Reopen any other sheets you need while you’re online to save them again. Repair keeps your settings and saved drafts."
+msgstr "Repair downloads the songs and your songbook again, then reloads the app. Reopen any other sheets you need while you’re online to save them again. Repair keeps your settings and saved drafts."
 
 #: src/web/components/CustomError.tsx
 msgid "Repair the songbook?"
@@ -2309,6 +2314,10 @@ msgstr "The song with ID “{songId}” (version {version}) could not be found."
 msgid "The song with ID “{songId}” could not be found."
 msgstr "The song with ID “{songId}” could not be found."
 
+#: src/web/routes/index.tsx
+msgid "The songbook you selected isn’t shared anymore. Showing all songs."
+msgstr "The songbook you selected isn’t shared anymore. Showing all songs."
+
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "The version saved in {owner}'s songbook could not be loaded."
 msgstr "The version saved in {owner}'s songbook could not be loaded."
@@ -2691,6 +2700,10 @@ msgstr "You’re offline — search needs an internet connection."
 msgid "You’re offline — your draft is saved locally. Reconnect to submit."
 msgstr "You’re offline — your draft is saved locally. Reconnect to submit."
 
+#: src/web/features/SongView/hooks/useSongTranspose.ts
+msgid "You’re offline, so the key and capo weren’t saved to your songbook."
+msgstr "You’re offline, so the key and capo weren’t saved to your songbook."
+
 #: src/web/components/CustomError.tsx
 msgid "You’re offline. Try opening the page again once you’re connected."
 msgstr "You’re offline. Try opening the page again once you’re connected."
@@ -2710,6 +2723,14 @@ msgstr "Your existing draft will be updated."
 #: src/web/features/SongView/settings/Toolbar.tsx
 msgid "Your key & capo for this song are saved here"
 msgstr "Your key & capo for this song are saved here"
+
+#: src/web/lib/login-expired.ts
+msgid "Your login has expired. Log in again to change your songbook."
+msgstr "Your login has expired. Log in again to change your songbook."
+
+#: src/web/routes/(auth)/login.tsx
+msgid "Your login has expired. The songbook of {expiredName} is still on this device."
+msgstr "Your login has expired. The songbook of {expiredName} is still on this device."
 
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Your nickname is the link others use to watch your live session:"

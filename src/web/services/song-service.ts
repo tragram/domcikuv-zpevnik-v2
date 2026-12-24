@@ -25,7 +25,16 @@ import { QueryClient, queryOptions } from "@tanstack/react-query";
 import { getIsOnline } from "~/hooks/use-is-online";
 import { songbookSheet } from "src/lib/song-selection";
 import { songQueryKeys } from "./song-query-keys";
-import { unavailableSheet } from "src/web/lib/offline-sheets";
+import { accountUserId } from "src/web/lib/account";
+import { quickRequest } from "src/web/lib/error-message";
+import {
+  download,
+  readCatalog,
+  removeDownload,
+  replaceEverything,
+  saveDownload,
+} from "src/web/lib/offline-records";
+import { isPrivateSheet, unavailableSheet } from "src/web/lib/offline-sheets";
 
 interface Timestamped {
   createdAt?: Date | string;
@@ -52,53 +61,82 @@ export const parseDBDates = <T extends Timestamped>(o: T) => {
 };
 
 // --- Public API ---
-type SongsMeta = {
-  version: string;
-  lastUpdate: string;
-};
 
+/** Repairs a device that missed a change for whatever reason. */
+const FULL_DOWNLOAD_EVERY = 30 * 24 * 60 * 60_000;
+
+const downloadAllSongs = () => makeApiRequest(client.api.songs.$get);
+const syncedTo = (answer: Awaited<ReturnType<typeof downloadAllSongs>>, fullAt: number) =>
+  ({ version: answer.songDBVersion, lastUpdate: answer.lastUpdateAt, fullAt });
+
+/**
+ * Downloads what changed since the saved songs, or everything if there are none.
+ * After a reset of the song DB version, the server answers with everything too.
+ */
 export const fetchSongs = async (cache = queryClient): Promise<SongDataApi[]> => {
-  const cached = cache.getQueryData<SongDataApi[]>(songQueryKeys.catalog);
-  const meta = cache.getQueryData<SongsMeta>(songQueryKeys.catalogMeta);
-  const data = cached && meta?.version && meta.lastUpdate
+  const saved = await readCatalog();
+  const requestedAt = Date.now();
+  const fullAge = saved ? requestedAt - saved.sync.fullAt : Infinity;
+  // A negative age means that the device's clock was wrong at the time.
+  const base = fullAge >= 0 && fullAge < FULL_DOWNLOAD_EVERY ? saved : undefined;
+  const data = base
     ? await makeApiRequest(() => client.api.songs.incremental.$get({
-        query: { songDBVersion: meta.version, lastUpdateAt: meta.lastUpdate },
+        query: { songDBVersion: base.sync.version, lastUpdateAt: base.sync.lastUpdate },
       }))
-    : await makeApiRequest(client.api.songs.$get);
+    : await downloadAllSongs();
 
-  if (!cached || !data.isIncremental || data.songs.length > 0) {
-    cache.setQueryData<SongsMeta>(songQueryKeys.catalogMeta, {
-      version: data.songDBVersion,
-      lastUpdate: data.lastUpdateAt,
-    });
+  const incremental = base && data.isIncremental ? base : undefined;
+  let songs: SongDataApi[] = data.songs;
+  if (incremental) {
+    const songMap = new Map(incremental.songs.map((song) => [song.id, song]));
+    for (const song of data.songs) {
+      if (song.updateStatus === "deleted") songMap.delete(song.id);
+      else songMap.set(song.id, song);
+    }
+    songs = Array.from(songMap.values());
   }
-  if (!cached || !data.isIncremental) return data.songs;
-  if (data.songs.length === 0) return cached;
+  songs = await saveDownload(songQueryKeys.catalog, songs,
+    { requestedAt, sync: syncedTo(data, incremental?.sync.fullAt ?? requestedAt) });
 
-  const songMap = new Map(cached.map((song) => [song.id, song]));
-  for (const song of data.songs) {
-    if (song.updateStatus === "deleted") songMap.delete(song.id);
-    else songMap.set(song.id, song);
+  // Songbook entries saved with the official version come without its text, as it's
+  // in the catalog. When another version becomes official, get the text from the server.
+  const previous = new Map(saved?.songs.map((song) => [song.id, song.versionId]));
+  if (songs.some(({ id, versionId }) => previous.has(id) && previous.get(id) !== versionId)) {
+    for (const queryKey of [songQueryKeys.favorites, songQueryKeys.songbooks])
+      void cache.invalidateQueries({ queryKey });
   }
-  return Array.from(songMap.values());
+  return songs;
 };
+
+/**
+ * Replaces all offline data with freshly downloaded songs. Nothing is deleted
+ * unless the download succeeds, so a failed repair can't leave the app empty.
+ */
+export async function repairOfflineData() {
+  const requestedAt = Date.now();
+  const data = await downloadAllSongs();
+  await replaceEverything(data.songs, { requestedAt, sync: syncedTo(data, requestedAt) });
+}
 
 export const singleSongQueryOptions = (songId: string, versionId?: string) =>
   queryOptions({
     queryKey: songQueryKeys.sheet(songId, versionId),
-    queryFn: async () => {
-      if (versionId) {
-        return (await makeApiRequest(() =>
-          client.api.songs.fetch[":songId"][":versionId"].$get({
-            param: { songId, versionId },
-          }),
-        )) as SongDataApi;
-      } else {
-        return (await makeApiRequest(() =>
-          client.api.songs.fetch[":id"].$get({
-            param: { id: songId },
-          }),
-        )) as SongDataApi;
+    queryFn: async ({ client: cache, queryKey }) => {
+      const requestedAt = Date.now();
+      try {
+        const sheet = (versionId
+          ? await makeApiRequest(() => client.api.songs.fetch[":songId"][":versionId"].$get(
+              { param: { songId, versionId } }, quickRequest()))
+          : await makeApiRequest(() => client.api.songs.fetch[":id"].$get(
+              { param: { id: songId } }, quickRequest()))) as SongDataApi;
+        const owner = isPrivateSheet(sheet) ? accountUserId(cache) : undefined;
+        // A link can open before the app knows who is logged in. Without an owner,
+        // the sheet would stay on the device after logging out.
+        if (isPrivateSheet(sheet) && !owner) return sheet;
+        return await saveDownload(queryKey, sheet, { requestedAt, owner });
+      } catch (error) {
+        if (unavailableSheet(error)) await removeDownload(queryKey);
+        throw error;
       }
     },
   });
@@ -106,18 +144,9 @@ export const singleSongQueryOptions = (songId: string, versionId?: string) =>
 export const songVersionsQueryOptions = (songId: string, viewerId?: string, shownVersionId?: string) =>
   queryOptions({
     queryKey: songQueryKeys.versionList(songId, viewerId, shownVersionId),
-    queryFn: async ({ client: cache, queryKey }) => {
-      try {
-        return await makeApiRequest(() =>
-          client.api.songs.versions[":songId"].$get({ param: { songId }, query: { shownVersionId } }),
-        );
-      } catch (error) {
-        // Retain successful persisted history when a refresh fails offline.
-        const cached = cache.getQueryData<SongVersionSummaryApi[]>(queryKey);
-        if (!getIsOnline() && cached) return cached;
-        throw error;
-      }
-    },
+    queryFn: ({ queryKey }): Promise<SongVersionSummaryApi[]> => download(queryKey, () => makeApiRequest(() =>
+      client.api.songs.versions[":songId"].$get({ param: { songId }, query: { shownVersionId } }),
+    ), viewerId),
     staleTime: 60_000,
   });
 
@@ -161,8 +190,6 @@ export const findOrFetchSong = async (
   const raw = await queryClient.fetchQuery({
     ...options,
     staleTime: 0,
-    // A cache miss must fail promptly offline instead of pausing navigation.
-    networkMode: "always",
     retry: false,
   }).catch((error: unknown) => {
     // Losing the connection doesn't undo a confirmed removal or denial.
@@ -181,12 +208,11 @@ export const findOrFetchSong = async (
   return new SongData(raw);
 };
 
-export const fetchPublicSongbooks = async (): Promise<Songbook[]> => {
-  const response = await makeApiRequest(client.api.songs.songbooks.$get);
-  return response.map(
-    (s) => ({ ...s, songIds: new Set(s.songIds) }) as Songbook,
-  );
-};
+export const fetchPublicSongbooks = (): Promise<Songbook[]> =>
+  download(songQueryKeys.publicSongbooks, async () => {
+    const response = await makeApiRequest(client.api.songs.songbooks.$get);
+    return response.map((s) => ({ ...s, songIds: new Set(s.songIds) }) as Songbook);
+  });
 
 export const fetchFeed = async (
   masterNickname: string,

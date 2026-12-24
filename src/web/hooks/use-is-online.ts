@@ -1,3 +1,4 @@
+import { onlineManager } from "@tanstack/react-query";
 import { useSyncExternalStore } from "react";
 
 /**
@@ -18,7 +19,8 @@ import { useSyncExternalStore } from "react";
  * One shared store + one probe on load/events, not a probe per component mount
  * (the old `is-online` package pinged third-party hosts on every mount).
  */
-let online = typeof navigator !== "undefined" ? navigator.onLine : true;
+// Only an explicit `false` means offline; Node has a navigator without `onLine`.
+let online = typeof navigator === "undefined" || navigator.onLine !== false;
 const listeners = new Set<() => void>();
 
 // While offline we poll, because regaining connectivity does NOT reliably fire an
@@ -77,7 +79,7 @@ async function probe() {
 // Fast path for events/startup: a hard `navigator.onLine === false` is trusted
 // immediately (definitely offline); otherwise confirm with a real probe.
 function verify() {
-  if (typeof navigator !== "undefined" && !navigator.onLine) {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
     setOnline(false);
     return;
   }
@@ -102,6 +104,13 @@ export function subscribeOnline(callback: () => void) {
     listeners.delete(callback);
   };
 }
+
+// TanStack Query uses this check too. Its own assumes "online" at start and only
+// listens to browser events, so it missed reconnecting after an offline start.
+onlineManager.setEventListener((setOnline) => {
+  setOnline(online);
+  return subscribeOnline(() => setOnline(online));
+});
 
 const getSnapshot = () => online;
 // SSR / prerender: assume online so nothing renders disabled on the server (the

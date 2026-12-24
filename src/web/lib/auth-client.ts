@@ -1,4 +1,5 @@
 import { createAuthClient } from "better-auth/react";
+import { ACCOUNT_KEY, forgetAccount } from "./offline-records";
 import { queryClient } from "./query-client";
 import type { User, Session } from "better-auth";
 
@@ -19,10 +20,10 @@ export async function logoutUser() {
   const { error } = await authClient.signOut();
   if (error) throw error;
 
-  queryClient.removeQueries({ queryKey: ["favorites"] });
-  queryClient.removeQueries({ queryKey: ["submissions"] });
-
-  queryClient.setQueryData(["session"], null);
+  // This tab and the others then drop the account's data from memory (watchAccount).
+  await forgetAccount();
+  await queryClient.cancelQueries({ queryKey: ACCOUNT_KEY });
+  queryClient.setQueryData(ACCOUNT_KEY, null);
 }
 
 export const authClient = createAuthClient();

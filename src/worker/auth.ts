@@ -16,6 +16,7 @@ export const auth = (env: Env, db: AppDatabase) => {
     emailAndPassword: {
       enabled: true,
     },
+    session: { expiresIn: 60 * 60 * 24 * 90 },
     user: {
       deleteUser: {
         enabled: true,

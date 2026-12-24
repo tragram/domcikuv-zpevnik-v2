@@ -24,7 +24,7 @@ const ShareSongButton: React.FC<ShareSongButtonProps> = ({
 }) => {
   const { t } = useLingui();
   const onLine = useIsOnline();
-  const showProfileLink = !userData;
+  const showProfileLink = !userData || !!userData.loginExpired;
 
   const { shareSession, toggleShareSession } = useShareSessionToggle();
 

@@ -7,7 +7,14 @@ import {
   removeFavorite,
   setSongbookEntry,
 } from "../helpers/favorite-helpers";
-import { notLoggedInFail, successJSend, zValidatorJSend } from "./responses";
+import {
+  accountChangedFail,
+  accountQuerySchema,
+  failJSend,
+  notLoggedInFail,
+  successJSend,
+  zValidatorJSend,
+} from "./responses";
 
 const SongSchema = z.object({
   songId: z.string(),
@@ -30,9 +37,12 @@ const AddFavoriteSchema = SongSchema.extend({
 });
 
 const favoritesApp = buildApp()
-  .get("/", async (c) => {
+  .get("/", zValidatorJSend("query", accountQuerySchema), async (c) => {
     const userData = c.var.USER;
-    if (!userData) return successJSend(c, []);
+    // Not an empty list: the app would save that over the person's songbook.
+    if (!userData) return failJSend(c, "Authentication required", 401, "AUTH_REQUIRED");
+    const { userId } = c.req.valid("query");
+    if (userId && userId !== userData.id) return accountChangedFail(c);
 
     const entries = await getOwnSongbookEntries(c.var.db, userData.id);
     return successJSend(c, entries);

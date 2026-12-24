@@ -7,6 +7,7 @@ import { buildSongDB } from "~/services/song-service";
 import type { SongDataApi } from "src/lib/contracts/api-types";
 import { useDisplayedSongs } from "./useDisplayedSongs";
 
+vi.mock("~/hooks/use-is-online", () => ({ getIsOnline: () => true, useIsOnline: () => true }));
 vi.mock("src/web/lib/auth-client", () => ({ authClient: { getSession: vi.fn() } }));
 const state = vi.hoisted(() => ({ query: "", selectedSongbookId: "owner" as string | null }));
 vi.mock("~/features/SongView/hooks/filterSettingsStore", () => ({ useFilterSettingsStore: () => ({
@@ -25,7 +26,8 @@ it("uses the raw official sheet in another owner's book, before and after entrie
     externalSource: null, createdAt: "2026-01-01", updatedAt: "2026-01-01", publishedVersionIds: ["official"],
   };
   cache.setQueryData(["songs"], [official]);
-  const db = buildSongDB([{ ...official, title: "Viewer's pin", versionId: "mine" }], [], null);
+  const db = buildSongDB([{ ...official, title: "Viewer's pin", versionId: "mine" }],
+    [{ user: "owner", name: "Owner", image: "", songIds: new Set(["song"]) }], null);
   function List() {
     const { songs } = useDisplayedSongs(db, null);
     return <div>{songs.map((song) => song.title).join(", ")}</div>;
@@ -42,6 +44,32 @@ it("uses the raw official sheet in another owner's book, before and after entrie
     expect(container.textContent).toBe("Official sheet");
     // Only the existing owner-entry request runs; the catalog observer is local.
     expect(fetch).toHaveBeenCalledTimes(1);
+  } finally {
+    await act(async () => root.unmount());
+    cache.clear();
+    vi.unstubAllGlobals();
+  }
+});
+
+it("shows all songs when the selected songbook isn't in the list", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  const cache = new QueryClient();
+  const db = buildSongDB([{
+    id: "song", versionId: "official", title: "Official sheet", artist: "Artist", chordpro: "Lyrics",
+    externalSource: null, createdAt: "2026-01-01", updatedAt: "2026-01-01",
+  }], [], null);
+  function List() {
+    const { songs, foreignSongbookOwner } = useDisplayedSongs(db, null);
+    return <div>{songs.map((song) => song.title).join(", ")}{foreignSongbookOwner}</div>;
+  }
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  try {
+    await act(async () => root.render(<QueryClientProvider client={cache}><List /></QueryClientProvider>));
+    expect(container.textContent).toBe("Official sheet");
+    expect(fetch).not.toHaveBeenCalled();
   } finally {
     await act(async () => root.unmount());
     cache.clear();

@@ -316,16 +316,41 @@ to the network; features call services, not the raw client.
 
 ### Offline-first data layer
 
-`src/web/lib/query-client.ts` configures TanStack Query with
-`networkMode: "offlineFirst"`, `gcTime: Infinity`, and a single failed
-retry (fail fast → fall back to cache), then persists the cache to
-IndexedDB (`idb-keyval`) with `maxAge: Infinity` + a manually-bumped
-`CACHE_BUSTER` string (bump it by hand when a breaking cache-shape change
-ships). `cacheRestored` is a promise the router's root route awaits before
-running loaders — but app-shell rendering itself is *not* gated on it, so a
-cold offline load still paints immediately instead of hanging on IndexedDB.
-A 5s timeout race prevents a stalled IndexedDB read from blanking the UI
-forever.
+TanStack Query loads data and holds it in memory. What stays on the device is
+decided separately, in `src/web/lib/`:
+
+- `offline-store.ts` — an IndexedDB store of named records (database
+  `zpevnik`), all-or-nothing transactions over them, and announcements of
+  changed records to the other tabs.
+- `offline-records.ts` — what is saved, and the rules: only a complete answer
+  replaces a record, so a failed request never deletes anything; of two answers
+  the one requested later wins; records with an `owner` are written only while
+  that account is logged in and removed when it logs out; opened sheets and
+  songbooks are limited to the most recent ones. The songs' record also holds
+  their sync position.
+- `query-client.ts` — puts the records into the query cache at start and when
+  another tab changes them. `cacheRestored` is a promise the router's root
+  route awaits before running loaders; a 5s limit keeps a stalled IndexedDB
+  read from blanking the UI.
+- `account.ts` — whose data the app shows, and what to drop from memory when
+  that changes.
+
+To keep another query offline, use `download` in its `queryFn`. Queries that don't are kept in memory only. When a record's shape
+changes incompatibly, raise `FORMAT`: older records are then ignored until the
+next download replaces them.
+
+Requests fail right away offline (`networkMode: "always"`) and keep the data
+they couldn't refresh. `use-is-online.ts` is the one connection check, for
+TanStack Query too, so everything old is refreshed after reconnecting.
+
+A login the server no longer knows is marked as expired. The songbook then stays
+visible until someone logs out, but everything else treats the person as logged
+out: `useUserData()` returns null unless called with `evenIfExpired`, and those
+callers check `loginExpired` before offering anything that needs the server.
+
+A songbook change goes through `showSongbookChange` (memory, right away) and
+`confirmSongbookChange` (device, once the server accepts it), both given the
+change as a function of the entries. Changes made offline aren't queued yet.
 
 ### Feature slices (`features/`)
 
@@ -354,9 +379,8 @@ splitting by technical layer:
 
 `src/web/sw.ts` is a Workbox-based service worker (precaching + runtime
 caching), paired with `OfflineIndicator` and `usePWAInstall` for the
-install-prompt UX. This is layered *underneath* the TanStack Query offline
-cache described above — the SW caches the app shell/assets, Query/IndexedDB
-caches the data.
+install-prompt UX. This is layered *underneath* the offline data layer
+described above — the SW caches the app shell/assets, IndexedDB keeps the data.
 
 ### UI language (i18n)
 
@@ -482,8 +506,8 @@ manual review server → push pipeline for backfilling YouTube ids),
   not application code.
 - **JSend everywhere** — every API response is `{status: success|fail|error, ...}`,
   handled centrally so individual routes stay terse.
-- **Two independent offline layers** — Workbox for the app shell, TanStack
-  Query + IndexedDB for data — deliberately never merged into one cache.
+- **Two independent offline layers** — Workbox for the app shell, IndexedDB
+  records for data — deliberately never merged into one cache.
 - **Type-only cross-boundary imports** — the pattern used for
   `worker/api-client.ts` (import types, never values, across the
   worker/web boundary) is what keeps server-only dependencies out of the

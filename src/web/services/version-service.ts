@@ -2,12 +2,12 @@ import type { QueryClient } from "@tanstack/react-query";
 import client from "src/worker/api-client";
 import { makeApiRequest } from "src/lib/contracts/jsend";
 import { songQueryKeys, versionRefreshKeys } from "./song-query-keys";
-import { getSessionUserId } from "~/hooks/use-user-data";
+import { accountUserId } from "~/lib/account";
 
 export type VersionMutationInput = { songId: string; versionId: string; expectedRevision: number };
 
 export async function refreshSongVersions(cache: QueryClient, songId: string) {
-  const viewerId = getSessionUserId(cache);
+  const viewerId = accountUserId(cache);
   await Promise.all(
     versionRefreshKeys(songId).map(queryKey => {
       const personal = queryKey === songQueryKeys.favorites || queryKey === songQueryKeys.submissions;

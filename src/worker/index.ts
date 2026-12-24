@@ -42,7 +42,12 @@ export const route = app
     if (c.req.method === "GET" && publicReadPaths.has(c.req.path)) return next();
 
     const authInstance = auth(c.env, c.var.db);
-    const session = await authInstance.api.getSession(c.req.raw);
+    // Only the app's own get-session request may extend the session: it also
+    // renews the cookie, which would get lost here.
+    const session = await authInstance.api.getSession({
+      headers: c.req.raw.headers,
+      query: { disableRefresh: true },
+    });
     if (session?.session) {
       c.set("SESSION", session.session);
       c.set("USER", session.user);

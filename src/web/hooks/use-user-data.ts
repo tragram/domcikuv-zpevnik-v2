@@ -5,8 +5,13 @@ import client from "src/worker/api-client";
 import type { UserProfileDB } from "src/lib/contracts/users";
 import { SongVersionDB } from "src/lib/db/schema";
 import { fetchFavorites, fetchSubmissions } from "~/services/user-service";
-import { makeApiRequest } from "src/lib/contracts/jsend";
+import { ApiException, makeApiRequest } from "src/lib/contracts/jsend";
+import { accountUserId, isLoginExpired } from "src/web/lib/account";
 import { authClient } from "src/web/lib/auth-client";
+import { quickRequest } from "src/web/lib/error-message";
+import { ACCOUNT_KEY, download, saveAccount, updateSavedSongbook, type Account } from "src/web/lib/offline-records";
+import { keepDataOnDevice } from "src/web/lib/offline-store";
+import { showLoginExpired } from "src/web/lib/login-expired";
 import { parseDBDates } from "../services/song-service";
 import type { SongbookEntryApi, SongVersionApi } from "src/lib/contracts/api-types";
 import { songQueryKeys } from "~/services/song-query-keys";
@@ -18,6 +23,8 @@ export type UserData = {
   favoriteIds: Set<string>;
   // Per-song personal pin / key / capo, keyed by songId.
   songbookEntries: Map<string, SongbookEntryApi>;
+  // The songbook can be shown, but the server won't accept anything from them.
+  loginExpired?: boolean;
 } | null;
 
 // Build the membership Set + per-song Map from the favorites payload.
@@ -33,42 +40,55 @@ export const indexSongbookEntries = (
 
 export const sessionQueryOptions = () =>
   queryOptions({
-    queryKey: ["session"],
+    queryKey: ACCOUNT_KEY,
     staleTime: 15 * 60_000,
-    queryFn: async (): Promise<SessionData | null> => {
-      const { data, error } = await authClient.getSession();
-      if (!error) return data;
-      // Explicit logout from the server.
-      if (error.status === 401 || error.status === 403) return null;
-      // Network error (offline): keep the last known session. This keeps the
-      // PWA logged in offline AND keeps the query in "success" state so it stays
-      // in the persisted cache (an "error" query is dropped on persist).
-      const prev = queryClient.getQueryData<SessionData | null>(["session"]);
-      if (prev !== undefined) return prev;
-      // Never logged in (no cached session) AND offline: report logged-out rather
-      // than throwing
-      return null;
+    refetchOnWindowFocus: true,
+    // Fails when the server gives no answer: whoever was logged in stays so, here
+    // and on the device.
+    queryFn: async ({ client: cache }): Promise<SessionData> => {
+      const requestedAt = Date.now();
+      const { data, error } = await authClient.getSession({ fetchOptions: quickRequest().init });
+      if (error && error.status !== 401) throw new ApiException(error.message ?? error.statusText, error.status);
+      // A Wi-Fi login page can answer anything with its own "success".
+      if (data && !data.user?.id) throw new Error("Unexpected answer about the login");
+
+      // Without the session itself: its token has no business in the page's storage.
+      const account = await saveAccount(data?.user ?? null, requestedAt);
+      if (account && account.user.id !== accountUserId(cache)) void keepDataOnDevice();
+      if (account?.expired && window.location.pathname !== "/login") showLoginExpired();
+      return account;
     },
   });
+
+/** A refusal means that the login has changed, so find out who is logged in. */
+async function accountRequest<T>(cache: QueryClient, request: () => Promise<T>): Promise<T> {
+  if (isLoginExpired(cache)) throw new ApiException("AUTH_REQUIRED", 401, "AUTH_REQUIRED");
+  try {
+    return await request();
+  } catch (error) {
+    if (error instanceof ApiException && (error.status === 401 || error.code === "ACCOUNT_CHANGED"))
+      void cache.invalidateQueries({ queryKey: ACCOUNT_KEY });
+    throw error;
+  }
+}
 
 export const favoritesQueryOptions = (userId?: string) =>
   queryOptions({
     queryKey: songQueryKeys.userFavorites(userId),
-    queryFn: () => fetchFavorites(),
+    queryFn: ({ client: cache, queryKey }) =>
+      download(queryKey, () => accountRequest(cache, () => fetchFavorites(userId)), userId),
     staleTime: 10 * 60_000,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: true,
   });
 
 // Another user's public songbook entries (their saved key/capo, and pinned
-// drafts inline). Kept off the shared SongDB plumbing so it never pushes
-// Maps/Sets into the persisted filter store.
+// drafts inline).
 export const songbookEntriesQueryOptions = (ownerId: string) =>
   queryOptions({
     queryKey: songQueryKeys.userSongbook(ownerId),
-    queryFn: (): Promise<SongbookEntryApi[]> =>
-      makeApiRequest(() =>
-        client.api.favorites.of[":userId"].$get({ param: { userId: ownerId } }),
-      ),
+    queryFn: ({ queryKey }): Promise<SongbookEntryApi[]> => download(queryKey, () => makeApiRequest(() =>
+      client.api.favorites.of[":userId"].$get({ param: { userId: ownerId } }, quickRequest()),
+    )),
   });
 
 /**
@@ -95,110 +115,88 @@ export function useSongbookEntry(
   };
 }
 
+/** A change of the songbook, as a function of its entries. */
+type SongbookChange = (entries: SongbookEntryApi[]) => SongbookEntryApi[];
+
+export const addEntry = (entry: SongbookEntryApi): SongbookChange => (entries) =>
+  entries.some((e) => e.songId === entry.songId) ? entries : [...entries, entry];
+
+export const removeEntry = (songId: string): SongbookChange => (entries) =>
+  entries.filter((e) => e.songId !== songId);
+
+export const patchEntry = (songId: string, patch: Partial<SongbookEntryApi>): SongbookChange => (entries) =>
+  entries.map((e) => (e.songId === songId ? { ...e, ...patch } : e));
+
 /**
- * The single place that writes the `["favorites", userId]` cache — membership
- * (add/remove) and the per-song key/capo patch all flow through here, so the
- * entry shape and query key live in one spot. Pure cache writes; callers keep
- * their own cancel/snapshot/rollback.
+ * The two steps of every songbook change. First show it in memory, while the
+ * request is on its way; callers undo that if it fails. Once the server accepts
+ * it, `confirmSongbookChange` saves it on the device as well.
  */
-export function addFavoriteEntry(
-  queryClient: QueryClient,
-  userId: string | undefined,
-  entry: SongbookEntryApi,
-) {
-  queryClient.setQueryData<SongbookEntryApi[]>(
-    favoritesQueryOptions(userId).queryKey,
-    (old = []) => {
-      return old.some((e) => e.songId === entry.songId)
-        ? old
-        : [...old, entry];
-    },
+export function showSongbookChange(cache: QueryClient, userId: string | undefined, change: SongbookChange) {
+  cache.setQueryData<SongbookEntryApi[]>(
+    songQueryKeys.userFavorites(userId),
+    (entries) => entries && change(entries),
   );
 }
 
-export function removeFavoriteEntry(
-  queryClient: QueryClient,
-  userId: string | undefined,
-  songId: string,
-) {
-  queryClient.setQueryData<SongbookEntryApi[]>(
-    favoritesQueryOptions(userId).queryKey,
-    (old = []) =>
-      (old ?? []).filter((e) => e.songId !== songId),
-  );
-}
-
-export function patchFavoriteEntry(
-  queryClient: QueryClient,
-  userId: string | undefined,
-  songId: string,
-  patch: Partial<SongbookEntryApi>,
-) {
-  queryClient.setQueryData<SongbookEntryApi[]>(
-    favoritesQueryOptions(userId).queryKey,
-    (old) =>
-      old
-        ? old.map((e) =>
-            e.songId === songId ? { ...e, ...patch } : e,
-          )
-        : old,
-  );
+export async function confirmSongbookChange(cache: QueryClient, userId: string, change: SongbookChange) {
+  await updateSavedSongbook(userId, change);
+  // Again: a refresh may have replaced the songbook in the meantime.
+  showSongbookChange(cache, userId, change);
 }
 
 export const submissionsQueryOptions = (userId?: string) =>
   queryOptions({
     queryKey: songQueryKeys.userSubmissions(userId),
-    queryFn: () => fetchSubmissions(),
+    queryFn: ({ client: cache, queryKey }) =>
+      download(queryKey, () => accountRequest(cache, () => fetchSubmissions(userId)), userId),
     staleTime: 10 * 60_000,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: true,
   });
 
-type SessionData = NonNullable<
+type SessionData = Account<NonNullable<
   Awaited<ReturnType<typeof authClient.getSession>>["data"]
->;
+>["user"]>;
 
-export const sessionToProfile = (sessionData: SessionData | null | undefined) =>
-  (sessionData?.user ? parseDBDates(sessionData.user) : null) as UserProfileDB;
-
-// Reads the current user's id straight from the session cache, without
-// subscribing to it (for one-off loader checks, e.g. "is this the viewer's
-// own songbook?").
-export const getSessionUserId = (queryClient: QueryClient) =>
-  queryClient.getQueryData<SessionData | null>(sessionQueryOptions().queryKey)
-    ?.user?.id;
+const sessionToProfile = ({ user, expired }: NonNullable<SessionData>) =>
+  ({ ...parseDBDates(user), ...(expired && { isAdmin: false, isTrusted: false }) }) as NonNullable<UserProfileDB>;
 
 // Keep the same derived data when navigating between consumers of the query cache.
 const deriveUserData = memoizeOne((
-  sessionData: SessionData | null | undefined,
+  sessionData: NonNullable<SessionData>,
   favorites: SongbookEntryApi[] | undefined,
   submissions: SongVersionApi[] | undefined,
-): UserData => {
-  const profile = sessionToProfile(sessionData);
-  return profile ? {
-    profile,
-    ...indexSongbookEntries(favorites),
-    submissions: submissions ?? [],
-  } : null;
-});
+): UserData => ({
+  profile: sessionToProfile(sessionData),
+  ...indexSongbookEntries(favorites),
+  submissions: submissions ?? [],
+  loginExpired: !!sessionData.expired,
+}));
 
-export function useUserData() {
+/**
+ * The logged-in user, or null. With `evenIfExpired` also someone whose login has
+ * expired: use it to show their songbook, and check `loginExpired` before offering
+ * anything that needs the server.
+ */
+export function useUserData({ evenIfExpired = false } = {}) {
   const { data: sessionData, isPending: isAuthSyncing } = useQuery(
     sessionQueryOptions(),
   );
 
-  const isLoggedIn = !!sessionData?.user;
-  const userId = sessionData?.user?.id;
+  const isLoggedIn = !!sessionData && !sessionData.expired;
+  const userId = sessionData?.user.id;
   const { data: favorites, isFetching: isFavoritesSyncing } = useQuery({
     ...favoritesQueryOptions(userId),
-    enabled: isLoggedIn && !!userId,
+    enabled: isLoggedIn,
   });
 
   const { data: submissions, isFetching: isSubmissionsSyncing } = useQuery({
     ...submissionsQueryOptions(userId),
-    enabled: isLoggedIn && !!userId,
+    enabled: isLoggedIn,
   });
 
-  const userData = deriveUserData(sessionData, favorites, submissions);
+  const userData = sessionData && (isLoggedIn || evenIfExpired)
+    ? deriveUserData(sessionData, favorites, submissions) : null;
 
   return {
     userData,
@@ -207,13 +205,11 @@ export function useUserData() {
 }
 
 export async function getUserData(): Promise<UserData> {
-  // Resolve the session through the query cache so this shares the offline
-  // behavior of sessionQueryOptions: when the network is unavailable we keep the
-  // last known session instead of reporting a logged-in PWA user as logged-out
-  // (which would otherwise bounce them to /login — itself unreachable offline).
-  const data = await queryClient.ensureQueryData(sessionQueryOptions());
+  // The last known login counts until the server says otherwise. Without one, and
+  // without an answer, there is nobody to show.
+  const data = await queryClient.ensureQueryData(sessionQueryOptions()).catch(() => null);
 
-  if (!data?.user) {
+  if (!data || data.expired) {
     return null;
   }
 
@@ -248,6 +244,8 @@ export async function getUserData(): Promise<UserData> {
  * throws — offline or failed fetches degrade to cached data / logged-out.
  */
 export async function refreshUserData(): Promise<UserData> {
+  // A check started before the login would answer "nobody".
+  await queryClient.cancelQueries({ queryKey: ACCOUNT_KEY });
   await queryClient.fetchQuery({ ...sessionQueryOptions(), staleTime: 0 }).catch(() => undefined);
   return getUserData().catch(() => null);
 }

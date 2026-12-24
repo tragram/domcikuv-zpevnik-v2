@@ -110,13 +110,14 @@ export const songDBRoutes = buildApp()
     const songId = c.req.param("id");
     const foundSong = await retrieveSingleSong(c.var.db, songId);
 
-    if (!foundSong) return failJSend(c, "Song not found", 404);
+    // The app deletes its downloaded sheet only when it sees this code.
+    if (!foundSong) return failJSend(c, "Song not found", 404, "SONG_NOT_FOUND");
     return successJSend(c, foundSong);
   })
   .get("/fetch/:songId/:versionId", async (c) => {
     const { songId, versionId } = c.req.param();
     const foundSong = await retrieveSingleSong(c.var.db, songId, versionId);
-    if (!foundSong) return failJSend(c, "Song not found", 404);
+    if (!foundSong) return failJSend(c, "Song not found", 404, "SONG_NOT_FOUND");
     return successJSend(c, foundSong);
   })
   .get("/songbooks", async (c) =>
@@ -135,7 +136,7 @@ export const songDBRoutes = buildApp()
       c.var.USER?.id,
       c.req.valid("query").shownVersionId,
     );
-    if (!versions) return failJSend(c, "Song not found", 404);
+    if (!versions) return failJSend(c, "Song not found", 404, "SONG_NOT_FOUND");
     return successJSend(c, versions);
   })
   .get("/illustrations", async (c) => {

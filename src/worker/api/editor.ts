@@ -11,7 +11,7 @@ import {
   getSongBase,
   getSongVersionsByUser,
 } from "../helpers/song-helpers";
-import { failJSend, successJSend, zValidatorJSend } from "./responses";
+import { accountChangedFail, accountQuerySchema, failJSend, successJSend, zValidatorJSend } from "./responses";
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import OpenAI from "openai";
 import { autofillProvider } from "src/lib/contracts/autofill";
@@ -249,11 +249,13 @@ const editorApp = buildApp()
       firstImportedSheetEdit,
     } as EditorSubmissionResponse);
   })
-  .get("/submissions", async (c) => {
+  .get("/submissions", zValidatorJSend("query", accountQuerySchema), async (c) => {
     const userId = c.var.USER?.id;
     if (!userId) {
       return failJSend(c, "Authentication required", 401, "AUTH_REQUIRED");
     }
+    const expectedUserId = c.req.valid("query").userId;
+    if (expectedUserId && expectedUserId !== userId) return accountChangedFail(c);
 
     const versions = await getSongVersionsByUser(c.var.db, userId);
     return successJSend(c, versions as SongVersionDB[]);

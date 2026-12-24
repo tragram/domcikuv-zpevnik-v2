@@ -162,5 +162,5 @@ registerRoute(
   }),
 );
 
-// TanStack Query persists the catalog in IndexedDB.
+// Data is saved in IndexedDB by the app itself (offline-records.ts).
 registerRoute(({ url }) => url.pathname.startsWith("/api/"), new NetworkOnly());

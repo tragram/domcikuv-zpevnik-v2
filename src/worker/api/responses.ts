@@ -3,7 +3,7 @@ import { ContentfulStatusCode } from "hono/utils/http-status";
 
 import { zValidator } from "@hono/zod-validator";
 import { ValidationTargets } from "hono";
-import type { ZodError, ZodSchema } from "zod";
+import { z, type ZodError, type ZodSchema } from "zod";
 
 export const successJSend = <T>(
   c: Context,
@@ -84,6 +84,16 @@ export const notLoggedInFail = (c: Context) => {
     "NOT_LOGGED_IN",
   );
 };
+
+/** Query for reading account data: whose data the app believes it is asking for. */
+export const accountQuerySchema = z.object({ userId: z.string().optional() });
+
+/**
+ * The browser may have been logged in as someone else in the meantime (another
+ * tab), so the app must not save this answer under the account it asked for.
+ */
+export const accountChangedFail = (c: Context) =>
+  failJSend(c, "You are logged in as someone else now", 409, "ACCOUNT_CHANGED");
 
 /** One readable line for all problems found by zod. */
 export const validationMessage = (

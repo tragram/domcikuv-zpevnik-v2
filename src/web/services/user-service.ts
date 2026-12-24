@@ -4,6 +4,7 @@ import { makeApiRequest } from "src/lib/contracts/jsend";
 import type { SessionsResponseData } from "src/lib/contracts/session-sync";
 import type { CreateUserSchema, SetUserPasswordSchema, UpdateUserSchema, UserRoleFilter, UsersResponse } from "src/lib/contracts/users";
 
+import { quickRequest } from "~/lib/error-message";
 import { parseDBDates } from "./song-service";
 import { SongVersionDB } from "src/lib/db/schema";
 import type { UserProfileDB } from "src/lib/contracts/users";
@@ -36,12 +37,13 @@ export async function fetchProfile(): Promise<UserProfileDB> {
   return profile ? parseDBDates(profile) : null;
 }
 
-export async function fetchFavorites(): Promise<SongbookEntryApi[]> {
-  return makeApiRequest(client.api.favorites.$get);
+// The server refuses (409) if someone other than `userId` is logged in by now.
+export async function fetchFavorites(userId?: string): Promise<SongbookEntryApi[]> {
+  return makeApiRequest(() => client.api.favorites.$get({ query: { userId } }, quickRequest()));
 }
 
-export async function fetchSubmissions(): Promise<SongVersionDB[]> {
-  const res = await makeApiRequest(client.api.editor.submissions.$get);
+export async function fetchSubmissions(userId?: string): Promise<SongVersionDB[]> {
+  const res = await makeApiRequest(() => client.api.editor.submissions.$get({ query: { userId } }, quickRequest()));
   return res.map(parseDBDates);
 }
 

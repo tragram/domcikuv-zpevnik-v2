@@ -48,7 +48,7 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
 
   const { shareSession, toggleShareSession } = useShareSessionToggle();
 
-  const showProfileLink = !userData;
+  const showProfileLink = !userData || userData.loginExpired;
   // Sharing is addressed by nickname only, so a nickname is required to share.
   const nickname = userData?.profile.nickname ?? null;
 

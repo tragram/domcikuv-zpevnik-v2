@@ -2,9 +2,9 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Link, type ErrorComponentProps } from "@tanstack/react-router";
 import { House, RefreshCcw } from "lucide-react";
 import { useEffect, useState } from "react";
-import { clearPersistedCache } from "src/web/lib/query-client";
 import { getIsOnline, useIsOnline } from "~/hooks/use-is-online";
 import { resetAppAssets, retryAppLoad, updateLabels, useAppUpdate } from "~/services/app-updates";
+import { repairOfflineData } from "~/services/song-service";
 import ConfirmationDialog from "./dialogs/confirmation-dialog";
 import { Button } from "./ui/button";
 
@@ -42,7 +42,7 @@ export function CustomError({ error }: ErrorComponentProps) {
     setRepairing(true);
     try {
       if (assetError) await resetAppAssets();
-      else await clearPersistedCache();
+      else await repairOfflineData();
       window.location.reload();
     } catch (err) {
       console.error("Songbook repair failed:", err);
@@ -89,7 +89,7 @@ export function CustomError({ error }: ErrorComponentProps) {
         <ConfirmationDialog
           trigger={<Button variant="ghost" size="sm" disabled={!online || busy}>{repairLabel}</Button>}
           title={t`Repair the songbook?`}
-          description={t`Repair removes offline song data and reloads the app. Reopen any sheets you need while you’re online to save them again. Repair keeps your settings and saved drafts.`}
+          description={t`Repair downloads the songs and your songbook again, then reloads the app. Reopen any other sheets you need while you’re online to save them again. Repair keeps your settings and saved drafts.`}
           confirmText={t`Repair and reload`}
           variant="destructive"
           onConfirm={repair}

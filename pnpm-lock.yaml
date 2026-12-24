@@ -95,18 +95,12 @@ importers:
       '@tailwindcss/vite':
         specifier: ^4.1.18
         version: 4.1.18(vite@7.3.0(@types/node@22.19.15)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.20.3))
-      '@tanstack/query-async-storage-persister':
-        specifier: ^5.94.5
-        version: 5.94.5
       '@tanstack/query-core':
         specifier: ^5.95.2
         version: 5.95.2
       '@tanstack/react-query':
         specifier: ^5.94.5
         version: 5.94.5(react@19.1.0)
-      '@tanstack/react-query-persist-client':
-        specifier: ^5.94.5
-        version: 5.94.5(@tanstack/react-query@5.94.5(react@19.1.0))(react@19.1.0)
       '@tanstack/react-router':
         specifier: ^1.168.2
         version: 1.168.2(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -321,6 +315,9 @@ importers:
       eslint-plugin-react-refresh:
         specifier: 0.4.19
         version: 0.4.19(eslint@9.39.4(jiti@2.6.1))
+      fake-indexeddb:
+        specifier: ^6.2.9
+        version: 6.2.9
       globals:
         specifier: 15.15.0
         version: 15.15.0
@@ -4118,9 +4115,6 @@ packages:
     resolution: {integrity: sha512-NaOGLRrddszbQj9upGat6HG/4TKvXLvu+osAIgfxPYA+eIvYKv8GKDJOrY2D3/U9MRnKfMWD7bU4jeD4xmqyIg==}
     engines: {node: '>=20.19'}
 
-  '@tanstack/query-async-storage-persister@5.94.5':
-    resolution: {integrity: sha512-IBOfnj/iH7/9x6YskQJ5G1G2z5Ubx3gw4RRKEnmPCpFREDmz5tqAflSTNZn9x3J9ayI0Y/ciuVgrsdLCCCU9QA==}
-
   '@tanstack/query-core@5.94.5':
     resolution: {integrity: sha512-Vx1JJiBURW/wdNGP45afjrqn0LfxYwL7K/bSrQvNRtyLGF1bxQPgUXCpzscG29e+UeFOh9hz1KOVala0N+bZiA==}
 
@@ -4130,17 +4124,8 @@ packages:
   '@tanstack/query-devtools@5.94.5':
     resolution: {integrity: sha512-rjn7mdo9wdB9AhthaOkwT3uLn15DrkDOI9Nyg6vU8BXi8/VsQSUvv1g0L0AdAaFH/4VDaBDe7SQSxqlTwMu1Mw==}
 
-  '@tanstack/query-persist-client-core@5.94.5':
-    resolution: {integrity: sha512-ZOohchCU4bLgTS1PtOMEpUHECrNBisBYPnKBbfrMqKYAhMGH7C0v4W7SKt8oQBx5O2pX7mwvzmHrkJhhF4S+aA==}
-
   '@tanstack/react-query-devtools@5.94.5':
     resolution: {integrity: sha512-KAe2yuN+K/uMivV0XnldEc/rgpTyxxFaEG1oPulQONOX/xq4DRxQqDTa3nvKEdqESQ42dbTAwi2XAph6ZsI/qQ==}
-    peerDependencies:
-      '@tanstack/react-query': ^5.94.5
-      react: ^18 || ^19
-
-  '@tanstack/react-query-persist-client@5.94.5':
-    resolution: {integrity: sha512-EcxrI4EOPOoZnm6KUmYoKNhFuc4EpEonsNVBwkYlPFX5YoffwpCuzDYEzAl6uoKh1Cd6KSE5ugVxypfcEtFI4Q==}
     peerDependencies:
       '@tanstack/react-query': ^5.94.5
       react: ^18 || ^19
@@ -5638,6 +5623,10 @@ packages:
 
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
+
+  fake-indexeddb@6.2.9:
+    resolution: {integrity: sha512-riYRHgdGy2MzV5yqahreP5RmPUFNSQqQvJo1NfJri+p3OjBE9x1wF4xx1Ibvr47AZEjHOsBUVSLl5ihaGkmEWg==}
+    engines: {node: '>=18'}
 
   fast-content-type-parse@3.0.0:
     resolution: {integrity: sha512-ZvLdcY8P+N8mGQJahJV5G4U88CSvT1rP8ApL6uETe88MBXrBHAkZlSEySdUlyztF7ccb+Znos3TFqaepHxdhBg==}
@@ -12539,30 +12528,15 @@ snapshots:
 
   '@tanstack/history@1.161.6': {}
 
-  '@tanstack/query-async-storage-persister@5.94.5':
-    dependencies:
-      '@tanstack/query-core': 5.94.5
-      '@tanstack/query-persist-client-core': 5.94.5
-
   '@tanstack/query-core@5.94.5': {}
 
   '@tanstack/query-core@5.95.2': {}
 
   '@tanstack/query-devtools@5.94.5': {}
 
-  '@tanstack/query-persist-client-core@5.94.5':
-    dependencies:
-      '@tanstack/query-core': 5.94.5
-
   '@tanstack/react-query-devtools@5.94.5(@tanstack/react-query@5.94.5(react@19.1.0))(react@19.1.0)':
     dependencies:
       '@tanstack/query-devtools': 5.94.5
-      '@tanstack/react-query': 5.94.5(react@19.1.0)
-      react: 19.1.0
-
-  '@tanstack/react-query-persist-client@5.94.5(@tanstack/react-query@5.94.5(react@19.1.0))(react@19.1.0)':
-    dependencies:
-      '@tanstack/query-persist-client-core': 5.94.5
       '@tanstack/react-query': 5.94.5(react@19.1.0)
       react: 19.1.0
 
@@ -14090,6 +14064,8 @@ snapshots:
       - supports-color
 
   extend@3.0.2: {}
+
+  fake-indexeddb@6.2.9: {}
 
   fast-content-type-parse@3.0.0: {}
 

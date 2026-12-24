@@ -6,13 +6,13 @@ import { SongData } from "src/lib/songData";
 import { findOrFetchSong, getCachedSongVersion } from "./song-service";
 import {
   favoritesQueryOptions,
-  getSessionUserId,
   sessionQueryOptions,
   songbookEntriesQueryOptions,
 } from "~/hooks/use-user-data";
 import { SongbookOverride } from "~/features/SongView/hooks/songTransposeMath";
 import PendingComponent from "~/components/PendingComponent";
 import { Button } from "~/components/ui/button";
+import { accountUserId } from "~/lib/account";
 import { errorMessage } from "~/lib/error-message";
 import { unavailableSheet } from "~/lib/offline-sheets";
 import { getIsOnline, useIsOnline } from "~/hooks/use-is-online";
@@ -123,9 +123,9 @@ const songLoader = async ({
   // Personal context can finish syncing in the background during ordinary browsing.
   // ensureQueryData reads restored data immediately, fetching only on a miss.
   if (!localBrowse && !deps.version && !deps.songbook) {
-    await queryClient.ensureQueryData(sessionQueryOptions());
+    await queryClient.ensureQueryData(sessionQueryOptions()).catch(() => undefined);
   }
-  const viewerId = getSessionUserId(queryClient);
+  const viewerId = accountUserId(queryClient);
   let favorites = viewerId
     ? queryClient.getQueryData<SongbookEntryApi[]>(favoritesQueryOptions(viewerId).queryKey)
     : undefined;

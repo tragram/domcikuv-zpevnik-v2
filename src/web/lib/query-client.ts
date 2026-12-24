@@ -1,16 +1,13 @@
-import { defaultShouldDehydrateQuery, MutationCache, QueryClient } from "@tanstack/react-query";
-import {
-  PersistedClient,
-  Persister,
-  persistQueryClientRestore,
-  persistQueryClientSubscribe,
-} from "@tanstack/react-query-persist-client";
-import { del, get, set } from "idb-keyval";
+import { MutationCache, QueryClient } from "@tanstack/react-query";
+import { del, get } from "idb-keyval";
 import { toast } from "sonner";
-import { errorMessage } from "./error-message";
-import { isSheetQuery, unavailableSheet, watchDownloadedRevisions } from "./offline-sheets";
+import { getIsOnline } from "../hooks/use-is-online";
 import { songQueryKeys } from "../services/song-query-keys";
-import { shareCatalogAcrossTabs } from "./catalog-tab-sync";
+import { watchAccount } from "./account";
+import { errorMessage } from "./error-message";
+import { ACCOUNT_KEY, readRecords, type SavedRecord } from "./offline-records";
+import { watchDownloadedRevisions } from "./offline-sheets";
+import { keepDataOnDevice, onRecordsChanged, storageAvailable } from "./offline-store";
 
 declare module "@tanstack/react-query" {
   interface Register {
@@ -37,104 +34,76 @@ export const queryClient = new QueryClient({
     queries: {
       gcTime: Infinity,
       staleTime: 1000 * 60 * 60, // 60 minutes
-      networkMode: "offlineFirst",
-      retry: 1, // Fail fast to fallback to cache
+      // Requests fail offline instead of waiting. A failure keeps the data it
+      // couldn't refresh, and reconnecting tries again.
+      networkMode: "always",
+      retry: (failures) => getIsOnline() && failures < 1,
+      refetchOnReconnect: true,
       refetchOnWindowFocus: false,
     },
+    // A change that can't be sent must say so, not wait silently in memory.
+    mutations: { networkMode: "always" },
   },
 });
 
-export function createIDBPersister(idbValidKey: IDBValidKey = "reactQuery") {
-  return {
-    persistClient: async (client: PersistedClient) => {
-      const queries = client.clientState.queries.map(query => {
-        const { state } = query;
-        const isSheet = isSheetQuery(query.queryKey);
-        if (state.status !== "error" || (!isSheet && query.queryKey[0] !== songQueryKeys.catalog[0])) return query;
-        // Persist the download independently of the last network attempt.
-        // Keep a confirmed denial across restarts, without its old sheet.
-        const error = isSheet && unavailableSheet(state.error) ? { status: state.error.status } : null;
-        return { ...query, state: { ...state, data: error ? undefined : state.data,
-          status: error ? "error" : "success", error, fetchFailureReason: null, fetchStatus: "idle" } };
-      });
-      await set(idbValidKey, { ...client, clientState: { ...client.clientState, queries } });
-    },
-    restoreClient: async () => {
-      return await get<PersistedClient>(idbValidKey);
-    },
-    removeClient: async () => {
-      await del(idbValidKey);
-    },
-  } satisfies Persister;
-}
+watchAccount(queryClient);
 
-export const queryPersister = createIDBPersister();
-
-// it invalidates everyone's offline cache - hand bump on changes
-// v2 requires structured songbook entries and explicit version metadata.
-const CACHE_BUSTER = "v2";
-
-const persistOptions = {
-  queryClient,
-  persister: queryPersister,
-  // Never auto-evict: the offline song DB must survive months of being offline
-  maxAge: Infinity,
-  buster: CACHE_BUSTER,
-};
-
-let stopPersisting: (() => void) | undefined;
-let persistenceCleared = false;
-
-async function setupPersistence() {
-  try {
-    await persistQueryClientRestore(persistOptions);
-  } catch (e) {
-    // A corrupt/unreadable cache must not block startup — fall back to fetching.
-    console.warn("Failed to restore persisted query cache", e);
+/** Shows saved records. Data keeps its age, so an old copy is refreshed soon. */
+function showRecords(records: SavedRecord[], { replaceNewer }: { replaceNewer: boolean }) {
+  const isAccount = ({ queryKey }: SavedRecord) => queryKey[0] === ACCOUNT_KEY[0];
+  // The account goes first, as changing it clears other data from memory.
+  for (const { queryKey, data, savedAt } of [...records.filter(isAccount), ...records.filter((r) => !isAccount(r))]) {
+    // A time in the future comes from a wrong clock, so the real age is unknown.
+    const updatedAt = savedAt > Date.now() ? 0 : savedAt;
+    const current = queryClient.getQueryState(queryKey);
+    if (replaceNewer || current?.data === undefined || current.dataUpdatedAt < updatedAt)
+      queryClient.setQueryData(queryKey, data, { updatedAt });
   }
-  // Subscribe to save only AFTER restoring, so an early save can't overwrite the
-  // good persisted cache with a half-built one.
-  if (persistenceCleared) return;
+}
+
+// Versions before 2026-12 saved everything as one entry under this name. Its songs
+// are shown until the first full download, in case the update starts offline.
+const OLD_CACHE = "reactQuery";
+type OldCache = { clientState?: { queries?: { queryKey: unknown[]; state: { data?: unknown } }[] } };
+
+async function showOldSongs() {
+  const old = await get<OldCache>(OLD_CACHE);
+  const songs = old?.clientState?.queries?.find(({ queryKey }) => queryKey[0] === songQueryKeys.catalog[0])?.state.data;
+  if (Array.isArray(songs) && !queryClient.getQueryData(songQueryKeys.catalog))
+    queryClient.setQueryData(songQueryKeys.catalog, songs, { updatedAt: 0 });
+}
+
+async function restoreRecords() {
+  try {
+    // Reading can take longer than the first downloads.
+    showRecords(await readRecords(), { replaceNewer: false });
+    if (queryClient.getQueryData(songQueryKeys.catalog)) await del(OLD_CACHE);
+    else await showOldSongs();
+  } catch (error) {
+    // Nothing is deleted: the next start may be able to read it.
+    console.warn("Couldn't read the offline data", error);
+  }
   watchDownloadedRevisions(queryClient);
-  shareCatalogAcrossTabs(queryClient);
-  stopPersisting = persistQueryClientSubscribe({
-    ...persistOptions,
-    dehydrateOptions: {
-      shouldDehydrateQuery: (query) => {
-        const [root, kind] = query.queryKey;
-        if (root === "externalSearch" || root === songQueryKeys.pendingSongs[0] || (root === "song" && kind === "feed")) return false;
-        if (root === songQueryKeys.catalog[0] && query.state.data !== undefined) return true;
-        return defaultShouldDehydrateQuery(query) || (isSheetQuery(query.queryKey) &&
-          query.state.status === "error" && (query.state.data !== undefined || unavailableSheet(query.state.error)));
-      },
-    },
+}
+
+if (storageAvailable()) {
+  // The storage always has the newest data, whichever tab downloaded it.
+  onRecordsChanged((names) => {
+    const changed = new Set(names);
+    readRecords((name) => changed.has(name))
+      .then((records) => showRecords(records, { replaceNewer: true }))
+      .catch((error) => console.warn("Couldn't read changes from another tab", error));
   });
+  const installed = typeof window !== "undefined" &&
+    (window.matchMedia?.("(display-mode: standalone)").matches || "standalone" in navigator && navigator.standalone);
+  if (installed) void keepDataOnDevice();
 }
 
 /**
- * Deletes the persisted offline snapshot and stops persisting for the rest of
- * this page's lifetime (so an in-flight query settling right before the reload
- * can't immediately re-save the state we just deleted). Used by the error
- * page to rebuild offline song data on the next load.
+ * Resolves once the saved data is in memory. The root route awaits it before the
+ * loaders run, so they never see an empty cache instead of the offline songs. The
+ * 5s limit is a safety net: the UI must not stay blank because the storage stalled.
  */
-export async function clearPersistedCache() {
-  persistenceCleared = true;
-  stopPersisting?.();
-  await queryPersister.removeClient();
-}
-
-/**
- * Resolves once the persisted (offline) cache has been hydrated into the client.
- * The router's root route awaits this before running loaders, so a blocking loader
- * (e.g. the song route's `getSongDB`) never races an as-yet-unrestored cache — the
- * cause of a hard-reload-while-offline showing "no songs". The 5s race is a safety
- * net: the UI must never stay blank because IndexedDB stalled. The app shell itself
- * is NOT gated on this (it renders immediately); only route loaders wait.
- */
-export const cacheRestored: Promise<unknown> =
-  typeof indexedDB !== "undefined"
-    ? Promise.race([
-        setupPersistence(),
-        new Promise((resolve) => setTimeout(resolve, 5000)),
-      ])
-    : Promise.resolve();
+export const cacheRestored: Promise<unknown> = storageAvailable()
+  ? Promise.race([restoreRecords(), new Promise((resolve) => setTimeout(resolve, 5000))])
+  : Promise.resolve();

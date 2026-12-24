@@ -44,8 +44,19 @@ it("lets Better Auth handle its route directly and checks sessions for account d
   expect(handler).toHaveBeenCalledOnce();
   expect(getSession).not.toHaveBeenCalled();
 
-  expect((await route.request("/api/favorites", undefined, env)).status).toBe(200);
-  expect(getSession).toHaveBeenCalledOnce();
+  // Not an empty list: the app would save that over the person's songbook.
+  expect((await route.request("/api/favorites", undefined, env)).status).toBe(401);
+  expect(getSession).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ query: { disableRefresh: true } }));
+});
+
+it("never gives one account's data to an app that expects another", async () => {
+  getSession.mockResolvedValue({ session: {}, user: { id: "viewer" } } as never);
+  const env = { DB: d1() };
+  for (const path of ["/api/favorites", "/api/editor/submissions"]) {
+    const response = await route.request(`${path}?userId=someone-else`, undefined, env, ctx);
+    await expect(handleApiResponse(response)).rejects.toMatchObject({ status: 409, code: "ACCOUNT_CHANGED" });
+    expect((await route.request(`${path}?userId=viewer`, undefined, env, ctx)).status).toBe(200);
+  }
 });
 
 // Like the real runtime, a failed background task doesn't affect the response.

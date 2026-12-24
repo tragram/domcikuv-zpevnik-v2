@@ -10,11 +10,15 @@ import { useIsOnline } from "~/hooks/use-is-online";
 import { useSaveSongbookVersion } from "~/hooks/use-save-songbook-version";
 import { makeApiRequest } from "src/lib/contracts/jsend";
 import {
-  addFavoriteEntry,
+  addEntry,
+  confirmSongbookChange,
   favoritesQueryOptions,
-  removeFavoriteEntry,
+  removeEntry,
+  showSongbookChange,
   useSongbookEntry,
 } from "~/hooks/use-user-data";
+import { isLoginExpired } from "~/lib/account";
+import { showLoginExpired } from "~/lib/login-expired";
 import { cn } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
 import { songPanelClassName } from "~/features/SongView/components/songPanel";
@@ -61,17 +65,18 @@ export function useToggleFavorite(
     onMutate: async (keyCapo) => {
       await queryClient.cancelQueries({ queryKey });
       const previous = queryClient.getQueryData<SongbookEntryApi[]>(queryKey);
-      addFavoriteEntry(queryClient, userId, {
+      showSongbookChange(queryClient, userId, addEntry({
         songId: song.id,
         pinnedVersionId: pinnedVersionId ?? null,
         ...keyCapo,
-      });
+      }));
       return { previous };
     },
     onError: (_e, _v, ctx) => {
       if (ctx?.previous) queryClient.setQueryData(queryKey, ctx.previous);
       toast.error(t`Failed to add to songbook`);
     },
+    // The reload also saves the change on the device, with the sheet if it needs one.
     // Liking several songs quickly reloads the songbook once, after the last one.
     // Also runs on errors: a rollback can drop likes made after the failed one.
     onSettled: () => {
@@ -88,9 +93,10 @@ export function useToggleFavorite(
     onMutate: async () => {
       await queryClient.cancelQueries({ queryKey });
       const previous = queryClient.getQueryData<SongbookEntryApi[]>(queryKey);
-      removeFavoriteEntry(queryClient, userId, song.id);
+      showSongbookChange(queryClient, userId, removeEntry(song.id));
       return { previous };
     },
+    onSuccess: () => confirmSongbookChange(queryClient, userId, removeEntry(song.id)),
     onError: (_e, _v, ctx) => {
       if (ctx?.previous) queryClient.setQueryData(queryKey, ctx.previous);
       toast.error(t`Failed to remove from songbook`);
@@ -101,10 +107,11 @@ export function useToggleFavorite(
     isFavorite,
     pinnedVersionId: entry?.pinnedVersionId,
     isLoading: addFavorite.isPending || removeFavorite.isPending,
-    toggle: () =>
-      isFavorite
-        ? removeFavorite.mutate()
-        : addFavorite.mutate(personalization ?? getUnsavedKeyCapo(song)),
+    toggle: () => {
+      if (isLoginExpired(queryClient)) showLoginExpired();
+      else if (isFavorite) removeFavorite.mutate();
+      else addFavorite.mutate(personalization ?? getUnsavedKeyCapo(song));
+    },
   };
 }
 

@@ -64,8 +64,11 @@ export function useDisplayedSongs(
   // songbook's contents on demand and use it as the base list — including the
   // owner's pending songs that aren't in the global SongDB. Kept fully isolated:
   // these songs never enter `songDB`, so they can't leak into anyone's browse.
+  // A selected songbook that isn't in the list (no longer shared, or the list
+  // isn't downloaded yet) is ignored, as in `filterSongbook`.
   const foreignOwner =
-    selectedSongbookId && selectedSongbookId !== userData?.profile.id
+    selectedSongbookId && selectedSongbookId !== userData?.profile.id &&
+    songDB.songbooks.some((book) => book.user === selectedSongbookId)
       ? selectedSongbookId
       : undefined;
   const { data: ownerEntries, isLoadingError: songbookFailed } = useQuery({

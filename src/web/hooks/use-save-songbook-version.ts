@@ -4,6 +4,8 @@ import { toast } from "sonner";
 import { t } from "@lingui/core/macro";
 import client from "src/worker/api-client";
 import { makeApiRequest } from "src/lib/contracts/jsend";
+import { isLoginExpired } from "~/lib/account";
+import { showLoginExpired } from "~/lib/login-expired";
 import { favoritesQueryOptions } from "./use-user-data";
 
 export function useSaveSongbookVersion(songId: string, userId?: string) {
@@ -28,6 +30,7 @@ export function useSaveSongbookVersion(songId: string, userId?: string) {
       await router.invalidate();
       toast.success(t`Version saved to your songbook`);
     },
-    onError: () => toast.error(t`Couldn't save your version preference. Please try again.`),
+    onError: () => isLoginExpired(queryClient) ? showLoginExpired()
+      : toast.error(t`Couldn't save your version preference. Please try again.`),
   });
 }

@@ -35,7 +35,7 @@ export function usePendingSearch(
   // Online-only: opening a result has to fetch its sheet.
   const isOnline = useIsOnline();
   const enabled =
-    isOnline && !!userData && query.length >= MIN_QUERY_LENGTH &&
+    isOnline && !!userData && !userData.loginExpired && query.length >= MIN_QUERY_LENGTH &&
     isWorthSearchingOnline(query, bestLocalScore, externalSearchTriggered);
 
   const { data, isLoading } = useQuery({

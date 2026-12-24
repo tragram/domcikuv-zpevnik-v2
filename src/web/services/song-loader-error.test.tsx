@@ -28,15 +28,16 @@ async function textFor(error: unknown) {
 }
 
 it("says why a song didn't load", async () => {
-  const missing = await textFor(new ApiException("Song not found", 404));
+  const missing = await textFor(new ApiException("Song not found", 404, "SONG_NOT_FOUND"));
   expect(missing).toContain("could not be found");
   expect(missing).not.toContain("Try again");
 
-  const denied = await textFor(new ApiException("This draft is private", 403));
+  const denied = await textFor(new ApiException("This draft is private", 403, "PRIVATE"));
   expect(denied).toContain("You don’t have access to this song");
   expect(denied).toContain("This draft is private");
 
-  for (const error of [new TypeError("Failed to fetch"), new ApiException("Internal server error", 500)]) {
+  // The last one is what a proxy or a Wi-Fi login page can answer.
+  for (const error of [new TypeError("Failed to fetch"), new ApiException("Internal server error", 500), new ApiException("Unexpected response", 404)]) {
     const failed = await textFor(error);
     expect(failed).toContain("Couldn’t load the song");
     expect(failed).toContain("Try again");

@@ -10,11 +10,17 @@ import { SongData } from "src/lib/songData";
 import { getIsOnline } from "~/hooks/use-is-online";
 import {
   UserData,
+  confirmSongbookChange,
   favoritesQueryOptions,
-  patchFavoriteEntry,
+  patchEntry,
+  showSongbookChange,
   useSongbookEntry,
 } from "~/hooks/use-user-data";
+import { isLoginExpired } from "~/lib/account";
 import { createDebouncedSave } from "~/lib/debounced-save";
+import { isConnectionError } from "~/lib/error-message";
+import { showLoginExpired } from "~/lib/login-expired";
+import { updateSavedSongbook } from "~/lib/offline-records";
 import { FeedStatus } from "./useSessionSync";
 import {
   KeyCapo,
@@ -115,15 +121,19 @@ function useAutoSaveKeyCapo(
   canPersist: boolean,
 ) {
   const queryClient = useQueryClient();
+  // The last choice for each song, to tell whether an accepted one is still current.
+  const [newest] = useState(() => new Map<string, PendingKeyCapo>());
   const [saver] = useState(() =>
-    createDebouncedSave<PendingKeyCapo>(({ songId, userId, keyIndex, capo }) => {
+    createDebouncedSave<PendingKeyCapo>((pending) => {
+      const { songId, userId, keyIndex, capo } = pending;
+      const change = patchEntry(songId, { keyIndex, capo });
       // The endpoint upserts, so saving after an unlike would re-add the song.
       const favorites = queryClient.getQueryData<SongbookEntryApi[]>(
         favoritesQueryOptions(userId).queryKey,
       );
       if (favorites && !favorites.some((e) => e.songId === songId)) return;
       // A favorites refetch during the delay may have restored the old value.
-      patchFavoriteEntry(queryClient, userId, songId, { keyIndex, capo });
+      showSongbookChange(queryClient, userId, change);
 
       makeApiRequest(() =>
         client.api.favorites[":songId"].$patch(
@@ -131,12 +141,17 @@ function useAutoSaveKeyCapo(
           // Lets the request finish even if the page is closing.
           { init: { keepalive: true } },
         ),
-      ).catch(() => {
-        // The value is already in the persisted local cache, so offline don't
-        // show a scary error. Only surface a genuine online failure
-        // (probe-aware, since navigator.onLine lies on a network with no real
-        // internet).
-        if (getIsOnline()) toast.error(t`Couldn't save your key & capo`);
+      ).then(() => {
+        if (!userId) return;
+        return newest.get(songId) === pending
+          ? confirmSongbookChange(queryClient, userId, change)
+          : updateSavedSongbook(userId, change);
+      }).catch((error: unknown) => {
+        // The value stays on the screen, but only until the songbook refreshes.
+        if (!getIsOnline() || isConnectionError(error))
+          toast.warning(t`You’re offline, so the key and capo weren’t saved to your songbook.`, { id: "key-capo-offline" });
+        else if (isLoginExpired(queryClient)) showLoginExpired();
+        else toast.error(t`Couldn't save your key & capo`);
       });
     }, SAVE_DELAY_MS),
   );
@@ -159,10 +174,12 @@ function useAutoSaveKeyCapo(
   return useCallback(
     (keyIndex: number, capo: number) => {
       if (!canPersist) return;
-      patchFavoriteEntry(queryClient, userId, songId, { keyIndex, capo });
-      saver.schedule({ songId, userId, keyIndex, capo });
+      const pending = { songId, userId, keyIndex, capo };
+      newest.set(songId, pending);
+      showSongbookChange(queryClient, userId, patchEntry(songId, { keyIndex, capo }));
+      saver.schedule(pending);
     },
-    [songId, userId, canPersist, queryClient, saver],
+    [songId, userId, canPersist, queryClient, saver, newest],
   );
 }
 

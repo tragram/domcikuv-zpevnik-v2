@@ -4,8 +4,10 @@ import { useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "~/lib/error-message";
 import { APP_NAME } from "~/lib/i18n";
-import { signIn } from "src/web/lib/auth-client";
-import { refreshUserData } from "~/hooks/use-user-data";
+import { logoutUser, signIn } from "src/web/lib/auth-client";
+import { refreshUserData, sessionQueryOptions } from "~/hooks/use-user-data";
+import { useQuery } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { AuthHeader } from "~/components/AuthHeader";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
@@ -26,6 +28,8 @@ function LoginForm() {
   const { redirectURL } = Route.useRouteContext();
   const navigate = useNavigate();
   const isOnline = useIsOnline();
+  const { data: account } = useQuery(sessionQueryOptions());
+  const expiredName = account?.expired ? account.user.name : undefined;
 
   const [isLoading, setIsLoading] = useState(false);
   const [loginError, setLoginError] = useState<string>();
@@ -73,6 +77,20 @@ function LoginForm() {
       <form onSubmit={handleSubmit}>
         <div className="flex flex-col gap-4">
           <AuthHeader text={t`${APP_NAME} login`} />
+          {expiredName && (
+            <div className="flex flex-col items-center gap-1 text-center text-sm">
+              <p><Trans>Your login has expired. The songbook of {expiredName} is still on this device.</Trans></p>
+              <Button
+                type="button"
+                variant="link"
+                size="sm"
+                disabled={isLoading || !isOnline}
+                onClick={() => logoutUser().catch((error) => toast.error(errorMessage(error)))}
+              >
+                <Trans>Remove it from this device</Trans>
+              </Button>
+            </div>
+          )}
           <OfflineInlineNote message={t`You’re offline — connect to the internet to log in.`} />
           <div className="flex flex-col gap-5">
             <div className="grid gap-2">

@@ -7,11 +7,11 @@ import SongList from "~/features/SongList/SongList";
 import { useFilterSettingsStore } from "~/features/SongView/hooks/filterSettingsStore";
 import { publicSongbooksQueryOptions, useSongDB } from "~/hooks/use-songDB";
 import {
-  getSessionUserId,
   songbookEntriesQueryOptions,
   useUserData,
 } from "~/hooks/use-user-data";
 import { useIsOnline } from "~/hooks/use-is-online";
+import { accountUserId } from "~/lib/account";
 
 const indexSearchSchema = z.object({
   // Preselect a songbook by its owner's nickname slug, e.g. /?songbook=dominik.
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
       .ensureQueryData(publicSongbooksQueryOptions())
       .catch(() => undefined);
     const ownerId = songbooks?.find((s) => s.nickname === search.songbook)?.user;
-    const self = getSessionUserId(context.queryClient);
+    const self = accountUserId(context.queryClient);
     if (ownerId && ownerId !== self) {
       context.queryClient.prefetchQuery(songbookEntriesQueryOptions(ownerId));
     }
@@ -39,13 +39,22 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { userData } = useUserData();
-  const { songDB, isSyncing, loadError, songbooksFetched, songbooksFailed } = useSongDB(userData);
+  const { userData, isSyncing: isUserSyncing } = useUserData({ evenIfExpired: true });
+  const { songDB, isSyncing, loadError, songbooksFetched, songbooksFailed, songbooksCurrent } = useSongDB(userData);
   const isOnline = useIsOnline();
   const { songbook: songbookSlug } = Route.useSearch();
   const setSelectedSongbook = useFilterSettingsStore(
     (s) => s.setSelectedSongbook,
   );
+  const selectedSongbook = useFilterSettingsStore((s) => s.selectedSongbookId);
+  const selectionGone = songbooksCurrent && !isUserSyncing && !!selectedSongbook &&
+    selectedSongbook !== userData?.profile.id &&
+    !songDB.songbooks.some((book) => book.user === selectedSongbook);
+  useEffect(() => {
+    if (!selectionGone) return;
+    setSelectedSongbook(null);
+    toast.info(t`The songbook you selected isn’t shared anymore. Showing all songs.`, { id: "songbook-gone" });
+  }, [selectionGone, setSelectedSongbook]);
   // Track which slug we've already resolved, so the effect acts once per slug
   // (and the "not found" toast fires only once, not on every re-render).
   const appliedSlug = useRef<string | null>(null);
