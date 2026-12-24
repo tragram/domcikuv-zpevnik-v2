@@ -17,3 +17,11 @@ export const SONG_SOURCES_PRETTY: Record<SongSourceId, string> = {
   cifraclub: "CifraClub",
   "akordy-kytary":"Akordy.Kytary"
 };
+
+/** Where each source's song pages live; imports are fetched from nowhere else. */
+export const SONG_SOURCE_ORIGINS: Record<SongSourceId, string> = {
+  "pisnicky-akordy": "https://pisnicky-akordy.cz",
+  "zpevnik-skorepova": "https://zpevnik.skorepova.info",
+  cifraclub: "https://www.cifraclub.com",
+  "akordy-kytary": "https://akordy.kytary.cz",
+};

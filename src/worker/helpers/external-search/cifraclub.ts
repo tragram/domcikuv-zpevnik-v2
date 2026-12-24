@@ -1,4 +1,5 @@
 import type { ExternalSearchResult } from "src/lib/contracts/external-search-schema";
+import { SONG_SOURCE_ORIGINS } from "src/lib/contracts/song-sources";
 
 interface CifraSong {
   t: string; // type? artist=="1"; chords=="2"?
@@ -36,7 +37,7 @@ export async function searchCifraClub(
         id: `cifraclub.com/${hit.d}/${hit.u}`,
         title: hit.m,
         artist: hit.a,
-        url: `https://www.cifraclub.com/${hit.d}/${hit.u}`,
+        url: `${SONG_SOURCE_ORIGINS.cifraclub}/${hit.d}/${hit.u}`,
         sourceId: "cifraclub",
       }));
   } catch (error) {

@@ -1,4 +1,5 @@
 import type { ExternalSearchResult } from "src/lib/contracts/external-search-schema";
+import { SONG_SOURCE_ORIGINS } from "src/lib/contracts/song-sources";
 
 interface ZpevnikSong {
   id: string;
@@ -159,7 +160,7 @@ export async function searchZpevnikSkorepova(
       id: `zpevnik-skorepova/${song.id}`,
       title: song.data.title,
       artist: song.data.author || "Unknown Artist",
-      url: `https://zpevnik.skorepova.info/song/${song.data.slug}`,
+      url: `${SONG_SOURCE_ORIGINS["zpevnik-skorepova"]}/song/${song.data.slug}`,
       sourceId: "zpevnik-skorepova",
     }));
 }

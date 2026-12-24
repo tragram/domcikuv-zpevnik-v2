@@ -85,12 +85,29 @@ const request = async (role: Role, path: string, body: unknown) => {
 it.each(["ordinary", "trusted", "admin"] as const)("ignores a picture sent with %s users' imports", async (role) => {
   const response = await request(role, "/external/import", {
     id: "zpevnik-skorepova/1", title: "Song", artist: "Artist",
-    url: "https://source.example.test/song", sourceId: "zpevnik-skorepova", thumbnailURL: PICTURE,
+    url: "https://zpevnik.skorepova.info/song/song", sourceId: "zpevnik-skorepova", thumbnailURL: PICTURE,
   });
   expect(response.status).toBe(200);
-  expect(fetched).toEqual(["https://source.example.test/song"]);
+  expect(fetched).toEqual(["https://zpevnik.skorepova.info/song/song"]);
   expect(sqlite.prepare("SELECT count(*) AS n FROM song").get()?.n).toBe(1);
   expect(sqlite.prepare("SELECT count(*) AS n FROM song_illustration").get()?.n).toBe(0);
+});
+
+it.each([
+  "https://anything.example.test/song",
+  "https://zpevnik.skorepova.info.example.test/song",
+  "https://zpevnik.skorepova.info@example.test/song",
+  "http://zpevnik.skorepova.info/song",
+  "https://akordy.kytary.cz/song/other-source",
+  "javascript:alert(1)",
+  "not an address",
+])("never fetches or imports from %s", async (url) => {
+  const response = await request("admin", "/external/import", {
+    id: "zpevnik-skorepova/1", title: "Song", artist: "Artist", url, sourceId: "zpevnik-skorepova",
+  });
+  expect(response.status).toBe(400);
+  expect(fetched).toEqual([]);
+  expect(sqlite.prepare("SELECT count(*) AS n FROM song").get()?.n).toBe(0);
 });
 
 it.each([["ordinary", 403], ["trusted", 202], ["admin", 202]] as const)(

@@ -29,8 +29,8 @@ vi.mock("~/hooks/use-is-online", () => ({
 vi.mock("~/services/song-service", () => ({ fetchExternalSearch: vi.fn() }));
 
 const sources: ExternalSearchResult[] = [
-  { id: "first", title: "Rain", artist: "Band", url: "https://first.test/rain", sourceId: "cifraclub" },
-  { id: "second", title: "Rain", artist: "Band", url: "https://second.test/rain", sourceId: "pisnicky-akordy" },
+  { id: "first", title: "Rain", artist: "Band", url: "https://www.cifraclub.com/band/rain", sourceId: "cifraclub" },
+  { id: "second", title: "Rain", artist: "Band", url: "https://pisnicky-akordy.cz/band/rain", sourceId: "pisnicky-akordy" },
 ];
 const cleanups: (() => void)[] = [];
 

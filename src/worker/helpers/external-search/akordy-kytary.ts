@@ -1,8 +1,9 @@
 import type { ExternalSearchResult } from "src/lib/contracts/external-search-schema";
+import { SONG_SOURCE_ORIGINS } from "src/lib/contracts/song-sources";
 
 type KytaryAutocomplete = Record<string, string>;
 
-const BASE_URL = "https://akordy.kytary.cz";
+const BASE_URL = SONG_SOURCE_ORIGINS["akordy-kytary"];
 const SONG_PREFIX = "~song~";
 const SEPARATOR = " — ";
 

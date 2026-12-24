@@ -1,4 +1,5 @@
 import type { ExternalSearchResult } from "src/lib/contracts/external-search-schema";
+import { SONG_SOURCE_ORIGINS } from "src/lib/contracts/song-sources";
 
 interface PASong {
   id: number;
@@ -46,7 +47,7 @@ export async function searchPisnickyAkordy(
         title: hit.name,
         artist: hit.interpreter?.name || "Unknown Artist",
         source: "Písničky Akordy",
-        url: `https://pisnicky-akordy.cz/${hit.interpreter?.slug}/${hit.slug}`,
+        url: `${SONG_SOURCE_ORIGINS["pisnicky-akordy"]}/${hit.interpreter?.slug}/${hit.slug}`,
         sourceId: "pisnicky-akordy",
       }));
   } catch (error) {
