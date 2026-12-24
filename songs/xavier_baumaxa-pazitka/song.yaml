@@ -4,8 +4,8 @@ versions:
   v1:
     id: xavier_baumaxa-pazitka_1726264800000
     createdAt: '2024-09-13T22:00:00.000Z'
-    updatedAt: '2026-07-15T15:53:18.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:18.000Z'
+    revision: 3
     youtubeId: zx2VtMM0RBA
 prompts:
   - id: xavier_baumaxa-pazitka_gpt-4o-mini_v1

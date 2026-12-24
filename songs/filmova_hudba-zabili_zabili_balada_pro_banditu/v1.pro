@@ -2,9 +2,11 @@
 {artist: Filmová hudba}
 {key: D}
 {capo: 0}
+{tempo: 67}
 {range: a1-h2}
 {language: czech}
 {startMelody: f#}
+{time: 6/8}
 {illustrationId: filmova_hudba-zabili_zabili_balada_pro_banditu_gpt-4o-mini_v1_flux.1-dev}
 {promptId: filmova_hudba-zabili_zabili_balada_pro_banditu_gpt-4o-mini_v1}
 

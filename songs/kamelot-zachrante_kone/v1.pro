@@ -2,9 +2,11 @@
 {artist: Kamelot}
 {key: Em}
 {capo: 3}
+{tempo: 149}
 {range: a1-h2}
 {language: czech}
 {startMelody: h g f# g}
+{time: 4/4}
 {illustrationId: kamelot-zachrante_kone_gpt-4o-mini_v1_flux.1-dev}
 {promptId: kamelot-zachrante_kone_gpt-4o-mini_v1}
 

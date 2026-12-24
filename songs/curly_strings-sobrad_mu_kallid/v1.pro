@@ -2,9 +2,11 @@
 {artist: Curly Strings}
 {key: G}
 {capo: 3}
+{tempo: 119}
 {range: e1-c#2}
 {language: estonian}
 {startMelody: h}
+{time: 4/4}
 {illustrationId: curly_strings-sobrad_mu_kallid_gpt-4o-mini_v1_flux.1-dev}
 {promptId: curly_strings-sobrad_mu_kallid_gpt-4o-mini_v1}
 

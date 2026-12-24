@@ -2,7 +2,9 @@
 {artist: Zuzana Navarová}
 {key: C}
 {capo: 0}
+{tempo: 120}
 {language: czech}
+{time: 3/4}
 {illustrationId: zuzana_navarova-cert_vi_proc_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: zuzana_navarova-cert_vi_proc_gpt-5.4-mini_v7}
 

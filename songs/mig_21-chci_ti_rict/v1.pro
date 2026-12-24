@@ -2,9 +2,11 @@
 {artist: Mig 21}
 {key: Gm}
 {capo: 0}
+{tempo: 96}
 {range: g1-c2}
 {language: czech}
 {startMelody: f f e d e}
+{time: 4/4}
 {illustrationId: mig_21-chci_ti_rict_gpt-5-mini_v4_nano-banana-2}
 {promptId: mig_21-chci_ti_rict_gpt-5-mini_v4}
 

@@ -2,9 +2,11 @@
 {artist: Karel Gott}
 {key: A}
 {capo: 0}
+{tempo: 88}
 {range: e1-c#2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: karel_gott-trezor_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_gott-trezor_gpt-4o-mini_v1}
 

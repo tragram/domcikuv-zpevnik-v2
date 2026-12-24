@@ -4,8 +4,8 @@ versions:
   v1:
     id: zalman_spol-vojacek_z_moorlough_shore_1471125600000
     createdAt: '2016-08-13T22:00:00.000Z'
-    updatedAt: '2026-07-14T19:36:18.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:21.000Z'
+    revision: 3
     youtubeId: 7k4hHiv12es
 prompts:
   - id: zalman_spol-vojacek_z_moorlough_shore_gpt-4o-mini_v1

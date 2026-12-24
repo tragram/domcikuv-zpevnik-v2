@@ -2,10 +2,11 @@
 {artist: Traband}
 {key: F#m}
 {capo: 0}
-{tempo: 110}
+{tempo: 108}
 {range: h1-d2}
 {language: czech}
 {startMelody: c# f# g# a g# f#}
+{time: 4/4}
 {illustrationId: traband-krasojezdkyne_gpt-4o-mini_v1_flux.1-dev}
 {promptId: traband-krasojezdkyne_gpt-4o-mini_v1}
 

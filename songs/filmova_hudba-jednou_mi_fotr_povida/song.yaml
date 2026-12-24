@@ -4,8 +4,8 @@ versions:
   v1:
     id: filmova_hudba-jednou_mi_fotr_povida_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-07-12T17:38:34.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:23.000Z'
+    revision: 3
     youtubeId: xufIBcF8Q9A
 prompts:
   - id: filmova_hudba-jednou_mi_fotr_povida_gpt-4o-mini_v1

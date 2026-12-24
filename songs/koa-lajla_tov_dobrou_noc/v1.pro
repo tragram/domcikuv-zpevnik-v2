@@ -2,7 +2,9 @@
 {artist: KOA}
 {key: D}
 {capo: 0}
+{tempo: 125}
 {language: czech}
+{time: 4/4}
 {illustrationId: koa-lajla_tov_dobrou_noc_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: koa-lajla_tov_dobrou_noc_gpt-5.4-mini_v7}
 

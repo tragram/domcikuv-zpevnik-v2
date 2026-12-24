@@ -2,9 +2,11 @@
 {artist: Harlej}
 {key: G}
 {capo: -1}
+{tempo: 137}
 {range: e1-e2}
 {language: czech}
 {startMelody: h h §h c d}
+{time: 4/4}
 {illustrationId: harlej-svarak_gpt-4o-mini_v1_flux.1-dev}
 {promptId: harlej-svarak_gpt-4o-mini_v1}
 

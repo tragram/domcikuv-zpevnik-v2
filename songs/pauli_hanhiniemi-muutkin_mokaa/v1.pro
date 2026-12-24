@@ -2,9 +2,11 @@
 {artist: Pauli Hanhiniemi}
 {key: Am}
 {capo: 2}
+{tempo: 130}
 {range: a1-c2}
 {language: finnish}
 {startMelody: e e e e f# f#}
+{time: 4/4}
 {illustrationId: pauli_hanhiniemi-muutkin_mokaa_gpt-4o-mini_v1_flux.1-dev}
 {promptId: pauli_hanhiniemi-muutkin_mokaa_gpt-4o-mini_v1}
 

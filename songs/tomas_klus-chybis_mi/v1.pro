@@ -2,7 +2,9 @@
 {artist: Tomáš Klus}
 {key: Am}
 {capo: 0}
+{tempo: 180}
 {language: czech}
+{time: 4/4}
 {illustrationId: tomas_klus-chybis_mi_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: tomas_klus-chybis_mi_gpt-5.4-mini_v7}
 

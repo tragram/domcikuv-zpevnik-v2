@@ -2,9 +2,11 @@
 {artist: O-Zone}
 {key: C}
 {capo: 0}
+{tempo: 130}
 {range: g1-e2}
 {language: romanian}
 {startMelody: c a}
+{time: 4/4}
 {illustrationId: o-zone-dragostea_din_tei_gpt-6.1-terra_v7_gpt-image-2.6-flare}
 {promptId: o-zone-dragostea_din_tei_gpt-6.1-terra_v7}
 

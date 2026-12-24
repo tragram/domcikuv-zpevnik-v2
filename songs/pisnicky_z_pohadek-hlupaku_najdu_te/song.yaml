@@ -4,8 +4,8 @@ versions:
   v1:
     id: pisnicky_z_pohadek-hlupaku_najdu_te_1783800660626
     createdAt: '2026-07-11T20:11:00.000Z'
-    updatedAt: '2026-07-15T16:26:59.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T14:12:20.000Z'
+    revision: 5
     youtubeId: 0oqU0NModSQ
 prompts:
   - id: pisnicky_z_pohadek-hlupaku_najdu_te_gpt-5.4-mini_v7

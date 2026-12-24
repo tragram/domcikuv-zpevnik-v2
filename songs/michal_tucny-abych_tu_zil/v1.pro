@@ -2,9 +2,11 @@
 {artist: Michal Tučný}
 {key: C}
 {capo: 0}
+{tempo: 70}
 {range: a1-d2}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: michal_tucny-abych_tu_zil_gpt-4o-mini_v1_flux.1-dev}
 {promptId: michal_tucny-abych_tu_zil_gpt-4o-mini_v1}
 

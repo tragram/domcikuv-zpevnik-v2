@@ -2,9 +2,11 @@
 {artist: Divokej Bill}
 {key: Am}
 {capo: 0}
+{tempo: 177}
 {range: e1-f2}
 {language: czech}
 {startMelody: a a h c c}
+{time: 3/4}
 {illustrationId: divokej_bill-rozarka_gpt-4o-mini_v2_flux.1-dev}
 {promptId: divokej_bill-rozarka_gpt-4o-mini_v2}
 

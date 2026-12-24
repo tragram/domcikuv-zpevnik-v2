@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: Em}
 {capo: 0}
+{tempo: 112}
 {range: e1-e2}
 {language: czech}
 {startMelody: e f# g a}
+{time: 4/4}
 {illustrationId: jaromir_nohavica-u_nas_na_severu_gpt-4o-mini_v2_gpt-image-1-mini}
 {promptId: jaromir_nohavica-u_nas_na_severu_gpt-4o-mini_v2}
 

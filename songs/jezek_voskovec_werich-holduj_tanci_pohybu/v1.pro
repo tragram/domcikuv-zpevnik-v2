@@ -2,9 +2,11 @@
 {artist: Ježek + Voskovec + Werich}
 {key: G}
 {capo: 0}
+{tempo: 115}
 {range: g1-d2}
 {language: czech}
 {startMelody: d e f#}
+{time: 4/4}
 {illustrationId: jezek_voskovec_werich-holduj_tanci_pohybu_gpt-4o-mini_v1_imagen4}
 {promptId: jezek_voskovec_werich-holduj_tanci_pohybu_gpt-4o-mini_v1}
 

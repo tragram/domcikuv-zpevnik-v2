@@ -2,9 +2,11 @@
 {artist: Kenny Rogers}
 {key: E}
 {capo: 0}
+{tempo: 88}
 {range: h1-c#2}
 {language: english}
 {startMelody: e e e h e}
+{time: 2/4}
 {illustrationId: kenny_rogers-the_gambler_gpt-4o-mini_v1_flux.1-dev}
 {promptId: kenny_rogers-the_gambler_gpt-4o-mini_v1}
 

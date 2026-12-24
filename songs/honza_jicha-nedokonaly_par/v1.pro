@@ -2,9 +2,11 @@
 {artist: Honza Jícha}
 {key: G}
 {capo: 0}
+{tempo: 139}
 {range: a1-d2}
 {language: czech}
 {startMelody: d h h h a}
+{time: 4/4}
 {illustrationId: honza_jicha-nedokonaly_par_gpt-4o-mini_v1_flux.1-dev}
 {promptId: honza_jicha-nedokonaly_par_gpt-4o-mini_v1}
 

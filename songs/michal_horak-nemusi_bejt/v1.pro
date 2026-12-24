@@ -2,9 +2,11 @@
 {artist: Michal Horák}
 {key: D}
 {capo: 0}
+{tempo: 59}
 {range: h1-h2}
 {language: czech}
 {startMelody: a a a}
+{time: 6/8}
 {illustrationId: michal_horak-nemusi_bejt_gpt-5-mini_v4_nano-banana-2}
 {promptId: michal_horak-nemusi_bejt_gpt-5-mini_v4}
 

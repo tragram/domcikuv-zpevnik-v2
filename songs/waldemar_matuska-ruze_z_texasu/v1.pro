@@ -2,9 +2,11 @@
 {artist: Waldemar Matuška}
 {key: C}
 {capo: 0}
+{tempo: 80}
 {range: a1-a2}
 {language: czech}
 {startMelody: c g}
+{time: 4/4}
 {illustrationId: waldemar_matuska-ruze_z_texasu_gpt-4o-mini_v2_flux.1-dev}
 {promptId: waldemar_matuska-ruze_z_texasu_gpt-4o-mini_v2}
 

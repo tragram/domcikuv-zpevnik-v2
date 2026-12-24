@@ -2,9 +2,11 @@
 {artist: Chinaski}
 {key: A}
 {capo: 0}
+{tempo: 130}
 {range: a1-d2}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: chinaski-vinari_gpt-4o-mini_v1_flux.1-dev}
 {promptId: chinaski-vinari_gpt-4o-mini_v1}
 

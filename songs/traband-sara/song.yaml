@@ -4,8 +4,8 @@ versions:
   v1:
     id: traband-sara_1442181600000
     createdAt: '2015-09-13T22:00:00.000Z'
-    updatedAt: '2026-11-26T13:45:59.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T12:02:12.000Z'
+    revision: 4
     youtubeId: rrtThz7taFA
 prompts:
   - id: traband-sara_gpt-4o-mini_v1

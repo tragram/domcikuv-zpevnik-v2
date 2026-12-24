@@ -2,9 +2,11 @@
 {artist: Ježek + Voskovec + Werich}
 {key: Dm}
 {capo: 0}
+{tempo: 101}
 {range: d1-d2}
 {language: czech}
 {startMelody: a f d}
+{time: 4/4}
 {illustrationId: jezek_voskovec_werich-v_dome_strasi_duch_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jezek_voskovec_werich-v_dome_strasi_duch_gpt-4o-mini_v1}
 

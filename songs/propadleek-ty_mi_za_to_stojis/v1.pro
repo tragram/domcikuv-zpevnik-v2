@@ -2,7 +2,9 @@
 {artist: Propadleek}
 {key: Gm}
 {capo: 0}
+{tempo: 140}
 {language: czech}
+{time: 4/4}
 {illustrationId: propadleek-ty_mi_za_to_stojis_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: propadleek-ty_mi_za_to_stojis_gpt-5.4-mini_v7}
 

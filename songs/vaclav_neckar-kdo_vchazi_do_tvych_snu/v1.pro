@@ -2,9 +2,11 @@
 {artist: Václav Neckář}
 {key: C}
 {capo: 0}
+{tempo: 163}
 {range: f1-d1}
 {language: czech}
 {startMelody: g c}
+{time: 3/4}
 {illustrationId: vaclav_neckar-kdo_vchazi_do_tvych_snu_gpt-4o-mini_v1_flux.1-dev}
 {promptId: vaclav_neckar-kdo_vchazi_do_tvych_snu_gpt-4o-mini_v1}
 

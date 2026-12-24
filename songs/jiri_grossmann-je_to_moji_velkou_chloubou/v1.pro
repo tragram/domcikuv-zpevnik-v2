@@ -2,7 +2,9 @@
 {artist: Jiří Grossmann}
 {key: F}
 {capo: 0}
+{tempo: 175}
 {language: czech}
+{time: 4/4}
 {illustrationId: jiri_grossmann-je_to_moji_velkou_chloubou_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: jiri_grossmann-je_to_moji_velkou_chloubou_gpt-5.4-mini_v7}
 

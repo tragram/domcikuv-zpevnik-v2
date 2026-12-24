@@ -2,9 +2,11 @@
 {artist: Honza Jícha}
 {key: C}
 {capo: 0}
+{tempo: 93}
 {range: c1-e2}
 {language: czech}
 {startMelody: c}
+{time: 4/4}
 {illustrationId: honza_jicha-nekvalifikovany_ucitel_gpt-4o-mini_v1_flux.1-dev}
 {promptId: honza_jicha-nekvalifikovany_ucitel_gpt-4o-mini_v1}
 

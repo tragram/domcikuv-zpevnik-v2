@@ -2,7 +2,9 @@
 {artist: Mumford & Sons}
 {key: G}
 {capo: 0}
+{tempo: 82}
 {language: english}
+{time: 4/4}
 {illustrationId: mumford_sons-timshel_gpt-4o-mini_v2_flux.1-dev}
 {promptId: mumford_sons-timshel_gpt-4o-mini_v2}
 

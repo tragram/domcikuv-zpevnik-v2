@@ -2,9 +2,11 @@
 {artist: Wanastowy Vjecy}
 {key: G}
 {capo: 0}
+{tempo: 113}
 {range: d1-f#2}
 {language: czech}
 {startMelody: d d d h}
+{time: 4/4}
 {illustrationId: wanastowy_vjecy-otevrena_zlomenina_srdecniho_svalu_gpt-4o-mini_v1_flux.1-dev}
 {promptId: wanastowy_vjecy-otevrena_zlomenina_srdecniho_svalu_gpt-4o-mini_v1}
 

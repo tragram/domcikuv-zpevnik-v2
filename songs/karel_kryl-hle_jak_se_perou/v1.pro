@@ -2,9 +2,11 @@
 {artist: Karel Kryl}
 {key: Em}
 {capo: 0}
+{tempo: 84}
 {range: d1-e2}
 {language: czech}
 {startMelody: h e}
+{time: 6/8}
 {illustrationId: karel_kryl-hle_jak_se_perou_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_kryl-hle_jak_se_perou_gpt-4o-mini_v1}
 

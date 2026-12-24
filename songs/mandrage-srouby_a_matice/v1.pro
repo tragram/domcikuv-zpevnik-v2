@@ -2,9 +2,11 @@
 {artist: Mandrage}
 {key: A}
 {capo: 0}
+{tempo: 63}
 {range: f#1-e1}
 {language: czech}
 {startMelody: c#}
+{time: 6/8}
 {illustrationId: mandrage-srouby_a_matice_gpt-4o-mini_v1_flux.1-dev}
 {promptId: mandrage-srouby_a_matice_gpt-4o-mini_v1}
 

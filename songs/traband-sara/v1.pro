@@ -2,8 +2,10 @@
 {artist: Traband}
 {key: Em}
 {capo: 4}
+{tempo: 94}
 {range: d1-a1}
 {language: czech}
+{time: 4/4}
 {illustrationId: traband-sara_gpt-4o-mini_v1_flux.1-dev}
 {promptId: traband-sara_gpt-4o-mini_v1}
 

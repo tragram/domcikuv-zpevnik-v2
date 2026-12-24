@@ -2,7 +2,9 @@
 {artist: Christina Perri}
 {key: G}
 {capo: 3}
+{tempo: 139}
 {language: english}
+{time: 3/4}
 {illustrationId: christina_perri-a_thousand_years_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: christina_perri-a_thousand_years_gpt-5.4-mini_v7}
 

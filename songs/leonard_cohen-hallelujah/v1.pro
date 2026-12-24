@@ -2,8 +2,10 @@
 {artist: Leonard Cohen}
 {key: G}
 {capo: 0}
+{tempo: 55}
 {range: a1-e2}
 {language: english}
+{time: 6/8}
 {illustrationId: leonard_cohen-hallelujah_gpt-4o-mini_v1_flux.1-dev}
 {promptId: leonard_cohen-hallelujah_gpt-4o-mini_v1}
 

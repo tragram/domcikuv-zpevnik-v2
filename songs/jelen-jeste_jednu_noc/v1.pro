@@ -2,7 +2,9 @@
 {artist: Jelen}
 {key: D}
 {capo: 2}
+{tempo: 89}
 {language: czech}
+{time: 4/4}
 {illustrationId: jelen-jeste_jednu_noc_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: jelen-jeste_jednu_noc_gpt-5.4-mini_v7}
 

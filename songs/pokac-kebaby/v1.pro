@@ -2,8 +2,10 @@
 {artist: Pokáč}
 {key: C}
 {capo: 3}
+{tempo: 125}
 {range: g1-a2}
 {language: czech}
+{time: 4/4}
 {illustrationId: pokac-kebaby_gpt-4o-mini_v1_flux.1-dev}
 {promptId: pokac-kebaby_gpt-4o-mini_v1}
 

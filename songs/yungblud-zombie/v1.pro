@@ -2,7 +2,9 @@
 {artist: Yungblud}
 {key: C#m}
 {capo: 0}
+{tempo: 81}
 {language: english}
+{time: 4/4}
 {illustrationId: yungblud-zombie_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: yungblud-zombie_gpt-5.4-mini_v7}
 

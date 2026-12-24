@@ -2,9 +2,11 @@
 {artist: Elvis Presley}
 {key: Cm}
 {capo: 2}
+{tempo: 67}
 {range: g1-h2}
 {language: english}
 {startMelody: c g}
+{time: 12/8}
 {illustrationId: elvis_presley-i_cant_help_falling_in_love_with_you_gpt-4o-mini_v1_flux.1-dev}
 {promptId: elvis_presley-i_cant_help_falling_in_love_with_you_gpt-4o-mini_v1}
 

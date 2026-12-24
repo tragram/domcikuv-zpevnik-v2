@@ -4,8 +4,9 @@ versions:
   v1:
     id: yungblud-zombie_1778852845056
     createdAt: '2026-05-15T13:47:25.000Z'
-    updatedAt: '2026-06-15T10:36:29.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T14:12:15.000Z'
+    revision: 3
+    youtubeId: Yv97b2oPk3w
 prompts:
   - id: yungblud-zombie_gpt-5.4-mini_v7
     songId: yungblud-zombie

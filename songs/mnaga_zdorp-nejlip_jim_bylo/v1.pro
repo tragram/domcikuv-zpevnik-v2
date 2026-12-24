@@ -2,9 +2,11 @@
 {artist: Mňága & Žďorp}
 {key: C}
 {capo: 3}
+{tempo: 131}
 {range: c1-d2}
 {language: czech}
 {startMelody: c c e d c c}
+{time: 4/4}
 {illustrationId: mnaga_zdorp-nejlip_jim_bylo_gpt-5-mini_v4_nano-banana-2}
 {promptId: mnaga_zdorp-nejlip_jim_bylo_gpt-5-mini_v4}
 

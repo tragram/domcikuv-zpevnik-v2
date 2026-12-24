@@ -2,9 +2,11 @@
 {artist: Lufťáci}
 {key: Am}
 {capo: 0}
+{tempo: 131}
 {range: g1-g2}
 {language: czech}
 {startMelody: a a a h c h a}
+{time: 4/4}
 {illustrationId: luftaci-burtik_v_srdci_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: luftaci-burtik_v_srdci_gpt-5.4-mini_v7}
 

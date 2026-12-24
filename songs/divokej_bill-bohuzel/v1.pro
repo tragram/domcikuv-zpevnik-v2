@@ -2,7 +2,9 @@
 {artist: Divokej Bill}
 {key: A}
 {capo: 0}
+{tempo: 168}
 {language: czech}
+{time: 4/4}
 {illustrationId: divokej_bill-bohuzel_gpt-4o-mini_v2_flux.1-dev}
 {promptId: divokej_bill-bohuzel_gpt-4o-mini_v2}
 

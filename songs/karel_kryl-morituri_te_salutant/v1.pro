@@ -2,9 +2,11 @@
 {artist: Karel Kryl}
 {key: Am}
 {capo: 3}
+{tempo: 94}
 {range: a1-a2}
 {language: czech}
 {startMelody: e}
+{time: 2/4}
 {illustrationId: karel_kryl-morituri_te_salutant_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_kryl-morituri_te_salutant_gpt-4o-mini_v1}
 

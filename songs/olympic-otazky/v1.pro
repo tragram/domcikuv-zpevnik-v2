@@ -2,7 +2,9 @@
 {artist: Olympic}
 {key: C}
 {capo: 0}
+{tempo: 146}
 {language: czech}
+{time: 4/4}
 {illustrationId: olympic-otazky_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: olympic-otazky_gpt-5.4-mini_v7}
 

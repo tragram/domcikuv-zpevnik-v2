@@ -4,8 +4,8 @@ versions:
   v1:
     id: christina_perri-a_thousand_years_1789067791085
     createdAt: '2026-09-10T19:16:31.000Z'
-    updatedAt: '2026-09-10T20:05:08.000Z'
-    revision: 6
+    updatedAt: '2026-12-23T14:12:30.000Z'
+    revision: 7
     youtubeId: rtOvBOTyX00
 prompts:
   - id: christina_perri-a_thousand_years_gpt-5.4-mini_v7

@@ -2,9 +2,11 @@
 {artist: Klíč}
 {key: G}
 {capo: 0}
+{tempo: 73}
 {range: e1-d1}
 {language: czech}
 {startMelody: h}
+{time: 2/4}
 {illustrationId: klic-omnia_vincit_amor_gpt-4o-mini_v1_flux.1-dev}
 {promptId: klic-omnia_vincit_amor_gpt-4o-mini_v1}
 

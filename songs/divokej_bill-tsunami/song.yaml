@@ -4,8 +4,8 @@ versions:
   v1:
     id: 588c9b96-fc33-4eaa-bc30-59319892deb6
     createdAt: '2026-11-20T11:00:32.000Z'
-    updatedAt: '2026-11-25T15:12:28.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:32.000Z'
+    revision: 4
     youtubeId: RaN9I4L4q-k
 prompts:
   - id: divokej_bill-tsunami_gpt-6.1-terra_v8

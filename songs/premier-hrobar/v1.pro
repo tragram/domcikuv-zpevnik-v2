@@ -2,9 +2,11 @@
 {artist: Premiér}
 {key: C}
 {capo: 5}
+{tempo: 168}
 {range: f1-e1}
 {language: czech}
 {startMelody: c}
+{time: 4/4}
 {illustrationId: premier-hrobar_gpt-4o-mini_v1_flux.1-dev}
 {promptId: premier-hrobar_gpt-4o-mini_v1}
 

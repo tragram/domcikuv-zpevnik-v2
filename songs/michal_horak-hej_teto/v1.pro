@@ -2,9 +2,11 @@
 {artist: Michal Horák}
 {key: Am}
 {capo: 0}
+{tempo: 130}
 {range: g1-h1}
 {language: czech}
 {startMelody: a h a g}
+{time: 4/4}
 {illustrationId: michal_horak-hej_teto_gpt-5-mini_v4_nano-banana-2-modified}
 {promptId: michal_horak-hej_teto_gpt-5-mini_v4}
 

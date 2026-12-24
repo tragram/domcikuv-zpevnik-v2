@@ -2,7 +2,9 @@
 {artist: Nerez}
 {key: A}
 {capo: 2}
+{tempo: 84}
 {language: czech}
+{time: 4/4}
 {illustrationId: nerez-kocky_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: nerez-kocky_gpt-5.4-mini_v7}
 

@@ -2,7 +2,9 @@
 {artist: Karel Kryl}
 {key: Am}
 {capo: 0}
+{tempo: 138}
 {language: czech}
+{time: 3/4}
 {illustrationId: karel_kryl-bratricku_zavirej_vratka_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: karel_kryl-bratricku_zavirej_vratka_gpt-5.4-mini_v7}
 

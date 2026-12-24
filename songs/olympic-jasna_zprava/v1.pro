@@ -2,9 +2,11 @@
 {artist: Olympic}
 {key: G}
 {capo: 0}
+{tempo: 65}
 {range: g1-e1}
 {language: czech}
 {startMelody: d}
+{time: 4/4}
 {illustrationId: olympic-jasna_zprava_gpt-6.1-terra_v9_gpt-image-2.6-flare}
 {promptId: olympic-jasna_zprava_gpt-6.1-terra_v9}
 

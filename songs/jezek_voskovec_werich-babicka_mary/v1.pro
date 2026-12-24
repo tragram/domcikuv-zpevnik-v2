@@ -2,9 +2,11 @@
 {artist: Ježek + Voskovec + Werich}
 {key: Am}
 {capo: 4}
+{tempo: 71}
 {range: g1-g2}
 {language: czech}
 {startMelody: a a e e}
+{time: 4/4}
 {illustrationId: jezek_voskovec_werich-babicka_mary_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jezek_voskovec_werich-babicka_mary_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: La Vela Puerca}
 {key: D}
 {capo: 0}
+{tempo: 173}
 {range: a1-d2}
 {language: spanish}
 {startMelody: a f#}
+{time: 4/4}
 {illustrationId: la_vela_puerca-de_atar_gpt-4o-mini_v1_flux.1-dev}
 {promptId: la_vela_puerca-de_atar_gpt-4o-mini_v1}
 

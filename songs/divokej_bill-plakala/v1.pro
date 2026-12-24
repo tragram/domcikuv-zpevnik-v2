@@ -2,9 +2,11 @@
 {artist: Divokej Bill}
 {key: Am}
 {capo: 0}
+{tempo: 148}
 {range: g1-g2}
 {language: czech}
 {startMelody: a a a h c d}
+{time: 4/4}
 {illustrationId: divokej_bill-plakala_gpt-4o-mini_v2_flux.1-dev}
 {promptId: divokej_bill-plakala_gpt-4o-mini_v2}
 

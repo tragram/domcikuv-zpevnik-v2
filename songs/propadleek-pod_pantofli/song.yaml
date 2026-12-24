@@ -4,8 +4,8 @@ versions:
   v1:
     id: propadleek-pod_pantofli_1789032480027
     createdAt: '2026-09-10T09:28:00.000Z'
-    updatedAt: '2026-12-12T15:14:04.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:29.000Z'
+    revision: 4
     youtubeId: gNxO_0171I4
 prompts:
   - id: propadleek-pod_pantofli_gpt-5.4-mini_v7

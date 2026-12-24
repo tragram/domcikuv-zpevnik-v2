@@ -4,8 +4,8 @@ versions:
   v1:
     id: mig_21-slepic_pirka_1774983339351
     createdAt: '2026-03-31T18:55:39.000Z'
-    updatedAt: '2026-11-26T21:06:51.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T14:12:13.000Z'
+    revision: 3
     youtubeId: vYz-i7re2Zo
 prompts:
   - id: mig_21-slepic_pirka_gemini-3.5-flash-lite_v9

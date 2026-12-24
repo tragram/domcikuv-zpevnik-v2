@@ -2,9 +2,11 @@
 {artist: Karel Gott}
 {key: D}
 {capo: 0}
+{tempo: 105}
 {range: a1-f#2}
 {language: german}
 {startMelody: a d f# h}
+{time: 4/4}
 {illustrationId: karel_gott-die_biene_maja_gpt-4o-mini_v1_flux.1-schnell}
 {promptId: karel_gott-die_biene_maja_gpt-4o-mini_v1}
 

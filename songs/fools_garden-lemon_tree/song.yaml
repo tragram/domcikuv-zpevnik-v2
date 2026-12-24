@@ -4,8 +4,8 @@ versions:
   v1:
     id: fools_garden-lemon_tree_1468447200000
     createdAt: '2016-07-13T22:00:00.000Z'
-    updatedAt: '2026-07-27T17:14:09.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:25.000Z'
+    revision: 3
     youtubeId: wCQfkEkePx8
 prompts:
   - id: fools_garden-lemon_tree_gpt-4o-mini_v1

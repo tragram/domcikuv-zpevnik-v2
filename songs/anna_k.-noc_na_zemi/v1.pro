@@ -2,7 +2,9 @@
 {artist: Anna K.}
 {key: E}
 {capo: 0}
+{tempo: 131}
 {language: czech}
+{time: 4/4}
 {illustrationId: anna_k.-noc_na_zemi_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: anna_k.-noc_na_zemi_gpt-5.4-mini_v7}
 

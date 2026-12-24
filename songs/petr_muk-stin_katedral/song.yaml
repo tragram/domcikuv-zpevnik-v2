@@ -4,8 +4,8 @@ versions:
   v1:
     id: petr_muk-stin_katedral_1774984983808
     createdAt: '2026-03-31T19:23:03.000Z'
-    updatedAt: '2026-04-04T17:32:27.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T12:02:25.000Z'
+    revision: 4
     youtubeId: dzufd7B_6-A
 prompts:
   - id: petr_muk-stin_katedral_gpt-5-mini_v4

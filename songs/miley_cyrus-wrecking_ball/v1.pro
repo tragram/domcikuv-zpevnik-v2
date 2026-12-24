@@ -2,9 +2,11 @@
 {artist: Miley Cyrus}
 {key: Em}
 {capo: 0}
+{tempo: 120}
 {range: g1-c2}
 {language: english}
 {startMelody: h e}
+{time: 4/4}
 {illustrationId: miley_cyrus-wrecking_ball_gpt-4o-mini_v1_flux.1-dev}
 {promptId: miley_cyrus-wrecking_ball_gpt-4o-mini_v1}
 

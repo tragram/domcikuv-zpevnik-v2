@@ -2,9 +2,11 @@
 {artist: Lenka Dusilová}
 {key: Dm}
 {capo: 3}
+{tempo: 83}
 {range: a1-a2}
 {language: czech}
 {startMelody: a f}
+{time: 4/4}
 {illustrationId: lenka_dusilova-pro_tebe_gpt-4o-mini_v1_flux.1-dev}
 {promptId: lenka_dusilova-pro_tebe_gpt-4o-mini_v1}
 

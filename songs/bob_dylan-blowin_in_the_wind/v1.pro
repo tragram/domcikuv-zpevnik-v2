@@ -2,7 +2,9 @@
 {artist: Bob Dylan}
 {key: G}
 {capo: 7}
+{tempo: 89}
 {language: english}
+{time: 2/2}
 {illustrationId: bob_dylan-blowin_in_the_wind_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: bob_dylan-blowin_in_the_wind_gpt-5.4-mini_v7}
 

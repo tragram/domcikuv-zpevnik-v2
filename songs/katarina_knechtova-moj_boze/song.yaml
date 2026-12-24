@@ -4,8 +4,8 @@ versions:
   v1:
     id: katarina_knechtova-moj_boze_1785404401684
     createdAt: '2026-07-30T09:40:01.000Z'
-    updatedAt: '2026-07-30T10:01:55.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:24.000Z'
+    revision: 4
     youtubeId: LBXm9RV2njI
 prompts:
   - id: katarina_knechtova-moj_boze_gpt-5.4-mini_v7

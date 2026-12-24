@@ -2,9 +2,11 @@
 {artist: Wanastowy Vjecy}
 {key: H}
 {capo: 0}
+{tempo: 122}
 {range: h1-a1}
 {language: czech}
 {startMelody: f#}
+{time: 4/4}
 {illustrationId: wanastowy_vjecy-andele_gpt-4o-mini_v1_flux.1-dev}
 {promptId: wanastowy_vjecy-andele_gpt-4o-mini_v1}
 

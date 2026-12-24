@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: C}
 {capo: 0}
+{tempo: 188}
 {range: g1-d2}
 {language: czech}
 {startMelody: e g}
+{time: 3/4}
 {illustrationId: jaromir_nohavica-dokud_se_zpiva_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-dokud_se_zpiva_gpt-4o-mini_v1}
 

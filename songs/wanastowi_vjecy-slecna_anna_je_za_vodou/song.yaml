@@ -4,8 +4,8 @@ versions:
   v1:
     id: wanastowi_vjecy-slecna_anna_je_za_vodou_1784322291536
     createdAt: '2026-07-17T21:04:51.000Z'
-    updatedAt: '2026-08-10T20:50:45.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T14:12:22.000Z'
+    revision: 5
     youtubeId: jOOJqyjV_84
 prompts:
   - id: wanastowi_vjecy-slecna_anna_je_za_vodou_gpt-5.4-mini_v7

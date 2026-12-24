@@ -2,9 +2,11 @@
 {artist: Pokáč}
 {key: Am}
 {capo: 3}
+{tempo: 60}
 {range: e1-c2}
 {language: czech}
 {startMelody: e g a}
+{time: 6/8}
 {illustrationId: pokac-hrdinsky_cin_gpt-4o-mini_v1_flux.1-dev}
 {promptId: pokac-hrdinsky_cin_gpt-4o-mini_v1}
 

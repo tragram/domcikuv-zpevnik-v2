@@ -2,9 +2,11 @@
 {artist: Pavel Čadek}
 {key: Dm}
 {capo: 0}
+{tempo: 75}
 {range: d1-a1}
 {language: czech}
 {startMelody: f}
+{time: 4/4}
 {illustrationId: pavel_cadek-urednikuv_song_gpt-4o-mini_v1_flux.1-dev}
 {promptId: pavel_cadek-urednikuv_song_gpt-4o-mini_v1}
 

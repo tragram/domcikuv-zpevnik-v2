@@ -2,9 +2,11 @@
 {artist: Tlustá Berta}
 {key: C}
 {capo: 6}
+{tempo: 133}
 {range: g1-f1}
 {language: czech}
 {startMelody: g g e}
+{time: 4/4}
 {illustrationId: tlusta_berta-blazniva_zuzana_gpt-4o-mini_v1_flux.1-dev}
 {promptId: tlusta_berta-blazniva_zuzana_gpt-4o-mini_v1}
 

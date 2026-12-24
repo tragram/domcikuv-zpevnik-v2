@@ -2,7 +2,9 @@
 {artist: Rybičky 48}
 {key: F#}
 {capo: 0}
+{tempo: 109}
 {language: czech}
+{time: 4/4}
 {illustrationId: rybicky_48-my_jeste_nejsme_stary_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: rybicky_48-my_jeste_nejsme_stary_gpt-5.4-mini_v7}
 

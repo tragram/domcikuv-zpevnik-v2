@@ -2,9 +2,11 @@
 {artist: Johnny Cash}
 {key: E}
 {capo: 3}
+{tempo: 111}
 {range: e1-h2}
 {language: english}
 {startMelody: e g#}
+{time: 2/2}
 {illustrationId: johnny_cash-folsom_prison_blues_gpt-4o-mini_v1_flux.1-dev}
 {promptId: johnny_cash-folsom_prison_blues_gpt-4o-mini_v1}
 

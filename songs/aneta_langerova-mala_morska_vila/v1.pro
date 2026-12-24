@@ -2,7 +2,9 @@
 {artist: Aneta Langerová}
 {key: G}
 {capo: 0}
+{tempo: 88}
 {language: czech}
+{time: 4/4}
 {illustrationId: aneta_langerova-mala_morska_vila_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: aneta_langerova-mala_morska_vila_gpt-5.4-mini_v7}
 

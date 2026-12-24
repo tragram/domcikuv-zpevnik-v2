@@ -2,7 +2,9 @@
 {artist: Propadleek}
 {key: Am}
 {capo: 0}
+{tempo: 87}
 {language: czech}
+{time: 4/4}
 {illustrationId: propadleek-pod_pantofli_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: propadleek-pod_pantofli_gpt-5.4-mini_v7}
 

@@ -2,9 +2,11 @@
 {artist: Žalman & Spol.}
 {key: Dm}
 {capo: 0}
+{tempo: 177}
 {range: a1-c2}
 {language: czech}
 {startMelody: a d}
+{time: 3/4}
 {illustrationId: zalman_spol-tri_prani_gpt-4o-mini_v1_flux.1-dev}
 {promptId: zalman_spol-tri_prani_gpt-4o-mini_v1}
 

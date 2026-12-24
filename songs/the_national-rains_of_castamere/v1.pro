@@ -2,9 +2,11 @@
 {artist: The National}
 {key: Am}
 {capo: 0}
+{tempo: 95}
 {range: e1-f2}
 {language: english}
 {startMelody: e a}
+{time: 4/4}
 {illustrationId: the_national-rains_of_castamere_gpt-4o-mini_v1_flux.1-dev}
 {promptId: the_national-rains_of_castamere_gpt-4o-mini_v1}
 

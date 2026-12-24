@@ -2,9 +2,11 @@
 {artist: Elton John}
 {key: G}
 {capo: 0}
+{tempo: 65}
 {range: d1-d2}
 {language: english}
 {startMelody: e f# g}
+{time: 4/4}
 {illustrationId: elton_john-can_you_feel_the_love_tonight_gpt-6.1-terra_v8_gpt-image-2.6-flare}
 {promptId: elton_john-can_you_feel_the_love_tonight_gpt-6.1-terra_v8}
 

@@ -2,9 +2,11 @@
 {artist: Fools Garden}
 {key: Em}
 {capo: 1}
+{tempo: 143}
 {range: e1-g2}
 {language: english}
 {startMelody: a h}
+{time: 4/4}
 {illustrationId: fools_garden-lemon_tree_gpt-4o-mini_v1_flux.1-dev}
 {promptId: fools_garden-lemon_tree_gpt-4o-mini_v1}
 

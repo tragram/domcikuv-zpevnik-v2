@@ -2,9 +2,11 @@
 {artist: Malomocnost prázdnoty}
 {key: C}
 {capo: 0}
+{tempo: 123}
 {range: h1-g1}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: malomocnost_prazdnoty-maruska_gpt-4o-mini_v1_flux.1-dev}
 {promptId: malomocnost_prazdnoty-maruska_gpt-4o-mini_v1}
 

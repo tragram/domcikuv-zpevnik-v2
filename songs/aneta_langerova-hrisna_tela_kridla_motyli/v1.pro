@@ -2,9 +2,11 @@
 {artist: Aneta Langerová}
 {key: A}
 {capo: 2}
+{tempo: 116}
 {range: e1-a2}
 {language: czech}
 {startMelody: e e e}
+{time: 4/4}
 {illustrationId: aneta_langerova-hrisna_tela_kridla_motyli_gpt-5-mini_v4_nano-banana-2}
 {promptId: aneta_langerova-hrisna_tela_kridla_motyli_gpt-5-mini_v4}
 

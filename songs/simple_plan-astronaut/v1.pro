@@ -2,9 +2,11 @@
 {artist: Simple Plan}
 {key: Em}
 {capo: 0}
+{tempo: 74}
 {range: h1-d2}
 {language: english}
 {startMelody: f#}
+{time: 4/4}
 {illustrationId: simple_plan-astronaut_gpt-4o-mini_v1_flux.1-dev}
 {promptId: simple_plan-astronaut_gpt-4o-mini_v1}
 

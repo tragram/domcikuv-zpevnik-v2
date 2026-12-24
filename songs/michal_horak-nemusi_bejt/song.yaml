@@ -4,8 +4,8 @@ versions:
   v1:
     id: michal_horak-nemusi_bejt_1773416828694
     createdAt: '2026-03-13T15:47:08.000Z'
-    updatedAt: '2026-03-21T16:29:04.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T12:02:24.000Z'
+    revision: 5
     youtubeId: B1tjKqzRMKo
 prompts:
   - id: michal_horak-nemusi_bejt_gpt-5-mini_v4

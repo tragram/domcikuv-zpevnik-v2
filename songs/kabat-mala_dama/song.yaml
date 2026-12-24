@@ -4,8 +4,8 @@ versions:
   v1:
     id: kabat-mala_dama_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-07-27T19:11:36.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:40.000Z'
+    revision: 3
     youtubeId: 4ybLPVcwBdA
 prompts:
   - id: kabat-mala_dama_gpt-4o-mini_v1

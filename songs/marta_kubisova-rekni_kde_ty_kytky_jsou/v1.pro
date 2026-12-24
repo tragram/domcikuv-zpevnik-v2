@@ -2,7 +2,9 @@
 {artist: Marta Kubišová}
 {key: G}
 {capo: 0}
+{tempo: 124}
 {language: czech}
+{time: 4/4}
 {illustrationId: marta_kubisova-rekni_kde_ty_kytky_jsou_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: marta_kubisova-rekni_kde_ty_kytky_jsou_gpt-5.4-mini_v7}
 

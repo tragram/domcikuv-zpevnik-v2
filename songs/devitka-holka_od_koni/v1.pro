@@ -2,9 +2,11 @@
 {artist: Devítka}
 {key: Em}
 {capo: 2}
+{tempo: 120}
 {range: g1-c2}
 {language: czech}
 {startMelody: g g a h}
+{time: 4/4}
 {illustrationId: devitka-holka_od_koni_gpt-4o-mini_v1_flux.1-dev}
 {promptId: devitka-holka_od_koni_gpt-4o-mini_v1}
 

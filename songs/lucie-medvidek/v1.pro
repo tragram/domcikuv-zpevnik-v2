@@ -2,8 +2,10 @@
 {artist: Lucie}
 {key: D}
 {capo: 0}
+{tempo: 71}
 {range: d1-f#2}
 {language: czech}
+{time: 12/8}
 {illustrationId: lucie-medvidek_gpt-4o-mini_v1_flux.1-dev}
 {promptId: lucie-medvidek_gpt-4o-mini_v1}
 

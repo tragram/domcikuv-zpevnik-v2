@@ -2,9 +2,11 @@
 {artist: Aleš Brichta}
 {key: Am}
 {capo: 6}
+{tempo: 138}
 {range: a1-e1}
 {language: czech}
 {startMelody: e e c d}
+{time: 4/4}
 {illustrationId: ales_brichta-divka_s_perlami_ve_vlasech_gpt-4o-mini_v2_flux.1-dev}
 {promptId: ales_brichta-divka_s_perlami_ve_vlasech_gpt-4o-mini_v2}
 

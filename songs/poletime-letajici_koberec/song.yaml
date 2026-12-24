@@ -4,8 +4,8 @@ versions:
   v1:
     id: poletime-letajici_koberec_1785178365473
     createdAt: '2026-07-27T18:52:45.000Z'
-    updatedAt: '2026-07-27T19:00:07.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:23.000Z'
+    revision: 4
     youtubeId: FlSq6HIyrCM
 prompts:
   - id: poletime-letajici_koberec_gpt-5.4-mini_v7

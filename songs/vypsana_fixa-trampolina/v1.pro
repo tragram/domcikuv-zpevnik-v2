@@ -2,7 +2,9 @@
 {artist: Vypsaná fixa}
 {key: Am}
 {capo: 0}
+{tempo: 98}
 {language: czech}
+{time: 4/4}
 {illustrationId: vypsana_fixa-trampolina_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: vypsana_fixa-trampolina_gpt-5.4-mini_v7}
 

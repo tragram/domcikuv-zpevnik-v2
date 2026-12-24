@@ -4,8 +4,8 @@ versions:
   v1:
     id: pisnicky_z_pohadek-a_pohadky_je_konec_1783756410410
     createdAt: '2026-07-11T07:53:30.000Z'
-    updatedAt: '2026-07-13T07:40:42.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:18.000Z'
+    revision: 4
     youtubeId: iiZiT5Z1kVc
 prompts:
   - id: pisnicky_z_pohadek-a_pohadky_je_konec_gpt-5.4-mini_v7

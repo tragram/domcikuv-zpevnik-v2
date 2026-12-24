@@ -2,9 +2,11 @@
 {artist: Olympic}
 {key: D}
 {capo: 3}
+{tempo: 73}
 {range: a1-h2}
 {language: czech}
 {startMelody: f#}
+{time: 4/4}
 {illustrationId: olympic-osmy_den_gpt-4o-mini_v1_flux.1-dev}
 {promptId: olympic-osmy_den_gpt-4o-mini_v1}
 

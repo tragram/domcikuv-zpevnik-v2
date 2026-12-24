@@ -2,7 +2,9 @@
 {artist: Mig 21}
 {key: F#}
 {capo: 0}
+{tempo: 101}
 {language: czech}
+{time: 4/4}
 {illustrationId: mig_21-slepic_pirka_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: mig_21-slepic_pirka_gemini-3.5-flash-lite_v9}
 

@@ -2,8 +2,10 @@
 {artist: Garáž}
 {key: C}
 {capo: 0}
+{tempo: 100}
 {range: c1-g2}
 {language: czech}
+{time: 4/4}
 {illustrationId: garaz-muchomurky_bile_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: garaz-muchomurky_bile_gemini-3.5-flash-lite_v9}
 

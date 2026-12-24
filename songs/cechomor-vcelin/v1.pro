@@ -2,9 +2,11 @@
 {artist: Čechomor}
 {key: Am}
 {capo: 3}
+{tempo: 92}
 {range: g1-g2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: cechomor-vcelin_gpt-4o-mini_v1_flux.1-dev}
 {promptId: cechomor-vcelin_gpt-4o-mini_v1}
 

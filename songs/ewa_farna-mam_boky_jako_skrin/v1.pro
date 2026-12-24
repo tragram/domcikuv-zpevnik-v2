@@ -2,7 +2,9 @@
 {artist: Ewa Farna}
 {key: G}
 {capo: 4}
+{tempo: 134}
 {language: czech}
+{time: 4/4}
 {illustrationId: ewa_farna-mam_boky_jako_skrin_gpt-6.1-terra_v7_gpt-image-2.6-flare}
 {promptId: ewa_farna-mam_boky_jako_skrin_gpt-6.1-terra_v7}
 

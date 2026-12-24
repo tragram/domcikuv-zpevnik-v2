@@ -2,7 +2,9 @@
 {artist: Jan Nedvěd}
 {key: A}
 {capo: 0}
+{tempo: 50}
 {language: czech}
+{time: 6/8}
 {illustrationId: jan_nedved-kohout_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: jan_nedved-kohout_gpt-5.4-mini_v7}
 

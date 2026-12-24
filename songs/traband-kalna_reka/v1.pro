@@ -2,7 +2,9 @@
 {artist: Traband}
 {key: Hm}
 {capo: 0}
+{tempo: 97}
 {language: czech}
+{time: 4/4}
 {illustrationId: traband-kalna_reka_gpt-4o-mini_v2_flux.1-dev}
 {promptId: traband-kalna_reka_gpt-4o-mini_v2}
 

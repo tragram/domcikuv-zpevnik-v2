@@ -2,9 +2,11 @@
 {artist: Vypsaná fixa}
 {key: C}
 {capo: 0}
+{tempo: 165}
 {range: e1-e2}
 {language: czech}
 {startMelody: e e e}
+{time: 4/4}
 {illustrationId: vypsana_fixa-antidepresivni_rybicka_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: vypsana_fixa-antidepresivni_rybicka_gpt-5.4-mini_v7}
 

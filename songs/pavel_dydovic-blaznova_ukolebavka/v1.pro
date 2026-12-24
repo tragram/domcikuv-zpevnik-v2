@@ -2,9 +2,11 @@
 {artist: Pavel Dydovič}
 {key: D}
 {capo: 2}
+{tempo: 150}
 {range: a1-h2}
 {language: czech}
 {startMelody: d d d c# d}
+{time: 3/4}
 {illustrationId: pavel_dydovic-blaznova_ukolebavka_gpt-4o-mini_v1_flux.1-dev}
 {promptId: pavel_dydovic-blaznova_ukolebavka_gpt-4o-mini_v1}
 

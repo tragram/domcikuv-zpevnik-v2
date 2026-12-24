@@ -2,7 +2,9 @@
 {artist: Divokej Bill}
 {key: E}
 {capo: 0}
+{tempo: 92}
 {language: czech}
+{time: 4/4}
 {illustrationId: divokej_bill-jaro_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: divokej_bill-jaro_gpt-5.4-mini_v7}
 

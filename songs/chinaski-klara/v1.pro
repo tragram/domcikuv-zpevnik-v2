@@ -2,9 +2,11 @@
 {artist: Chinaski}
 {key: H}
 {capo: 0}
+{tempo: 130}
 {range: h1-d#2}
 {language: czech}
 {startMelody: f#}
+{time: 4/4}
 {illustrationId: chinaski-klara_gpt-4o-mini_v1_flux.1-dev}
 {promptId: chinaski-klara_gpt-4o-mini_v1}
 

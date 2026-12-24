@@ -2,9 +2,11 @@
 {artist: Filmová hudba}
 {key: A}
 {capo: 0}
+{tempo: 188}
 {range: a1-e2}
 {language: czech}
 {startMelody: c#}
+{time: 4/4}
 {illustrationId: filmova_hudba-jednou_mi_fotr_povida_gpt-4o-mini_v1_flux.1-dev}
 {promptId: filmova_hudba-jednou_mi_fotr_povida_gpt-4o-mini_v1}
 

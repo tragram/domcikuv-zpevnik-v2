@@ -4,8 +4,8 @@ versions:
   v1:
     id: fbefc336-e5f3-4433-9dff-d1b49f48bdc6
     createdAt: '2026-12-17T14:12:46.000Z'
-    updatedAt: '2026-12-19T10:09:47.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:34.000Z'
+    revision: 4
     youtubeId: tw-yTtV4Xos
 prompts:
   - id: garaz-muchomurky_bile_gemini-3.5-flash-lite_v9

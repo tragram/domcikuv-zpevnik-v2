@@ -2,9 +2,11 @@
 {artist: Kabát}
 {key: C}
 {capo: 0}
+{tempo: 99}
 {range: a1-e1}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: kabat-v_pekle_sudy_valej_gpt-6.1-terra_v9_gpt-image-2.6-flare}
 {promptId: kabat-v_pekle_sudy_valej_gpt-6.1-terra_v9}
 

@@ -2,7 +2,9 @@
 {artist: Miro Žbirka}
 {key: Dm}
 {capo: 0}
+{tempo: 109}
 {language: czech}
+{time: 4/4}
 {illustrationId: miro_zbirka-co_boli_to_preboli_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: miro_zbirka-co_boli_to_preboli_gpt-5.4-mini_v7}
 

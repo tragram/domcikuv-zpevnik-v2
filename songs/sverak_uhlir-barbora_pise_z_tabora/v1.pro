@@ -2,9 +2,11 @@
 {artist: Svěrák & Uhlíř}
 {key: D}
 {capo: 0}
+{tempo: 110}
 {range: c1-a1}
 {language: czech}
 {startMelody: a}
+{time: 2/4}
 {illustrationId: sverak_uhlir-barbora_pise_z_tabora_gpt-4o-mini_v1_flux.1-dev}
 {promptId: sverak_uhlir-barbora_pise_z_tabora_gpt-4o-mini_v1}
 

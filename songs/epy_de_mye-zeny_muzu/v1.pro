@@ -2,9 +2,11 @@
 {artist: Epy de Mye}
 {key: D}
 {capo: 2}
+{tempo: 93}
 {range: a1-h2}
 {language: czech}
 {startMelody: a d}
+{time: 2/4}
 {illustrationId: epy_de_mye-zeny_muzu_gpt-4o-mini_v1_flux.1-dev}
 {promptId: epy_de_mye-zeny_muzu_gpt-4o-mini_v1}
 

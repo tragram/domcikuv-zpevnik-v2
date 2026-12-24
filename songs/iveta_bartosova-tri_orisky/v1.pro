@@ -2,9 +2,11 @@
 {artist: Iveta Bartošová}
 {key: G}
 {capo: 3}
+{tempo: 136}
 {range: a1-a2}
 {language: czech}
 {startMelody: d d}
+{time: 3/4}
 {illustrationId: iveta_bartosova-tri_orisky_gpt-4o-mini_v1_flux.1-dev}
 {promptId: iveta_bartosova-tri_orisky_gpt-4o-mini_v1}
 

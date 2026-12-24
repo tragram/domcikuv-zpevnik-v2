@@ -2,9 +2,11 @@
 {artist: Propadleek}
 {key: Hm}
 {capo: 0}
+{tempo: 158}
 {range: f#1-f#2}
 {language: czech}
 {startMelody: h d d d d c# a}
+{time: 4/4}
 {illustrationId: propadleek-opozdilec_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: propadleek-opozdilec_gemini-3.5-flash-lite_v9}
 

@@ -4,8 +4,8 @@ versions:
   v1:
     id: olympic-otazky_1788852682727
     createdAt: '2026-09-08T07:31:22.000Z'
-    updatedAt: '2026-10-08T12:22:17.000Z'
-    revision: 5
+    updatedAt: '2026-12-23T14:12:29.000Z'
+    revision: 6
     youtubeId: QBhLnCOYzKU
 prompts:
   - id: olympic-otazky_gpt-5.4-mini_v7

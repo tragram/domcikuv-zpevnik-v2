@@ -4,8 +4,8 @@ versions:
   v1:
     id: nerez-naruby_1786360419490
     createdAt: '2026-08-10T11:13:39.000Z'
-    updatedAt: '2026-08-10T11:58:48.000Z'
-    revision: 12
+    updatedAt: '2026-12-23T14:12:27.000Z'
+    revision: 13
     youtubeId: QgrVsPvoJRU
 prompts:
   - id: nerez-naruby_gpt-5.4-mini_v7

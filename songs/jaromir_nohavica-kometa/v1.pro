@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: Am}
 {capo: 0}
+{tempo: 65}
 {range: g1-f1}
 {language: czech}
 {startMelody: e}
+{time: 6/8}
 {illustrationId: jaromir_nohavica-kometa_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-kometa_gpt-4o-mini_v1}
 

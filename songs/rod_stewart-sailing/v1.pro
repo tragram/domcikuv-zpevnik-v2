@@ -2,9 +2,11 @@
 {artist: Rod Stewart}
 {key: C}
 {capo: 4}
+{tempo: 64}
 {range: g1-a2}
 {language: english}
 {startMelody: g}
+{time: 4/4}
 {illustrationId: rod_stewart-sailing_gpt-4o-mini_v1_flux.1-dev}
 {promptId: rod_stewart-sailing_gpt-4o-mini_v1}
 

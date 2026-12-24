@@ -2,7 +2,9 @@
 {artist: Team}
 {key: C}
 {capo: 0}
+{tempo: 119}
 {language: czech}
+{time: 4/4}
 {illustrationId: team-reklama_na_ticho_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: team-reklama_na_ticho_gpt-5.4-mini_v7}
 

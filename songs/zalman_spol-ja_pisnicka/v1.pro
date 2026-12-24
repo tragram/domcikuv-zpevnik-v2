@@ -2,9 +2,11 @@
 {artist: Žalman & Spol.}
 {key: Am}
 {capo: 4}
+{tempo: 94}
 {range: g1-a2}
 {language: czech}
 {startMelody: a a e f e}
+{time: 4/4}
 {illustrationId: zalman_spol-ja_pisnicka_gpt-4o-mini_v1_flux.1-dev}
 {promptId: zalman_spol-ja_pisnicka_gpt-4o-mini_v1}
 

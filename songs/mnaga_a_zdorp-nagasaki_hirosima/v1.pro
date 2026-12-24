@@ -2,9 +2,11 @@
 {artist: Mňága a Žďorp}
 {key: G}
 {capo: 0}
+{tempo: 93}
 {range: d1-e2}
 {language: czech}
 {startMelody: d d d}
+{time: 4/4}
 {illustrationId: mnaga_a_zdorp-nagasaki_hirosima_gpt-4o-mini_v1_flux.1-dev}
 {promptId: mnaga_a_zdorp-nagasaki_hirosima_gpt-4o-mini_v1}
 

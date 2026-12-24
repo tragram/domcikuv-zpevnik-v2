@@ -2,7 +2,9 @@
 {artist: Brontosauři}
 {key: D}
 {capo: 0}
+{tempo: 94}
 {language: czech}
+{time: 4/4}
 {illustrationId: brontosauri-ruze_z_papiru_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: brontosauri-ruze_z_papiru_gpt-5.4-mini_v7}
 

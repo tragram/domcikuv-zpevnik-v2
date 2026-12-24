@@ -2,9 +2,11 @@
 {artist: Čechomor}
 {key: G}
 {capo: 3}
+{tempo: 175}
 {range: g1-a2}
 {language: czech}
 {startMelody: h c h a}
+{time: 3/4}
 {illustrationId: cechomor-az_pujdou_cikani_gpt-4o-mini_v2_gpt-image-1-mini}
 {promptId: cechomor-az_pujdou_cikani_gpt-4o-mini_v2}
 

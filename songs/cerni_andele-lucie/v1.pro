@@ -2,8 +2,10 @@
 {artist: Lucie}
 {key: Am}
 {capo: 0}
+{tempo: 155}
 {language: czech}
 {startMelody: c a}
+{time: 4/4}
 {illustrationId: cerni_andele-lucie_gpt-4o-mini_v1_flux.1-dev}
 {promptId: cerni_andele-lucie_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Karel Plíhal}
 {key: Am}
 {capo: 3}
+{tempo: 150}
 {range: a1-a2}
 {language: czech}
 {startMelody: a e a e}
+{time: 4/4}
 {illustrationId: karel_plihal-nosorozec_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: karel_plihal-nosorozec_gpt-5.4-mini_v7}
 

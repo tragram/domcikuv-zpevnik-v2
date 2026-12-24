@@ -4,8 +4,8 @@ versions:
   v1:
     id: xindl_x-popelka_1476396000000
     createdAt: '2016-10-13T22:00:00.000Z'
-    updatedAt: '2026-02-08T17:38:43.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T12:02:19.000Z'
+    revision: 2
     youtubeId: hAG07cmBPnQ
 prompts:
   - id: xindl_x-popelka_gpt-4o-mini_v1

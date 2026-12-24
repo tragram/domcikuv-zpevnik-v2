@@ -2,7 +2,9 @@
 {artist: John Lennon}
 {key: A}
 {capo: 0}
+{tempo: 49}
 {language: english}
+{time: 12/8}
 {illustrationId: john_lennon-happy_xmass_war_is_over_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: john_lennon-happy_xmass_war_is_over_gemini-3.5-flash-lite_v9}
 

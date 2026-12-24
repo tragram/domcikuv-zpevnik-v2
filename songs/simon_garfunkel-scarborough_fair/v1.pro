@@ -2,9 +2,11 @@
 {artist: Simon & Garfunkel}
 {key: Am}
 {capo: 4}
+{tempo: 129}
 {range: g1-a2}
 {language: english}
 {startMelody: a e}
+{time: 3/4}
 {illustrationId: simon_garfunkel-scarborough_fair_gpt-4o-mini_v1_flux.1-dev}
 {promptId: simon_garfunkel-scarborough_fair_gpt-4o-mini_v1}
 

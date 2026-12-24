@@ -4,8 +4,8 @@ versions:
   v1:
     id: jaromir_nohavica-vlastovko_let_1318543200000
     createdAt: '2011-10-13T22:00:00.000Z'
-    updatedAt: '2026-02-08T17:34:50.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T12:01:34.000Z'
+    revision: 2
     youtubeId: MAJ82Y-vVrQ
 prompts:
   - id: jaromir_nohavica-vlastovko_let_gpt-4o-mini_v1

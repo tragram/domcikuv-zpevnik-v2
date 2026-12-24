@@ -4,8 +4,8 @@ versions:
   v1:
     id: w._matuska-slavici_z_madridu_1774986884653
     createdAt: '2026-03-31T19:54:44.000Z'
-    updatedAt: '2026-11-26T20:51:09.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T14:12:14.000Z'
+    revision: 3
     youtubeId: Ifimsaport8
 prompts:
   - id: w._matuska-slavici_z_madridu_gemini-3.5-flash-lite_v9

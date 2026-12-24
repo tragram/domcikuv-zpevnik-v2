@@ -4,8 +4,8 @@ versions:
   v1:
     id: 118f533a-476d-42bc-8c96-6b2a7c6380ef
     createdAt: '2026-12-18T10:33:32.000Z'
-    updatedAt: '2026-12-20T20:10:38.000Z'
-    revision: 8
+    updatedAt: '2026-12-23T14:12:35.000Z'
+    revision: 9
     youtubeId: bIdxgGnA8u0
 prompts:
   - id: vaclav_neckar-lekorice_gemini-3.5-flash-lite_v9

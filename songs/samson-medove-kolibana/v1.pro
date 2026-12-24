@@ -2,9 +2,11 @@
 {artist: Samson}
 {key: C}
 {capo: 3}
+{tempo: 167}
 {range: g1-a2}
 {language: czech}
 {startMelody: c}
+{time: 3/4}
 {illustrationId: samson-medove-kolibana_gpt-4o-mini_v1_flux.1-dev}
 {promptId: samson-medove-kolibana_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Nirvana}
 {key: E}
 {capo: 0}
+{tempo: 109}
 {range: e1-h1}
 {language: english}
 {startMelody: g# f# e}
+{time: 3/4}
 {illustrationId: nirvana-where_did_you_sleep_last_night_gpt-4o-mini_v1_flux.1-dev}
 {promptId: nirvana-where_did_you_sleep_last_night_gpt-4o-mini_v1}
 

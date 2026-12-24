@@ -2,9 +2,11 @@
 {artist: Michal Hrůza}
 {key: D}
 {capo: 5}
+{tempo: 127}
 {range: f#1-f#2}
 {language: czech}
 {startMelody: d d d c#}
+{time: 4/4}
 {illustrationId: michal_hruza-zakazane_uvolneni_gpt-4o-mini_v1_flux.1-dev}
 {promptId: michal_hruza-zakazane_uvolneni_gpt-4o-mini_v1}
 

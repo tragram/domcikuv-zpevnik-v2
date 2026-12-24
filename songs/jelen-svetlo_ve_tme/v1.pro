@@ -2,7 +2,9 @@
 {artist: Jelen}
 {key: C}
 {capo: 0}
+{tempo: 126}
 {language: czech}
+{time: 4/4}
 {illustrationId: jelen-svetlo_ve_tme_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: jelen-svetlo_ve_tme_gpt-5.4-mini_v7}
 

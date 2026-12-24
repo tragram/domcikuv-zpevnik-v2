@@ -2,7 +2,9 @@
 {artist: Vypsaná fixa}
 {key: Hm}
 {capo: 0}
+{tempo: 102}
 {language: czech}
+{time: 4/4}
 {illustrationId: vypsana_fixa-detaily_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: vypsana_fixa-detaily_gpt-5.4-mini_v7}
 

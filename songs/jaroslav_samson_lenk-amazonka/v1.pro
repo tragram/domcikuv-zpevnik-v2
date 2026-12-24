@@ -2,9 +2,11 @@
 {artist: Jaroslav Samson Lenk}
 {key: G}
 {capo: 2}
+{tempo: 114}
 {range: h1-h2}
 {language: czech}
 {startMelody: h c d}
+{time: 4/4}
 {illustrationId: jaroslav_samson_lenk-amazonka_gpt-6-luna_v7_gpt-image-2.6-flare}
 {promptId: jaroslav_samson_lenk-amazonka_gpt-6-luna_v7}
 

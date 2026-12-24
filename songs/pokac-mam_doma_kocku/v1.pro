@@ -2,9 +2,11 @@
 {artist: Pokáč}
 {key: G}
 {capo: 3}
+{tempo: 126}
 {range: e1-c2}
 {language: czech}
 {startMelody: g a}
+{time: 4/4}
 {illustrationId: pokac-mam_doma_kocku_gpt-6.1-terra_v7_gpt-image-2.6-flare}
 {promptId: pokac-mam_doma_kocku_gpt-6.1-terra_v7}
 

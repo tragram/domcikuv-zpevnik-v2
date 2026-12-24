@@ -4,8 +4,8 @@ versions:
   v1:
     id: zuzana_navarova-do_nebes_1783788408602
     createdAt: '2026-07-11T16:46:48.000Z'
-    updatedAt: '2026-07-15T16:23:49.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T14:12:20.000Z'
+    revision: 3
     youtubeId: aYamwztiqQc
 prompts:
   - id: zuzana_navarova-do_nebes_gpt-5.4-mini_v7

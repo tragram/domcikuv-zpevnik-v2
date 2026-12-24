@@ -2,9 +2,11 @@
 {artist: Tomáš Klus}
 {key: E}
 {capo: 0}
+{tempo: 59}
 {range: e1-f#2}
 {language: czech}
 {startMelody: g# h}
+{time: 12/8}
 {illustrationId: tomas_klus-napojen_gpt-4o-mini_v1_flux.1-dev}
 {promptId: tomas_klus-napojen_gpt-4o-mini_v1}
 

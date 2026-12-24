@@ -4,8 +4,8 @@ versions:
   v1:
     id: pisnicky_z_pohadek-statistika_1787862791922
     createdAt: '2026-08-27T20:33:11.000Z'
-    updatedAt: '2026-11-26T21:26:39.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T14:12:29.000Z'
+    revision: 3
     youtubeId: Jiz0HPgGbfM
 prompts:
   - id: pisnicky_z_pohadek-statistika_gemini-3.5-flash-lite_v9

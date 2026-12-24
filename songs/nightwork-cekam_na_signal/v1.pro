@@ -2,9 +2,11 @@
 {artist: Nightwork}
 {key: C}
 {capo: 4}
+{tempo: 123}
 {range: a1-g2}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: nightwork-cekam_na_signal_gpt-4o-mini_v1_flux.1-dev}
 {promptId: nightwork-cekam_na_signal_gpt-4o-mini_v1}
 

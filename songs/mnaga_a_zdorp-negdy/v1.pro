@@ -2,9 +2,11 @@
 {artist: Mňága a Žďorp}
 {key: A#}
 {capo: 0}
+{tempo: 137}
 {range: c1-d2}
 {language: czech}
 {startMelody: a g a f}
+{time: 4/4}
 {illustrationId: mnaga_a_zdorp-negdy_gpt-4o-mini_v1_flux.1-dev}
 {promptId: mnaga_a_zdorp-negdy_gpt-4o-mini_v1}
 

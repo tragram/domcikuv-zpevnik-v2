@@ -2,7 +2,9 @@
 {artist: Nerez}
 {key: F#m}
 {capo: 0}
+{tempo: 132}
 {language: czech}
+{time: 4/4}
 {illustrationId: nerez-tisic_dnu_mezi_nami_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: nerez-tisic_dnu_mezi_nami_gpt-5.4-mini_v7}
 

@@ -2,9 +2,11 @@
 {artist: Pavel Bobek}
 {key: C}
 {capo: 5}
+{tempo: 96}
 {range: g1-a2}
 {language: czech}
 {startMelody: g}
+{time: 2/2}
 {illustrationId: pavel_bobek-ved_me_dal_cesto_ma_gpt-4o-mini_v1_flux.1-dev}
 {promptId: pavel_bobek-ved_me_dal_cesto_ma_gpt-4o-mini_v1}
 

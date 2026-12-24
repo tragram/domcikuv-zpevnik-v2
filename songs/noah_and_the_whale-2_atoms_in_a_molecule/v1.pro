@@ -2,9 +2,11 @@
 {artist: Noah and the Whale}
 {key: D}
 {capo: 0}
+{tempo: 145}
 {range: c#1-a1}
 {language: english}
 {startMelody: d a}
+{time: 2/4}
 {illustrationId: noah_and_the_whale-2_atoms_in_a_molecule_gpt-4o-mini_v1_flux.1-dev}
 {promptId: noah_and_the_whale-2_atoms_in_a_molecule_gpt-4o-mini_v1}
 

@@ -2,7 +2,9 @@
 {artist: Marek Ztracený}
 {key: Dm}
 {capo: 0}
+{tempo: 119}
 {language: czech}
+{time: 4/4}
 {illustrationId: marek_ztraceny-dve_lahve_vina_lajlalalaj_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: marek_ztraceny-dve_lahve_vina_lajlalalaj_gpt-5.4-mini_v7}
 

@@ -2,9 +2,11 @@
 {artist: Michal Horák}
 {key: Dm}
 {capo: 0}
+{tempo: 145}
 {range: c1-d2}
 {language: czech}
 {startMelody: d}
+{time: 4/4}
 {illustrationId: michal_horak-prsa_gpt-4o-mini_v1_flux.1-dev}
 {promptId: michal_horak-prsa_gpt-4o-mini_v1}
 

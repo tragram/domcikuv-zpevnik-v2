@@ -4,8 +4,8 @@ versions:
   v1:
     id: jelen-nebe_nad_prahou_1786753899944
     createdAt: '2026-08-15T00:31:39.000Z'
-    updatedAt: '2026-10-10T15:19:48.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T14:12:28.000Z'
+    revision: 5
     youtubeId: 88uDfglsZDg
 prompts:
   - id: jelen-nebe_nad_prahou_gpt-5.4-mini_v7

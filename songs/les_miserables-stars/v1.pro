@@ -2,9 +2,11 @@
 {artist: Les Misérables}
 {key: C}
 {capo: 0}
+{tempo: 63}
 {range: g1-c2}
 {language: english}
 {startMelody: e d d f g e}
+{time: 6/8}
 {illustrationId: les_miserables-stars_gpt-5-mini_v4_nano-banana-2}
 {promptId: les_miserables-stars_gpt-5-mini_v4}
 

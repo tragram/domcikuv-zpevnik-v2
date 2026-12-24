@@ -2,9 +2,11 @@
 {artist: Vojtěch Dyk}
 {key: Am}
 {capo: 0}
+{tempo: 158}
 {range: e1-f2}
 {language: czech}
 {startMelody: e c d h}
+{time: 4/4}
 {illustrationId: vojtech_dyk-alkoholicka_gpt-6-luna_v7_gpt-image-2.6-flare}
 {promptId: vojtech_dyk-alkoholicka_gpt-6-luna_v7}
 

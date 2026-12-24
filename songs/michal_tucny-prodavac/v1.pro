@@ -2,9 +2,11 @@
 {artist: Michal Tučný}
 {key: G}
 {capo: 0}
+{tempo: 125}
 {range: c1-h1}
 {language: czech}
 {startMelody: g h d}
+{time: 4/4}
 {illustrationId: michal_tucny-prodavac_gpt-4o-mini_v1_flux.1-dev}
 {promptId: michal_tucny-prodavac_gpt-4o-mini_v1}
 

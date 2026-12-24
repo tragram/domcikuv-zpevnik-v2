@@ -2,9 +2,11 @@
 {artist: Peha}
 {key: Em}
 {capo: 3}
+{tempo: 83}
 {range: g1-h2}
 {language: slovak}
 {startMelody: e f#}
+{time: 4/4}
 {illustrationId: peha-za_tebou_gpt-4o-mini_v1_flux.1-dev}
 {promptId: peha-za_tebou_gpt-4o-mini_v1}
 

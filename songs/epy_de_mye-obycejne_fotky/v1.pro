@@ -2,9 +2,11 @@
 {artist: Epy de Mye}
 {key: G}
 {capo: 0}
+{tempo: 63}
 {range: h1-h2}
 {language: czech}
 {startMelody: d d h}
+{time: 6/8}
 {illustrationId: epy_de_mye-obycejne_fotky_gpt-4o-mini_v1_flux.1-dev}
 {promptId: epy_de_mye-obycejne_fotky_gpt-4o-mini_v1}
 

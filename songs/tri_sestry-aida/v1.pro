@@ -2,9 +2,11 @@
 {artist: Tři sestry}
 {key: A}
 {capo: 3}
+{tempo: 135}
 {range: a1-a2}
 {language: czech}
 {startMelody: e d c}
+{time: 4/4}
 {illustrationId: tri_sestry-aida_gpt-4o-mini_v1_flux.1-dev}
 {promptId: tri_sestry-aida_gpt-4o-mini_v1}
 

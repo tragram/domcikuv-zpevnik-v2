@@ -2,9 +2,11 @@
 {artist: Stephen Lynch}
 {key: D}
 {capo: 2}
+{tempo: 131}
 {range: a1-h2}
 {language: english}
 {startMelody: a d}
+{time: 4/4}
 {illustrationId: stephen_lynch-special_ed_gpt-4o-mini_v1_flux.1-dev}
 {promptId: stephen_lynch-special_ed_gpt-4o-mini_v1}
 

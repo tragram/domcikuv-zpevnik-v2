@@ -4,8 +4,8 @@ versions:
   v1:
     id: ewa_farna-mels_me_vubec_rad_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-02-08T17:33:35.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T12:01:23.000Z'
+    revision: 2
     youtubeId: B0pibAWs4lo
 prompts:
   - id: ewa_farna-mels_me_vubec_rad_gpt-4o-mini_v1

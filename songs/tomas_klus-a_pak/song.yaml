@@ -4,8 +4,8 @@ versions:
   v1:
     id: tomas_klus-a_pak_1792270560707
     createdAt: '2026-10-17T20:56:00.000Z'
-    updatedAt: '2026-10-25T12:20:38.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:31.000Z'
+    revision: 4
     youtubeId: gUSVCwcPS0w
 prompts:
   - id: tomas_klus-a_pak_gpt-5.4-mini_v7

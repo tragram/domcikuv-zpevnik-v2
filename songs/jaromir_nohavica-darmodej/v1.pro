@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: Am}
 {capo: 0}
+{tempo: 107}
 {range: g1-g2}
 {language: czech}
 {startMelody: a}
+{time: 3/4}
 {illustrationId: jaromir_nohavica-darmodej_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-darmodej_gpt-4o-mini_v1}
 

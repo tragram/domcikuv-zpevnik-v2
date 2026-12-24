@@ -2,7 +2,9 @@
 {artist: Marsyas}
 {key: G}
 {capo: 2}
+{tempo: 130}
 {language: czech}
+{time: 4/4}
 {illustrationId: marsyas-marsyas_a_apollon_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: marsyas-marsyas_a_apollon_gpt-5.4-mini_v7}
 

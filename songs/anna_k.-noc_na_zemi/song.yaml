@@ -4,8 +4,8 @@ versions:
   v1:
     id: anna_k.-noc_na_zemi_1785415720225
     createdAt: '2026-07-30T12:48:40.000Z'
-    updatedAt: '2026-07-30T13:01:00.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:26.000Z'
+    revision: 4
     youtubeId: 6iMfMpZjOPM
 prompts:
   - id: anna_k.-noc_na_zemi_gpt-5.4-mini_v7

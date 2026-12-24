@@ -2,9 +2,11 @@
 {artist: Luis Fonsi}
 {key: Em}
 {capo: 0}
+{tempo: 89}
 {range: h1-d2}
 {language: spanish}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: luis_fonsi-despacito_gpt-4o-mini_v1_flux.1-dev}
 {promptId: luis_fonsi-despacito_gpt-4o-mini_v1}
 

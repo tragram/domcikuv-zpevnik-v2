@@ -2,7 +2,9 @@
 {artist: Divokej Bill}
 {key: A}
 {capo: 5}
+{tempo: 184}
 {language: czech}
+{time: 4/4}
 {illustrationId: divokej_bill-tsunami_gpt-6.1-terra_v8_gpt-image-2.6-flare}
 {promptId: divokej_bill-tsunami_gpt-6.1-terra_v8}
 

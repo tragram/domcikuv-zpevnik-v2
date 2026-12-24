@@ -2,9 +2,11 @@
 {artist: Spirituál kvintet}
 {key: Am}
 {capo: 5}
+{tempo: 117}
 {range: g1-c2}
 {language: czech}
 {startMelody: a}
+{time: 3/4}
 {illustrationId: spiritual_kvintet-batalion_gpt-4o-mini_v1_flux.1-dev}
 {promptId: spiritual_kvintet-batalion_gpt-4o-mini_v1}
 

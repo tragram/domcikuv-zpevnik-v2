@@ -2,9 +2,11 @@
 {artist: Xindl X}
 {key: C}
 {capo: 2}
+{tempo: 125}
 {range: a1-c2}
 {language: czech}
 {startMelody: g}
+{time: 4/4}
 {illustrationId: xindl_x-od_mozku_k_srdci_gpt-4o-mini_v1_flux.1-dev}
 {promptId: xindl_x-od_mozku_k_srdci_gpt-4o-mini_v1}
 

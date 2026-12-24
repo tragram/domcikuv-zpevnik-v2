@@ -2,9 +2,11 @@
 {artist: Loituma}
 {key: Dm}
 {capo: 3}
+{tempo: 114}
 {range: a1-a2}
 {language: finnish}
 {startMelody: a d}
+{time: 2/4}
 {illustrationId: loituma-ievan_polkka_gpt-4o-mini_v1_flux.1-dev}
 {promptId: loituma-ievan_polkka_gpt-4o-mini_v1}
 

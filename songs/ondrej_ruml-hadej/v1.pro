@@ -2,9 +2,11 @@
 {artist: Ondřej Ruml}
 {key: C}
 {capo: 0}
+{tempo: 70}
 {range: h1-e2}
 {language: czech}
 {startMelody: h}
+{time: 6/8}
 {illustrationId: ondrej_ruml-hadej_gpt-4o-mini_v1_flux.1-dev}
 {promptId: ondrej_ruml-hadej_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Lidová píseň}
 {key: D}
 {capo: 7}
+{tempo: 98}
 {range: a1-f#1}
 {language: czech}
 {startMelody: h a}
+{time: 4/4}
 {illustrationId: lidova_pisen-buraky_gpt-4o-mini_v1_flux.1-dev}
 {promptId: lidova_pisen-buraky_gpt-4o-mini_v1}
 

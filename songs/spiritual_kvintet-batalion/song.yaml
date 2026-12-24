@@ -4,8 +4,8 @@ versions:
   v1:
     id: spiritual_kvintet-batalion_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-07-14T19:48:38.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:08.000Z'
+    revision: 3
     youtubeId: wds3QHhCSuE
 prompts:
   - id: spiritual_kvintet-batalion_gpt-4o-mini_v1

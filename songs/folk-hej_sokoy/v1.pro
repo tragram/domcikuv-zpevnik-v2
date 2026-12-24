@@ -2,6 +2,7 @@
 {artist: Folk}
 {key: Am}
 {capo: 0}
+{tempo: 84}
 {range: e1-a2}
 {language: polish}
 {startMelody: a c a c e}

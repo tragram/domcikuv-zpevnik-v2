@@ -2,9 +2,11 @@
 {artist: Wabi Daněk}
 {key: C}
 {capo: 3}
+{tempo: 136}
 {range: a1-a2}
 {language: czech}
 {startMelody: g g a c a}
+{time: 4/4}
 {illustrationId: wabi_danek-rosa_na_kolejich_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: wabi_danek-rosa_na_kolejich_gpt-5.4-mini_v7}
 

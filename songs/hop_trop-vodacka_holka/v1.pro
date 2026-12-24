@@ -2,9 +2,11 @@
 {artist: Hop Trop}
 {key: D}
 {capo: 0}
+{tempo: 214}
 {range: a1-h2}
 {language: czech}
 {startMelody: a d e f#}
+{time: 3/4}
 {illustrationId: hop_trop-vodacka_holka_gpt-4o-mini_v2_flux.1-dev}
 {promptId: hop_trop-vodacka_holka_gpt-4o-mini_v2}
 

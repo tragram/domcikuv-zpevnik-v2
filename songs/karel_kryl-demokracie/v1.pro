@@ -2,9 +2,11 @@
 {artist: Karel Kryl}
 {key: C}
 {capo: 4}
+{tempo: 74}
 {range: a1-g1}
 {language: czech}
 {startMelody: c}
+{time: 6/8}
 {illustrationId: karel_kryl-demokracie_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_kryl-demokracie_gpt-4o-mini_v1}
 

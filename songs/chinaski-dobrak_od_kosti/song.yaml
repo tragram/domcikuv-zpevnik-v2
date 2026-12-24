@@ -4,8 +4,8 @@ versions:
   v1:
     id: chinaski-dobrak_od_kosti_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-07-12T12:16:24.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:16.000Z'
+    revision: 3
     youtubeId: suN8KRm3M8w
 prompts:
   - id: chinaski-dobrak_od_kosti_gpt-4o-mini_v1

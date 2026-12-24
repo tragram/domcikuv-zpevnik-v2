@@ -2,7 +2,9 @@
 {artist: Sum 41}
 {key: E}
 {capo: 0}
+{tempo: 58}
 {language: english}
+{time: 6/8}
 {illustrationId: sum_41-with_me_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: sum_41-with_me_gpt-5.4-mini_v7}
 

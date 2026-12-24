@@ -2,9 +2,11 @@
 {artist: Trainspotting}
 {key: Am}
 {capo: 2}
+{tempo: 150}
 {range: g1-h2}
 {language: english}
 {startMelody: a e}
+{time: 3/4}
 {illustrationId: trainspotting-perfect_day_gpt-4o-mini_v1_flux.1-dev}
 {promptId: trainspotting-perfect_day_gpt-4o-mini_v1}
 

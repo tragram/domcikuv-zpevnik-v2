@@ -2,7 +2,9 @@
 {artist: Kateřina Marie Tichá}
 {key: H}
 {capo: 0}
+{tempo: 81}
 {language: czech}
+{time: 4/4}
 {illustrationId: katerina_marie_ticha-plamen_gpt-6.1-terra_v7_gpt-image-2.6-flare}
 {promptId: katerina_marie_ticha-plamen_gpt-6.1-terra_v7}
 

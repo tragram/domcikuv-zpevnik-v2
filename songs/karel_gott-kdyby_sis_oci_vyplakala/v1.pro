@@ -2,9 +2,11 @@
 {artist: Karel Gott}
 {key: G}
 {capo: 0}
+{tempo: 81}
 {range: h1-h2}
 {language: czech}
 {startMelody: d}
+{time: 3/4}
 {illustrationId: karel_gott-kdyby_sis_oci_vyplakala_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_gott-kdyby_sis_oci_vyplakala_gpt-4o-mini_v1}
 

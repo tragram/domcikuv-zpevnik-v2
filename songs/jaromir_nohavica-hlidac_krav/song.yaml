@@ -4,8 +4,8 @@ versions:
   v1:
     id: jaromir_nohavica-hlidac_krav_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-07-11T19:22:36.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:32.000Z'
+    revision: 3
     youtubeId: W4pzaWqphQc
 prompts:
   - id: jaromir_nohavica-hlidac_krav_gpt-4o-mini_v1

@@ -2,7 +2,9 @@
 {artist: Nedvědi}
 {key: C}
 {capo: 0}
+{tempo: 84}
 {language: czech}
+{time: 4/4}
 {illustrationId: nedvedi-na_kameni_kamen_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: nedvedi-na_kameni_kamen_gpt-5.4-mini_v7}
 

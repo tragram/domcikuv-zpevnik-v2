@@ -2,9 +2,11 @@
 {artist: Die Toten Hosen}
 {key: G}
 {capo: 0}
+{tempo: 97}
 {range: d1-d2}
 {language: german}
 {startMelody: c h}
+{time: 4/4}
 {illustrationId: die_toten_hosen-tage_wie_diese_gpt-4o-mini_v1_flux.1-dev}
 {promptId: die_toten_hosen-tage_wie_diese_gpt-4o-mini_v1}
 

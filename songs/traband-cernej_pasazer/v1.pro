@@ -2,9 +2,11 @@
 {artist: Traband}
 {key: Dm}
 {capo: 0}
+{tempo: 116}
 {range: d1-d2}
 {language: czech}
 {startMelody: a d}
+{time: 4/4}
 {illustrationId: traband-cernej_pasazer_gpt-4o-mini_v1_flux.1-dev}
 {promptId: traband-cernej_pasazer_gpt-4o-mini_v1}
 

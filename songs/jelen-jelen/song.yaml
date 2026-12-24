@@ -4,8 +4,8 @@ versions:
   v1:
     id: jelen-jelen_1774987976683
     createdAt: '2026-03-31T20:12:56.000Z'
-    updatedAt: '2026-07-12T17:48:06.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T12:02:25.000Z'
+    revision: 5
     youtubeId: wO1Ld8tVrRc
 prompts:
   - id: jelen-jelen_gpt-5-mini_v5

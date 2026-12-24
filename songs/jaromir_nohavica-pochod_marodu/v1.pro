@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: Am}
 {capo: 3}
+{tempo: 185}
 {range: a1-g2}
 {language: czech}
 {startMelody: a e e a ee}
+{time: 3/4}
 {illustrationId: jaromir_nohavica-pochod_marodu_gpt-5-mini_v4_nano-banana-2}
 {promptId: jaromir_nohavica-pochod_marodu_gpt-5-mini_v4}
 

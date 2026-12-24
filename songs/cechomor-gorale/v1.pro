@@ -2,9 +2,11 @@
 {artist: Čechomor}
 {key: D}
 {capo: 0}
+{tempo: 192}
 {range: c#1-h1}
 {language: czech}
 {startMelody: d e f#}
+{time: 2/4}
 {illustrationId: cechomor-gorale_gpt-6.1-terra_v7_gpt-image-2.6-flare}
 {promptId: cechomor-gorale_gpt-6.1-terra_v7}
 

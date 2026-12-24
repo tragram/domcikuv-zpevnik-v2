@@ -2,9 +2,11 @@
 {artist: Karel Kryl}
 {key: Am}
 {capo: 0}
+{tempo: 157}
 {range: g1-e2}
 {language: czech}
 {startMelody: c h a}
+{time: 3/4}
 {illustrationId: karel_kryl-hlas_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_kryl-hlas_gpt-4o-mini_v1}
 

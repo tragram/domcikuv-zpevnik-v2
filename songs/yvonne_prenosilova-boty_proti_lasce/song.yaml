@@ -4,8 +4,8 @@ versions:
   v1:
     id: yvonne_prenosilova-boty_proti_lasce_1731538800000
     createdAt: '2024-11-13T23:00:00.000Z'
-    updatedAt: '2026-07-15T16:19:27.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:19.000Z'
+    revision: 3
     youtubeId: OTr4nahh1Ww
 prompts:
   - id: yvonne_prenosilova-boty_proti_lasce_gpt-4o-mini_v1

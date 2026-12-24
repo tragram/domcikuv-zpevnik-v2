@@ -2,7 +2,9 @@
 {artist: Jiří Schelinger}
 {key: Em}
 {capo: 3}
+{tempo: 136}
 {language: czech}
+{time: 4/4}
 {illustrationId: jiri_schelinger-sipkova_ruzenka_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: jiri_schelinger-sipkova_ruzenka_gemini-3.5-flash-lite_v9}
 

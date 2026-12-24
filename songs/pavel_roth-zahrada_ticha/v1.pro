@@ -2,9 +2,11 @@
 {artist: Pavel Roth}
 {key: D}
 {capo: 4}
+{tempo: 123}
 {range: d1-a1}
 {language: czech}
 {startMelody: f#}
+{time: 4/4}
 {illustrationId: pavel_roth-zahrada_ticha_gpt-4o-mini_v1_flux.1-dev}
 {promptId: pavel_roth-zahrada_ticha_gpt-4o-mini_v1}
 

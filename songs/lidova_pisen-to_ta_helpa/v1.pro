@@ -2,9 +2,11 @@
 {artist: Lidová píseň}
 {key: Dm}
 {capo: 0}
+{tempo: 81}
 {range: d1-d2}
 {language: slovak}
 {startMelody: d}
+{time: 4/4}
 {illustrationId: lidova_pisen-to_ta_helpa_gpt-4o-mini_v1_flux.1-dev}
 {promptId: lidova_pisen-to_ta_helpa_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: The Animals}
 {key: Am}
 {capo: 5}
+{tempo: 67}
 {range: e1-a2}
 {language: czech}
 {startMelody: e a}
+{time: 6/8}
 {illustrationId: the_animals-dum_u_vychazejiciho_slunce_gpt-4o-mini_v1_flux.1-dev}
 {promptId: the_animals-dum_u_vychazejiciho_slunce_gpt-4o-mini_v1}
 

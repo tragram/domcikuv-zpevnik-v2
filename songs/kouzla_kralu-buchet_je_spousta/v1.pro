@@ -2,9 +2,11 @@
 {artist: Kouzla králů}
 {key: C}
 {capo: 2}
+{tempo: 138}
 {range: g1-g2}
 {language: czech}
 {startMelody: c c}
+{time: 4/4}
 {illustrationId: kouzla_kralu-buchet_je_spousta_gpt-5-mini_v3_nano-banana-pro}
 {promptId: kouzla_kralu-buchet_je_spousta_gpt-5-mini_v3}
 

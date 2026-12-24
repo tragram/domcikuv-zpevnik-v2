@@ -2,9 +2,11 @@
 {artist: Haloo Helsinki!}
 {key: Hm}
 {capo: 0}
+{tempo: 110}
 {range: h1-h2}
 {language: finnish}
 {startMelody: f#}
+{time: 4/4}
 {illustrationId: haloo_helsinki-ei_suomalaiset_tanssi_gpt-4o-mini_v1_flux.1-dev}
 {promptId: haloo_helsinki-ei_suomalaiset_tanssi_gpt-4o-mini_v1}
 

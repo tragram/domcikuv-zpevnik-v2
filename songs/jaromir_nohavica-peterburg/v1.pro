@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: Am}
 {capo: 0}
+{tempo: 133}
 {range: e1-f2}
 {language: czech}
 {startMelody: c c h c a}
+{time: 4/4}
 {illustrationId: jaromir_nohavica-peterburg_gpt-4o-mini_v2_flux.1-dev}
 {promptId: jaromir_nohavica-peterburg_gpt-4o-mini_v2}
 

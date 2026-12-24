@@ -2,9 +2,11 @@
 {artist: Milan Chladil}
 {key: C}
 {capo: 0}
+{tempo: 204}
 {range: c1-d2}
 {language: czech}
 {startMelody: c}
+{time: 2/4}
 {illustrationId: milan_chladil-jezdim_bez_nehod_gpt-4o-mini_v1_flux.1-dev}
 {promptId: milan_chladil-jezdim_bez_nehod_gpt-4o-mini_v1}
 

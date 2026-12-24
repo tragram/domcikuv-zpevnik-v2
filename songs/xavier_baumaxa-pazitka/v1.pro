@@ -2,9 +2,11 @@
 {artist: Xavier Baumaxa}
 {key: A}
 {capo: 0}
+{tempo: 97}
 {range: c#1-c#2}
 {language: czech}
 {startMelody: e e e c# e}
+{time: 4/4}
 {illustrationId: xavier_baumaxa-pazitka_gpt-4o-mini_v1_flux.1-dev}
 {promptId: xavier_baumaxa-pazitka_gpt-4o-mini_v1}
 

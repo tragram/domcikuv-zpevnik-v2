@@ -2,9 +2,11 @@
 {artist: Jananas}
 {key: Dm}
 {capo: 0}
+{tempo: 118}
 {range: c1-c2}
 {language: czech}
 {startMelody: d a}
+{time: 4/4}
 {illustrationId: jananas-jana_smutna_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jananas-jana_smutna_gpt-4o-mini_v1}
 

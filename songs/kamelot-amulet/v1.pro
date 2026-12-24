@@ -2,9 +2,11 @@
 {artist: Kamelot}
 {key: G}
 {capo: 2}
+{tempo: 147}
 {range: a1-h2}
 {language: czech}
 {startMelody: h}
+{time: 4/4}
 {illustrationId: kamelot-amulet_gpt-4o-mini_v1_flux.1-dev}
 {promptId: kamelot-amulet_gpt-4o-mini_v1}
 

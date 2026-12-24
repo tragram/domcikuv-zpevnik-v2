@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: D}
 {capo: 0}
+{tempo: 188}
 {range: a1-h2}
 {language: czech}
 {startMelody: a}
+{time: 3/4}
 {illustrationId: jaromir_nohavica-jdou_po_mne_jdou_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-jdou_po_mne_jdou_gpt-4o-mini_v1}
 

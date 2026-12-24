@@ -1,7 +1,9 @@
 {title: Kořala}
 {artist: Divokej Bill}
 {capo: 0}
+{tempo: 96}
 {language: czech}
+{time: 4/4}
 {illustrationId: divokej_bill-korala_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: divokej_bill-korala_gpt-5.4-mini_v7}
 

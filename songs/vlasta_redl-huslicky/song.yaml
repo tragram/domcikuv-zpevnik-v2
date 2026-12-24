@@ -4,8 +4,8 @@ versions:
   v1:
     id: vlasta_redl-huslicky_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-07-11T20:36:22.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:15.000Z'
+    revision: 3
     youtubeId: eXgiSasoAjY
 prompts:
   - id: vlasta_redl-huslicky_gpt-4o-mini_v1

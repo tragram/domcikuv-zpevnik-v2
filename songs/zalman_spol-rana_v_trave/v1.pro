@@ -2,9 +2,11 @@
 {artist: Žalman & Spol.}
 {key: Am}
 {capo: 3}
+{tempo: 102}
 {range: g1-g2}
 {language: czech}
 {startMelody: e}
+{time: 2/4}
 {illustrationId: zalman_spol-rana_v_trave_gpt-4o-mini_v1_flux.1-dev}
 {promptId: zalman_spol-rana_v_trave_gpt-4o-mini_v1}
 

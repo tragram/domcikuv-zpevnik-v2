@@ -2,9 +2,11 @@
 {artist: Kabát}
 {key: F#m}
 {capo: 0}
+{tempo: 140}
 {range: e1-g2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: kabat-pohoda_gpt-4o-mini_v1_flux.1-dev}
 {promptId: kabat-pohoda_gpt-4o-mini_v1}
 

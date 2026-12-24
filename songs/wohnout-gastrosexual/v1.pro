@@ -2,7 +2,9 @@
 {artist: Wohnout}
 {key: F#m}
 {capo: 0}
+{tempo: 148}
 {language: czech}
+{time: 4/4}
 {illustrationId: wohnout-gastrosexual_gpt-5.4-mini_v6_nano-banana-2}
 {promptId: wohnout-gastrosexual_gpt-5.4-mini_v6}
 

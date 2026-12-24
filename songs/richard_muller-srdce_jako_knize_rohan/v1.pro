@@ -2,9 +2,11 @@
 {artist: Richard Müller}
 {key: C}
 {capo: 7}
+{tempo: 122}
 {range: a1-f1}
 {language: czech}
 {startMelody: f}
+{time: 4/4}
 {illustrationId: richard_muller-srdce_jako_knize_rohan_gpt-4o-mini_v1_flux.1-dev}
 {promptId: richard_muller-srdce_jako_knize_rohan_gpt-4o-mini_v1}
 

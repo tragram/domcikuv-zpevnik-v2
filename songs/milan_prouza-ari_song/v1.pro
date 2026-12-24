@@ -2,9 +2,11 @@
 {artist: Milan Prouza}
 {key: G}
 {capo: 5}
+{tempo: 134}
 {range: d1-a2}
 {language: czech}
 {startMelody: f#}
+{time: 4/4}
 {illustrationId: milan_prouza-ari_song_gpt-6.1-terra_v9_gpt-image-2.6-flare}
 {promptId: milan_prouza-ari_song_gpt-6.1-terra_v9}
 

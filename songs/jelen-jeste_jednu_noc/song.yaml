@@ -4,8 +4,8 @@ versions:
   v1:
     id: jelen-jeste_jednu_noc_1783878698131
     createdAt: '2026-07-12T17:51:38.000Z'
-    updatedAt: '2026-11-20T15:25:45.000Z'
-    revision: 5
+    updatedAt: '2026-12-23T14:12:21.000Z'
+    revision: 6
     youtubeId: DtW01mBYGzo
 prompts:
   - id: jelen-jeste_jednu_noc_gpt-5.4-mini_v7

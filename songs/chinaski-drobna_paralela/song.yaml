@@ -4,8 +4,8 @@ versions:
   v1:
     id: chinaski-drobna_paralela_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-08-09T13:40:20.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:16.000Z'
+    revision: 3
     youtubeId: 27gzH6DKH10
 prompts:
   - id: chinaski-drobna_paralela_gpt-4o-mini_v1

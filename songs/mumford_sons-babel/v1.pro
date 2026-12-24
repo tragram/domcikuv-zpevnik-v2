@@ -2,7 +2,9 @@
 {artist: Mumford & Sons}
 {key: Am}
 {capo: 2}
+{tempo: 81}
 {language: other}
+{time: 4/4}
 {illustrationId: mumford_sons-babel_gpt-4o-mini_v2_flux.1-dev}
 {promptId: mumford_sons-babel_gpt-4o-mini_v2}
 

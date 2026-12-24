@@ -2,7 +2,9 @@
 {artist: Fast Food Orchestra}
 {key: Em}
 {capo: 0}
+{tempo: 162}
 {language: czech}
+{time: 4/4}
 {illustrationId: fast_food_orchestra-mariana_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: fast_food_orchestra-mariana_gpt-5.4-mini_v7}
 

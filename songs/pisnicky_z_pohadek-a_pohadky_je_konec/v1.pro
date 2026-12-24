@@ -2,7 +2,9 @@
 {artist: písničky z pohádek}
 {key: A}
 {capo: 0}
+{tempo: 69}
 {language: czech}
+{time: 6/8}
 {illustrationId: pisnicky_z_pohadek-a_pohadky_je_konec_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: pisnicky_z_pohadek-a_pohadky_je_konec_gpt-5.4-mini_v7}
 

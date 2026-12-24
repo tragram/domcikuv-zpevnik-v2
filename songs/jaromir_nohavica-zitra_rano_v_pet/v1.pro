@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: Am}
 {capo: 3}
+{tempo: 91}
 {range: a1-a2}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: jaromir_nohavica-zitra_rano_v_pet_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-zitra_rano_v_pet_gpt-4o-mini_v1}
 

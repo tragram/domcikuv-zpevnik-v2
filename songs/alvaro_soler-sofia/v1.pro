@@ -2,9 +2,11 @@
 {artist: Alvaro Soler}
 {key: F#m}
 {capo: 0}
+{tempo: 128}
 {range: a1-e2}
 {language: spanish}
 {startMelody: c# e}
+{time: 4/4}
 {illustrationId: alvaro_soler-sofia_gpt-4o-mini_v2_flux.1-dev}
 {promptId: alvaro_soler-sofia_gpt-4o-mini_v2}
 

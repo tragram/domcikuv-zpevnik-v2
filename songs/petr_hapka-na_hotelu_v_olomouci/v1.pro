@@ -2,9 +2,11 @@
 {artist: Petr Hapka}
 {key: Em}
 {capo: 0}
+{tempo: 115}
 {range: a1-a3}
 {language: czech}
 {startMelody: g}
+{time: 3/4}
 {illustrationId: petr_hapka-na_hotelu_v_olomouci_gpt-4o-mini_v1_flux.1-dev}
 {promptId: petr_hapka-na_hotelu_v_olomouci_gpt-4o-mini_v1}
 

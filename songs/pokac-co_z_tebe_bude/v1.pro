@@ -2,9 +2,11 @@
 {artist: Pokáč}
 {key: D}
 {capo: 0}
+{tempo: 142}
 {range: a1-a2}
 {language: czech}
 {startMelody: f# f# f# e d}
+{time: 4/4}
 {illustrationId: pokac-co_z_tebe_bude_gpt-4o-mini_v1_flux.1-dev}
 {promptId: pokac-co_z_tebe_bude_gpt-4o-mini_v1}
 

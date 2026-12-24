@@ -2,10 +2,11 @@
 {artist: Hop Trop}
 {key: G}
 {capo: 0}
-{tempo: 120}
+{tempo: 141}
 {range: d1-c1}
 {language: czech}
 {startMelody: e g h}
+{time: 2/4}
 {illustrationId: hop_trop-lodnikuv_lament_gpt-4o-mini_v1_flux.1-dev}
 {promptId: hop_trop-lodnikuv_lament_gpt-4o-mini_v1}
 

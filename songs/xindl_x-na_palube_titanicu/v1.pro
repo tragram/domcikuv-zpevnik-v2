@@ -2,9 +2,11 @@
 {artist: Xindl X}
 {key: C}
 {capo: 0}
+{tempo: 167}
 {range: g1-d2}
 {language: czech}
 {startMelody: e-g}
+{time: 3/4}
 {illustrationId: xindl_x-na_palube_titanicu_gpt-4o-mini_v1_flux.1-dev}
 {promptId: xindl_x-na_palube_titanicu_gpt-4o-mini_v1}
 

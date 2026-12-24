@@ -2,8 +2,10 @@
 {artist: Znouzectnost}
 {key: A}
 {capo: 0}
+{tempo: 120}
 {range: e1-e2}
 {language: czech}
+{time: 4/4}
 {illustrationId: znouzectnost-krysar_gpt-4o-mini_v2_flux.1-dev}
 {promptId: znouzectnost-krysar_gpt-4o-mini_v2}
 

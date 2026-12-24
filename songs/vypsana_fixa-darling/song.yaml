@@ -4,8 +4,8 @@ versions:
   v1:
     id: vypsana_fixa-darling_1783769640111
     createdAt: '2026-07-11T11:34:00.000Z'
-    updatedAt: '2026-07-12T12:50:46.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:19.000Z'
+    revision: 4
     youtubeId: XxC4YCz_154
 prompts:
   - id: vypsana_fixa-darling_gpt-5.4-mini_v7

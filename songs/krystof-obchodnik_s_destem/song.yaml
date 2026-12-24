@@ -4,8 +4,8 @@ versions:
   v1:
     id: krystof-obchodnik_s_destem_1442181600000
     createdAt: '2015-09-13T22:00:00.000Z'
-    updatedAt: '2026-08-09T10:36:29.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:47.000Z'
+    revision: 3
     youtubeId: 9lfkYc_eqLE
 prompts:
   - id: krystof-obchodnik_s_destem_gpt-4o-mini_v1

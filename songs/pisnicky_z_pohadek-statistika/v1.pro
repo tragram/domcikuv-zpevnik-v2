@@ -2,7 +2,9 @@
 {artist: písničky z pohádek}
 {key: C}
 {capo: 0}
+{tempo: 91}
 {language: czech}
+{time: 4/4}
 {illustrationId: pisnicky_z_pohadek-statistika_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: pisnicky_z_pohadek-statistika_gemini-3.5-flash-lite_v9}
 

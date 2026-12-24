@@ -2,9 +2,11 @@
 {artist: Traband}
 {key: C}
 {capo: 5}
+{tempo: 99}
 {range: g1-a2}
 {language: czech}
 {startMelody: c g g g g f e }
+{time: 6/8}
 {illustrationId: traband-lano_co_k_nebi_nas_pouta_gpt-5-mini_v4_nano-banana-2}
 {promptId: traband-lano_co_k_nebi_nas_pouta_gpt-5-mini_v4}
 

@@ -2,9 +2,11 @@
 {artist: Chinaski}
 {key: Em}
 {capo: 0}
+{tempo: 85}
 {range: e1-d1}
 {language: czech}
 {startMelody: g e}
+{time: 4/4}
 {illustrationId: chinaski-venku_je_na_nule_gpt-4o-mini_v1_flux.1-dev}
 {promptId: chinaski-venku_je_na_nule_gpt-4o-mini_v1}
 

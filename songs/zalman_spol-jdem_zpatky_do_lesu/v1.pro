@@ -2,9 +2,11 @@
 {artist: Žalman & Spol.}
 {key: G}
 {capo: 0}
+{tempo: 139}
 {range: d1-h1}
 {language: czech}
 {startMelody: g}
+{time: 4/4}
 {illustrationId: zalman_spol-jdem_zpatky_do_lesu_gpt-4o-mini_v1_flux.1-dev}
 {promptId: zalman_spol-jdem_zpatky_do_lesu_gpt-4o-mini_v1}
 

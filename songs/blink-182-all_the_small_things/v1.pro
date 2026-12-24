@@ -2,9 +2,11 @@
 {artist: Blink-182}
 {key: C}
 {capo: 5}
+{tempo: 148}
 {range: g1-g2}
 {language: english}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: blink-182-all_the_small_things_gpt-4o-mini_v1_flux.1-dev}
 {promptId: blink-182-all_the_small_things_gpt-4o-mini_v1}
 

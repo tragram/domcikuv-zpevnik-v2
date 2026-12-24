@@ -2,9 +2,11 @@
 {artist: Buty}
 {key: D}
 {capo: 0}
+{tempo: 150}
 {range: a1-h2}
 {language: czech}
 {startMelody: a}
+{time: 3/4}
 {illustrationId: buty-nad_stadem_koni_gpt-4o-mini_v1_flux.1-dev}
 {promptId: buty-nad_stadem_koni_gpt-4o-mini_v1}
 

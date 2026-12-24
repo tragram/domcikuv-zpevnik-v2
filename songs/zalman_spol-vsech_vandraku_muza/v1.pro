@@ -2,9 +2,11 @@
 {artist: Žalman & Spol.}
 {key: G}
 {capo: 3}
+{tempo: 82}
 {range: g1-g2}
 {language: czech}
 {startMelody: h c d}
+{time: 4/4}
 {illustrationId: zalman_spol-vsech_vandraku_muza_gpt-4o-mini_v1_flux.1-dev}
 {promptId: zalman_spol-vsech_vandraku_muza_gpt-4o-mini_v1}
 

@@ -4,8 +4,8 @@ versions:
   v1:
     id: johnny_cash-folsom_prison_blues_1539468000000
     createdAt: '2018-10-13T22:00:00.000Z'
-    updatedAt: '2026-02-08T17:35:03.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T14:12:12.000Z'
+    revision: 3
     youtubeId: AeZRYhLDLeU
 prompts:
   - id: johnny_cash-folsom_prison_blues_gpt-4o-mini_v1

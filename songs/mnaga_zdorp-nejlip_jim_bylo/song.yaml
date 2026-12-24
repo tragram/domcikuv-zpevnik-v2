@@ -4,8 +4,8 @@ versions:
   v1:
     id: mnaga_zdorp-nejlip_jim_bylo_1772914190632
     createdAt: '2026-03-07T20:09:50.000Z'
-    updatedAt: '2026-03-15T12:23:43.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T12:02:23.000Z'
+    revision: 4
     youtubeId: _oeuAt54aSI
 prompts:
   - id: mnaga_zdorp-nejlip_jim_bylo_manual-1772914190804

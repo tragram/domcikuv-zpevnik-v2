@@ -1,7 +1,9 @@
 {title: Ho ho Watanay}
 {artist: Žalman}
 {capo: 0}
+{tempo: 81}
 {language: czech}
+{time: 4/4}
 {illustrationId: zalman-ho_ho_watanay_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: zalman-ho_ho_watanay_gpt-5.4-mini_v7}
 

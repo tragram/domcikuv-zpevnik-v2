@@ -2,7 +2,9 @@
 {artist: Jaromír Nohavica}
 {key: A}
 {capo: 2}
+{tempo: 68}
 {language: czech}
+{time: 6/8}
 {illustrationId: jaromir_nohavica-marenka_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: jaromir_nohavica-marenka_gpt-5.4-mini_v7}
 

@@ -2,9 +2,11 @@
 {artist: Vráťa Hošek}
 {key: Am}
 {capo: 5}
+{tempo: 96}
 {range: a1-a2}
 {language: czech}
 {startMelody: e a}
+{time: 2/2}
 {illustrationId: vrata_hosek-letecky_most_gpt-4o-mini_v2_flux.1-dev}
 {promptId: vrata_hosek-letecky_most_gpt-4o-mini_v2}
 

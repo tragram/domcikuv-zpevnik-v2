@@ -2,9 +2,11 @@
 {artist: Survivor}
 {key: Hm}
 {capo: 0}
+{tempo: 109}
 {range: h1-h2}
 {language: english}
 {startMelody: f# a}
+{time: 4/4}
 {illustrationId: survivor-eye_of_the_tiger_gpt-4o-mini_v1_flux.1-dev}
 {promptId: survivor-eye_of_the_tiger_gpt-4o-mini_v1}
 

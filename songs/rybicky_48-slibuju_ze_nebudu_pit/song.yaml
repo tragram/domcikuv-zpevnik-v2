@@ -4,8 +4,8 @@ versions:
   v1:
     id: rybicky_48-slibuju_ze_nebudu_pit_1787857974198
     createdAt: '2026-08-27T19:12:54.000Z'
-    updatedAt: '2026-11-26T21:21:54.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T14:12:29.000Z'
+    revision: 3
     youtubeId: Q0TgxBjKX-A
 prompts:
   - id: rybicky_48-slibuju_ze_nebudu_pit_gemini-3.5-flash-lite_v9

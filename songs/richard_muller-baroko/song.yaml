@@ -4,8 +4,8 @@ versions:
   v1:
     id: richard_muller-baroko_1747173600000
     createdAt: '2025-05-13T22:00:00.000Z'
-    updatedAt: '2026-12-20T10:27:07.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T12:02:06.000Z'
+    revision: 4
     youtubeId: Kh__IwfWcYg
 prompts:
   - id: richard_muller-baroko_gpt-4o-mini_v2

@@ -4,8 +4,8 @@ versions:
   v1:
     id: 9d4a1d56-6550-40fd-a4b6-aebe0fb96e05
     createdAt: '2026-12-12T15:44:01.000Z'
-    updatedAt: '2026-12-12T15:44:01.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T14:12:34.000Z'
+    revision: 2
     youtubeId: jBQhVqx2Xd4
 prompts:
   - id: propadleek-opozdilec_gemini-3.5-flash-lite_v9

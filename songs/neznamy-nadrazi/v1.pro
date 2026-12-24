@@ -2,9 +2,11 @@
 {artist: Neznámý}
 {key: D}
 {capo: 2}
+{tempo: 72}
 {range: a1-h2}
 {language: czech}
 {startMelody: f#}
+{time: 4/4}
 {illustrationId: neznamy-nadrazi_gpt-4o-mini_v1_flux.1-dev}
 {promptId: neznamy-nadrazi_gpt-4o-mini_v1}
 

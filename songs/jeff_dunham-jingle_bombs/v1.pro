@@ -2,9 +2,11 @@
 {artist: Jeff Dunham}
 {key: C}
 {capo: 2}
+{tempo: 98}
 {range: g1-c2}
 {language: english}
 {startMelody: g e}
+{time: 2/4}
 {illustrationId: jeff_dunham-jingle_bombs_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jeff_dunham-jingle_bombs_gpt-4o-mini_v1}
 

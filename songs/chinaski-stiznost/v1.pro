@@ -2,9 +2,11 @@
 {artist: Chinaski}
 {key: D}
 {capo: 3}
+{tempo: 134}
 {range: h1-e2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: chinaski-stiznost_gpt-4o-mini_v1_flux.1-dev}
 {promptId: chinaski-stiznost_gpt-4o-mini_v1}
 

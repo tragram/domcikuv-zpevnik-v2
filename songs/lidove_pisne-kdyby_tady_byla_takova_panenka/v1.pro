@@ -2,7 +2,9 @@
 {artist: lidové písně}
 {key: D}
 {capo: 0}
+{tempo: 111}
 {language: czech}
+{time: 4/4}
 {illustrationId: lidove_pisne-kdyby_tady_byla_takova_panenka_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: lidove_pisne-kdyby_tady_byla_takova_panenka_gpt-5.4-mini_v7}
 

@@ -2,7 +2,9 @@
 {artist: Horkýže slíže}
 {key: A}
 {capo: 0}
+{tempo: 149}
 {language: czech}
+{time: 4/4}
 {illustrationId: horkyze_slize-l.a.g._song_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: horkyze_slize-l.a.g._song_gpt-5.4-mini_v7}
 

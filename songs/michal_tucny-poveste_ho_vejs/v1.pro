@@ -2,9 +2,11 @@
 {artist: Michal Tučný}
 {key: Am}
 {capo: 0}
+{tempo: 92}
 {range: g1-g#2}
 {language: czech}
 {startMelody: e e e c e}
+{time: 4/4}
 {illustrationId: michal_tucny-poveste_ho_vejs_gpt-4o-mini_v1_flux.1-dev}
 {promptId: michal_tucny-poveste_ho_vejs_gpt-4o-mini_v1}
 

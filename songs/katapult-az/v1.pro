@@ -2,7 +2,9 @@
 {artist: Katapult}
 {key: A}
 {capo: 0}
+{tempo: 130}
 {language: czech}
+{time: 4/4}
 {illustrationId: katapult-az_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: katapult-az_gpt-5.4-mini_v7}
 

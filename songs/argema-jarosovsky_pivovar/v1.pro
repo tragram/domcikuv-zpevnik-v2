@@ -2,9 +2,11 @@
 {artist: Argema}
 {key: G}
 {capo: 7}
+{tempo: 128}
 {range: g1-d2}
 {language: czech}
 {startMelody: h}
+{time: 3/4}
 {illustrationId: argema-jarosovsky_pivovar_gpt-4o-mini_v2_flux.1-dev}
 {promptId: argema-jarosovsky_pivovar_gpt-4o-mini_v2}
 

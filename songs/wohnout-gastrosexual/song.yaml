@@ -4,8 +4,8 @@ versions:
   v1:
     id: wohnout-gastrosexual_1768578477000
     createdAt: '2026-01-16T15:47:57.000Z'
-    updatedAt: '2026-02-21T19:11:14.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:18.000Z'
+    revision: 3
     youtubeId: NFZLrfiBTm8
 prompts:
   - id: wohnout-gastrosexual_gpt-4o-mini_v2

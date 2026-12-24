@@ -2,9 +2,11 @@
 {artist: Kabát}
 {key: C}
 {capo: 0}
+{tempo: 128}
 {range: c1-a1}
 {language: czech}
 {startMelody: e d c}
+{time: 4/4}
 {illustrationId: kabat-saman_gpt-6.1-terra_v7_gpt-image-2.6-flare}
 {promptId: kabat-saman_gpt-6.1-terra_v7}
 

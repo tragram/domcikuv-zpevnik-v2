@@ -2,9 +2,11 @@
 {artist: Kabát}
 {key: A}
 {capo: 3}
+{tempo: 107}
 {range: a1-e2}
 {language: czech}
 {startMelody: c# c# c#}
+{time: 4/4}
 {illustrationId: kabat-raci_v_praci_sro_gpt-4o-mini_v2_flux.1-dev}
 {promptId: kabat-raci_v_praci_sro_gpt-4o-mini_v2}
 

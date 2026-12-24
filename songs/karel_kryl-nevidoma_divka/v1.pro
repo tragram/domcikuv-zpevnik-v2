@@ -2,8 +2,10 @@
 {artist: Karel Kryl}
 {key: C}
 {capo: 0}
+{tempo: 116}
 {range: c1-e2}
 {language: czech}
+{time: 3/4}
 {illustrationId: karel_kryl-nevidoma_divka_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_kryl-nevidoma_divka_gpt-4o-mini_v1}
 

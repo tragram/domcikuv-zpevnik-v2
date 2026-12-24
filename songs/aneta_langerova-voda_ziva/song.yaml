@@ -4,8 +4,8 @@ versions:
   v1:
     id: aneta_langerova-voda_ziva_1778631382119
     createdAt: '2026-05-13T00:16:22.000Z'
-    updatedAt: '2026-07-16T06:19:29.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T12:02:26.000Z'
+    revision: 5
     youtubeId: PX1QsCjyg44
 prompts:
   - id: aneta_langerova-voda_ziva_gpt-5-mini_v5

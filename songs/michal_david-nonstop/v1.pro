@@ -2,9 +2,11 @@
 {artist: Michal David}
 {key: D}
 {capo: 0}
+{tempo: 153}
 {range: d1-a1}
 {language: czech}
 {startMelody: e f#}
+{time: 4/4}
 {illustrationId: michal_david-nonstop_gpt-4o-mini_v1_flux.1-dev}
 {promptId: michal_david-nonstop_gpt-4o-mini_v1}
 

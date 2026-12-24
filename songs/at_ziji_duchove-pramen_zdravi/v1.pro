@@ -2,9 +2,11 @@
 {artist: Ať žijí duchové}
 {key: G}
 {capo: 5}
+{tempo: 108}
 {range: g1-g2}
 {language: czech}
 {startMelody: d e g}
+{time: 2/2}
 {illustrationId: at_ziji_duchove-pramen_zdravi_gpt-4o-mini_v1_flux.1-dev}
 {promptId: at_ziji_duchove-pramen_zdravi_gpt-4o-mini_v1}
 

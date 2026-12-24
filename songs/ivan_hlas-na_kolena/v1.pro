@@ -2,9 +2,11 @@
 {artist: Ivan Hlas}
 {key: C}
 {capo: 0}
+{tempo: 112}
 {range: a1-e1}
 {language: czech}
 {startMelody: e e d e e e}
+{time: 4/4}
 {illustrationId: ivan_hlas-na_kolena_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: ivan_hlas-na_kolena_gpt-5.4-mini_v7}
 

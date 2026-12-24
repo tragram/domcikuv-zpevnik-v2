@@ -2,9 +2,11 @@
 {artist: Inspired By Iceland}
 {key: G}
 {capo: 0}
+{tempo: 136}
 {range: g1-e1}
 {language: icelandic}
 {startMelody: g g g}
+{time: 4/4}
 {illustrationId: inspired_by_iceland-the_a-o_of_iceland_gpt-4o-mini_v1_flux.1-dev}
 {promptId: inspired_by_iceland-the_a-o_of_iceland_gpt-4o-mini_v1}
 

@@ -4,8 +4,8 @@ versions:
   v1:
     id: lucie-chteli_jsme_litat_1786393463334
     createdAt: '2026-08-10T20:24:23.000Z'
-    updatedAt: '2026-08-10T20:28:35.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:28.000Z'
+    revision: 4
     youtubeId: V0hUkHe4d20
 prompts:
   - id: lucie-chteli_jsme_litat_gpt-5.4-mini_v7

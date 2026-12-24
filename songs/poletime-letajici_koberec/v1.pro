@@ -2,7 +2,9 @@
 {artist: Poletíme?}
 {key: C}
 {capo: 0}
+{tempo: 85}
 {language: czech}
+{time: 4/4}
 {illustrationId: poletime-letajici_koberec_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: poletime-letajici_koberec_gpt-5.4-mini_v7}
 

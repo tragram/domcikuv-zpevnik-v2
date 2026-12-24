@@ -4,8 +4,8 @@ versions:
   v1:
     id: marek_ztraceny-dve_lahve_vina_lajlalalaj_1783788512710
     createdAt: '2026-07-11T16:48:32.000Z'
-    updatedAt: '2026-07-15T16:24:10.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T14:12:20.000Z'
+    revision: 5
     youtubeId: OxRptnrg7B8
 prompts:
   - id: marek_ztraceny-dve_lahve_vina_lajlalalaj_gpt-5.4-mini_v7

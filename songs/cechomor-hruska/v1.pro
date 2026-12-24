@@ -2,9 +2,11 @@
 {artist: Čechomor}
 {key: D}
 {capo: 0}
+{tempo: 201}
 {range: f#1-g2}
 {language: czech}
 {startMelody: a d}
+{time: 3/4}
 {illustrationId: cechomor-hruska_gpt-4o-mini_v1_flux.1-dev}
 {promptId: cechomor-hruska_gpt-4o-mini_v1}
 

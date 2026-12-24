@@ -2,9 +2,11 @@
 {artist: Pokáč}
 {key: D}
 {capo: 0}
+{tempo: 103}
 {range: f#1-g2}
 {language: czech}
 {startMelody: d}
+{time: 4/4}
 {illustrationId: pokac-rad_chodim_na_postu_gpt-4o-mini_v1_flux.1-dev}
 {promptId: pokac-rad_chodim_na_postu_gpt-4o-mini_v1}
 

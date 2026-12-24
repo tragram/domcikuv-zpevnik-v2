@@ -2,9 +2,11 @@
 {artist: Ozvěna}
 {key: Am}
 {capo: 5}
+{tempo: 145}
 {range: a1-f#1}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: ozvena-strom_gpt-4o-mini_v1_flux.1-dev}
 {promptId: ozvena-strom_gpt-4o-mini_v1}
 

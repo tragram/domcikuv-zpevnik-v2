@@ -2,9 +2,11 @@
 {artist: Čechomor}
 {key: Am}
 {capo: 0}
+{tempo: 130}
 {range: g1-a2}
 {language: czech}
 {startMelody: e e e d e a}
+{time: 3/4}
 {illustrationId: cechomor-promeny_gpt-4o-mini_v2_flux.1-dev}
 {promptId: cechomor-promeny_gpt-4o-mini_v2}
 

@@ -2,7 +2,9 @@
 {artist: ABBA}
 {key: C}
 {capo: 6}
+{tempo: 126}
 {language: english}
+{time: 4/4}
 {illustrationId: abba-the_winner_takes_it_all_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: abba-the_winner_takes_it_all_gpt-5.4-mini_v7}
 

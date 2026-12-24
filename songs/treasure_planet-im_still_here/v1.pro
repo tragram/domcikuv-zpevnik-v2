@@ -6,6 +6,7 @@
 {range: g1-e2}
 {language: english}
 {startMelody: g d}
+{time: 6/8}
 {illustrationId: treasure_planet-im_still_here_gpt-4o-mini_v1_flux.1-dev}
 {promptId: treasure_planet-im_still_here_gpt-4o-mini_v1}
 

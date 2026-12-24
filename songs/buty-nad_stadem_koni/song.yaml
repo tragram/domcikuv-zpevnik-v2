@@ -12,8 +12,8 @@ versions:
     id: 1ffc0eec-38a3-49f7-a17f-bfb6a559298a
     label: sus/add
     createdAt: '2026-11-25T18:03:03.000Z'
-    updatedAt: '2026-12-12T11:00:52.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T12:01:14.000Z'
+    revision: 5
     youtubeId: sjIjJpQX6ds
 prompts:
   - id: buty-nad_stadem_koni_gpt-4o-mini_v1

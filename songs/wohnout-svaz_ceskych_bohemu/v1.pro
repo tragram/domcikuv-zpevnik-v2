@@ -2,8 +2,10 @@
 {artist: Wohnout}
 {key: G}
 {capo: 0}
+{tempo: 118}
 {range: c1-c2}
 {language: czech}
+{time: 4/4}
 {illustrationId: wohnout-svaz_ceskych_bohemu_gpt-4o_v1_dalle3}
 {promptId: wohnout-svaz_ceskych_bohemu_gpt-4o_v1}
 

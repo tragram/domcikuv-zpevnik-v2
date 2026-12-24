@@ -2,9 +2,11 @@
 {artist: Johnny Cash}
 {key: E}
 {capo: 3}
+{tempo: 114}
 {range: g#1-e2}
 {language: english}
 {startMelody: e e e f#}
+{time: 4/4}
 {illustrationId: johnny_cash-i_walk_the_line_gpt-4o-mini_v1_flux.1-dev}
 {promptId: johnny_cash-i_walk_the_line_gpt-4o-mini_v1}
 

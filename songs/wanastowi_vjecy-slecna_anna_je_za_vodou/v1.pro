@@ -2,7 +2,9 @@
 {artist: Wanastowi Vjecy}
 {key: Em}
 {capo: 0}
+{tempo: 78}
 {language: czech}
+{time: 4/4}
 {illustrationId: wanastowi_vjecy-slecna_anna_je_za_vodou_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: wanastowi_vjecy-slecna_anna_je_za_vodou_gpt-5.4-mini_v7}
 

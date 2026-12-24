@@ -2,9 +2,11 @@
 {artist: Honza Jícha}
 {key: Am}
 {capo: 0}
+{tempo: 103}
 {range: a1-e2}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: honza_jicha-dotace_gpt-4o-mini_v1_flux.1-dev}
 {promptId: honza_jicha-dotace_gpt-4o-mini_v1}
 

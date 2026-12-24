@@ -4,8 +4,8 @@ versions:
   v1:
     id: chuck_berry-johnny_b._goode_1789897180279
     createdAt: '2026-09-20T09:39:40.000Z'
-    updatedAt: '2026-09-20T09:55:45.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:30.000Z'
+    revision: 4
     youtubeId: Y-9Y4CCIWnM
 prompts:
   - id: chuck_berry-johnny_b._goode_gpt-5.4-mini_v7

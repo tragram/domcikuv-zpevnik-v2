@@ -2,9 +2,11 @@
 {artist: Bob Dylan}
 {key: D}
 {capo: 0}
+{tempo: 86}
 {range: d1-d2}
 {language: english}
 {startMelody: d}
+{time: 4/4}
 {illustrationId: bob_dylan-mr_tambourine_man_gpt-4o-mini_v1_flux.1-dev}
 {promptId: bob_dylan-mr_tambourine_man_gpt-4o-mini_v1}
 

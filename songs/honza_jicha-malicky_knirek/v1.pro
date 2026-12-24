@@ -2,9 +2,11 @@
 {artist: Honza Jícha}
 {key: G}
 {capo: 0}
+{tempo: 143}
 {range: d1-d2}
 {language: czech}
 {startMelody: g a g h}
+{time: 4/4}
 {illustrationId: honza_jicha-malicky_knirek_gpt-4o-mini_v1_flux.1-dev}
 {promptId: honza_jicha-malicky_knirek_gpt-4o-mini_v1}
 

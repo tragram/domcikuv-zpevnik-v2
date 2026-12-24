@@ -2,9 +2,11 @@
 {artist: Imagine Dragons}
 {key: Dm}
 {capo: 0}
+{tempo: 137}
 {range: c1-d2}
 {language: english}
 {startMelody: d a}
+{time: 4/4}
 {illustrationId: imagine_dragons-radioactive_gpt-5-mini_v2_flux.1-dev}
 {promptId: imagine_dragons-radioactive_gpt-5-mini_v2}
 

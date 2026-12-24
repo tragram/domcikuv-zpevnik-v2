@@ -2,9 +2,11 @@
 {artist: Karel Kryl}
 {key: C}
 {capo: 2}
+{tempo: 152}
 {range: g1-c2}
 {language: czech}
 {startMelody: g}
+{time: 4/4}
 {illustrationId: karel_kryl-karavana_mraku_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_kryl-karavana_mraku_gpt-4o-mini_v1}
 

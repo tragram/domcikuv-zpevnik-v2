@@ -2,9 +2,11 @@
 {artist: Kabát}
 {key: C}
 {capo: 0}
+{tempo: 128}
 {range: c1-a1}
 {language: czech}
 {startMelody: c}
+{time: 4/4}
 {illustrationId: kabat-colorado_gpt-4o-mini_v1_flux.1-dev}
 {promptId: kabat-colorado_gpt-4o-mini_v1}
 

@@ -4,8 +4,8 @@ versions:
   v1:
     id: richard_muller-nebude_to_lahke_1785412191129
     createdAt: '2026-07-30T11:49:51.000Z'
-    updatedAt: '2026-07-30T12:00:20.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:25.000Z'
+    revision: 4
     youtubeId: LAPtqyhydDs
 prompts:
   - id: richard_muller-nebude_to_lahke_gpt-5.4-mini_v7

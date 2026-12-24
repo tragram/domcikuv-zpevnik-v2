@@ -2,7 +2,9 @@
 {artist: Chinaski}
 {key: G}
 {capo: 1}
+{tempo: 120}
 {language: czech}
+{time: 4/4}
 {illustrationId: chinaski-kazdy_rano_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: chinaski-kazdy_rano_gpt-5.4-mini_v7}
 

@@ -2,9 +2,11 @@
 {artist: Olympic}
 {key: G}
 {capo: 0}
+{tempo: 138}
 {range: h1-e2}
 {language: czech}
 {startMelody: h d}
+{time: 4/4}
 {illustrationId: zelva-olympic_gpt-4o-mini_v2_flux.1-dev}
 {promptId: zelva-olympic_gpt-4o-mini_v2}
 
