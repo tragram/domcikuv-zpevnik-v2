@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { Link, useSearch } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import {
   AtSign,
   CloudOff,
@@ -75,8 +75,6 @@ export const Toolbar: FC<ToolbarProps> = ({
   const { songDB } = useSongDB(userData);
   const [nicknameDialogOpen, setNicknameDialogOpen] = useState(false);
   const nickname = userData?.profile.nickname ?? null;
-
-  const { version: versionId } = useSearch({ strict: false });
 
   return (
     <div className="absolute top-0 w-full">
@@ -240,7 +238,7 @@ export const Toolbar: FC<ToolbarProps> = ({
               className="w-full"
               to="/edit/$songId"
               params={{ songId: songData.id }}
-              search={{ version: versionId }}
+              search={{ version: songData.versionId }}
             >
               <CompactItem.Shell className="cursor-pointer w-full">
                 <CompactItem.Icon>
