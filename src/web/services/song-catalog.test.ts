@@ -28,17 +28,17 @@ afterEach(() => {
   fetch.mockReset();
 });
 
-it("reuses the downloaded catalog until it is 24 hours old", async () => {
+it("reuses the downloaded catalog until it is an hour old", async () => {
   vi.stubEnv("DEV", false);
   const { songsQueryOptions } = await import("~/hooks/use-songDB");
   const cache = new QueryClient();
   const options = songsQueryOptions();
   fetch.mockImplementation(async () => answer([], "2026-01-02", true));
-  cache.setQueryData(options.queryKey, [], { updatedAt: Date.now() - 23 * 60 * 60_000 });
+  cache.setQueryData(options.queryKey, [], { updatedAt: Date.now() - 59 * 60_000 });
   await cache.fetchQuery(options);
   expect(fetch).not.toHaveBeenCalled();
 
-  cache.setQueryData(options.queryKey, [], { updatedAt: Date.now() - DAY });
+  cache.setQueryData(options.queryKey, [], { updatedAt: Date.now() - 60 * 60_000 });
   await cache.fetchQuery(options);
   await cache.fetchQuery(options);
   expect(fetch).toHaveBeenCalledOnce();

@@ -12,7 +12,7 @@ import { songQueryKeys } from "~/services/song-query-keys";
 import { QueryClient } from "@tanstack/react-query";
 import { favoritesQueryOptions, submissionsQueryOptions, type UserData } from "./use-user-data";
 
-export const CATALOG_STALE_TIME = 24 * 60 * 60_000;
+export const CATALOG_STALE_TIME = 60 * 60_000;
 
 export const songsQueryOptions = () =>
   queryOptions({
