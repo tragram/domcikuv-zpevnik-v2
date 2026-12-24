@@ -190,16 +190,13 @@ const SMART_FEATURES: SmartFeature[] = [
 interface EditorProps {
   songData?: SongData;
   versionId?: string;
-  /** Opened from the admin dashboard: offer a way back there after saving. */
-  fromAdmin?: boolean;
 }
 
 // `versionId` is absent on receipts stored in history by older builds.
 type Receipt = Omit<SavedSubmission, "versionId"> & { versionId?: string; editorKey: string };
 
-const SubmissionReceipt = ({ receipt, fromAdmin, isAdmin, onAddNew }: {
+const SubmissionReceipt = ({ receipt, isAdmin, onAddNew }: {
   receipt: Receipt;
-  fromAdmin: boolean;
   isAdmin: boolean;
   onAddNew: () => void;
 }) => (
@@ -222,11 +219,11 @@ const SubmissionReceipt = ({ receipt, fromAdmin, isAdmin, onAddNew }: {
         </Link>
       </Button>
       <Button asChild variant="outline">
-        <Link to="/edit" search={fromAdmin ? { from: "admin" } : {}} onClick={onAddNew}>
+        <Link to="/edit" onClick={onAddNew}>
           <Plus /><Trans>Add a new song</Trans>
         </Link>
       </Button>
-      {fromAdmin && isAdmin && (
+      {isAdmin && (
         <Button asChild variant="outline">
           <Link to="/admin"><LayoutDashboard /><Trans>Back to admin dashboard</Trans></Link>
         </Button>
@@ -243,7 +240,7 @@ const SubmissionReceipt = ({ receipt, fromAdmin, isAdmin, onAddNew }: {
   </main>
 );
 
-const Editor: React.FC<EditorProps> = ({ songData, versionId, fromAdmin = false }) => {
+const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
   const contentEditorRef = useRef<ContentEditorRef>(null);
   const { userData } = useUserData();
   const isOnline = useIsOnline();
@@ -541,7 +538,6 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId, fromAdmin = false 
     return (
       <SubmissionReceipt
         receipt={receipt}
-        fromAdmin={fromAdmin}
         isAdmin={!!userData?.profile.isAdmin}
         onAddNew={() => setReceipt(undefined)}
       />

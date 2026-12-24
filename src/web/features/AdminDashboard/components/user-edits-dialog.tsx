@@ -166,7 +166,7 @@ export function UserEditsDialog({
                             navigate({
                               to: "/edit/$songId",
                               params: { songId: version.songId },
-                              search: { version: version.id, from: "admin" },
+                              search: { version: version.id },
                             })
                           }
                         >

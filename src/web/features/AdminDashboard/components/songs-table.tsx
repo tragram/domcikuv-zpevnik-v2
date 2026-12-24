@@ -602,7 +602,7 @@ function SongVersionItem({
           <ExternalLink className="size-4" />
         </Button>
         {!version.mergedIntoVersionId && ["pending", "published", "archived"].includes(version.status) && <Button variant="ghost" size="sm" className="size-8 p-0" asChild>
-          <Link to="/edit/$songId" params={{ songId: song.id }} search={{ version: version.id, from: "admin" }}><Edit className="size-4" /><span className="sr-only">Edit version</span></Link>
+          <Link to="/edit/$songId" params={{ songId: song.id }} search={{ version: version.id }}><Edit className="size-4" /><span className="sr-only">Edit version</span></Link>
         </Button>}
         <DeletePrompt size="sm" title="Delete version?" description="This hides the version. Its revision history will be preserved." disabled={!online || isCurrentActive || version.status === "deleted"} onDelete={onDelete} />
 
@@ -797,7 +797,7 @@ function SongTableRow({
   const editLocation = !song.deleted && workingVersion ? {
     to: "/edit/$songId" as const,
     params: { songId: song.id },
-    search: { version: workingVersion.id, from: "admin" as const },
+    search: { version: workingVersion.id },
   } : null;
   const [isYoutubeDialogOpen, setIsYoutubeDialogOpen] = useState(false);
   const pendingCount = songVersions.filter(

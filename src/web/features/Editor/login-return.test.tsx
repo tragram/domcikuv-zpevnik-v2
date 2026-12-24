@@ -26,7 +26,7 @@ vi.mock("./components/DownloadButton", () => ({ default: () => null }));
 beforeEach(() => vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true));
 afterEach(() => vi.unstubAllGlobals());
 
-it.each(["/edit/song", "/edit/song?version=opened&from=admin"])("returns from the login to the version whose draft is open at %s", async (address) => {
+it.each(["/edit/song", "/edit/song?version=opened"])("returns from the login to the version whose draft is open at %s", async (address) => {
   signIn.email.mockImplementation(async (_: unknown, { onSuccess }: { onSuccess: () => Promise<void> }) => onSuccess());
   const song = new SongData({ id: "song", versionId: "opened", title: "Song", artist: "Artist", chordpro: "Lyrics",
     externalSource: null, createdAt: "2026-01-01", updatedAt: "2026-01-01" });
@@ -64,7 +64,7 @@ it.each(["/edit/song", "/edit/song?version=opened&from=admin"])("returns from th
       container.querySelector("form")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
     });
     await vi.waitFor(() => expect(router.state.location.pathname).toBe("/edit/song"));
-    expect(router.state.location.search).toMatchObject({ version: "opened", ...(address.includes("admin") && { from: "admin" }) });
+    expect(router.state.location.search).toMatchObject({ version: "opened" });
   } finally {
     await act(async () => root.unmount());
     container.remove();

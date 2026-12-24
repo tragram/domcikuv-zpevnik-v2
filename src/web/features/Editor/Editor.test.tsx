@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act } from "react";
+import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { toast } from "sonner";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -15,10 +15,16 @@ type Actions = {
   onLoadBackup: () => void;
   onBackupAndInitialize: () => void;
   updateMetadata: (field: string, value: string) => void;
+  onSubmitSuccess: (saved: { songId: string; versionId: string; pending: boolean }) => void;
 };
 const actions = vi.hoisted(() => ({}) as Actions);
+const viewer = vi.hoisted(() => ({ userData: null as null | { profile: { isAdmin: boolean } } }));
+vi.mock("@tanstack/react-router", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@tanstack/react-router")>()),
+  Link: ({ to, children }: { to: string; children: ReactNode }) => <a href={to}>{children}</a>,
+}));
 vi.mock("sonner", () => ({ toast: { error: vi.fn(), info: vi.fn(), success: vi.fn() } }));
-vi.mock("src/web/hooks/use-user-data", () => ({ useUserData: () => ({ userData: null }) }));
+vi.mock("src/web/hooks/use-user-data", () => ({ useUserData: () => viewer }));
 vi.mock("src/web/hooks/use-is-online", () => ({ useIsOnline: () => true, getIsOnline: () => true }));
 vi.mock("~/services/editor-service", () => ({ autofillChordpro: vi.fn() }));
 vi.mock("./transpose-draft", () => ({ transposeDraft: vi.fn() }));
@@ -28,10 +34,14 @@ vi.mock("./ContentEditor", () => ({ default: () => null }));
 vi.mock("./Preview", () => ({ default: () => null }));
 
 let root: Root;
+let container: HTMLElement;
 beforeEach(async () => {
+  viewer.userData = null;
+  window.history.replaceState(null, "");
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.spyOn(console, "error").mockImplementation(() => {});
-  root = createRoot(document.createElement("div"));
+  container = document.createElement("div");
+  root = createRoot(container);
   await act(async () => root.render(withI18n(<Editor />)));
 });
 afterEach(async () => {
@@ -58,6 +68,13 @@ it("says that the AI autofill failed, or had nothing to add", async () => {
   vi.mocked(autofillChordpro).mockImplementationOnce(async (content) => content);
   await act(() => actions.onExecuteFeature({ id: "autofill_chords" }));
   expect(toast.info).toHaveBeenCalledWith("The AI found no chords to add.");
+});
+
+it.each([true, false])("offers the way back to the dashboard after saving only to admins (admin: %s)", (isAdmin) => {
+  viewer.userData = { profile: { isAdmin } };
+  act(() => actions.onSubmitSuccess({ songId: "song", versionId: "version", pending: false }));
+  expect(container.textContent).toContain("Song saved");
+  expect(!!container.querySelector('a[href="/admin"]')).toBe(isAdmin);
 });
 
 it("says that there is no backup to bring back", () => {

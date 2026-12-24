@@ -5,6 +5,5 @@ export const Route = createFileRoute("/edit/")({
 });
 
 function Home() {
-  const { from } = Route.useSearch();
-  return <Editor fromAdmin={from === "admin"} />;
+  return <Editor />;
 }
