@@ -20,15 +20,29 @@ export const auth = (env: Env, db: AppDatabase) => {
       deleteUser: {
         enabled: true,
       },
+      // `input: false`: better-auth's public sign-up and update-user endpoints
+      // must not write these. Without it any user could make themselves admin.
+      // Changes go through /api/profile and /api/admin/users instead.
       additionalFields: {
-        nickname: { type: "string", required: false },
+        nickname: { type: "string", required: false, input: false },
         isFavoritesPublic: {
           type: "boolean",
           required: false,
           defaultValue: false,
+          input: false,
         },
-        isAdmin: { type: "boolean", required: false, defaultValue: false },
-        isTrusted: { type: "boolean", required: false, defaultValue: false },
+        isAdmin: {
+          type: "boolean",
+          required: false,
+          defaultValue: false,
+          input: false,
+        },
+        isTrusted: {
+          type: "boolean",
+          required: false,
+          defaultValue: false,
+          input: false,
+        },
       },
     },
     socialProviders: {
