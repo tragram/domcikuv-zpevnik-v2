@@ -56,3 +56,7 @@ it("stays hidden for short queries, close local matches, duplicates and visitors
   expect(await search("cerna", { score: 0.3, local: [new SongData(pending)] })).toBe("");
   expect(await search("cerna", { user: null })).toBe("");
 });
+
+it("shows a waiting import next to a close local match whenever external search is offered", async () => {
+  expect(await search("cerna kava", { score: 0.01 })).toBe("Černá káva");
+});

@@ -24,7 +24,7 @@ import {
   setOfficialVersion,
 } from "./writes";
 import { songIllustrationFixture, versionHistoryFixture } from "./history.test-fixture";
-import { getOwnSongbookEntries, setSongbookEntry } from "../favorite-helpers";
+import { getOwnSongbookEntries, getPublicSongbookEntries, setSongbookEntry } from "../favorite-helpers";
 import { getSongVersionsByUser, publishedVersionIds, retrievePendingSongs, retrieveSingleSong, retrieveSongs } from "../song-helpers";
 import { buildApp } from "../../api/utils";
 import { songRoutes } from "../../api/admin/songs";
@@ -211,9 +211,8 @@ describe("submitted revision history", () => {
     expect(await retrieveSongs(db, new Date(0), true)).toMatchObject([{ id: "song", updateStatus: "deleted" }]);
   });
 
-  it("offers pending-only songs from established authors with a public songbook", async () => {
-    const pending = await importCopy("Pending source", "untrusted");
-    await db.update(schema.user).set({ isFavoritesPublic: true }).where(eq(schema.user.id, "untrusted"));
+  it("offers pending-only songs from published authors, whatever their songbook setting", async () => {
+    const pending = await saveSongVersion(db, input(), "song", "untrusted");
     expect(await retrievePendingSongs(db)).toEqual([]);
 
     await db.insert(schema.song).values({ id: "approved" });
@@ -225,9 +224,8 @@ describe("submitted revision history", () => {
     await db.insert(schema.songVersion).values({ ...input("Newer"), id: "newer", songId: "song", userId: "untrusted", status: "pending", createdAt: new Date("2090-01-01") });
     expect(await retrievePendingSongs(db)).toMatchObject([{ id: "song", versionId: "newer" }]);
 
-    await db.update(schema.user).set({ isFavoritesPublic: false }).where(eq(schema.user.id, "untrusted"));
-    expect(await retrievePendingSongs(db)).toEqual([]);
     await db.update(schema.user).set({ isFavoritesPublic: true }).where(eq(schema.user.id, "untrusted"));
+    expect(await retrievePendingSongs(db)).toMatchObject([{ id: "song", versionId: "newer" }]);
 
     await db.update(schema.song).set({ deleted: true }).where(eq(schema.song.id, "song"));
     expect(await retrievePendingSongs(db)).toEqual([]);
@@ -235,6 +233,20 @@ describe("submitted revision history", () => {
 
     await importCopy("Published source", "owner", "cifraclub");
     expect(await retrievePendingSongs(db)).toEqual([]);
+  });
+
+  it("finds every pending import by search and in its owner's songbook", async () => {
+    const pending = await importCopy("Pending source", "untrusted");
+    await setSongbookEntry(db, "untrusted", "song", { pinnedVersionId: pending.id });
+    expect(pending.status).toBe("pending");
+
+    // A newcomer with a private songbook and nothing published.
+    expect(await retrievePendingSongs(db)).toMatchObject([{ id: "song", versionId: pending.id }]);
+    expect(await getOwnSongbookEntries(db, "untrusted")).toMatchObject([{ songId: "song", song: { versionId: pending.id } }]);
+    expect(await getPublicSongbookEntries(db, "untrusted")).toEqual([]);
+
+    await db.update(schema.user).set({ isFavoritesPublic: true }).where(eq(schema.user.id, "untrusted"));
+    expect(await getPublicSongbookEntries(db, "untrusted")).toMatchObject([{ songId: "song", song: { versionId: pending.id } }]);
   });
 
   it("makes the only published version official when an admin approves the import as-is", async () => {

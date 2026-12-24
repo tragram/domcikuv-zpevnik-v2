@@ -320,20 +320,19 @@ export async function getPinnedAlternatives(db: AppDatabase, ownerId: string) {
 
 /**
  * Songs that exist only as a submission awaiting approval, for the search
- * fallback. Limited to authors with a public songbook and at least one published
- * version. One row per song (the newest submission), without the sheet text:
+ * fallback. Imports are offered whoever made them, so nobody imports the same
+ * song again; other submissions only from authors with a published version. The
+ * songbook setting doesn't matter here. One row per song (the newest submission), without the sheet text:
  * opening a result fetches that exact version.
  */
 export async function retrievePendingSongs(db: AppDatabase): Promise<SongDataApi[]> {
   const published = and(eq(songVersion.status, "published"), isNull(songVersion.mergedIntoVersionId));
   const publishedSongs = db.select({ id: songVersion.songId }).from(songVersion).where(published);
   const publishedAuthors = db.select({ id: songVersion.userId }).from(songVersion).where(published);
-  const authors = db.select({ id: user.id }).from(user)
-    .where(and(eq(user.isFavoritesPublic, true), inArray(user.id, publishedAuthors)));
 
   const sheets = await loadVersionSheets(db, and(
     eq(songVersion.status, "pending"),
-    inArray(songVersion.userId, authors),
+    or(isNotNull(songVersion.importId), inArray(songVersion.userId, publishedAuthors)),
     notInArray(songVersion.songId, publishedSongs),
   ));
   const newest = new Map<string, SongDataApi>();

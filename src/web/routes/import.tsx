@@ -52,6 +52,7 @@ export const Route = createFileRoute("/import")({
       await Promise.all([
         context.queryClient.invalidateQueries({ queryKey: songQueryKeys.catalog }),
         context.queryClient.invalidateQueries({ queryKey: songQueryKeys.favorites }),
+        context.queryClient.invalidateQueries({ queryKey: songQueryKeys.pendingSongs }),
       ]);
 
       throw redirect({

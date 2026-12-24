@@ -9,6 +9,7 @@ import type { SongDataApi } from "src/lib/contracts/api-types";
 import { to_ascii } from "src/lib/song-ids";
 import { SongData } from "src/lib/songData";
 import { useQueryStore } from "./searchStore";
+import { isWorthSearchingOnline } from "./useExternalSearch";
 
 const MIN_QUERY_LENGTH = 3;
 
@@ -16,8 +17,9 @@ const toSongData = (rows: SongDataApi[]) => rows.map((row) => new SongData(row))
 
 /**
  * Songs that exist only as a submission awaiting approval. They are a fallback
- * between the local list and external search: offered only once the query is
- * long enough and has no close local match, and never part of browsing.
+ * between the local list and external search: offered whenever external search
+ * is, so a waiting import is found before it's imported again, and never part
+ * of browsing.
  *
  * @param localSongs current local results; a pending song already among them
  *   (e.g. pinned in the viewer's songbook) isn't repeated.
@@ -29,10 +31,12 @@ export function usePendingSearch(
   bestLocalScore: number,
 ) {
   const query = useQueryStore((state) => state.query).trim();
+  const externalSearchTriggered = useQueryStore((state) => state.externalSearchTriggered);
   // Online-only: opening a result has to fetch its sheet.
   const isOnline = useIsOnline();
   const enabled =
-    isOnline && !!userData && query.length >= MIN_QUERY_LENGTH && bestLocalScore > 0.05;
+    isOnline && !!userData && query.length >= MIN_QUERY_LENGTH &&
+    isWorthSearchingOnline(query, bestLocalScore, externalSearchTriggered);
 
   const { data, isLoading } = useQuery({
     ...pendingSongsQueryOptions(userData?.profile.id),

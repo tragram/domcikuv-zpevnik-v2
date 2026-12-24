@@ -16,6 +16,14 @@ const toSongData = (rows: ExternalSearchResult[]) =>
   rows.map(SongData.fromExternalSearch);
 
 /**
+ * Offer online search only when the local results are poor (no near-exact match)
+ * or the query is long enough to be worth a network round-trip. Keep an active
+ * search visible if the import itself creates a close local match.
+ */
+export const isWorthSearchingOnline = (query: string, bestLocalScore: number, triggered: boolean) =>
+  !!query && (triggered || bestLocalScore > 0.05 || query.trim().length >= 7);
+
+/**
  * Online ("external") search against third-party song libraries. Kept separate
  * from the local list: it only runs after the user explicitly triggers it, and
  * the backend endpoint requires authentication (see worker/api/external.ts).
@@ -27,12 +35,7 @@ export function useExternalSearch(userData: UserData, bestLocalScore: number) {
   const { query, externalSearchTriggered, triggerExternalSearch } = useQueryStore();
   const isOnline = useIsOnline();
 
-  // Offer online search only when the local results are poor (no near-exact
-  // match) or the query is long enough to be worth a network round-trip. Keep
-  // an active search visible if the import itself creates a close local match.
-  const isQueryValidForExternal =
-    !!query &&
-    (externalSearchTriggered || bestLocalScore > 0.05 || query.trim().length >= 7);
+  const isQueryValidForExternal = isWorthSearchingOnline(query, bestLocalScore, externalSearchTriggered);
   // Online-only: the endpoint hits third-party libraries and importing a result
   // needs the network too, so hide the whole flow offline.
   const canSearchExternal =
