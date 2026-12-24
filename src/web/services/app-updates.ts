@@ -1,5 +1,7 @@
 import { msg } from "@lingui/core/macro";
 import { create } from "zustand";
+import { useQueryStore } from "~/features/SongList/searchStore";
+import { useViewSettingsStore } from "~/features/SongView/hooks/viewSettingsStore";
 import { getIsOnline, subscribeOnline } from "~/hooks/use-is-online";
 
 // Message descriptors, not strings: render them with i18n._(updateLabels[status])
@@ -89,8 +91,58 @@ export function holdAppReload() {
   };
 }
 
+// --- Restarting by itself ----------------------------------------------------
+// When someone returns after a while and an update is already downloaded. Every
+// open tab restarts with it, so all of them must agree.
+
+const AWAY_MS = 10 * 60_000;
+/** Tabs that don't answer in time are asleep, so nobody is using them. */
+const ANSWER_MS = 300;
+const tabs = typeof BroadcastChannel === "undefined" ? undefined : new BroadcastChannel("zpevnik-updates");
+
+/** Whether a restart would interrupt something or lose what isn't saved. */
+function isBusy() {
+  const { pathname } = window.location;
+  const isSong = pathname.startsWith("/song/");
+  // Other pages have forms, or follow someone's live sharing.
+  if (!isSong && pathname !== "/" && pathname !== "/gallery") return true;
+  if (isSong && useViewSettingsStore.getState().shareSession) return true;
+  return reloadHolds > 0 || !!useQueryStore.getState().query || !!document.fullscreenElement
+    // A video, or an open dialog or menu.
+    || !!document.querySelector("iframe, [role=dialog], [role=alertdialog], [role=menu]");
+}
+
+function answerOtherTabs() {
+  tabs?.addEventListener("message", ({ data }) => {
+    if (data === "may-restart?" && (document.visibilityState === "visible" || isBusy())) tabs.postMessage("busy");
+  });
+}
+
+function isOtherTabBusy() {
+  return new Promise<boolean>((resolve) => {
+    if (!tabs) return resolve(true);
+    const finish = (busy: boolean) => {
+      clearTimeout(timer);
+      tabs.removeEventListener("message", onMessage);
+      resolve(busy);
+    };
+    const onMessage = ({ data }: MessageEvent) => { if (data === "busy") finish(true); };
+    const timer = setTimeout(() => finish(false), ANSWER_MS);
+    tabs.addEventListener("message", onMessage);
+    tabs.postMessage("may-restart?");
+  });
+}
+
+async function onReturn(awayFor: number) {
+  const canRestart = () => !!registration?.waiting && getIsOnline() && !isBusy();
+  // Checked again after asking, as the person may have started something.
+  if (awayFor >= AWAY_MS && canRestart() && !(await isOtherTabBusy()) && canRestart()) await runUpdateAction();
+  else await checkForUpdate();
+}
+
 export function startAppUpdates() {
   if (!("serviceWorker" in navigator)) return;
+  answerOtherTabs();
   let controller = navigator.serviceWorker.controller;
   let coordinated = false;
   navigator.serviceWorker.addEventListener("message", event => {
@@ -120,8 +172,10 @@ export function startAppUpdates() {
     void checkForUpdate();
   }
   subscribeOnline(() => { if (getIsOnline()) void checkForUpdate(); });
+  let hiddenSince = Date.now();
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") void checkForUpdate();
+    if (document.visibilityState === "visible") void onReturn(Date.now() - hiddenSince);
+    else hiddenSince = Date.now();
   });
 }
 

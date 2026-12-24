@@ -398,6 +398,15 @@ caching), paired with `OfflineIndicator` and `usePWAInstall` for the
 install-prompt UX. This is layered *underneath* the offline data layer
 described above — the SW caches the app shell/assets, IndexedDB keeps the data.
 
+A new version downloads in the background and then waits, because it replaces the
+app in every open tab at once. `app-updates.ts` applies it when someone refreshes
+the page, presses the button in the settings, or returns to the app after 10+
+minutes. The last happens only while online and if no tab would lose anything
+(`isBusy`): only on the song list, a song or the gallery, without live sharing, a
+search, a video, an open dialog or full screen, and with no other tab visible.
+Unsaved work that would be lost (as in the editor) must call `holdAppReload`,
+which delays every kind of restart.
+
 ### UI language (i18n)
 
 The UI is English and Czech, via [Lingui](https://lingui.dev). The English text
