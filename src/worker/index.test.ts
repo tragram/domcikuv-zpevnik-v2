@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { handleApiResponse } from "src/lib/contracts/jsend";
 import { route } from "./index";
@@ -104,4 +106,40 @@ it("keeps the details of unexpected errors in the log", async () => {
 it("answers unknown addresses in the API's own format", async () => {
   const response = await route.request("/api/nothing-here", undefined, { DB: {} });
   await expect(handleApiResponse(response)).rejects.toMatchObject({ status: 404, message: "Unknown API address" });
+});
+
+it("notes the last login at most once a day", async () => {
+  signedIn();
+  const sqlite = new DatabaseSync(":memory:");
+  for (const file of readdirSync("drizzle").filter((f) => f.endsWith(".sql")).sort())
+    sqlite.exec(readFileSync(`drizzle/${file}`, "utf8"));
+  const now = Math.floor(Date.now() / 1000);
+  sqlite.prepare("INSERT INTO user (id, name, email, email_verified, created_at, updated_at, last_login) VALUES ('viewer', 'V', 'v@example.test', 1, 0, 0, ?)")
+    .run(now - 23 * 3600);
+  const prepare = (sql: string, params: never[] = []) => {
+    const query = (arrays: boolean) => {
+      const statement = sqlite.prepare(sql);
+      statement.setReturnArrays(arrays);
+      return statement.all(...params);
+    };
+    return {
+      bind: (...values: never[]) => prepare(sql, values),
+      raw: async () => query(true),
+      all: async () => ({ results: query(false) }),
+      run: async () => ({ results: query(false) }),
+    };
+  };
+  const lastLogin = async () => {
+    const tasks: Promise<unknown>[] = [];
+    const response = await route.request("/api/favorites", undefined, { DB: { prepare } },
+      { ...ctx, waitUntil: (task: Promise<unknown>) => void tasks.push(task) });
+    expect(response.status).toBe(200);
+    await Promise.all(tasks);
+    return sqlite.prepare("SELECT last_login FROM user").get()!.last_login as number;
+  };
+
+  expect(await lastLogin()).toBe(now - 23 * 3600);
+  sqlite.prepare("UPDATE user SET last_login = ?").run(now - 25 * 3600);
+  expect(await lastLogin()).toBeGreaterThanOrEqual(now);
+  sqlite.close();
 });

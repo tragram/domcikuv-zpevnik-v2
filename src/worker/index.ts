@@ -1,5 +1,5 @@
 /// <reference types="../../worker-configuration.d.ts" />
-import { eq } from "drizzle-orm";
+import { and, eq, lt } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { auth } from "./auth";
 import adminApp, { adminOrTrustedMiddleware } from "./api/admin/admin";
@@ -23,6 +23,7 @@ import * as schema from "src/lib/db/schema";
 import { IllustrationGenerateSchema } from "src/lib/contracts/api-types"; // Or wherever your schema type lives
 
 const app = buildApp();
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 const publicReadPaths = new Set([
   "/api/songs",
@@ -51,9 +52,11 @@ export const route = app
     if (session?.session) {
       c.set("SESSION", session.session);
       c.set("USER", session.user);
+      // Once a day is precise enough, and saves a write on every request.
+      const { id, lastLogin } = schema.user;
       c.executionCtx.waitUntil(c.var.db.update(schema.user)
         .set({ lastLogin: new Date() })
-        .where(eq(schema.user.id, session.user.id))
+        .where(and(eq(id, session.user.id), lt(lastLogin, new Date(Date.now() - DAY_MS))))
         .execute());
     }
     return next();
