@@ -47,7 +47,6 @@ export async function searchPisnickyAkordy(
         artist: hit.interpreter?.name || "Unknown Artist",
         source: "Písničky Akordy",
         url: `https://pisnicky-akordy.cz/${hit.interpreter?.slug}/${hit.slug}`,
-        thumbnailURL: hit.image || undefined,
         sourceId: "pisnicky-akordy",
       }));
   } catch (error) {

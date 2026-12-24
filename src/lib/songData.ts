@@ -98,9 +98,8 @@ export class SongData {
   isFavorite: boolean;
   /** Attribution for the displayed alternative, independent of official status. */
   versionAuthor?: { id: string; name: string };
-  /** Set only for not-yet-imported external search results, to point url()/thumbnailURL() at the source instead of an internal song page. */
+  /** Set only for not-yet-imported external search results, to point url() at the source instead of an internal song page. */
   previewUrl?: string;
-  previewThumbnailURL?: string;
 
   /** A named alternative or draft is shown rather than the official default. */
   get isCustom(): boolean {
@@ -200,7 +199,6 @@ export class SongData {
     } as unknown as SongDataApi);
 
     song.previewUrl = external.url;
-    song.previewThumbnailURL = external.thumbnailURL;
     return song;
   }
 
@@ -289,7 +287,6 @@ export class SongData {
 
   // Image URL methods
   thumbnailURL(): string | undefined {
-    if (this.previewThumbnailURL) return this.previewThumbnailURL;
     if (!this.currentIllustration) {
       const fallback = this.sourceFallbackLogo();
       if (fallback) return fallback;
@@ -301,7 +298,6 @@ export class SongData {
   }
 
   illustrationURL(): string | undefined {
-    if (this.previewThumbnailURL) return this.previewThumbnailURL;
     if (!this.currentIllustration) {
       const fallback = this.sourceFallbackLogo();
       if (fallback) return fallback;

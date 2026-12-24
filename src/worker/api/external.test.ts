@@ -14,12 +14,10 @@ let sqlite: DatabaseSync;
 let db: AppDatabase;
 let fetched: string[];
 const env = {
-  CLOUDFLARE_R2_URL: "https://images.example.test",
-  R2_BUCKET: { put: vi.fn() },
   ILLUSTRATION_QUEUE: { send: vi.fn() },
   KV: {
     get: async (key: string) => key === "illustration-default-models" ? null
-      : { songs: ["1", "2"].map((id) => ({ id, data: { text: "[C]Some [G]text" } })) },
+      : { songs: [{ id: "1", data: { text: "[C]Some [G]text" } }] },
   },
 };
 
@@ -84,40 +82,15 @@ const request = async (role: Role, path: string, body: unknown) => {
     }, env);
 };
 
-const importSong = async (role: Role, number = "1") => {
+it.each(["ordinary", "trusted", "admin"] as const)("ignores a picture sent with %s users' imports", async (role) => {
   const response = await request(role, "/external/import", {
-    id: `zpevnik-skorepova/${number}`, title: `Song${number}`, artist: "Artist",
-    // The same page cannot be imported twice for one song.
-    url: `https://source.example.test/song/${crypto.randomUUID()}`, sourceId: "zpevnik-skorepova", thumbnailURL: PICTURE,
+    id: "zpevnik-skorepova/1", title: "Song", artist: "Artist",
+    url: "https://source.example.test/song", sourceId: "zpevnik-skorepova", thumbnailURL: PICTURE,
   });
   expect(response.status).toBe(200);
-  return ((await response.json()) as { data: { songId: string } }).data.songId;
-};
-const currentPicture = (songId: string) =>
-  sqlite.prepare("SELECT current_illustration_id AS id FROM song WHERE id = ?").get(songId)?.id;
-
-it.each(["ordinary", "trusted"] as const)("imports the song but not its picture for %s users", async (role) => {
-  expect(currentPicture(await importSong(role))).toBeNull();
-  expect(fetched).not.toContain(PICTURE);
-  expect(env.R2_BUCKET.put).not.toHaveBeenCalled();
-});
-
-it("lets admins import a picture for every song of a source", async () => {
-  const first = currentPicture(await importSong("admin", "1"));
-  const second = currentPicture(await importSong("admin", "2"));
-  expect(first).toBeTruthy();
-  expect(second).toBeTruthy();
-  expect(second).not.toBe(first);
-});
-
-it("never replaces an existing picture on import", async () => {
-  const songId = await importSong("admin");
-  const picture = currentPicture(songId);
-  for (const role of ["admin", "ordinary"] as const) {
-    expect(await importSong(role)).toBe(songId);
-    expect(currentPicture(songId)).toBe(picture);
-  }
-  expect(fetched.filter((url) => url === PICTURE)).toHaveLength(1);
+  expect(fetched).toEqual(["https://source.example.test/song"]);
+  expect(sqlite.prepare("SELECT count(*) AS n FROM song").get()?.n).toBe(1);
+  expect(sqlite.prepare("SELECT count(*) AS n FROM song_illustration").get()?.n).toBe(0);
 });
 
 it.each([["ordinary", 403], ["trusted", 202], ["admin", 202]] as const)(

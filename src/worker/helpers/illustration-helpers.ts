@@ -6,7 +6,6 @@ import {
   songIllustration
 } from "src/lib/db/schema";
 import {
-  defaultIllustrationId,
   defaultPromptId,
   promptFolder,
 } from "src/lib/song-ids";
@@ -240,57 +239,6 @@ export async function createOrFindManualPrompt(
   }
 
   return createManualPrompt(db, songId);
-}
-
-export async function addIllustrationFromURL(
-  db: AppDatabase,
-  songId: string,
-  sourceId: string,
-  imageUrl: string,
-  env: Env,
-) {
-  if (import.meta.env.DEV) {
-    console.log("R2 storage does not work in DEV - not saving illustration!");
-    throw Error("R2 broken in dev");
-  }
-
-  const prompt = await createManualPrompt(db, songId);
-  const response = await fetch(imageUrl);
-
-  if (!response.ok) {
-    throw Error("Failed to fetch image");
-  }
-
-  const imageBuffer = await response.arrayBuffer();
-  const fakeModelId = `import-${sourceId}`;
-  const r2ImageUrl = await uploadImageBuffer(
-    imageBuffer,
-    songId,
-    prompt.id,
-    fakeModelId,
-    env,
-    false,
-  );
-
-  const imageId = defaultIllustrationId(prompt.id, fakeModelId);
-  const insertData = {
-    id: imageId,
-    songId: songId,
-    imageModel: fakeModelId,
-    imageURL: r2ImageUrl,
-    thumbnailURL: CFImagesThumbnailURL(r2ImageUrl),
-    createdAt: new Date(),
-    updatedAt: new Date(),
-    deleted: false,
-    promptId: prompt.id,
-  };
-
-  const newIllustration = await db
-    .insert(songIllustration)
-    .values(insertData)
-    .returning();
-
-  await setCurrentIllustration(db, songId, newIllustration[0].id);
 }
 
 export async function processAndUploadImages(

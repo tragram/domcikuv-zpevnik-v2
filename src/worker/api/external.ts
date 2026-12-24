@@ -10,8 +10,6 @@ import {
   ZPEVNIK_SKOREPOVA_CACHE_KEY,
 } from "../helpers/external-search/zpevnik-skorepova";
 import { setSongbookEntry } from "../helpers/favorite-helpers";
-import { versionActor } from "../helpers/song-versions/revisions";
-import { addIllustrationFromURL } from "../helpers/illustration-helpers";
 import {
   createImportSong,
   createSong,
@@ -49,8 +47,7 @@ export const externalRoutes = buildApp()
     "/import",
     zValidatorJSend("json", externalSearchResultSchema),
     async (c) => {
-      const { title, artist, url, sourceId, thumbnailURL } =
-        c.req.valid("json");
+      const { title, artist, url, sourceId } = c.req.valid("json");
       const db = c.var.db;
       const user = c.var.USER;
 
@@ -170,27 +167,6 @@ export const externalRoutes = buildApp()
       await setSongbookEntry(db, user.id, existingSong.id, {
         pinnedVersionId: importedVersion.id,
       });
-
-      // The thumbnail address comes from the client and the picture is shown to
-      // everyone without review, so only an admin's import may set it, and never
-      // over an existing one. Trusted users add pictures by generating them.
-      if (
-        thumbnailURL &&
-        !existingSong.currentIllustration &&
-        (await versionActor(db, user.id)).isAdmin
-      ) {
-        try {
-          await addIllustrationFromURL(
-            db,
-            existingSong.id,
-            sourceId,
-            thumbnailURL,
-            c.env,
-          );
-        } catch {
-          // Non-fatal, continue
-        }
-      }
 
       return successJSend(c, {
         songId: existingSong.id,

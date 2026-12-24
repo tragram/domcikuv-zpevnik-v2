@@ -37,9 +37,6 @@ export async function searchCifraClub(
         title: hit.m,
         artist: hit.a,
         url: `https://www.cifraclub.com/${hit.d}/${hit.u}`,
-        thumbnailURL: hit.i
-          ? `https://akamai.sscdn.co/letras/115x115/fotos/${hit.i}`
-          : undefined,
         sourceId: "cifraclub",
       }));
   } catch (error) {

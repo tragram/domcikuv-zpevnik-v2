@@ -9,7 +9,6 @@ export const externalSearchResultSchema = z.object({
   artist: z.string(),
   url: z.string(),
   sourceId: z.enum(SONG_SOURCES),
-  thumbnailURL: z.optional(z.string()),
 });
 
 export type ExternalSearchResult = z.infer<typeof externalSearchResultSchema>;

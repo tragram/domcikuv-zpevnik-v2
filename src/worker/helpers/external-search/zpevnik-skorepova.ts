@@ -161,6 +161,5 @@ export async function searchZpevnikSkorepova(
       artist: song.data.author || "Unknown Artist",
       url: `https://zpevnik.skorepova.info/song/${song.data.slug}`,
       sourceId: "zpevnik-skorepova",
-      thumbnailURL: undefined,
     }));
 }
