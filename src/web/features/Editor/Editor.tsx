@@ -345,10 +345,6 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId, fromAdmin = false 
     });
   }, [editorState.chordpro, userData, songData, isOnline]);
 
-  const initializeEditor = useCallback(() => {
-    setEditorState(defaultEditorState);
-  }, [setEditorState, defaultEditorState]);
-
   const backupEditorState = useCallback(
     (editorState: EditorState) => {
       if (!editorStatesEqual(editorState, defaultEditorState as EditorState)) {
@@ -385,9 +381,9 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId, fromAdmin = false 
 
   const handleBackupAndInitialize = useCallback(() => {
     backupEditorState(editorState);
-    initializeEditor();
+    setDraft(null);
     setSubmitAttempted(false);
-  }, [backupEditorState, editorState, initializeEditor]);
+  }, [backupEditorState, editorState, setDraft]);
 
   const handleChordproUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];

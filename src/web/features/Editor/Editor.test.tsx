@@ -13,6 +13,8 @@ type Actions = {
   onTranspose: (steps: 1 | -1) => void;
   onExecuteFeature: (feature: { id: string }) => Promise<void>;
   onLoadBackup: () => void;
+  onBackupAndInitialize: () => void;
+  updateMetadata: (field: string, value: string) => void;
 };
 const actions = vi.hoisted(() => ({}) as Actions);
 vi.mock("sonner", () => ({ toast: { error: vi.fn(), info: vi.fn(), success: vi.fn() } }));
@@ -61,4 +63,14 @@ it("says that the AI autofill failed, or had nothing to add", async () => {
 it("says that there is no backup to bring back", () => {
   act(() => actions.onLoadBackup());
   expect(toast.info).toHaveBeenCalledWith("There’s nothing to bring back.");
+});
+
+it("leaves no draft behind after clearing, and can bring it back", () => {
+  const draft = () => JSON.parse(localStorage.getItem("editor/state") ?? "null");
+  act(() => actions.updateMetadata("title", "My song"));
+  expect(draft()).toMatchObject({ title: "My song" });
+  act(() => actions.onBackupAndInitialize());
+  expect(draft()).toBeNull();
+  act(() => actions.onLoadBackup());
+  expect(draft()).toMatchObject({ title: "My song" });
 });
