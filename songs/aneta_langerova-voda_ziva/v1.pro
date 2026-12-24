@@ -2,8 +2,10 @@
 {artist: Aneta Langerová}
 {key: F}
 {capo: 0}
+{tempo: 92}
 {language: czech}
 {startMelody: f c c a#}
+{time: 4/4}
 {illustrationId: aneta_langerova-voda_ziva_gpt-5-mini_v5_dalle3}
 {promptId: aneta_langerova-voda_ziva_gpt-5-mini_v5}
 

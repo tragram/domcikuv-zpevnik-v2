@@ -2,9 +2,11 @@
 {artist: Ivan Mládek}
 {key: G}
 {capo: 0}
+{tempo: 118}
 {range: d1-d2}
 {language: czech}
 {startMelody: h h a h}
+{time: 4/4}
 {illustrationId: ivan_mladek-zkratky_gpt-4o-mini_v2_flux.1-dev}
 {promptId: ivan_mladek-zkratky_gpt-4o-mini_v2}
 

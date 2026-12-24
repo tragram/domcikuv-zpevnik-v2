@@ -2,8 +2,10 @@
 {artist: Curly Strings}
 {key: C}
 {capo: 3}
+{tempo: 146}
 {range: g1-a2}
 {language: estonian}
+{time: 4/4}
 {illustrationId: curly_strings-kauges_kulas_gpt-4o-mini_v1_flux.1-dev}
 {promptId: curly_strings-kauges_kulas_gpt-4o-mini_v1}
 

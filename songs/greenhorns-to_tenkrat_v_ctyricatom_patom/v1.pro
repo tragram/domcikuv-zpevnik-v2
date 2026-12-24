@@ -2,9 +2,11 @@
 {artist: Greenhorns}
 {key: A}
 {capo: 0}
+{tempo: 107}
 {range: e1-d1}
 {language: czech}
 {startMelody: c#}
+{time: 4/4}
 {illustrationId: greenhorns-to_tenkrat_v_ctyricatom_patom_gpt-5-mini_v3_gpt-image-1.5}
 {promptId: greenhorns-to_tenkrat_v_ctyricatom_patom_gpt-5-mini_v3}
 

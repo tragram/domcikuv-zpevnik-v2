@@ -2,9 +2,11 @@
 {artist: Klus}
 {key: G}
 {capo: 4}
+{tempo: 88}
 {range: f#1-f1}
 {language: czech}
 {startMelody: g g a h}
+{time: 4/4}
 {illustrationId: klus-panu_bohu_do_oken_gpt-4o-mini_v1_flux.1-dev}
 {promptId: klus-panu_bohu_do_oken_gpt-4o-mini_v1}
 

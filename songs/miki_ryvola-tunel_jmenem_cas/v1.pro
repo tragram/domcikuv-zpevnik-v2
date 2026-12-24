@@ -2,9 +2,11 @@
 {artist: Miki Ryvola}
 {key: E}
 {capo: 0}
+{tempo: 104}
 {range: h1-g#1}
 {language: czech}
 {startMelody: h g#}
+{time: 4/4}
 {illustrationId: miki_ryvola-tunel_jmenem_cas_gpt-4o-mini_v1_flux.1-dev}
 {promptId: miki_ryvola-tunel_jmenem_cas_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Devítka}
 {key: D}
 {capo: 0}
+{tempo: 134}
 {range: h1-h2}
 {language: czech}
 {startMelody: a a g f#}
+{time: 4/4}
 {illustrationId: devitka-burcak_gpt-4o-mini_v1_flux.1-dev}
 {promptId: devitka-burcak_gpt-4o-mini_v1}
 

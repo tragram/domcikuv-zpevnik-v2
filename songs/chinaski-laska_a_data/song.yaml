@@ -4,8 +4,8 @@ versions:
   v1:
     id: 996a7a44-1452-4b29-a9df-217bc1cca0a4
     createdAt: '2026-11-25T18:25:34.000Z'
-    updatedAt: '2026-11-25T18:25:34.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T14:12:32.000Z'
+    revision: 2
     youtubeId: rHGV_bB12KU
 prompts:
   - id: chinaski-laska_a_data_gpt-5.4-mini_v7

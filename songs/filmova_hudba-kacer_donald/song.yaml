@@ -4,8 +4,8 @@ versions:
   v1:
     id: filmova_hudba-kacer_donald_1759669836000
     createdAt: '2025-10-05T13:10:36.000Z'
-    updatedAt: '2026-05-18T16:29:19.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:23.000Z'
+    revision: 3
     youtubeId: GhOaS5Aa1mw
 prompts:
   - id: filmova_hudba-kacer_donald_gpt-4o-mini_v2

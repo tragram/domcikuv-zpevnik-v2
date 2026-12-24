@@ -2,9 +2,11 @@
 {artist: Vlasta Redl}
 {key: A}
 {capo: 0}
+{tempo: 118}
 {range: d1-f#2}
 {language: czech}
 {startMelody: a e}
+{time: 4/4}
 {illustrationId: vlasta_redl-huslicky_gpt-4o-mini_v1_flux.1-dev}
 {promptId: vlasta_redl-huslicky_gpt-4o-mini_v1}
 

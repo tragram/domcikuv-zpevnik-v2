@@ -4,8 +4,8 @@ versions:
   v1:
     id: sto_zvirat-nejkratsi_cesta_1786370553482
     createdAt: '2026-08-10T14:02:33.000Z'
-    updatedAt: '2026-08-10T14:20:21.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:28.000Z'
+    revision: 4
     youtubeId: VU9NmYbizy4
 prompts:
   - id: sto_zvirat-nejkratsi_cesta_gpt-5.4-mini_v7

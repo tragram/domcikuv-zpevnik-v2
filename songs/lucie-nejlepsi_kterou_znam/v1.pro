@@ -2,7 +2,9 @@
 {artist: Lucie}
 {key: G}
 {capo: 0}
+{tempo: 74}
 {language: czech}
+{time: 4/4}
 {illustrationId: lucie-nejlepsi_kterou_znam_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: lucie-nejlepsi_kterou_znam_gpt-5.4-mini_v7}
 

@@ -4,8 +4,8 @@ versions:
   v1:
     id: brontosauri-ruze_z_papiru_1787689833174
     createdAt: '2026-08-25T20:30:33.000Z'
-    updatedAt: '2026-09-21T18:01:04.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:28.000Z'
+    revision: 4
     youtubeId: r8aGWmHpXyU
 prompts:
   - id: brontosauri-ruze_z_papiru_gpt-5.4-mini_v7

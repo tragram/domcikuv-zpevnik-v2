@@ -2,9 +2,11 @@
 {artist: Irish Rovers}
 {key: Dm}
 {capo: 0}
+{tempo: 121}
 {range: g1-a2}
 {language: english}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: irish_rovers-drunken_sailor_gpt-4o-mini_v1_flux.1-dev}
 {promptId: irish_rovers-drunken_sailor_gpt-4o-mini_v1}
 

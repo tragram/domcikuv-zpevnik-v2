@@ -2,9 +2,11 @@
 {artist: Honza Jícha}
 {key: Am}
 {capo: 4}
+{tempo: 94}
 {range: g#1-e1}
 {language: czech}
 {startMelody: e}
+{time: 2/4}
 {illustrationId: honza_jicha-vlastizradce_gpt-4o-mini_v1_flux.1-dev}
 {promptId: honza_jicha-vlastizradce_gpt-4o-mini_v1}
 

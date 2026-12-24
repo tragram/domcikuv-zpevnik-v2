@@ -2,9 +2,11 @@
 {artist: K'naan}
 {key: C}
 {capo: 3}
+{tempo: 152}
 {range: g1-a2}
 {language: spanish}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: knaan-wavin_flag_gpt-4o-mini_v1_flux.1-dev}
 {promptId: knaan-wavin_flag_gpt-4o-mini_v1}
 

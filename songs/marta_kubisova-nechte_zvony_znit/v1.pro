@@ -2,9 +2,11 @@
 {artist: Marta Kubišová}
 {key: C}
 {capo: 5}
+{tempo: 142}
 {range: g1-g2}
 {language: czech}
 {startMelody: c}
+{time: 4/4}
 {illustrationId: marta_kubisova-nechte_zvony_znit_gpt-4o-mini_v1_flux.1-dev}
 {promptId: marta_kubisova-nechte_zvony_znit_gpt-4o-mini_v1}
 

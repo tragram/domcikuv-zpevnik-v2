@@ -2,9 +2,11 @@
 {artist: Lufťáci}
 {key: G}
 {capo: 3}
+{tempo: 63}
 {range: g1-d1}
 {language: czech}
 {startMelody: d d d e e d}
+{time: 6/8}
 {illustrationId: luftaci-nebeskej_dostih_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: luftaci-nebeskej_dostih_gemini-3.5-flash-lite_v9}
 

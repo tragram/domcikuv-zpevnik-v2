@@ -2,9 +2,11 @@
 {artist: Richard Müller}
 {key: Dm}
 {capo: 0}
+{tempo: 70}
 {range: c1-f2}
 {language: czech}
 {startMelody: a b a}
+{time: 4/4}
 {illustrationId: richard_muller-baroko_gpt-4o-mini_v2_flux.1-dev}
 {promptId: richard_muller-baroko_gpt-4o-mini_v2}
 

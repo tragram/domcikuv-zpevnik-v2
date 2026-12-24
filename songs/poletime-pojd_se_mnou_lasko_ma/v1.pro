@@ -2,7 +2,9 @@
 {artist: Poletíme?}
 {key: G}
 {capo: 0}
+{tempo: 170}
 {language: czech}
+{time: 4/4}
 {illustrationId: poletime-pojd_se_mnou_lasko_ma_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: poletime-pojd_se_mnou_lasko_ma_gpt-5.4-mini_v7}
 

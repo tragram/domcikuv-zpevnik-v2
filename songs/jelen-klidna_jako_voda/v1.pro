@@ -2,9 +2,11 @@
 {artist: Jelen}
 {key: C}
 {capo: 0}
+{tempo: 78}
 {range: h1-c2}
 {language: czech}
 {startMelody: c e}
+{time: 4/4}
 {illustrationId: jelen-klidna_jako_voda_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jelen-klidna_jako_voda_gpt-4o-mini_v1}
 

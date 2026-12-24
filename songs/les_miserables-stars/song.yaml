@@ -4,8 +4,8 @@ versions:
   v1:
     id: les_miserables-stars_1774111545455
     createdAt: '2026-03-21T16:45:45.000Z'
-    updatedAt: '2026-03-22T09:21:16.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T12:02:25.000Z'
+    revision: 4
     youtubeId: urxk4mveLCw
 prompts:
   - id: les_miserables-stars_gpt-5-mini_v4

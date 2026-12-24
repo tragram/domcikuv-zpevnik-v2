@@ -2,7 +2,9 @@
 {artist: Blue Rocket}
 {key: G}
 {capo: 0}
+{tempo: 63}
 {language: czech}
+{time: 6/8}
 {illustrationId: blue_rocket-modrej_kour_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: blue_rocket-modrej_kour_gpt-5.4-mini_v7}
 

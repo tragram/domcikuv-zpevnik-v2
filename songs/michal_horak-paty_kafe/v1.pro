@@ -2,9 +2,11 @@
 {artist: Michal Horák}
 {key: Dm}
 {capo: 0}
+{tempo: 128}
 {range: d1-d2}
 {language: czech}
 {startMelody: d d d d}
+{time: 4/4}
 {illustrationId: michal_horak-paty_kafe_gpt-5-mini_v4_nano-banana-2}
 {promptId: michal_horak-paty_kafe_gpt-5-mini_v4}
 

@@ -4,8 +4,8 @@ versions:
   v1:
     id: traband-mraky_1785408422040
     createdAt: '2026-07-30T10:47:02.000Z'
-    updatedAt: '2026-07-30T10:52:51.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:25.000Z'
+    revision: 4
     youtubeId: PfAP8Ysk-sk
 prompts:
   - id: traband-mraky_gpt-5.4-mini_v7

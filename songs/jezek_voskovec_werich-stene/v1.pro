@@ -2,9 +2,11 @@
 {artist: Ježek + Voskovec + Werich}
 {key: C}
 {capo: 0}
+{tempo: 115}
 {range: c1-c2}
 {language: czech}
 {startMelody: c e g}
+{time: 4/4}
 {illustrationId: jezek_voskovec_werich-stene_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jezek_voskovec_werich-stene_gpt-4o-mini_v1}
 

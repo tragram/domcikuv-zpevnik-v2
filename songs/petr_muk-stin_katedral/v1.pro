@@ -2,9 +2,11 @@
 {artist: Petr Muk}
 {key: C}
 {capo: 11}
+{tempo: 65}
 {range: g1-f1}
 {language: czech}
 {startMelody: c f e c}
+{time: 6/8}
 {illustrationId: petr_muk-stin_katedral_gpt-5-mini_v4_nano-banana-2}
 {promptId: petr_muk-stin_katedral_gpt-5-mini_v4}
 

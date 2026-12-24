@@ -2,9 +2,11 @@
 {artist: The Barenaked Ladies & Chris Hadfield}
 {key: D}
 {capo: 0}
+{tempo: 145}
 {range: d1-e2}
 {language: english}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: the_barenaked_ladies_chris_hadfield-iss_is_somebody_singing_gpt-4o-mini_v1_flux.1-dev}
 {promptId: the_barenaked_ladies_chris_hadfield-iss_is_somebody_singing_gpt-4o-mini_v1}
 

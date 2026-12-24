@@ -2,9 +2,11 @@
 {artist: Peha}
 {key: D}
 {capo: 4}
+{tempo: 111}
 {range: g1-a2}
 {language: slovak}
 {startMelody: d}
+{time: 4/4}
 {illustrationId: peha-spomal_gpt-4o-mini_v1_flux.1-dev}
 {promptId: peha-spomal_gpt-4o-mini_v1}
 

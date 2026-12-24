@@ -2,7 +2,9 @@
 {artist: Aneta Langerová}
 {key: D#}
 {capo: 0}
+{tempo: 80}
 {language: czech}
+{time: 4/4}
 {illustrationId: aneta_langerova-srdcotepec_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: aneta_langerova-srdcotepec_gpt-5.4-mini_v7}
 

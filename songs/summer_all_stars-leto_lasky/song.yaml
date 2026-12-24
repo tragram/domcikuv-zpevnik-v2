@@ -4,8 +4,8 @@ versions:
   v1:
     id: summer_all_stars-leto_lasky_1476396000000
     createdAt: '2016-10-13T22:00:00.000Z'
-    updatedAt: '2026-02-08T17:37:26.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T12:02:09.000Z'
+    revision: 2
     youtubeId: vNfecXpw-io
 prompts:
   - id: summer_all_stars-leto_lasky_gpt-4o-mini_v1

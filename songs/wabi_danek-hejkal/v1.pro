@@ -2,9 +2,11 @@
 {artist: Wabi Daněk}
 {key: Am}
 {capo: 2}
+{tempo: 128}
 {range: g1-c2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: wabi_danek-hejkal_gpt-4o-mini_v1_flux.1-dev}
 {promptId: wabi_danek-hejkal_gpt-4o-mini_v1}
 

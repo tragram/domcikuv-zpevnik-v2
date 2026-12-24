@@ -4,8 +4,8 @@ versions:
   v1:
     id: jiri_schelinger-sipkova_ruzenka_1774990188686
     createdAt: '2026-03-31T20:49:48.000Z'
-    updatedAt: '2026-11-26T21:49:40.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T14:12:14.000Z'
+    revision: 3
     youtubeId: gpnYdXV4uxs
 prompts:
   - id: jiri_schelinger-sipkova_ruzenka_gemini-3.5-flash-lite_v9

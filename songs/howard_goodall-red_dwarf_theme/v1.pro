@@ -2,9 +2,11 @@
 {artist: Howard Goodall}
 {key: C}
 {capo: 0}
+{tempo: 143}
 {range: c1-d2}
 {language: english}
 {startMelody: e c}
+{time: 4/4}
 {illustrationId: howard_goodall-red_dwarf_theme_gpt-4o-mini_v1_flux.1-dev}
 {promptId: howard_goodall-red_dwarf_theme_gpt-4o-mini_v1}
 

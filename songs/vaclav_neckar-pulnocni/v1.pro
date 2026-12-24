@@ -2,9 +2,11 @@
 {artist: Václav Neckář}
 {key: D}
 {capo: 3}
+{tempo: 90}
 {range: h1-a1}
 {language: czech}
 {startMelody: d}
+{time: 4/4}
 {illustrationId: vaclav_neckar-pulnocni_gpt-4o-mini_v1_flux.1-dev}
 {promptId: vaclav_neckar-pulnocni_gpt-4o-mini_v1}
 

@@ -2,7 +2,9 @@
 {artist: Vladimír Mišík}
 {key: E}
 {capo: 0}
+{tempo: 85}
 {language: czech}
+{time: 4/4}
 {illustrationId: vladimir_misik-slunecny_hrob_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: vladimir_misik-slunecny_hrob_gpt-5.4-mini_v7}
 

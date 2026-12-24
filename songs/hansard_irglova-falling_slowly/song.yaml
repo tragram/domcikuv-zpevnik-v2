@@ -4,8 +4,8 @@ versions:
   v1:
     id: hansard_irglova-falling_slowly_1371160800000
     createdAt: '2013-06-13T22:00:00.000Z'
-    updatedAt: '2026-02-08T17:33:54.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T12:01:26.000Z'
+    revision: 2
     youtubeId: k8mtXwtapX4
 prompts:
   - id: hansard_irglova-falling_slowly_gpt-4o-mini_v1

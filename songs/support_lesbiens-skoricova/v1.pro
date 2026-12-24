@@ -2,7 +2,9 @@
 {artist: Support Lesbiens}
 {key: Hm}
 {capo: 0}
+{tempo: 85}
 {language: czech}
+{time: 4/4}
 {illustrationId: support_lesbiens-skoricova_gpt-6.1-terra_v9_gpt-image-2.6-flare}
 {promptId: support_lesbiens-skoricova_gpt-6.1-terra_v9}
 

@@ -2,9 +2,11 @@
 {artist: Stromae}
 {key: Am}
 {capo: 0}
+{tempo: 116}
 {range: h1-d2}
 {language: french}
 {startMelody: e d e d}
+{time: 4/4}
 {illustrationId: stromae-papaoutai_gpt-4o-mini_v1_flux.1-dev}
 {promptId: stromae-papaoutai_gpt-4o-mini_v1}
 

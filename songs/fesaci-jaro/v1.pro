@@ -2,9 +2,11 @@
 {artist: Fešáci}
 {key: Am}
 {capo: 5}
+{tempo: 94}
 {range: g1-g2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: fesaci-jaro_gpt-4o-mini_v1_flux.1-dev}
 {promptId: fesaci-jaro_gpt-4o-mini_v1}
 

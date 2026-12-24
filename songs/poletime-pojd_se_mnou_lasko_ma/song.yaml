@@ -4,8 +4,8 @@ versions:
   v1:
     id: poletime-pojd_se_mnou_lasko_ma_1789033949620
     createdAt: '2026-09-10T09:52:29.000Z'
-    updatedAt: '2026-09-10T10:00:25.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:30.000Z'
+    revision: 4
     youtubeId: BEpqvsaDDv0
 prompts:
   - id: poletime-pojd_se_mnou_lasko_ma_gpt-5.4-mini_v7

@@ -2,9 +2,11 @@
 {artist: Filmová hudba}
 {key: G}
 {capo: 4}
+{tempo: 147}
 {range: g1-g2}
 {language: czech}
 {startMelody: d}
+{time: 3/4}
 {illustrationId: filmova_hudba-kdyby_se_v_komnatach_gpt-4o-mini_v1_flux.1-dev}
 {promptId: filmova_hudba-kdyby_se_v_komnatach_gpt-4o-mini_v1}
 

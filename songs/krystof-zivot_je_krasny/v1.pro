@@ -1,7 +1,9 @@
 {title: Život je krásný}
 {artist: Kryštof}
 {capo: 0}
+{tempo: 156}
 {language: czech}
+{time: 4/4}
 {illustrationId: krystof-zivot_je_krasny_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: krystof-zivot_je_krasny_gpt-5.4-mini_v7}
 

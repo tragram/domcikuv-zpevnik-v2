@@ -2,9 +2,11 @@
 {artist: Argema}
 {key: C}
 {capo: 3}
+{tempo: 132}
 {range: a1-e1}
 {language: czech}
 {startMelody: c}
+{time: 4/4}
 {illustrationId: argema-tohle_je_raj_gpt-4o-mini_v1_flux.1-dev}
 {promptId: argema-tohle_je_raj_gpt-4o-mini_v1}
 

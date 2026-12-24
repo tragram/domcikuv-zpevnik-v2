@@ -2,9 +2,11 @@
 {artist: Kamil Střihavka}
 {key: C}
 {capo: 0}
+{tempo: 104}
 {range: g1-e2}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: kamil_strihavka-zeme_vzdalena_gpt-4o-mini_v1_flux.1-dev}
 {promptId: kamil_strihavka-zeme_vzdalena_gpt-4o-mini_v1}
 

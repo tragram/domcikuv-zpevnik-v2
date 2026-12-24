@@ -2,9 +2,11 @@
 {artist: Tim Minchin}
 {key: A#}
 {capo: 0}
+{tempo: 150}
 {range: a1-g2}
 {language: english}
 {startMelody: a a h}
+{time: 4/4}
 {illustrationId: tim_minchin-f_sharp_gpt-6.1-terra_v7_gpt-image-2.6-flare}
 {promptId: tim_minchin-f_sharp_gpt-6.1-terra_v7}
 

@@ -2,9 +2,11 @@
 {artist: Ready Kirken}
 {key: C}
 {capo: 0}
+{tempo: 145}
 {range: g1-f2}
 {language: czech}
 {startMelody: g e}
+{time: 4/4}
 {illustrationId: ready_kirken-winston_smith_gpt-4o-mini_v1_flux.1-dev}
 {promptId: ready_kirken-winston_smith_gpt-4o-mini_v1}
 

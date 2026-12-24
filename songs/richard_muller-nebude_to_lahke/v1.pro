@@ -2,7 +2,9 @@
 {artist: Richard Müller}
 {key: Am}
 {capo: 0}
+{tempo: 136}
 {language: slovak}
+{time: 4/4}
 {illustrationId: richard_muller-nebude_to_lahke_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: richard_muller-nebude_to_lahke_gpt-5.4-mini_v7}
 

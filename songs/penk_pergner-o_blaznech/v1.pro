@@ -2,9 +2,11 @@
 {artist: Penk & Pergner}
 {key: E}
 {capo: 0}
+{tempo: 124}
 {range: f#1-a#2}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: penk_pergner-o_blaznech_gpt-4o-mini_v1_flux.1-dev}
 {promptId: penk_pergner-o_blaznech_gpt-4o-mini_v1}
 

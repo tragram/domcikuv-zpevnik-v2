@@ -2,9 +2,11 @@
 {artist: Otto Vokál}
 {key: Dm}
 {capo: 0}
+{tempo: 91}
 {range: a1-a2}
 {language: czech}
 {startMelody: a d}
+{time: 2/4}
 {illustrationId: otto_vokal-to_neni_vecer_gpt-4o-mini_v1_flux.1-dev}
 {promptId: otto_vokal-to_neni_vecer_gpt-4o-mini_v1}
 

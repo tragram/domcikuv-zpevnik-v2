@@ -2,7 +2,9 @@
 {artist: Znouzectnost}
 {key: Em}
 {capo: 0}
+{tempo: 151}
 {language: czech}
+{time: 4/4}
 {illustrationId: znouzectnost-zlaty_hrebik_noci_gpt-4o-mini_v2_flux.1-dev}
 {promptId: znouzectnost-zlaty_hrebik_noci_gpt-4o-mini_v2}
 

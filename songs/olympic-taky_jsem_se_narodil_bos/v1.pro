@@ -2,9 +2,11 @@
 {artist: Olympic}
 {key: G}
 {capo: 0}
+{tempo: 139}
 {range: d1-e2}
 {language: czech}
 {startMelody: h}
+{time: 4/4}
 {illustrationId: olympic-taky_jsem_se_narodil_bos_gpt-4o-mini_v1_flux.1-dev}
 {promptId: olympic-taky_jsem_se_narodil_bos_gpt-4o-mini_v1}
 

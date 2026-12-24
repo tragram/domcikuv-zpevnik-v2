@@ -2,9 +2,11 @@
 {artist: La Vela Puerca}
 {key: Am}
 {capo: 0}
+{tempo: 102}
 {range: g1-e1}
 {language: spanish}
 {startMelody: e d c h c}
+{time: 4/4}
 {illustrationId: la_vela_puerca-zafar_gpt-4o-mini_v1_flux.1-dev}
 {promptId: la_vela_puerca-zafar_gpt-4o-mini_v1}
 

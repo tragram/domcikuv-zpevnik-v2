@@ -2,9 +2,11 @@
 {artist: Frozen}
 {key: Em}
 {capo: 3}
+{tempo: 137}
 {range: e1-d2}
 {language: english}
 {startMelody: e h}
+{time: 4/4}
 {illustrationId: frozen-let_it_go_gpt-4o-mini_v1_flux.1-dev}
 {promptId: frozen-let_it_go_gpt-4o-mini_v1}
 

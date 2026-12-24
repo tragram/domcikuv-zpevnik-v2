@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: C}
 {capo: 3}
+{tempo: 143}
 {range: a1-a2}
 {language: czech}
 {startMelody: g}
+{time: 4/4}
 {illustrationId: jaromir_nohavica-v_mori_je_mista_dost_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-v_mori_je_mista_dost_gpt-4o-mini_v1}
 

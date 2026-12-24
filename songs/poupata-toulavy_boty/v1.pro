@@ -2,9 +2,11 @@
 {artist: Poupata}
 {key: A}
 {capo: 0}
+{tempo: 137}
 {range: h1-h2}
 {language: czech}
 {startMelody: e d c#}
+{time: 4/4}
 {illustrationId: poupata-toulavy_boty_gpt-5-mini_v3_nano-banana-2}
 {promptId: poupata-toulavy_boty_gpt-5-mini_v3}
 

@@ -2,9 +2,11 @@
 {artist: Lucie}
 {key: G}
 {capo: 0}
+{tempo: 80}
 {range: g1-a2}
 {language: czech}
 {startMelody: d h}
+{time: 4/4}
 {illustrationId: lucie-amerika_gpt-4o-mini_v1_flux.1-dev}
 {promptId: lucie-amerika_gpt-4o-mini_v1}
 

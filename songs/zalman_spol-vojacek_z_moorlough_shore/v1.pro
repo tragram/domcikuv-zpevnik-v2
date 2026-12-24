@@ -2,9 +2,11 @@
 {artist: Žalman & Spol.}
 {key: Hm}
 {capo: 0}
+{tempo: 127}
 {range: a1-c#2}
 {language: czech}
 {startMelody: f# a h}
+{time: 4/4}
 {illustrationId: zalman_spol-vojacek_z_moorlough_shore_gpt-4o-mini_v1_flux.1-dev}
 {promptId: zalman_spol-vojacek_z_moorlough_shore_gpt-4o-mini_v1}
 

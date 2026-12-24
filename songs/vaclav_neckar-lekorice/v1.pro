@@ -2,8 +2,10 @@
 {artist: Václav Neckář}
 {key: E}
 {capo: 1}
+{tempo: 75}
 {range: h1-f2}
 {language: czech}
+{time: 6/8}
 {illustrationId: vaclav_neckar-lekorice_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: vaclav_neckar-lekorice_gemini-3.5-flash-lite_v9}
 

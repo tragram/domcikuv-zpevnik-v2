@@ -2,9 +2,11 @@
 {artist: Fešáci}
 {key: D}
 {capo: 4}
+{tempo: 92}
 {range: a1-a2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: fesaci-sefe_gpt-4o-mini_v1_flux.1-dev}
 {promptId: fesaci-sefe_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Poletíme?}
 {key: G}
 {capo: 2}
+{tempo: 152}
 {range: g1-h2}
 {language: czech}
 {startMelody: g g g h d d h g}
+{time: 4/4}
 {illustrationId: poletime-tri_kamosky_psycholozky_gpt-4o-mini_v1_flux.1-dev}
 {promptId: poletime-tri_kamosky_psycholozky_gpt-4o-mini_v1}
 

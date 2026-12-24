@@ -2,7 +2,9 @@
 {artist: Ježek + Voskovec + Werich}
 {key: G}
 {capo: 0}
+{tempo: 106}
 {language: czech}
+{time: 4/4}
 {illustrationId: jezek_voskovec_werich-zivot_je_jen_nahoda_gpt-5.4-mini_v6_nano-banana-2}
 {promptId: jezek_voskovec_werich-zivot_je_jen_nahoda_gpt-5.4-mini_v6}
 

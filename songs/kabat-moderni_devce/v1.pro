@@ -2,9 +2,11 @@
 {artist: Kabát}
 {key: C}
 {capo: 0}
+{tempo: 148}
 {range: c1-d2}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: kabat-moderni_devce_gpt-4o-mini_v1_flux.1-dev}
 {promptId: kabat-moderni_devce_gpt-4o-mini_v1}
 

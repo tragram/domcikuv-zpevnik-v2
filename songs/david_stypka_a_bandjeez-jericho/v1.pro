@@ -2,7 +2,9 @@
 {artist: David Stypka a Bandjeez}
 {key: C}
 {capo: 2}
+{tempo: 58}
 {language: czech}
+{time: 6/8}
 {illustrationId: david_stypka_a_bandjeez-jericho_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: david_stypka_a_bandjeez-jericho_gpt-5.4-mini_v7}
 

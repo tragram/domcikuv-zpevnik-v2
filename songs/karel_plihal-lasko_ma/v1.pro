@@ -2,9 +2,11 @@
 {artist: Karel Svoboda}
 {key: Hm}
 {capo: 1}
+{tempo: 104}
 {range: f#1-h2}
 {language: czech}
 {startMelody: h h d c# h a g# f#}
+{time: 4/4}
 {illustrationId: karel_plihal-lasko_ma_gpt-5-mini_v4_nano-banana-2}
 {promptId: karel_plihal-lasko_ma_gpt-5-mini_v4}
 

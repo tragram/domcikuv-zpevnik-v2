@@ -2,9 +2,11 @@
 {artist: Tři sestry}
 {key: Am}
 {capo: 5}
+{tempo: 131}
 {range: h1-g1}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: tri_sestry-mexiko_gpt-4o-mini_v2_flux.1-dev}
 {promptId: tri_sestry-mexiko_gpt-4o-mini_v2}
 

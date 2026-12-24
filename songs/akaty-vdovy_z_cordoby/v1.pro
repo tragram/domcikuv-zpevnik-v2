@@ -2,9 +2,11 @@
 {artist: Akáty}
 {key: Am}
 {capo: 0}
+{tempo: 139}
 {range: h1-e2}
 {language: czech}
 {startMelody: a c}
+{time: 4/4}
 {illustrationId: akaty-vdovy_z_cordoby_gpt-4o-mini_v2_flux.1-dev}
 {promptId: akaty-vdovy_z_cordoby_gpt-4o-mini_v2}
 

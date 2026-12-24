@@ -2,9 +2,11 @@
 {artist: Škwor}
 {key: Fm}
 {capo: 0}
+{tempo: 113}
 {range: g1-g#2}
 {language: czech}
 {startMelody: c c}
+{time: 4/4}
 {illustrationId: skwor-sila_starejch_vin_gpt-4o-mini_v2_flux.1-dev}
 {promptId: skwor-sila_starejch_vin_gpt-4o-mini_v2}
 

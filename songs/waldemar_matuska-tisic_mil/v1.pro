@@ -2,9 +2,11 @@
 {artist: Waldemar Matuška}
 {key: G}
 {capo: 0}
+{tempo: 117}
 {range: d1-h1}
 {language: czech}
 {startMelody: d g h}
+{time: 4/4}
 {illustrationId: waldemar_matuska-tisic_mil_gpt-4o-mini_v1_flux.1-dev}
 {promptId: waldemar_matuska-tisic_mil_gpt-4o-mini_v1}
 

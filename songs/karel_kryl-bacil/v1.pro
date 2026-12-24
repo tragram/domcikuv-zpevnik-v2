@@ -2,9 +2,11 @@
 {artist: Karel Kryl}
 {key: Am}
 {capo: 2}
+{tempo: 128}
 {range: g1-c2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: karel_kryl-bacil_gpt-6.1-terra_v8_gpt-image-2.6-flare}
 {promptId: karel_kryl-bacil_gpt-6.1-terra_v8}
 

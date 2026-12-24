@@ -2,9 +2,11 @@
 {artist: Honza Jícha}
 {key: Am}
 {capo: 3}
+{tempo: 103}
 {range: a1-a2}
 {language: czech}
 {startMelody: e}
+{time: 2/4}
 {illustrationId: honza_jicha-matfyzak_gpt-4o-mini_v1_flux.1-dev}
 {promptId: honza_jicha-matfyzak_gpt-4o-mini_v1}
 

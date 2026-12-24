@@ -2,7 +2,9 @@
 {artist: Lucie}
 {key: Em}
 {capo: 0}
+{tempo: 151}
 {language: czech}
+{time: 4/4}
 {illustrationId: lucie-chteli_jsme_litat_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: lucie-chteli_jsme_litat_gpt-5.4-mini_v7}
 

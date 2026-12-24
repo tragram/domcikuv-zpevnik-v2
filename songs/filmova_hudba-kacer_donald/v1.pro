@@ -2,9 +2,11 @@
 {artist: Filmová Hudba}
 {key: D}
 {capo: 7}
+{tempo: 88}
 {range: d1-h2}
 {language: czech}
 {startMelody: d f# a}
+{time: 4/4}
 {illustrationId: filmova_hudba-kacer_donald_gpt-5.4-mini_v6_nano-banana-2}
 {promptId: filmova_hudba-kacer_donald_gpt-5.4-mini_v6}
 

@@ -2,9 +2,11 @@
 {artist: Lidová píseň}
 {key: G}
 {capo: 3}
+{tempo: 137}
 {range: g1-a2}
 {language: czech}
 {startMelody: d}
+{time: 2/4}
 {illustrationId: lidova_pisen-ceresnicky_gpt-4o-mini_v1_flux.1-dev}
 {promptId: lidova_pisen-ceresnicky_gpt-4o-mini_v1}
 

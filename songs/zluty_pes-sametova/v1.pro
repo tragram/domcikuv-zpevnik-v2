@@ -2,9 +2,11 @@
 {artist: Žlutý pes}
 {key: C}
 {capo: 2}
+{tempo: 129}
 {range: g1-c2}
 {language: czech}
 {startMelody: g}
+{time: 4/4}
 {illustrationId: zluty_pes-sametova_gpt-4o-mini_v1_flux.1-dev}
 {promptId: zluty_pes-sametova_gpt-4o-mini_v1}
 

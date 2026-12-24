@@ -2,9 +2,11 @@
 {artist: Filmová hudba}
 {key: A}
 {capo: 4}
+{tempo: 130}
 {range: a1-h2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: filmova_hudba-kdyz_se_nacancam_gpt-4o-mini_v1_flux.1-dev}
 {promptId: filmova_hudba-kdyz_se_nacancam_gpt-4o-mini_v1}
 

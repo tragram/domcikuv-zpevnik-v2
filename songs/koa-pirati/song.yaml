@@ -4,8 +4,8 @@ versions:
   v1:
     id: koa-pirati_1786268461085
     createdAt: '2026-08-09T09:41:01.000Z'
-    updatedAt: '2026-08-10T09:20:50.000Z'
-    revision: 7
+    updatedAt: '2026-12-23T14:12:27.000Z'
+    revision: 8
     youtubeId: XGZ7tWTkogY
 prompts:
   - id: koa-pirati_gpt-5.4-mini_v7

@@ -2,9 +2,11 @@
 {artist: Kabát}
 {key: G}
 {capo: 0}
+{tempo: 108}
 {range: g1-e1}
 {language: czech}
 {startMelody: h h h h h g}
+{time: 4/4}
 {illustrationId: kabat-na_sever_gpt-5-mini_v4_nano-banana-2}
 {promptId: kabat-na_sever_gpt-5-mini_v4}
 

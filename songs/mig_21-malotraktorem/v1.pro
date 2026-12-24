@@ -2,8 +2,10 @@
 {artist: MIG 21}
 {key: C}
 {capo: 2}
+{tempo: 100}
 {language: czech}
 {startMelody: g g g f e}
+{time: 4/4}
 {illustrationId: mig_21-malotraktorem_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: mig_21-malotraktorem_gemini-3.5-flash-lite_v9}
 

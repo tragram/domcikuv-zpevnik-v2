@@ -2,9 +2,11 @@
 {artist: Pokáč}
 {key: C}
 {capo: 3}
+{tempo: 91}
 {range: a1-a2}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: pokac-26_gpt-5-mini_v2_nano-banana-pro}
 {promptId: pokac-26_gpt-5-mini_v2}
 

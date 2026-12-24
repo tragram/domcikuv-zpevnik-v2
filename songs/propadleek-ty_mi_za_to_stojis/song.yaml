@@ -4,8 +4,8 @@ versions:
   v1:
     id: propadleek-ty_mi_za_to_stojis_1786283841124
     createdAt: '2026-08-09T13:57:21.000Z'
-    updatedAt: '2026-08-09T14:05:14.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T14:12:27.000Z'
+    revision: 5
     youtubeId: td8NNla4GVo
 prompts:
   - id: propadleek-ty_mi_za_to_stojis_gpt-5.4-mini_v7

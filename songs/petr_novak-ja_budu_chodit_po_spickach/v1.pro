@@ -2,9 +2,11 @@
 {artist: Petr Novák}
 {key: G}
 {capo: 0}
+{tempo: 130}
 {range: d1-h1}
 {language: czech}
 {startMelody: a g f#}
+{time: 4/4}
 {illustrationId: petr_novak-ja_budu_chodit_po_spickach_gpt-4o-mini_v1_flux.1-dev}
 {promptId: petr_novak-ja_budu_chodit_po_spickach_gpt-4o-mini_v1}
 

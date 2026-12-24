@@ -2,9 +2,11 @@
 {artist: Scorpions}
 {key: G}
 {capo: 0}
+{tempo: 76}
 {range: e1-f2}
 {language: english}
 {startMelody: g a h}
+{time: 4/4}
 {illustrationId: scorpions-wind_of_change_gpt-4o-mini_v1_flux.1-dev}
 {promptId: scorpions-wind_of_change_gpt-4o-mini_v1}
 

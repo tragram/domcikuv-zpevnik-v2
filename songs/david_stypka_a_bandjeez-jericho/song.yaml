@@ -4,8 +4,8 @@ versions:
   v1:
     id: david_stypka_a_bandjeez-jericho_1780778141463
     createdAt: '2026-06-06T20:35:41.000Z'
-    updatedAt: '2026-11-25T19:33:16.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T14:12:15.000Z'
+    revision: 3
     youtubeId: Kvtb4uGFKTg
 prompts:
   - id: david_stypka_a_bandjeez-jericho_gpt-5.4-mini_v7

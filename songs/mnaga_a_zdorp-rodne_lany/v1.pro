@@ -2,7 +2,9 @@
 {artist: Mňága a Žďorp}
 {key: A}
 {capo: 2}
+{tempo: 127}
 {language: czech}
+{time: 4/4}
 {illustrationId: mnaga_a_zdorp-rodne_lany_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: mnaga_a_zdorp-rodne_lany_gpt-5.4-mini_v7}
 

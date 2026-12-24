@@ -2,9 +2,11 @@
 {artist: Poletíme?}
 {key: G}
 {capo: 0}
+{tempo: 142}
 {range: h1-e2}
 {language: czech}
 {startMelody: h c d}
+{time: 4/4}
 {illustrationId: poletime-lokomotiva_gpt-5-mini_v3_nano-banana-2}
 {promptId: poletime-lokomotiva_gpt-5-mini_v3}
 

@@ -2,9 +2,11 @@
 {artist: Fleret}
 {key: Am}
 {capo: 2}
+{tempo: 148}
 {range: g1-f1}
 {language: czech}
 {startMelody: c}
+{time: 3/4}
 {illustrationId: fleret-zafukane_gpt-4o-mini_v1_flux.1-dev}
 {promptId: fleret-zafukane_gpt-4o-mini_v1}
 

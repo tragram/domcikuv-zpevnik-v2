@@ -2,9 +2,11 @@
 {artist: Metallica}
 {key: Em}
 {capo: 0}
+{tempo: 48}
 {range: h1-h2}
 {language: english}
 {startMelody: e}
+{time: 6/8}
 {illustrationId: metallica-nothing_else_matters_gpt-4o-mini_v1_flux.1-dev}
 {promptId: metallica-nothing_else_matters_gpt-4o-mini_v1}
 

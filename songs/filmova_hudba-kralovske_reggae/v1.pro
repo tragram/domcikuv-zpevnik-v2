@@ -2,9 +2,11 @@
 {artist: Filmová hudba}
 {key: D}
 {capo: 0}
+{tempo: 80}
 {range: f#1-e2}
 {language: czech}
 {startMelody: d}
+{time: 2/4}
 {illustrationId: filmova_hudba-kralovske_reggae_gpt-6.1-terra_v9_gpt-image-2.6-flare}
 {promptId: filmova_hudba-kralovske_reggae_gpt-6.1-terra_v9}
 

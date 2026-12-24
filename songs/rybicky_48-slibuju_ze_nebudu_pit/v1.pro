@@ -2,7 +2,9 @@
 {artist: Rybičky 48}
 {key: A}
 {capo: 0}
+{tempo: 140}
 {language: czech}
+{time: 4/4}
 {illustrationId: rybicky_48-slibuju_ze_nebudu_pit_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: rybicky_48-slibuju_ze_nebudu_pit_gemini-3.5-flash-lite_v9}
 

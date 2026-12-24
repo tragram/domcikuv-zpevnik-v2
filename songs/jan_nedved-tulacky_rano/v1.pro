@@ -2,9 +2,11 @@
 {artist: Jan Nedvěd}
 {key: Dm}
 {capo: 0}
+{tempo: 103}
 {range: d1-c1}
 {language: czech}
 {startMelody: f}
+{time: 4/4}
 {illustrationId: jan_nedved-tulacky_rano_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jan_nedved-tulacky_rano_gpt-4o-mini_v1}
 

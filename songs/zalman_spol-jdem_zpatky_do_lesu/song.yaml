@@ -4,8 +4,8 @@ versions:
   v1:
     id: zalman_spol-jdem_zpatky_do_lesu_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-10-17T20:01:18.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:20.000Z'
+    revision: 3
     youtubeId: x1OUPndiboE
 prompts:
   - id: zalman_spol-jdem_zpatky_do_lesu_gpt-4o-mini_v1

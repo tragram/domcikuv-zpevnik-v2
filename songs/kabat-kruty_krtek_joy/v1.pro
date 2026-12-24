@@ -2,9 +2,11 @@
 {artist: Kabát}
 {key: Am}
 {capo: 3}
+{tempo: 105}
 {range: a1-g1}
 {language: czech}
 {startMelody: a c e}
+{time: 4/4}
 {illustrationId: kabat-kruty_krtek_joy_gpt-4o-mini_v1_flux.1-dev}
 {promptId: kabat-kruty_krtek_joy_gpt-4o-mini_v1}
 

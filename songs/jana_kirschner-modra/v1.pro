@@ -2,7 +2,9 @@
 {artist: Jana Kirschner}
 {key: G}
 {capo: 0}
+{tempo: 94}
 {language: slovak}
+{time: 4/4}
 {illustrationId: jana_kirschner-modra_gpt-6.1-terra_v7_gpt-image-2.6-flare}
 {promptId: jana_kirschner-modra_gpt-6.1-terra_v7}
 

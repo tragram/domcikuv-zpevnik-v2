@@ -2,9 +2,11 @@
 {artist: Divokej Bill}
 {key: Dm}
 {capo: 0}
+{tempo: 105}
 {range: d1-d2}
 {language: czech}
 {startMelody: d d d f d}
+{time: 4/4}
 {illustrationId: divokej_bill-malovani_gpt-4o-mini_v2_flux.1-dev}
 {promptId: divokej_bill-malovani_gpt-4o-mini_v2}
 

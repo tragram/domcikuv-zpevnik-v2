@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: C}
 {capo: 0}
+{tempo: 62}
 {range: g1-e2}
 {language: czech}
 {startMelody: c g1 c g2}
+{time: 2/4}
 {illustrationId: jaromir_nohavica-vlastovko_let_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-vlastovko_let_gpt-4o-mini_v1}
 

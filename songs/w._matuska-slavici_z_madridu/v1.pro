@@ -2,7 +2,9 @@
 {artist: W. Matuška}
 {key: Dm}
 {capo: 0}
+{tempo: 79}
 {language: czech}
+{time: 6/8}
 {illustrationId: w._matuska-slavici_z_madridu_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: w._matuska-slavici_z_madridu_gemini-3.5-flash-lite_v9}
 

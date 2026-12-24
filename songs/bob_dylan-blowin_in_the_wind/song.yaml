@@ -4,8 +4,8 @@ versions:
   v1:
     id: bob_dylan-blowin_in_the_wind_1783545824126
     createdAt: '2026-07-08T21:23:44.000Z'
-    updatedAt: '2026-07-30T08:38:02.000Z'
-    revision: 5
+    updatedAt: '2026-12-23T14:12:17.000Z'
+    revision: 6
     youtubeId: MMFj8uDubsE
 prompts:
   - id: bob_dylan-blowin_in_the_wind_gpt-5.4-mini_v7

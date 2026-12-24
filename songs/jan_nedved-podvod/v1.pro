@@ -2,9 +2,11 @@
 {artist: Jan Nedvěd}
 {key: Em}
 {capo: 2}
+{tempo: 111}
 {range: g1-h2}
 {language: czech}
 {startMelody: h g}
+{time: 4/4}
 {illustrationId: jan_nedved-podvod_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jan_nedved-podvod_gpt-4o-mini_v1}
 

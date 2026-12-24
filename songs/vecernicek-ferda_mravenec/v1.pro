@@ -2,7 +2,9 @@
 {artist: Večerníček}
 {key: G}
 {capo: 0}
+{tempo: 124}
 {language: czech}
+{time: 4/4}
 {illustrationId: vecernicek-ferda_mravenec_gpt-5-mini_v4_nano-banana-2}
 {promptId: vecernicek-ferda_mravenec_gpt-5-mini_v4}
 

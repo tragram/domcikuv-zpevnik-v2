@@ -2,9 +2,11 @@
 {artist: Ewa Farna}
 {key: C}
 {capo: 4}
+{tempo: 142}
 {range: h1-a1}
 {language: czech}
 {startMelody: c d}
+{time: 4/4}
 {illustrationId: ewa_farna-mels_me_vubec_rad_gpt-4o-mini_v1_flux.1-dev}
 {promptId: ewa_farna-mels_me_vubec_rad_gpt-4o-mini_v1}
 

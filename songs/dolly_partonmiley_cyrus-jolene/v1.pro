@@ -2,10 +2,11 @@
 {artist: Dolly Parton/Miley Cyrus}
 {key: Dm}
 {capo: 0}
-{tempo: 111}
+{tempo: 106}
 {range: c1-d2}
 {language: english}
 {startMelody: a d}
+{time: 2/2}
 {illustrationId: dolly_partonmiley_cyrus-jolene_gpt-4o-mini_v1_flux.1-dev}
 {promptId: dolly_partonmiley_cyrus-jolene_gpt-4o-mini_v1}
 

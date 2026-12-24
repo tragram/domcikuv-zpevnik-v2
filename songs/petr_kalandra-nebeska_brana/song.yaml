@@ -4,8 +4,8 @@ versions:
   v1:
     id: petr_kalandra-nebeska_brana_1784324001388
     createdAt: '2026-07-17T21:33:21.000Z'
-    updatedAt: '2026-07-30T12:16:17.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T14:12:22.000Z'
+    revision: 5
     youtubeId: TiQGgDgUlRE
 prompts:
   - id: petr_kalandra-nebeska_brana_gpt-5.4-mini_v7

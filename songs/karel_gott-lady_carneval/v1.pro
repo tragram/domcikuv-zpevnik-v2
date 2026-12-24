@@ -2,7 +2,9 @@
 {artist: Karel Gott}
 {key: C}
 {capo: 0}
+{tempo: 94}
 {language: czech}
+{time: 4/4}
 {illustrationId: karel_gott-lady_carneval_gpt-5-mini_v6_nano-banana-2}
 {promptId: karel_gott-lady_carneval_gpt-5-mini_v6}
 

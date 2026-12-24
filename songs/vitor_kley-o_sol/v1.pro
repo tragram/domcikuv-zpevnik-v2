@@ -2,9 +2,11 @@
 {artist: Vitor Kley}
 {key: Em}
 {capo: 0}
+{tempo: 98}
 {range: d1-e2}
 {language: portuguese}
 {startMelody: e h}
+{time: 4/4}
 {illustrationId: vitor_kley-o_sol_gpt-4o-mini_v1_flux.1-dev}
 {promptId: vitor_kley-o_sol_gpt-4o-mini_v1}
 

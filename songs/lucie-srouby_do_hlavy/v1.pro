@@ -2,7 +2,9 @@
 {artist: Lucie}
 {key: Em}
 {capo: 3}
+{tempo: 83}
 {language: czech}
+{time: 4/4}
 {illustrationId: lucie-srouby_do_hlavy_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: lucie-srouby_do_hlavy_gemini-3.5-flash-lite_v9}
 

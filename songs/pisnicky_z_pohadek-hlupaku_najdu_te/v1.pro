@@ -2,7 +2,9 @@
 {artist: písničky z pohádek}
 {key: F}
 {capo: 0}
+{tempo: 138}
 {language: czech}
+{time: 4/4}
 {illustrationId: pisnicky_z_pohadek-hlupaku_najdu_te_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: pisnicky_z_pohadek-hlupaku_najdu_te_gpt-5.4-mini_v7}
 

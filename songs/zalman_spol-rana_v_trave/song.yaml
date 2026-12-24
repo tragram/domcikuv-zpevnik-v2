@@ -4,8 +4,8 @@ versions:
   v1:
     id: zalman_spol-rana_v_trave_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-09-21T16:14:09.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:20.000Z'
+    revision: 3
     youtubeId: Xq37DF8wBsA
 prompts:
   - id: zalman_spol-rana_v_trave_gpt-4o-mini_v1

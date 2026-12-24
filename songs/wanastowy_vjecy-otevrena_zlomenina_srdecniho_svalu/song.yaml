@@ -4,8 +4,8 @@ versions:
   v1:
     id: wanastowy_vjecy-otevrena_zlomenina_srdecniho_svalu_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-09-08T07:30:46.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:18.000Z'
+    revision: 3
     youtubeId: E2MGwr2i8EM
 prompts:
   - id: wanastowy_vjecy-otevrena_zlomenina_srdecniho_svalu_gpt-4o-mini_v1

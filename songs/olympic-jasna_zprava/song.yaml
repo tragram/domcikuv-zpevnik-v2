@@ -4,8 +4,8 @@ versions:
   v1:
     id: olympic-jasna_zprava_1318543200000
     createdAt: '2011-10-13T22:00:00.000Z'
-    updatedAt: '2026-08-15T22:24:16.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:59.000Z'
+    revision: 3
     youtubeId: iZhLqDh-lVY
 prompts:
   - id: olympic-jasna_zprava_gpt-4o-mini_v1

@@ -4,8 +4,8 @@ versions:
   v1:
     id: chinaski-kutil_1528927200000
     createdAt: '2018-06-13T22:00:00.000Z'
-    updatedAt: '2026-07-27T16:15:55.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:17.000Z'
+    revision: 3
     youtubeId: txM0hLYyrDI
 prompts:
   - id: chinaski-kutil_gpt-4o-mini_v1

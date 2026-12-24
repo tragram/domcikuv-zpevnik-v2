@@ -2,9 +2,11 @@
 {artist: Žalman & Spol.}
 {key: G}
 {capo: 0}
+{tempo: 125}
 {range: d1-c2}
 {language: czech}
 {startMelody: d e g}
+{time: 4/4}
 {illustrationId: zalman_spol-sejdeme_se_v_panu_gpt-4o-mini_v1_flux.1-dev}
 {promptId: zalman_spol-sejdeme_se_v_panu_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Zdeněk Piškula}
 {key: F}
 {capo: 0}
+{tempo: 100}
 {range: c1-c2}
 {language: czech}
 {startMelody: a g a}
+{time: 4/4}
 {illustrationId: zdenek_piskula-balic_novodoby_gpt-4o-mini_v1_flux.1-dev}
 {promptId: zdenek_piskula-balic_novodoby_gpt-4o-mini_v1}
 

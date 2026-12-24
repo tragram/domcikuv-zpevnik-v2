@@ -2,9 +2,11 @@
 {artist: Žlutý pes}
 {key: G}
 {capo: 0}
+{tempo: 94}
 {range: g1-d1}
 {language: czech}
 {startMelody: h}
+{time: 4/4}
 {illustrationId: zluty_pes-modra_gpt-6-luna_v7_gpt-image-2.6-flare}
 {promptId: zluty_pes-modra_gpt-6-luna_v7}
 

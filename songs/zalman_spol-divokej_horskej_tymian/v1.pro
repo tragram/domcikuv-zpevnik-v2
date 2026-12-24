@@ -2,9 +2,11 @@
 {artist: Žalman & Spol.}
 {key: D}
 {capo: 0}
+{tempo: 102}
 {range: a1-h2}
 {language: czech}
 {startMelody: d}
+{time: 4/4}
 {illustrationId: zalman_spol-divokej_horskej_tymian_gpt-4o-mini_v1_flux.1-dev}
 {promptId: zalman_spol-divokej_horskej_tymian_gpt-4o-mini_v1}
 

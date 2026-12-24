@@ -2,9 +2,11 @@
 {artist: Jiří Wabi Rivola}
 {key: C}
 {capo: 2}
+{tempo: 157}
 {range: g1-h2}
 {language: czech}
 {startMelody: h c}
+{time: 4/4}
 {illustrationId: jiri_wabi_rivola-tereza_osamely_mesto_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jiri_wabi_rivola-tereza_osamely_mesto_gpt-4o-mini_v1}
 

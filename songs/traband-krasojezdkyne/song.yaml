@@ -4,8 +4,8 @@ versions:
   v1:
     id: traband-krasojezdkyne_1726264800000
     createdAt: '2024-09-13T22:00:00.000Z'
-    updatedAt: '2026-02-08T17:37:38.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T12:02:12.000Z'
+    revision: 2
     youtubeId: eoEams5zVeY
 prompts:
   - id: traband-krasojezdkyne_gpt-4o-mini_v1

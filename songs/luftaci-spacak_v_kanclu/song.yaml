@@ -4,8 +4,8 @@ versions:
   v1:
     id: 8a68aab4-6fa6-4747-bf4c-e43846813b86
     createdAt: '2026-12-12T16:33:43.000Z'
-    updatedAt: '2026-12-12T16:33:43.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T14:12:34.000Z'
+    revision: 2
     youtubeId: CBRdQ5TVDug
 prompts:
   - id: luftaci-spacak_v_kanclu_gemini-3.5-flash-lite_v9

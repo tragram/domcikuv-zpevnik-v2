@@ -4,8 +4,8 @@ versions:
   v1:
     id: robert_krestan-na_spanelskych_schodech_1772892039075
     createdAt: '2026-03-07T14:00:39.000Z'
-    updatedAt: '2026-03-16T19:13:58.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:22.000Z'
+    revision: 3
     youtubeId: 5A04TEfM8po
 prompts:
   - id: robert_krestan-na_spanelskych_schodech_manual-1772733137886

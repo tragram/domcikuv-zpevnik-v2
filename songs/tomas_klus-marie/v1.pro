@@ -2,9 +2,11 @@
 {artist: Tomáš Klus}
 {key: F}
 {capo: 0}
+{tempo: 163}
 {range: e1-f2}
 {language: czech}
 {startMelody: g a}
+{time: 4/4}
 {illustrationId: tomas_klus-marie_gpt-5-mini_v4_nano-banana-2}
 {promptId: tomas_klus-marie_gpt-5-mini_v4}
 

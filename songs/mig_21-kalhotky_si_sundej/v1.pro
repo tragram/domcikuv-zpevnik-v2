@@ -2,7 +2,9 @@
 {artist: Mig 21}
 {key: Am}
 {capo: 0}
+{tempo: 125}
 {language: czech}
+{time: 4/4}
 {illustrationId: mig_21-kalhotky_si_sundej_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: mig_21-kalhotky_si_sundej_gpt-5.4-mini_v7}
 

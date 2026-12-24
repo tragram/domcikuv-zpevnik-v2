@@ -2,9 +2,11 @@
 {artist: Chinaski}
 {key: C}
 {capo: 1}
+{tempo: 87}
 {range: g1-g2}
 {language: czech}
 {startMelody: g g g e e}
+{time: 4/4}
 {illustrationId: chinaski-vrchlabi_gpt-5-mini_v4_nano-banana-2}
 {promptId: chinaski-vrchlabi_gpt-5-mini_v4}
 

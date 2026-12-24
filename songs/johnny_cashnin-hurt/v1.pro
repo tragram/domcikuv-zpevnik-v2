@@ -2,9 +2,11 @@
 {artist: Johnny Cash/NIN}
 {key: Am}
 {capo: 0}
+{tempo: 91}
 {range: g1-g2}
 {language: english}
 {startMelody: e g}
+{time: 4/4}
 {illustrationId: johnny_cashnin-hurt_gpt-4o-mini_v1_flux.1-dev}
 {promptId: johnny_cashnin-hurt_gpt-4o-mini_v1}
 

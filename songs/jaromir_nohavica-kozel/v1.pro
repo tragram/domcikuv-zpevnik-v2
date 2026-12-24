@@ -2,7 +2,9 @@
 {artist: Jaromír Nohavica}
 {key: G}
 {capo: 0}
+{tempo: 95}
 {language: czech}
+{time: 4/4}
 {illustrationId: jaromir_nohavica-kozel_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: jaromir_nohavica-kozel_gpt-5.4-mini_v7}
 

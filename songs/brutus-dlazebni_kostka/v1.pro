@@ -2,7 +2,9 @@
 {artist: Brutus}
 {key: C}
 {capo: 0}
+{tempo: 140}
 {language: czech}
+{time: 4/4}
 {illustrationId: brutus-dlazebni_kostka_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: brutus-dlazebni_kostka_gpt-5.4-mini_v7}
 

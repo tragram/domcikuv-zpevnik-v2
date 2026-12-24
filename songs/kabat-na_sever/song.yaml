@@ -4,8 +4,8 @@ versions:
   v1:
     id: kabat-na_sever_1773786115581
     createdAt: '2026-03-17T22:21:55.000Z'
-    updatedAt: '2026-07-30T11:05:32.000Z'
-    revision: 7
+    updatedAt: '2026-12-23T12:02:24.000Z'
+    revision: 8
     youtubeId: TngnNvPGgbc
 prompts:
   - id: kabat-na_sever_gpt-5-mini_v4

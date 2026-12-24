@@ -2,9 +2,11 @@
 {artist: Miki Ryvola}
 {key: A}
 {capo: 0}
+{tempo: 122}
 {range: a1-c#2}
 {language: czech}
 {startMelody: a c e a}
+{time: 4/4}
 {illustrationId: miki_ryvola-bedna_od_whiskey_gpt-4o-mini_v2_flux.1-dev}
 {promptId: miki_ryvola-bedna_od_whiskey_gpt-4o-mini_v2}
 

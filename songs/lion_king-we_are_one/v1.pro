@@ -2,9 +2,11 @@
 {artist: Lion King}
 {key: G}
 {capo: 0}
+{tempo: 80}
 {range: d1-d2}
 {language: english}
 {startMelody: g}
+{time: 4/4}
 {illustrationId: lion_king-we_are_one_gpt-4o-mini_v1_flux.1-dev}
 {promptId: lion_king-we_are_one_gpt-4o-mini_v1}
 

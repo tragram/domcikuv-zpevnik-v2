@@ -4,8 +4,8 @@ versions:
   v1:
     id: lucie-srouby_do_hlavy_1785536694011
     createdAt: '2026-07-31T22:24:54.000Z'
-    updatedAt: '2026-11-26T22:10:09.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T14:12:27.000Z'
+    revision: 3
     youtubeId: vTiEwF0orM8
 prompts:
   - id: lucie-srouby_do_hlavy_gemini-3.5-flash-lite_v9

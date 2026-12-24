@@ -4,8 +4,8 @@ versions:
   v1:
     id: chris_isaak-wicked_game_1790719841315
     createdAt: '2026-09-29T22:10:41.000Z'
-    updatedAt: '2026-10-01T16:54:25.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:31.000Z'
+    revision: 4
     youtubeId: jd-qI62gNJM
 prompts:
   - id: chris_isaak-wicked_game_gpt-5.4-mini_v7

@@ -2,9 +2,11 @@
 {artist: Jelen}
 {key: D}
 {capo: 0}
+{tempo: 133}
 {range: h1-e2}
 {language: czech}
 {startMelody: d d e f# e d}
+{time: 4/4}
 {illustrationId: jelen-jehnedy_gpt-5-mini_v5_dalle3}
 {promptId: jelen-jehnedy_gpt-5-mini_v5}
 

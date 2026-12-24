@@ -2,9 +2,11 @@
 {artist: Janek Ledecký}
 {key: Am}
 {capo: 0}
+{tempo: 121}
 {range: h1-f2}
 {language: czech}
 {startMelody: e f g}
+{time: 4/4}
 {illustrationId: janek_ledecky-proklinam_gpt-4o-mini_v1_flux.1-dev}
 {promptId: janek_ledecky-proklinam_gpt-4o-mini_v1}
 

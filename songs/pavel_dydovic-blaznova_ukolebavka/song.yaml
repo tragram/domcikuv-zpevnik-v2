@@ -4,8 +4,8 @@ versions:
   v1:
     id: pavel_dydovic-blaznova_ukolebavka_1284415200000
     createdAt: '2010-09-13T22:00:00.000Z'
-    updatedAt: '2026-07-14T19:48:26.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:01.000Z'
+    revision: 3
     youtubeId: d-64z2ZW9Rk
 prompts:
   - id: pavel_dydovic-blaznova_ukolebavka_gpt-4o-mini_v1

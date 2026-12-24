@@ -2,7 +2,9 @@
 {artist: Zuzana Navarová}
 {key: E}
 {capo: 0}
+{tempo: 119}
 {language: czech}
+{time: 4/4}
 {illustrationId: zuzana_navarova-do_nebes_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: zuzana_navarova-do_nebes_gpt-5.4-mini_v7}
 

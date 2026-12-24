@@ -2,9 +2,11 @@
 {artist: Kryštof}
 {key: D}
 {capo: 0}
+{tempo: 88}
 {range: f#1-g2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: krystof-obchodnik_s_destem_gpt-4o-mini_v1_flux.1-dev}
 {promptId: krystof-obchodnik_s_destem_gpt-4o-mini_v1}
 

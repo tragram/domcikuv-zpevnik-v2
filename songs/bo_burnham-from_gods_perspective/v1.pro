@@ -2,9 +2,11 @@
 {artist: Bo Burnham}
 {key: Am}
 {capo: 2}
+{tempo: 100}
 {range: a1-c2}
 {language: english}
 {startMelody: e a}
+{time: 4/4}
 {illustrationId: bo_burnham-from_gods_perspective_gpt-4o-mini_v1_flux.1-dev}
 {promptId: bo_burnham-from_gods_perspective_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Vlasta Redl}
 {key: D}
 {capo: 0}
+{tempo: 77}
 {range: d1-d2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: vlasta_redl-vecer_krupavych_srdicek_gpt-4o-mini_v1_flux.1-dev}
 {promptId: vlasta_redl-vecer_krupavych_srdicek_gpt-4o-mini_v1}
 

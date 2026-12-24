@@ -2,7 +2,9 @@
 {artist: Nahoře}
 {key: E}
 {capo: 2}
+{tempo: 95}
 {language: other}
+{time: 2/4}
 {illustrationId: nahore-credo_gpt-4o-mini_v2_flux.1-dev}
 {promptId: nahore-credo_gpt-4o-mini_v2}
 

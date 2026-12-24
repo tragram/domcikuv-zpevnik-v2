@@ -2,9 +2,11 @@
 {artist: Linkin Park}
 {key: Em}
 {capo: 5}
+{tempo: 118}
 {range: a1-a2}
 {language: english}
 {startMelody: h d e}
+{time: 4/4}
 {illustrationId: linkin_park-new_divide_gpt-4o-mini_v1_flux.1-dev}
 {promptId: linkin_park-new_divide_gpt-4o-mini_v1}
 

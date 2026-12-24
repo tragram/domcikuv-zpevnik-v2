@@ -2,9 +2,11 @@
 {artist: Smash Mouth}
 {key: G}
 {capo: 11}
+{tempo: 83}
 {range: e1-e2}
 {language: english}
 {startMelody: g g g g a a h c h a g}
+{time: 4/4}
 {illustrationId: smash_mouth-im_a_believer_gpt-5-mini_v5_nano-banana-2}
 {promptId: smash_mouth-im_a_believer_gpt-5-mini_v5}
 

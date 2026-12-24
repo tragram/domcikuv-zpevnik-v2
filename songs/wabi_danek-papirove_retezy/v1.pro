@@ -2,9 +2,11 @@
 {artist: Wabi Daněk}
 {key: A}
 {capo: 3}
+{tempo: 85}
 {range: f#1-h2}
 {language: czech}
 {startMelody: c# c# h c#}
+{time: 4/4}
 {illustrationId: wabi_danek-papirove_retezy_gpt-4o-mini_v1_flux.1-dev}
 {promptId: wabi_danek-papirove_retezy_gpt-4o-mini_v1}
 

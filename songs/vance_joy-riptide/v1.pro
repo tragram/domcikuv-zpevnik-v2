@@ -2,9 +2,11 @@
 {artist: Vance Joy}
 {key: Am}
 {capo: 4}
+{tempo: 102}
 {range: a1-a2}
 {language: english}
 {startMelody: a h c d}
+{time: 4/4}
 {illustrationId: vance_joy-riptide_gpt-4o-mini_v1_flux.1-dev}
 {promptId: vance_joy-riptide_gpt-4o-mini_v1}
 

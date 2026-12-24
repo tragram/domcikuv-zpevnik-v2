@@ -2,9 +2,10 @@
 {artist: Petr Kunstmüller}
 {key: C}
 {capo: 0}
-{tempo: 5}
+{tempo: 178}
 {range: g1-e1}
 {language: czech}
+{time: 3/4}
 {illustrationId: petr_kunstmuller-posledni_dopis_gpt-4o-mini_v1_flux.1-dev}
 {promptId: petr_kunstmuller-posledni_dopis_gpt-4o-mini_v1}
 

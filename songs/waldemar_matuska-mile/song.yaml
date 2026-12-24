@@ -4,8 +4,8 @@ versions:
   v1:
     id: waldemar_matuska-mile_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-07-30T09:12:22.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:17.000Z'
+    revision: 3
     youtubeId: mn4cLXSmb3w
 prompts:
   - id: waldemar_matuska-mile_gpt-4o-mini_v1

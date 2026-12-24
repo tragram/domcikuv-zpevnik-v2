@@ -2,9 +2,11 @@
 {artist: Simple Plan}
 {key: C}
 {capo: 5}
+{tempo: 87}
 {range: a1-g1}
 {language: english}
 {startMelody: c d e}
+{time: 4/4}
 {illustrationId: simple_plan-welcome_to_my_life_gpt-4o-mini_v1_flux.1-dev}
 {promptId: simple_plan-welcome_to_my_life_gpt-4o-mini_v1}
 

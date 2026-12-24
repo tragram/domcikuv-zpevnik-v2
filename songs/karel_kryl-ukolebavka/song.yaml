@@ -4,8 +4,8 @@ versions:
   v1:
     id: karel_kryl-ukolebavka_1468447200000
     createdAt: '2016-07-13T22:00:00.000Z'
-    updatedAt: '2026-11-26T14:23:11.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:45.000Z'
+    revision: 3
     youtubeId: 8XStcqDQBmU
 prompts:
   - id: karel_kryl-ukolebavka_gpt-4o-mini_v1

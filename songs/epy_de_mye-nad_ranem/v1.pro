@@ -2,9 +2,11 @@
 {artist: Epy De Mye}
 {key: Em}
 {capo: 0}
+{tempo: 102}
 {range: e1-c1}
 {language: czech}
 {startMelody: h}
+{time: 4/4}
 {illustrationId: epy_de_mye-nad_ranem_gpt-4o-mini_v1_flux.1-dev}
 {promptId: epy_de_mye-nad_ranem_gpt-4o-mini_v1}
 

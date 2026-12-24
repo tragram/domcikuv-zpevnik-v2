@@ -2,7 +2,9 @@
 {artist: Vlasta Redl}
 {key: G}
 {capo: 0}
+{tempo: 81}
 {language: czech}
+{time: 4/4}
 {illustrationId: vlasta_redl-sbohem_galanecko_gpt-6.1-terra_v9_gpt-image-2.6-flare}
 {promptId: vlasta_redl-sbohem_galanecko_gpt-6.1-terra_v9}
 

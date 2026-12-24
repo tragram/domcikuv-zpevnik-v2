@@ -2,9 +2,11 @@
 {artist: Jiří Schelinger}
 {key: A}
 {capo: 0}
+{tempo: 146}
 {range: a1-e1}
 {language: czech}
 {startMelody: e e e }
+{time: 4/4}
 {illustrationId: jiri_schelinger-jahody_mrazeny_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: jiri_schelinger-jahody_mrazeny_gpt-5.4-mini_v7}
 

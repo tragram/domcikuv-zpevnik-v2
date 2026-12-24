@@ -4,8 +4,8 @@ versions:
   v1:
     id: tomas_klus-napojen_1484348400000
     createdAt: '2017-01-13T23:00:00.000Z'
-    updatedAt: '2026-08-10T09:03:08.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:12.000Z'
+    revision: 3
     youtubeId: KQtzVOAQobc
 prompts:
   - id: tomas_klus-napojen_gpt-4o-mini_v1

@@ -2,9 +2,11 @@
 {artist: Chinaski}
 {key: D}
 {capo: 0}
+{tempo: 93}
 {range: h1-a1}
 {language: czech}
 {startMelody: f#}
+{time: 4/4}
 {illustrationId: chinaski-dlouhej_kour_gpt-4o-mini_v1_flux.1-dev}
 {promptId: chinaski-dlouhej_kour_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Karcoolka}
 {key: D}
 {capo: 0}
+{tempo: 115}
 {range: a1-d2}
 {language: czech}
 {startMelody: a d}
+{time: 4/4}
 {illustrationId: karcoolka-kozel_gpt-4o-mini_v2_flux.1-dev}
 {promptId: karcoolka-kozel_gpt-4o-mini_v2}
 

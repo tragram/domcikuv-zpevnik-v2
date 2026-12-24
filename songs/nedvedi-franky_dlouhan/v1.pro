@@ -2,7 +2,9 @@
 {artist: Nedvědi}
 {key: D}
 {capo: 0}
+{tempo: 139}
 {language: czech}
+{time: 4/4}
 {illustrationId: nedvedi-franky_dlouhan_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: nedvedi-franky_dlouhan_gpt-5.4-mini_v7}
 

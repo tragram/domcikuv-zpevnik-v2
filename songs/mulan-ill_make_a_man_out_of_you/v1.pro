@@ -2,9 +2,11 @@
 {artist: Mulan}
 {key: C}
 {capo: 3}
+{tempo: 119}
 {range: g1-c#2}
 {language: english}
 {startMelody: a e}
+{time: 4/4}
 {illustrationId: mulan-ill_make_a_man_out_of_you_gpt-4o-mini_v1_flux.1-dev}
 {promptId: mulan-ill_make_a_man_out_of_you_gpt-4o-mini_v1}
 

@@ -4,8 +4,8 @@ versions:
   v1:
     id: jiri_grossmann-je_to_moji_velkou_chloubou_1783502551772
     createdAt: '2026-07-08T09:22:31.000Z'
-    updatedAt: '2026-11-15T15:10:50.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T14:12:16.000Z'
+    revision: 3
     youtubeId: qJP04KPVEEQ
 prompts:
   - id: jiri_grossmann-je_to_moji_velkou_chloubou_gpt-5.4-mini_v7

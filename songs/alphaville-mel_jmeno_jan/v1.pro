@@ -2,9 +2,11 @@
 {artist: Alphaville}
 {key: C}
 {capo: 4}
+{tempo: 85}
 {range: a1-a2}
 {language: czech}
 {startMelody: g}
+{time: 4/4}
 {illustrationId: alphaville-mel_jmeno_jan_gpt-4o-mini_v2_flux.1-dev}
 {promptId: alphaville-mel_jmeno_jan_gpt-4o-mini_v2}
 

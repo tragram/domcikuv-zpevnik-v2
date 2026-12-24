@@ -2,9 +2,11 @@
 {artist: Summer All Stars}
 {key: F}
 {capo: 0}
+{tempo: 115}
 {range: a1-d2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: summer_all_stars-leto_lasky_gpt-4o-mini_v1_flux.1-dev}
 {promptId: summer_all_stars-leto_lasky_gpt-4o-mini_v1}
 

@@ -2,7 +2,9 @@
 {artist: KOA}
 {key: A}
 {capo: 0}
+{tempo: 188}
 {language: czech}
+{time: 3/4}
 {illustrationId: koa-pirati_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: koa-pirati_gpt-5.4-mini_v7}
 

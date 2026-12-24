@@ -2,9 +2,11 @@
 {artist: Elvis Presley}
 {key: A}
 {capo: 2}
+{tempo: 88}
 {range: a1-c#2}
 {language: english}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: elvis_presley-in_the_ghetto_gpt-4o-mini_v1_flux.1-dev}
 {promptId: elvis_presley-in_the_ghetto_gpt-4o-mini_v1}
 

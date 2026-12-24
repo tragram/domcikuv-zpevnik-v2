@@ -2,9 +2,11 @@
 {artist: Vojta Kiďák Tomáško}
 {key: Am}
 {capo: 2}
+{tempo: 80}
 {range: g1-d2}
 {language: czech}
 {startMelody: a c e}
+{time: 6/8}
 {illustrationId: vojta_kidak_tomasko-toulavej_gpt-4o-mini_v1_flux.1-dev}
 {promptId: vojta_kidak_tomasko-toulavej_gpt-4o-mini_v1}
 

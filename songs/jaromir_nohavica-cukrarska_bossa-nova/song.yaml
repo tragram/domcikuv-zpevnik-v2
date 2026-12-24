@@ -4,8 +4,8 @@ versions:
   v1:
     id: jaromir_nohavica-cukrarska_bossa-nova_1780425465350
     createdAt: '2026-06-02T18:37:45.000Z'
-    updatedAt: '2026-11-26T09:53:01.000Z'
-    revision: 5
+    updatedAt: '2026-12-23T14:12:15.000Z'
+    revision: 6
     youtubeId: QMStirv0ShE
 prompts:
   - id: jaromir_nohavica-cukrarska_bossa-nova_gpt-5.4-mini_v7

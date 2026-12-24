@@ -4,8 +4,8 @@ versions:
   v1:
     id: zelva-olympic_1747173600000
     createdAt: '2025-05-13T22:00:00.000Z'
-    updatedAt: '2026-07-30T13:17:25.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:21.000Z'
+    revision: 3
     youtubeId: EeWbdKi8e_U
 prompts:
   - id: zelva-olympic_gpt-4o-mini_v2

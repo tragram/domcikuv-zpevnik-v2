@@ -2,9 +2,11 @@
 {artist: The Beatles}
 {key: C}
 {capo: 0}
+{tempo: 70}
 {range: e1-a2}
 {language: english}
 {startMelody: g}
+{time: 4/4}
 {illustrationId: the_beatles-let_it_be_gpt-4o-mini_v1_flux.1-dev}
 {promptId: the_beatles-let_it_be_gpt-4o-mini_v1}
 

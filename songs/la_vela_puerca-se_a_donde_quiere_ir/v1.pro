@@ -2,9 +2,11 @@
 {artist: La Vela Puerca}
 {key: G}
 {capo: 2}
+{tempo: 150}
 {range: g1-c2}
 {language: spanish}
 {startMelody: g d}
+{time: 6/4}
 {illustrationId: la_vela_puerca-se_a_donde_quiere_ir_gpt-4o-mini_v1_flux.1-dev}
 {promptId: la_vela_puerca-se_a_donde_quiere_ir_gpt-4o-mini_v1}
 

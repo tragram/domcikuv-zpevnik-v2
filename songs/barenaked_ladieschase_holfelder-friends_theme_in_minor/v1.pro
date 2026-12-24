@@ -2,9 +2,11 @@
 {artist: Barenaked Ladies/Chase Holfelder}
 {key: Em}
 {capo: 0}
+{tempo: 133}
 {range: h1-d2}
 {language: english}
 {startMelody: h e f# a}
+{time: 4/4}
 {illustrationId: barenaked_ladieschase_holfelder-friends_theme_in_minor_gpt-4o-mini_v1_flux.1-dev}
 {promptId: barenaked_ladieschase_holfelder-friends_theme_in_minor_gpt-4o-mini_v1}
 

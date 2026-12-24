@@ -2,9 +2,11 @@
 {artist: Lufťáci}
 {key: D}
 {capo: 0}
+{tempo: 103}
 {range: h1-a1}
 {language: czech}
 {startMelody: a a a g f#}
+{time: 4/4}
 {illustrationId: luftaci-spacak_v_kanclu_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: luftaci-spacak_v_kanclu_gemini-3.5-flash-lite_v9}
 

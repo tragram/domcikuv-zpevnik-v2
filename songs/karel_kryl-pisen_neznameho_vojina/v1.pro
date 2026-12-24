@@ -2,9 +2,11 @@
 {artist: Karel Kryl}
 {key: Em}
 {capo: 2}
+{tempo: 136}
 {range: g1-c2}
 {language: czech}
 {startMelody: h}
+{time: 4/4}
 {illustrationId: karel_kryl-pisen_neznameho_vojina_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_kryl-pisen_neznameho_vojina_gpt-4o-mini_v1}
 

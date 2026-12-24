@@ -2,9 +2,11 @@
 {artist: Bob Dylan}
 {key: G}
 {capo: 3}
+{tempo: 70}
 {range: e1-c2}
 {language: english}
 {startMelody: h}
+{time: 4/4}
 {illustrationId: bob_dylan-knocking_on_heavens_door_gpt-4o-mini_v1_flux.1-dev}
 {promptId: bob_dylan-knocking_on_heavens_door_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Karel Kryl}
 {key: D}
 {capo: 0}
+{tempo: 74}
 {range: d1-f#2}
 {language: czech}
 {startMelody: f#}
+{time: 6/8}
 {illustrationId: karel_kryl-vasil_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_kryl-vasil_gpt-4o-mini_v1}
 

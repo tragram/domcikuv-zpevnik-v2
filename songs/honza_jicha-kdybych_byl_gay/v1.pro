@@ -2,9 +2,11 @@
 {artist: Honza Jícha}
 {key: F}
 {capo: 0}
+{tempo: 115}
 {range: c1-d2}
 {language: czech}
 {startMelody: f}
+{time: 4/4}
 {illustrationId: honza_jicha-kdybych_byl_gay_gpt-4o-mini_v1_flux.1-dev}
 {promptId: honza_jicha-kdybych_byl_gay_gpt-4o-mini_v1}
 

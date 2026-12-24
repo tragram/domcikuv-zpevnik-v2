@@ -2,9 +2,11 @@
 {artist: The Beatles}
 {key: C}
 {capo: 0}
+{tempo: 74}
 {range: c1-c3}
 {language: english}
 {startMelody: g e}
+{time: 4/4}
 {illustrationId: the_beatles-hey_jude_gpt-4o-mini_v1_flux.1-dev}
 {promptId: the_beatles-hey_jude_gpt-4o-mini_v1}
 

@@ -2,7 +2,9 @@
 {artist: Uraggan Andrew}
 {key: Em}
 {capo: 0}
+{tempo: 95}
 {language: czech}
+{time: 4/4}
 {illustrationId: uraggan_andrew-pozor_dej_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: uraggan_andrew-pozor_dej_gpt-5.4-mini_v7}
 

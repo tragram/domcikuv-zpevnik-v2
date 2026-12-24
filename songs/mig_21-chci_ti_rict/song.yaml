@@ -4,8 +4,8 @@ versions:
   v1:
     id: mig_21-chci_ti_rict_1772894271077
     createdAt: '2026-03-07T14:37:51.000Z'
-    updatedAt: '2026-03-16T19:03:14.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T12:02:23.000Z'
+    revision: 5
     youtubeId: w5fjsCoNNDo
 prompts:
   - id: mig_21-chci_ti_rict_gpt-5-mini_v4

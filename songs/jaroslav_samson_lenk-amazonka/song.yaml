@@ -4,8 +4,8 @@ versions:
   v1:
     id: jaroslav_samson_lenk-amazonka_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-07-14T19:51:17.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:35.000Z'
+    revision: 3
     youtubeId: plgFQPmf-DU
 prompts:
   - id: jaroslav_samson_lenk-amazonka_gpt-4o-mini_v1

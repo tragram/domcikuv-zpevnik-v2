@@ -2,9 +2,11 @@
 {artist: Jelen}
 {key: Dm}
 {capo: 0}
+{tempo: 136}
 {range: d1-e2}
 {language: czech}
 {startMelody: d d d d a a}
+{time: 4/4}
 {illustrationId: jelen-jelen_gpt-5-mini_v6_nano-banana-2}
 {promptId: jelen-jelen_gpt-5-mini_v6}
 

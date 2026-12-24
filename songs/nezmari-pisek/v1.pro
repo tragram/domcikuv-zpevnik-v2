@@ -2,9 +2,11 @@
 {artist: Nezmaři}
 {key: Am}
 {capo: 5}
+{tempo: 136}
 {range: a1-g1}
 {language: czech}
 {startMelody: a a c}
+{time: 4/4}
 {illustrationId: nezmari-pisek_gpt-4o-mini_v1_flux.1-dev}
 {promptId: nezmari-pisek_gpt-4o-mini_v1}
 

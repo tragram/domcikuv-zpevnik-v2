@@ -4,8 +4,8 @@ versions:
   v1:
     id: divokej_bill-korala_1785166223261
     createdAt: '2026-07-27T15:30:23.000Z'
-    updatedAt: '2026-07-27T15:51:00.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:23.000Z'
+    revision: 4
     youtubeId: TTNXGP0GJ-M
 prompts:
   - id: divokej_bill-korala_gpt-5.4-mini_v7

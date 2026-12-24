@@ -2,9 +2,11 @@
 {artist: Druhá tráva}
 {key: Am}
 {capo: 0}
+{tempo: 81}
 {range: a1-g#1}
 {language: czech}
 {startMelody: a e d c}
+{time: 4/4}
 {illustrationId: druha_trava-jeste_jedno_kafe_gpt-4o-mini_v2_flux.1-dev}
 {promptId: druha_trava-jeste_jedno_kafe_gpt-4o-mini_v2}
 

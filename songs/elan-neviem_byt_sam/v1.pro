@@ -2,7 +2,9 @@
 {artist: Elán}
 {key: F}
 {capo: 0}
+{tempo: 85}
 {language: slovak}
+{time: 4/4}
 {illustrationId: elan-neviem_byt_sam_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: elan-neviem_byt_sam_gpt-5.4-mini_v7}
 

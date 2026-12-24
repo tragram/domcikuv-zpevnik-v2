@@ -4,8 +4,8 @@ versions:
   v1:
     id: vecernicek-ferda_mravenec_1775066735237
     createdAt: '2026-04-01T18:05:35.000Z'
-    updatedAt: '2026-04-02T10:04:50.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:25.000Z'
+    revision: 3
     youtubeId: NNeROPveio4
 prompts:
   - id: vecernicek-ferda_mravenec_gpt-5-mini_v4

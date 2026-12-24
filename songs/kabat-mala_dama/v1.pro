@@ -2,9 +2,11 @@
 {artist: Kabát}
 {key: Em}
 {capo: 0}
+{tempo: 136}
 {range: d#1-a2}
 {language: czech}
 {startMelody: h}
+{time: 4/4}
 {illustrationId: kabat-mala_dama_gpt-4o-mini_v1_flux.1-dev}
 {promptId: kabat-mala_dama_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Yvonne Přenosilová}
 {key: E}
 {capo: 0}
+{tempo: 172}
 {range: e1-e2}
 {language: czech}
 {startMelody: e d#}
+{time: 4/4}
 {illustrationId: yvonne_prenosilova-boty_proti_lasce_gpt-5-mini_v3_nano-banana-2}
 {promptId: yvonne_prenosilova-boty_proti_lasce_gpt-5-mini_v3}
 

@@ -2,9 +2,11 @@
 {artist: Nezmaři}
 {key: Dm}
 {capo: 0}
+{tempo: 70}
 {range: c1-a1}
 {language: czech}
 {startMelody: f}
+{time: 4/4}
 {illustrationId: nezmari-boure_gpt-4o-mini_v1_flux.1-dev}
 {promptId: nezmari-boure_gpt-4o-mini_v1}
 

@@ -2,8 +2,10 @@
 {artist: Jaromír Nohavica}
 {key: Am}
 {capo: 3}
+{tempo: 102}
 {range: g#1-a2}
 {language: czech}
+{time: 3/4}
 {illustrationId: jaromir_nohavica-kdyz_me_brali_za_vojaka_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-kdyz_me_brali_za_vojaka_gpt-4o-mini_v1}
 

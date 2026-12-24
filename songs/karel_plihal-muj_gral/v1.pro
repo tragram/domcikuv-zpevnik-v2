@@ -2,9 +2,11 @@
 {artist: Karel Plíhal}
 {key: D}
 {capo: 2}
+{tempo: 67}
 {range: a1-h2}
 {language: czech}
 {startMelody: f# a}
+{time: 4/4}
 {illustrationId: karel_plihal-muj_gral_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_plihal-muj_gral_gpt-4o-mini_v1}
 

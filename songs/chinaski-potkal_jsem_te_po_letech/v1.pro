@@ -2,7 +2,9 @@
 {artist: Chinaski}
 {key: G}
 {capo: 4}
+{tempo: 79}
 {language: czech}
+{time: 4/4}
 {illustrationId: chinaski-potkal_jsem_te_po_letech_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: chinaski-potkal_jsem_te_po_letech_gpt-5.4-mini_v7}
 

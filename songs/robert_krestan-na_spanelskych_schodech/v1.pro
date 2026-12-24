@@ -2,9 +2,11 @@
 {artist: Robert Křesťan}
 {key: G}
 {capo: 3}
+{tempo: 115}
 {range: e1-c1}
 {language: czech}
 {startMelody: e h a g}
+{time: 3/4}
 {illustrationId: robert_krestan-na_spanelskych_schodech_gpt-5-mini_v3_flux.1-dev}
 {promptId: robert_krestan-na_spanelskych_schodech_gpt-5-mini_v3}
 

@@ -4,8 +4,8 @@ versions:
   v1:
     id: wohnout-fanynka_1783789629962
     createdAt: '2026-07-11T17:07:09.000Z'
-    updatedAt: '2026-07-15T16:24:34.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T14:12:20.000Z'
+    revision: 5
     youtubeId: MP6f2xMFmlc
 prompts:
   - id: wohnout-fanynka_gpt-5.4-mini_v7

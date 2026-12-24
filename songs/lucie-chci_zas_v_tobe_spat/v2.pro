@@ -2,9 +2,11 @@
 {artist: Lucie}
 {key: G}
 {capo: 0}
+{tempo: 136}
 {range: d1-g2}
 {language: czech}
 {startMelody: a a g a}
+{time: 4/4}
 {illustrationId: lucie-chci_zas_v_tobe_spat_gpt-4o-mini_v1_flux.1-dev}
 {promptId: lucie-chci_zas_v_tobe_spat_gpt-4o-mini_v1}
 

@@ -4,8 +4,8 @@ versions:
   v1:
     id: divokej_bill-rozarka_1747173600000
     createdAt: '2025-05-13T22:00:00.000Z'
-    updatedAt: '2026-09-21T17:55:42.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:20.000Z'
+    revision: 3
     youtubeId: LJFs00v6YhY
 prompts:
   - id: divokej_bill-rozarka_gpt-4o-mini_v2

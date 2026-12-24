@@ -2,9 +2,11 @@
 {artist: Jaroslav Samson Lenk}
 {key: Am}
 {capo: 3}
+{tempo: 103}
 {range: a1-c2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: jaroslav_samson_lenk-uz_to_nenapravim_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaroslav_samson_lenk-uz_to_nenapravim_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: E}
 {capo: 0}
+{tempo: 90}
 {range: e1-h2}
 {language: czech}
 {startMelody: e h h}
+{time: 4/4}
 {illustrationId: jaromir_nohavica-zatanci_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-zatanci_gpt-4o-mini_v1}
 

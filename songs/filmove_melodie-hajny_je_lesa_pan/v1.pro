@@ -2,7 +2,9 @@
 {artist: Ať žijí duchové}
 {key: D}
 {capo: 2}
+{tempo: 141}
 {language: czech}
+{time: 4/4}
 {illustrationId: filmove_melodie-hajny_je_lesa_pan_gpt-5-mini_v2_gpt-image-1.5}
 {promptId: filmove_melodie-hajny_je_lesa_pan_gpt-5-mini_v2}
 

@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: G}
 {capo: 0}
+{tempo: 92}
 {range: d1-g1}
 {language: czech}
 {startMelody: g}
+{time: 4/4}
 {illustrationId: jaromir_nohavica-idnescz_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-idnescz_gpt-4o-mini_v1}
 

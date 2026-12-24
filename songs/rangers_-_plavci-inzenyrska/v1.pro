@@ -2,9 +2,11 @@
 {artist: Rangers - Plavci}
 {key: E}
 {capo: 0}
+{tempo: 81}
 {range: h1-f2}
 {language: czech}
 {startMelody: e h g# h}
+{time: 4/4}
 {illustrationId: rangers_-_plavci-inzenyrska_gpt-4o-mini_v2_flux.1-dev}
 {promptId: rangers_-_plavci-inzenyrska_gpt-4o-mini_v2}
 

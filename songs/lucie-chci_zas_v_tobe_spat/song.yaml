@@ -11,8 +11,8 @@ versions:
     id: 737ba0df-f266-4903-af56-8be7abdb8c05
     label: Podle not HITBOX
     createdAt: '2026-11-26T14:27:41.000Z'
-    updatedAt: '2026-11-26T14:32:22.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:50.000Z'
+    revision: 3
     youtubeId: 08DlOhdKvwY
 prompts:
   - id: lucie-chci_zas_v_tobe_spat_gpt-4o-mini_v1

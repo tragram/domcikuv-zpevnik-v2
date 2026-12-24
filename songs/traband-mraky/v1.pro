@@ -2,7 +2,9 @@
 {artist: Traband}
 {key: E}
 {capo: 0}
+{tempo: 137}
 {language: czech}
+{time: 4/4}
 {illustrationId: traband-mraky_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: traband-mraky_gpt-5.4-mini_v7}
 

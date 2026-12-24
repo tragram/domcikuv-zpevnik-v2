@@ -4,8 +4,8 @@ versions:
   v1:
     id: jaromir_nohavica-kapr_1785483093121
     createdAt: '2026-07-31T07:31:33.000Z'
-    updatedAt: '2026-07-31T07:35:48.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:26.000Z'
+    revision: 4
     youtubeId: 4eJTWS8yZQo
 prompts:
   - id: jaromir_nohavica-kapr_gpt-5.4-mini_v7

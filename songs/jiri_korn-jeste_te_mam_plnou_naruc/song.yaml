@@ -4,8 +4,8 @@ versions:
   v1:
     id: jiri_korn-jeste_te_mam_plnou_naruc_1747173600000
     createdAt: '2025-05-13T22:00:00.000Z'
-    updatedAt: '2026-07-12T18:25:50.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:37.000Z'
+    revision: 3
     youtubeId: JoqRydSj-Gc
 prompts:
   - id: jiri_korn-jeste_te_mam_plnou_naruc_gpt-4o-mini_v2

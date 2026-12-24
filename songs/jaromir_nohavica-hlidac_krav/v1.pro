@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: D}
 {capo: 4}
+{tempo: 150}
 {range: a1-a2}
 {language: czech}
 {startMelody: d}
+{time: 4/4}
 {illustrationId: jaromir_nohavica-hlidac_krav_gpt-6.1-terra_v7_gpt-image-2.6-flare}
 {promptId: jaromir_nohavica-hlidac_krav_gpt-6.1-terra_v7}
 

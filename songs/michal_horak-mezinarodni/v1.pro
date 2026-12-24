@@ -2,8 +2,10 @@
 {artist: Michal Horák}
 {key: Hm}
 {capo: 0}
+{tempo: 79}
 {range: h1-d#2}
 {language: czech}
+{time: 4/4}
 {illustrationId: michal_horak-mezinarodni_gpt-6.1-terra_v7_gpt-image-2.6-flare}
 {promptId: michal_horak-mezinarodni_gpt-6.1-terra_v7}
 

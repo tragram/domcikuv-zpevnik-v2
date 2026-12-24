@@ -2,9 +2,11 @@
 {artist: Johnny Cash}
 {key: G}
 {capo: 3}
+{tempo: 92}
 {range: f#1-h2}
 {language: english}
 {startMelody: a h}
+{time: 4/4}
 {illustrationId: johnny_cash-man_in_black_gpt-4o-mini_v1_flux.1-dev}
 {promptId: johnny_cash-man_in_black_gpt-4o-mini_v1}
 

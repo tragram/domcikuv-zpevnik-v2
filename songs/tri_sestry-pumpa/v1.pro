@@ -2,9 +2,11 @@
 {artist: Tři Sestry}
 {key: Hm}
 {capo: 3}
+{tempo: 140}
 {range: a1-a2}
 {language: czech}
 {startMelody: f# d h}
+{time: 4/4}
 {illustrationId: tri_sestry-pumpa_gpt-4o-mini_v1_flux.1-dev}
 {promptId: tri_sestry-pumpa_gpt-4o-mini_v1}
 

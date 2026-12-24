@@ -2,9 +2,11 @@
 {artist: Chinaski}
 {key: D}
 {capo: 2}
+{tempo: 77}
 {range: a1-h2}
 {language: czech}
 {startMelody: f#}
+{time: 4/4}
 {illustrationId: chinaski-dobrak_od_kosti_gpt-4o-mini_v1_flux.1-dev}
 {promptId: chinaski-dobrak_od_kosti_gpt-4o-mini_v1}
 

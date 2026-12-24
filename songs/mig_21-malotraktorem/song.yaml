@@ -4,8 +4,8 @@ versions:
   v1:
     id: 388ac68e-c18c-4fa2-9460-675223b2e84e
     createdAt: '2026-12-12T08:32:48.000Z'
-    updatedAt: '2026-12-19T10:17:41.000Z'
-    revision: 6
+    updatedAt: '2026-12-23T14:12:33.000Z'
+    revision: 7
     youtubeId: 5XiVx5m7mcQ
 prompts:
   - id: mig_21-malotraktorem_gemini-3.5-flash-lite_v9

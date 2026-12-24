@@ -2,9 +2,11 @@
 {artist: Maxim Turbulenc}
 {key: C}
 {capo: 0}
+{tempo: 114}
 {range: c1-a1}
 {language: czech}
 {startMelody: c}
+{time: 4/4}
 {illustrationId: maxim_turbulenc-jede_jede_masinka_gpt-4o-mini_v1_flux.1-dev}
 {promptId: maxim_turbulenc-jede_jede_masinka_gpt-4o-mini_v1}
 

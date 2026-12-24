@@ -2,9 +2,11 @@
 {artist: Olympic}
 {key: G}
 {capo: 2}
+{tempo: 70}
 {range: g1-c2}
 {language: czech}
 {startMelody: h}
+{time: 4/4}
 {illustrationId: olympic-okno_me_lasky_gpt-4o-mini_v1_flux.1-dev}
 {promptId: olympic-okno_me_lasky_gpt-4o-mini_v1}
 

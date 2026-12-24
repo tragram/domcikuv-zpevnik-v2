@@ -2,9 +2,11 @@
 {artist: Epy De Mye}
 {key: Hm}
 {capo: 2}
+{tempo: 125}
 {range: h1-h2}
 {language: czech}
 {startMelody: h a}
+{time: 2/4}
 {illustrationId: epy_de_mye-tri_kralove_gpt-4o-mini_v1_flux.1-dev}
 {promptId: epy_de_mye-tri_kralove_gpt-4o-mini_v1}
 

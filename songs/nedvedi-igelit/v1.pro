@@ -2,9 +2,11 @@
 {artist: Nedvědi}
 {key: C}
 {capo: 4}
+{tempo: 110}
 {range: a1-a2}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: nedvedi-igelit_gpt-4o-mini_v1_flux.1-dev}
 {promptId: nedvedi-igelit_gpt-4o-mini_v1}
 

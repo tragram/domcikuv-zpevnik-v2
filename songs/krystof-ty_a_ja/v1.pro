@@ -2,9 +2,11 @@
 {artist: Kryštof}
 {key: G}
 {capo: 0}
+{tempo: 64}
 {range: d1-d3}
 {language: czech}
 {startMelody: g d}
+{time: 4/4}
 {illustrationId: krystof-ty_a_ja_gpt-4o-mini_v1_flux.1-dev}
 {promptId: krystof-ty_a_ja_gpt-4o-mini_v1}
 

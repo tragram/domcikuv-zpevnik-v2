@@ -4,9 +4,9 @@ versions:
   v1:
     id: mumford_sons-timshel_1752444000000
     createdAt: '2025-07-13T22:00:00.000Z'
-    updatedAt: '2026-07-07T19:21:43.000Z'
-    revision: 2
-    youtubeId: f8D7MLsNAb8
+    updatedAt: '2026-12-23T12:01:56.000Z'
+    revision: 3
+    youtubeId: 0aoOCZk6L4M
 prompts:
   - id: mumford_sons-timshel_gpt-4o-mini_v2
     songId: mumford_sons-timshel

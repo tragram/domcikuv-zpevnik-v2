@@ -4,8 +4,9 @@ versions:
   v1:
     id: sum_41-with_me_1778852659941
     createdAt: '2026-05-15T13:44:19.000Z'
-    updatedAt: '2026-06-15T10:36:36.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T12:02:26.000Z'
+    revision: 2
+    youtubeId: g8z-qP34-1Y
 prompts:
   - id: sum_41-with_me_gpt-5.4-mini_v7
     songId: sum_41-with_me

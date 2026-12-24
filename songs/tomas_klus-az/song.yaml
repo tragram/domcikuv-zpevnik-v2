@@ -4,8 +4,9 @@ versions:
   v1:
     id: tomas_klus-az_1792317238525
     createdAt: '2026-10-18T09:53:58.000Z'
-    updatedAt: '2026-10-25T13:10:22.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:31.000Z'
+    revision: 4
+    youtubeId: R5CUEQpJ3jM
 prompts:
   - id: tomas_klus-az_gpt-5.4-mini_v7
     songId: tomas_klus-az

@@ -2,9 +2,11 @@
 {artist: David a Goliáš}
 {key: C}
 {capo: 0}
+{tempo: 87}
 {range: c1-e2}
 {language: czech}
 {startMelody: c}
+{time: 4/4}
 {illustrationId: david_a_golias-jan_werich_jiri_voskovec_gpt-4o-mini_v1_flux.1-dev}
 {promptId: david_a_golias-jan_werich_jiri_voskovec_gpt-4o-mini_v1}
 

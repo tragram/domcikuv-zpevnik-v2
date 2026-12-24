@@ -2,9 +2,11 @@
 {artist: Hop Trop}
 {key: Dm}
 {capo: 0}
+{tempo: 125}
 {range: c1-a1}
 {language: czech}
 {startMelody: d d a}
+{time: 4/4}
 {illustrationId: hop_trop-tri_krize_gpt-4o-mini_v1_flux.1-dev}
 {promptId: hop_trop-tri_krize_gpt-4o-mini_v1}
 

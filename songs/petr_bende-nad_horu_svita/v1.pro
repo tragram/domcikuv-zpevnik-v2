@@ -2,9 +2,11 @@
 {artist: Petr Bende}
 {key: E}
 {capo: 0}
+{tempo: 50}
 {range: h1-h2}
 {language: czech}
 {startMelody: e h e}
+{time: 6/8}
 {illustrationId: petr_bende-nad_horu_svita_gpt-4o-mini_v1_flux.1-dev}
 {promptId: petr_bende-nad_horu_svita_gpt-4o-mini_v1}
 

@@ -2,7 +2,9 @@
 {artist: Jelen}
 {key: D}
 {capo: 0}
+{tempo: 146}
 {language: czech}
+{time: 4/4}
 {illustrationId: jelen-nebe_nad_prahou_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: jelen-nebe_nad_prahou_gpt-5.4-mini_v7}
 

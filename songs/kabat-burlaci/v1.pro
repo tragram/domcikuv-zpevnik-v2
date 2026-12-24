@@ -2,9 +2,11 @@
 {artist: Kabát}
 {key: Em}
 {capo: 0}
+{tempo: 125}
 {range: c1-c2}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: kabat-burlaci_gpt-4o-mini_v1_flux.1-dev}
 {promptId: kabat-burlaci_gpt-4o-mini_v1}
 

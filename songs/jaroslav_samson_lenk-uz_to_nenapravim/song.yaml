@@ -4,8 +4,8 @@ versions:
   v1:
     id: jaroslav_samson_lenk-uz_to_nenapravim_1442181600000
     createdAt: '2015-09-13T22:00:00.000Z'
-    updatedAt: '2026-02-08T17:34:53.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T12:01:35.000Z'
+    revision: 2
     youtubeId: oTEyvWjZ7jw
 prompts:
   - id: jaroslav_samson_lenk-uz_to_nenapravim_gpt-4o-mini_v1

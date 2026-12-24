@@ -2,9 +2,11 @@
 {artist: Greenhorns}
 {key: C}
 {capo: 0}
+{tempo: 101}
 {range: h1-g1}
 {language: czech}
 {startMelody: c g}
+{time: 4/4}
 {illustrationId: greenhorns-divka_s_vlasem_medovym_gpt-4o-mini_v1_flux.1-dev}
 {promptId: greenhorns-divka_s_vlasem_medovym_gpt-4o-mini_v1}
 

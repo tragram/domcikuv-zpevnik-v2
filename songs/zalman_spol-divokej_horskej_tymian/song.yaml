@@ -4,8 +4,8 @@ versions:
   v1:
     id: zalman_spol-divokej_horskej_tymian_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-07-16T19:28:12.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:02:19.000Z'
+    revision: 3
     youtubeId: gWhZOFxfiVc
 prompts:
   - id: zalman_spol-divokej_horskej_tymian_gpt-4o-mini_v1

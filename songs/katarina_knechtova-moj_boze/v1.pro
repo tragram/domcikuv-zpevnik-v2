@@ -2,7 +2,9 @@
 {artist: Katarína Knechtová}
 {key: A}
 {capo: 3}
+{tempo: 82}
 {language: slovak}
+{time: 4/4}
 {illustrationId: katarina_knechtova-moj_boze_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: katarina_knechtova-moj_boze_gpt-5.4-mini_v7}
 

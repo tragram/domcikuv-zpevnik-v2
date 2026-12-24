@@ -4,8 +4,8 @@ versions:
   v1:
     id: brutus-dlazebni_kostka_1783786189508
     createdAt: '2026-07-11T16:09:49.000Z'
-    updatedAt: '2026-07-12T09:12:19.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:19.000Z'
+    revision: 4
     youtubeId: sz9Tmq-BBB8
 prompts:
   - id: brutus-dlazebni_kostka_gpt-5.4-mini_v7

@@ -2,9 +2,11 @@
 {artist: Ready Kirken}
 {key: G}
 {capo: 0}
+{tempo: 139}
 {range: g1-g2}
 {language: czech}
 {startMelody: h d}
+{time: 4/4}
 {illustrationId: ready_kirken-zejtra_mam_gpt-4o-mini_v1_flux.1-dev}
 {promptId: ready_kirken-zejtra_mam_gpt-4o-mini_v1}
 

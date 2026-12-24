@@ -2,7 +2,9 @@
 {artist: Xavier Baumaxa}
 {key: G}
 {capo: 0}
+{tempo: 59}
 {language: czech}
+{time: 6/8}
 {illustrationId: xavier_baumaxa-datamtuja_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: xavier_baumaxa-datamtuja_gpt-5.4-mini_v7}
 

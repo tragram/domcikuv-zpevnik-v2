@@ -2,9 +2,11 @@
 {artist: Pacifik}
 {key: Am}
 {capo: 3}
+{tempo: 115}
 {range: g1-a2}
 {language: czech}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: pacifik-mississippi_blues_gpt-4o-mini_v1_flux.1-dev}
 {promptId: pacifik-mississippi_blues_gpt-4o-mini_v1}
 

@@ -4,8 +4,8 @@ versions:
   v1:
     id: lihova-jesterice_1773778701083
     createdAt: '2026-03-17T20:18:21.000Z'
-    updatedAt: '2026-11-26T13:43:58.000Z'
-    revision: 4
+    updatedAt: '2026-12-23T12:02:24.000Z'
+    revision: 5
 prompts:
   - id: lihova-jesterice_gpt-5-mini_v4
     songId: lihova-jesterice

@@ -2,9 +2,11 @@
 {artist: AG Flek}
 {key: Am}
 {capo: 3}
+{tempo: 64}
 {range: g1-g2}
 {language: czech}
 {startMelody: c d e}
+{time: 4/4}
 {illustrationId: ag_flek-carpe_diem_gpt-4o-mini_v2_flux.1-dev}
 {promptId: ag_flek-carpe_diem_gpt-4o-mini_v2}
 

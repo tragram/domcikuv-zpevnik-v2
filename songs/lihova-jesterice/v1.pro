@@ -2,9 +2,11 @@
 {artist: Lihová}
 {key: H}
 {capo: 1}
+{tempo: 151}
 {range: c#1-c#2}
 {language: czech}
 {startMelody: a# a# g# g# f# f# f# f# f#}
+{time: 4/4}
 {illustrationId: lihova-jesterice_gpt-5-mini_v4_nano-banana-2}
 {promptId: lihova-jesterice_gpt-5-mini_v4}
 

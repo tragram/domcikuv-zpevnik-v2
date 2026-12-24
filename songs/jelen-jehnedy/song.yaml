@@ -4,8 +4,8 @@ versions:
   v1:
     id: jelen-jehnedy_1775759850909
     createdAt: '2026-04-09T18:37:30.000Z'
-    updatedAt: '2026-05-05T14:08:52.000Z'
-    revision: 5
+    updatedAt: '2026-12-23T12:02:26.000Z'
+    revision: 6
     youtubeId: Z62pDkpQyHg
 prompts:
   - id: jelen-jehnedy_gpt-5-mini_v4

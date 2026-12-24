@@ -2,9 +2,11 @@
 {artist: El Cuarteto de Nos}
 {key: D}
 {capo: 0}
+{tempo: 103}
 {range: d1-e2}
 {language: spanish}
 {startMelody: f#-a}
+{time: 4/4}
 {illustrationId: el_cuarteto_de_nos-no_quiero_ser_normal_gpt-4o-mini_v1_flux.1-dev}
 {promptId: el_cuarteto_de_nos-no_quiero_ser_normal_gpt-4o-mini_v1}
 

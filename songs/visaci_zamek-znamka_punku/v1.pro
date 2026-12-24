@@ -2,9 +2,11 @@
 {artist: Visací zámek}
 {key: E}
 {capo: 0}
+{tempo: 155}
 {range: e1-d1}
 {language: czech}
 {startMelody: e d}
+{time: 4/4}
 {illustrationId: visaci_zamek-znamka_punku_gpt-4o-mini_v1_flux.1-dev}
 {promptId: visaci_zamek-znamka_punku_gpt-4o-mini_v1}
 

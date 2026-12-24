@@ -2,9 +2,11 @@
 {artist: Nerez}
 {key: Em}
 {capo: 0}
+{tempo: 188}
 {range: h1-h2}
 {language: czech}
 {startMelody: h}
+{time: 4/4}
 {illustrationId: nerez-ja_s_tebou_zit_nebudu_gpt-4o-mini_v1_flux.1-dev}
 {promptId: nerez-ja_s_tebou_zit_nebudu_gpt-4o-mini_v1}
 

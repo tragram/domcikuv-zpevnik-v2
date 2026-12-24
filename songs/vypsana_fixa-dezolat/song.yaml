@@ -4,8 +4,8 @@ versions:
   v1:
     id: vypsana_fixa-dezolat_1783780336335
     createdAt: '2026-07-11T14:32:16.000Z'
-    updatedAt: '2026-07-12T12:31:02.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T14:12:19.000Z'
+    revision: 2
     youtubeId: ascEL_ZX60M
 prompts:
   - id: vypsana_fixa-dezolat_gpt-5.4-mini_v7

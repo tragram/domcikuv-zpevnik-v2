@@ -4,8 +4,8 @@ versions:
   v1:
     id: nedvedi-franky_dlouhan_1783799798971
     createdAt: '2026-07-11T19:56:38.000Z'
-    updatedAt: '2026-07-15T16:25:46.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T14:12:20.000Z'
+    revision: 3
     youtubeId: plBLqmqtzpA
 prompts:
   - id: nedvedi-franky_dlouhan_gpt-5.4-mini_v7

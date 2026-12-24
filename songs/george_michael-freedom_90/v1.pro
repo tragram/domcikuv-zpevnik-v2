@@ -2,7 +2,9 @@
 {artist: George Michael}
 {key: A}
 {capo: 2}
+{tempo: 92}
 {language: english}
+{time: 4/4}
 {illustrationId: george_michael-freedom_90_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: george_michael-freedom_90_gpt-5.4-mini_v7}
 

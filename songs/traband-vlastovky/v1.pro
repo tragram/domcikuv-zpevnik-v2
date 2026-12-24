@@ -2,9 +2,11 @@
 {artist: Traband}
 {key: Dm}
 {capo: 0}
+{tempo: 88}
 {range: a1-f2}
 {language: czech}
 {startMelody: d d c a}
+{time: 4/4}
 {illustrationId: traband-vlastovky_gpt-4o-mini_v2_flux.1-dev}
 {promptId: traband-vlastovky_gpt-4o-mini_v2}
 

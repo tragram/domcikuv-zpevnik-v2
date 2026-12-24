@@ -2,9 +2,11 @@
 {artist: Václav Neckář}
 {key: C}
 {capo: 2}
+{tempo: 130}
 {range: g1-c#2}
 {language: czech}
 {startMelody: g}
+{time: 4/4}
 {illustrationId: vaclav_neckar-tu_kytaru_jsem_koupil_kvuli_tobe_gpt-4o-mini_v1_flux.1-dev}
 {promptId: vaclav_neckar-tu_kytaru_jsem_koupil_kvuli_tobe_gpt-4o-mini_v1}
 

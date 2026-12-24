@@ -2,9 +2,11 @@
 {artist: Mumford & Sons}
 {key: Am}
 {capo: 5}
+{tempo: 139}
 {range: a1-c2}
 {language: english}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: mumford_sons-little_lion_man_gpt-4o-mini_v2_flux.1-dev}
 {promptId: mumford_sons-little_lion_man_gpt-4o-mini_v2}
 

@@ -2,7 +2,9 @@
 {artist: Traband}
 {key: Hm}
 {capo: 0}
+{tempo: 113}
 {language: czech}
+{time: 4/4}
 {illustrationId: traband-o_malem_rytiri_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: traband-o_malem_rytiri_gpt-5.4-mini_v7}
 

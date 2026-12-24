@@ -2,7 +2,9 @@
 {artist: Zdeněk Svěrák, Jaroslav Uhlíř}
 {key: C}
 {capo: 0}
+{tempo: 130}
 {language: czech}
+{time: 3/4}
 {illustrationId: zdenek_sverak_jaroslav_uhlir-severni_vitr_gpt-6.1-terra_v9_gpt-image-2.6-flare}
 {promptId: zdenek_sverak_jaroslav_uhlir-severni_vitr_gpt-6.1-terra_v9}
 

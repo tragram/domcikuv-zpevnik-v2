@@ -4,8 +4,8 @@ versions:
   v1:
     id: cechomor-promeny_1765291950000
     createdAt: '2025-12-09T14:52:30.000Z'
-    updatedAt: '2026-09-10T11:57:42.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T12:01:15.000Z'
+    revision: 3
     youtubeId: x8zBm265v9Y
 prompts:
   - id: cechomor-promeny_gpt-4o-mini_v2

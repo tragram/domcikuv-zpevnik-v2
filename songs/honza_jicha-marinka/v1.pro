@@ -2,8 +2,10 @@
 {artist: Honza Jícha}
 {key: Am}
 {capo: 0}
+{tempo: 120}
 {range: a1-c2}
 {language: czech}
+{time: 2/4}
 {illustrationId: honza_jicha-marinka_gpt-6.1-terra_v9_gpt-image-2.6-flare}
 {promptId: honza_jicha-marinka_gpt-6.1-terra_v9}
 

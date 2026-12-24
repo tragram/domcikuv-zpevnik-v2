@@ -2,9 +2,11 @@
 {artist: Karel Hašler}
 {key: G}
 {capo: 0}
+{tempo: 196}
 {range: e1-d1}
 {language: czech}
 {startMelody: g g f e}
+{time: 3/4}
 {illustrationId: karel_hasler-na_pankraci_gpt-6.1-terra_v9_gpt-image-2.6-flare}
 {promptId: karel_hasler-na_pankraci_gpt-6.1-terra_v9}
 

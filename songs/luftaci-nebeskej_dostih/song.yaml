@@ -4,8 +4,8 @@ versions:
   v1:
     id: de08250e-e1a3-4f12-8da5-28301a07f57f
     createdAt: '2026-12-12T11:47:21.000Z'
-    updatedAt: '2026-12-12T15:48:51.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:34.000Z'
+    revision: 4
     youtubeId: t84jF0ruTcY
 prompts:
   - id: luftaci-nebeskej_dostih_gemini-3.5-flash-lite_v9

@@ -2,7 +2,9 @@
 {artist: Traband}
 {key: G}
 {capo: 0}
+{tempo: 140}
 {language: czech}
+{time: 4/4}
 {illustrationId: traband-na_sirem_mori_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: traband-na_sirem_mori_gpt-5.4-mini_v7}
 

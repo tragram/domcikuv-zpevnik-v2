@@ -2,9 +2,11 @@
 {artist: Bo Burnham}
 {key: E}
 {capo: 0}
+{tempo: 103}
 {range: h1-c#2}
 {language: english}
 {startMelody: e}
+{time: 4/4}
 {illustrationId: bo_burnham-lower_your_expectations_gpt-6.1-terra_v7_gpt-image-2.6-flare}
 {promptId: bo_burnham-lower_your_expectations_gpt-6.1-terra_v7}
 

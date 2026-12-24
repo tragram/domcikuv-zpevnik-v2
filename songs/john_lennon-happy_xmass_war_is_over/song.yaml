@@ -4,8 +4,8 @@ versions:
   v1:
     id: 3276653c-bfc6-4089-b2f5-78a6e277e4a5
     createdAt: '2026-12-13T13:46:42.000Z'
-    updatedAt: '2026-12-13T14:20:10.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T14:12:34.000Z'
+    revision: 3
     youtubeId: g_kj60DIq2M
 prompts:
   - id: john_lennon-happy_xmass_war_is_over_gemini-3.5-flash-lite_v9

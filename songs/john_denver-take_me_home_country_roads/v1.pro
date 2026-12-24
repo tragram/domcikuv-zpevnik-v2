@@ -2,9 +2,11 @@
 {artist: John Denver}
 {key: D}
 {capo: 3}
+{tempo: 88}
 {range: a1-h2}
 {language: english}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: john_denver-take_me_home_country_roads_gpt-4o-mini_v1_flux.1-dev}
 {promptId: john_denver-take_me_home_country_roads_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Wise Guys}
 {key: C}
 {capo: 0}
+{tempo: 113}
 {range: a1-f#2}
 {language: german}
 {startMelody: c c a g}
+{time: 4/4}
 {illustrationId: wise_guys-denglish_gpt-4o-mini_v1_flux.1-dev}
 {promptId: wise_guys-denglish_gpt-4o-mini_v1}
 

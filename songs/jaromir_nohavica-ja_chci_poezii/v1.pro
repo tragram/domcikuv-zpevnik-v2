@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: Em}
 {capo: 2}
+{tempo: 95}
 {range: a1-c2}
 {language: czech}
 {startMelody: e f#}
+{time: 4/4}
 {illustrationId: jaromir_nohavica-ja_chci_poezii_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-ja_chci_poezii_gpt-4o-mini_v1}
 

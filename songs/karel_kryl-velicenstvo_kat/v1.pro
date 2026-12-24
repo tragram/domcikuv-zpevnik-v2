@@ -2,8 +2,10 @@
 {artist: Karel Kryl}
 {key: Am}
 {capo: 4}
+{tempo: 136}
 {range: g1-a2}
 {language: czech}
+{time: 4/4}
 {illustrationId: karel_kryl-velicenstvo_kat_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_kryl-velicenstvo_kat_gpt-4o-mini_v1}
 

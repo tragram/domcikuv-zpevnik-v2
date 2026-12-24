@@ -2,7 +2,9 @@
 {artist: Chris Isaak}
 {key: H}
 {capo: 0}
+{tempo: 112}
 {language: english}
+{time: 4/4}
 {illustrationId: chris_isaak-wicked_game_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: chris_isaak-wicked_game_gpt-5.4-mini_v7}
 

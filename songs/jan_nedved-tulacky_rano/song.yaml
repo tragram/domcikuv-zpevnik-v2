@@ -4,8 +4,8 @@ versions:
   v1:
     id: jan_nedved-tulacky_rano_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-02-08T17:34:15.000Z'
-    revision: 1
+    updatedAt: '2026-12-23T12:01:31.000Z'
+    revision: 2
     youtubeId: o9LA1i3SjZs
 prompts:
   - id: jan_nedved-tulacky_rano_gpt-4o-mini_v1

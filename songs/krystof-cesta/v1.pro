@@ -2,9 +2,11 @@
 {artist: Kryštof}
 {key: C}
 {capo: 5}
+{tempo: 57}
 {range: g1-f1}
 {language: czech}
 {startMelody: c g}
+{time: 6/8}
 {illustrationId: krystof-cesta_gpt-4o-mini_v1_flux.1-dev}
 {promptId: krystof-cesta_gpt-4o-mini_v1}
 

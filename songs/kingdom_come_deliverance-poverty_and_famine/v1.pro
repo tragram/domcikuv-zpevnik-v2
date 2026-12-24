@@ -2,9 +2,11 @@
 {artist: Kingdom Come Deliverance}
 {key: G}
 {capo: 0}
+{tempo: 60}
 {range: c1-h1}
 {language: czech}
 {startMelody: g}
+{time: 2/4}
 {illustrationId: kingdom_come_deliverance-poverty_and_famine_gpt-4o-mini_v2_flux.1-dev}
 {promptId: kingdom_come_deliverance-poverty_and_famine_gpt-4o-mini_v2}
 

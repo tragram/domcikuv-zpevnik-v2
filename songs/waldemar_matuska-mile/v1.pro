@@ -2,7 +2,9 @@
 {artist: Waldemar Matuška}
 {key: G}
 {capo: 7}
+{tempo: 122}
 {language: czech}
+{time: 4/4}
 {illustrationId: waldemar_matuska-mile_gpt-4o-mini_v1_flux.1-dev}
 {promptId: waldemar_matuska-mile_gpt-4o-mini_v1}
 

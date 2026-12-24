@@ -4,8 +4,8 @@ versions:
   v1:
     id: aneta_langerova-svata_kordula_1785532096750
     createdAt: '2026-07-31T21:08:16.000Z'
-    updatedAt: '2026-08-10T14:41:29.000Z'
-    revision: 3
+    updatedAt: '2026-12-23T14:12:26.000Z'
+    revision: 4
     youtubeId: 0kdQ3g52_oo
 prompts:
   - id: aneta_langerova-svata_kordula_gpt-5.4-mini_v7

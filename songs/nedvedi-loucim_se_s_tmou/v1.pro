@@ -2,9 +2,11 @@
 {artist: Nedvědi}
 {key: D}
 {capo: 0}
+{tempo: 119}
 {range: d1-h1}
 {language: czech}
 {startMelody: f#}
+{time: 3/4}
 {illustrationId: nedvedi-loucim_se_s_tmou_gpt-4o-mini_v1_flux.1-dev}
 {promptId: nedvedi-loucim_se_s_tmou_gpt-4o-mini_v1}
 

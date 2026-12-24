@@ -2,9 +2,11 @@
 {artist: Nightwork}
 {key: Fm}
 {capo: 0}
+{tempo: 145}
 {range: f1-g2}
 {language: czech}
 {startMelody: c}
+{time: 4/4}
 {illustrationId: nightwork-maja_gpt-6-luna_v7_gpt-image-2.6-flare}
 {promptId: nightwork-maja_gpt-6-luna_v7}
 

@@ -4,8 +4,8 @@ versions:
   v1:
     id: mnaga_a_zdorp-rodne_lany_1790010301964
     createdAt: '2026-09-21T17:05:01.000Z'
-    updatedAt: '2026-09-21T17:05:16.000Z'
-    revision: 2
+    updatedAt: '2026-12-23T14:12:31.000Z'
+    revision: 3
     youtubeId: x9-8Oa_HxMQ
 prompts:
   - id: mnaga_a_zdorp-rodne_lany_gpt-5.4-mini_v7

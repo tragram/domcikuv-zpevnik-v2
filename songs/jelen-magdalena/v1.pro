@@ -2,8 +2,10 @@
 {artist: Jelen}
 {key: G}
 {capo: 2}
+{tempo: 136}
 {language: czech}
 {startMelody: g g f#}
+{time: 4/4}
 {illustrationId: jelen-magdalena_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jelen-magdalena_gpt-4o-mini_v1}
 

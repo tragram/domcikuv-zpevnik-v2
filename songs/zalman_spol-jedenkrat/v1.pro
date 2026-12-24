@@ -2,9 +2,11 @@
 {artist: Žalman & Spol.}
 {key: Hm}
 {capo: 2}
+{tempo: 119}
 {range: a1-h2}
 {language: czech}
 {startMelody: h}
+{time: 4/4}
 {illustrationId: zalman_spol-jedenkrat_gpt-4o-mini_v1_flux.1-dev}
 {promptId: zalman_spol-jedenkrat_gpt-4o-mini_v1}
 

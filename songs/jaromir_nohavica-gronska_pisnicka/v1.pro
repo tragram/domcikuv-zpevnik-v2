@@ -2,9 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: D}
 {capo: 3}
+{tempo: 101}
 {range: a1-h2}
 {language: czech}
 {startMelody: a}
+{time: 4/4}
 {illustrationId: jaromir_nohavica-gronska_pisnicka_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-gronska_pisnicka_gpt-4o-mini_v1}
 

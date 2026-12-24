@@ -2,9 +2,11 @@
 {artist: Folk}
 {key: Am}
 {capo: 0}
+{tempo: 116}
 {range: a1-c2}
 {language: finnish}
 {startMelody: e a}
+{time: 2/4}
 {illustrationId: folk-sakkijarven_polkka_gpt-4o-mini_v1_flux.1-dev}
 {promptId: folk-sakkijarven_polkka_gpt-4o-mini_v1}
 

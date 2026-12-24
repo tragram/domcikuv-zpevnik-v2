@@ -2,7 +2,9 @@
 {artist: Petr Kalandra}
 {key: G}
 {capo: 0}
+{tempo: 66}
 {language: czech}
+{time: 4/4}
 {illustrationId: petr_kalandra-nebeska_brana_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: petr_kalandra-nebeska_brana_gpt-5.4-mini_v7}
 

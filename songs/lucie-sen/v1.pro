@@ -2,9 +2,11 @@
 {artist: Lucie}
 {key: E}
 {capo: 0}
+{tempo: 96}
 {range: c#1-c#2}
 {language: czech}
 {startMelody: c# e g#}
+{time: 4/4}
 {illustrationId: lucie-sen_gpt-4o-mini_v1_flux.1-dev}
 {promptId: lucie-sen_gpt-4o-mini_v1}
 

@@ -2,9 +2,11 @@
 {artist: Hansard & Irglová}
 {key: C}
 {capo: 3}
+{tempo: 70}
 {range: a1-a2}
 {language: english}
 {startMelody: c}
+{time: 4/4}
 {illustrationId: hansard_irglova-falling_slowly_gpt-4o-mini_v1_flux.1-dev}
 {promptId: hansard_irglova-falling_slowly_gpt-4o-mini_v1}
 

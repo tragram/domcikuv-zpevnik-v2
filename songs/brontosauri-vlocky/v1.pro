@@ -2,9 +2,11 @@
 {artist: Brontosauři}
 {key: D}
 {capo: 3}
+{tempo: 126}
 {range: h1-g1}
 {language: czech}
 {startMelody: f#}
+{time: 4/4}
 {illustrationId: brontosauri-vlocky_gpt-4o-mini_v1_flux.1-dev}
 {promptId: brontosauri-vlocky_gpt-4o-mini_v1}
 

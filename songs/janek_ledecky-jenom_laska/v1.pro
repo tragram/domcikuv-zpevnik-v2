@@ -2,9 +2,11 @@
 {artist: Janek Ledecký}
 {key: G}
 {capo: 7}
+{tempo: 70}
 {range: e1-g2}
 {language: czech}
 {startMelody: h}
+{time: 4/4}
 {illustrationId: janek_ledecky-jenom_laska_gpt-4o-mini_v1_flux.1-dev}
 {promptId: janek_ledecky-jenom_laska_gpt-4o-mini_v1}
 

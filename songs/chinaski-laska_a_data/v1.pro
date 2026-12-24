@@ -2,7 +2,9 @@
 {artist: Chinaski}
 {key: D}
 {capo: 1}
+{tempo: 78}
 {language: czech}
+{time: 4/4}
 {illustrationId: chinaski-laska_a_data_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: chinaski-laska_a_data_gpt-5.4-mini_v7}
 

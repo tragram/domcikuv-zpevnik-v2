@@ -4,8 +4,8 @@ versions:
   v1:
     id: koa-lajla_tov_dobrou_noc_1786354504994
     createdAt: '2026-08-10T09:35:04.000Z'
-    updatedAt: '2026-08-10T10:32:43.000Z'
-    revision: 6
+    updatedAt: '2026-12-23T14:12:27.000Z'
+    revision: 7
     youtubeId: BRQkgxHM57M
 prompts:
   - id: koa-lajla_tov_dobrou_noc_gpt-5.4-mini_v7

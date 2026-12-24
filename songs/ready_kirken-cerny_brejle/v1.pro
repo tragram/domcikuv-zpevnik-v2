@@ -2,9 +2,11 @@
 {artist: Ready Kirken}
 {key: A}
 {capo: 2}
+{tempo: 131}
 {range: g#1-c2}
 {language: czech}
 {startMelody: c# h c# a}
+{time: 4/4}
 {illustrationId: ready_kirken-cerny_brejle_gpt-4o-mini_v1_flux.1-dev}
 {promptId: ready_kirken-cerny_brejle_gpt-4o-mini_v1}
 

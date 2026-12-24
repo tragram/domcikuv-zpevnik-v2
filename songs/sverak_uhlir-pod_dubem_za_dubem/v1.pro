@@ -2,9 +2,11 @@
 {artist: Svěrák & Uhlíř}
 {key: Am}
 {capo: 3}
+{tempo: 71}
 {range: g#1-a2}
 {language: czech}
 {startMelody: a a a}
+{time: 2/4}
 {illustrationId: sverak_uhlir-pod_dubem_za_dubem_gpt-4o-mini_v2_flux.1-dev}
 {promptId: sverak_uhlir-pod_dubem_za_dubem_gpt-4o-mini_v2}
 

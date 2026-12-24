@@ -2,9 +2,11 @@
 {artist: Nedvědi}
 {key: G}
 {capo: 5}
+{tempo: 69}
 {range: d1-a2}
 {language: czech}
 {startMelody: d}
+{time: 4/4}
 {illustrationId: nedvedi-skladanka_gpt-4o-mini_v1_flux.1-dev}
 {promptId: nedvedi-skladanka_gpt-4o-mini_v1}
 
