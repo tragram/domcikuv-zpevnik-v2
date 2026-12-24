@@ -1731,6 +1731,10 @@ msgstr "Odebrat z oblíbených"
 msgid "Remove it from this device"
 msgstr "Odebrat ho z tohoto zařízení"
 
+#: src/web/components/FavoriteButton.tsx
+msgid "Removed from your songbook"
+msgstr "Odebráno ze zpěvníku"
+
 #: src/web/components/CustomError.tsx
 msgid "Repair and reload"
 msgstr "Opravit a načíst znovu"
@@ -2424,6 +2428,10 @@ msgstr "Zkouším znovu…"
 #: src/web/features/SongView/components/SongVersionBadge.tsx
 msgid "Unavailable"
 msgstr "Nedostupné"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Undo"
+msgstr "Vrátit zpět"
 
 #: src/web/features/Editor/EditorToolbar.tsx
 msgid "Undo clear"

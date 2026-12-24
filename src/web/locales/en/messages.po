@@ -1731,6 +1731,10 @@ msgstr "Remove from favorites"
 msgid "Remove it from this device"
 msgstr "Remove it from this device"
 
+#: src/web/components/FavoriteButton.tsx
+msgid "Removed from your songbook"
+msgstr "Removed from your songbook"
+
 #: src/web/components/CustomError.tsx
 msgid "Repair and reload"
 msgstr "Repair and reload"
@@ -2424,6 +2428,10 @@ msgstr "Trying again…"
 #: src/web/features/SongView/components/SongVersionBadge.tsx
 msgid "Unavailable"
 msgstr "Unavailable"
+
+#: src/web/components/FavoriteButton.tsx
+msgid "Undo"
+msgstr "Undo"
 
 #: src/web/features/Editor/EditorToolbar.tsx
 msgid "Undo clear"

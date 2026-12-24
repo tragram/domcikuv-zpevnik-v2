@@ -6,10 +6,13 @@ import { createMemoryHistory, createRootRoute, createRoute, createRouter, Router
 import { expect, it, vi } from "vitest";
 import { SongData } from "src/lib/songData";
 import type { WaitingChange } from "~/lib/songbook-changes";
+import { toast } from "sonner";
 import { withI18n } from "~/lib/test-i18n";
 import { FavoriteButton, useToggleFavorite } from "./FavoriteButton";
 
 vi.mock("~/hooks/use-is-online", () => ({ getIsOnline: () => true, useIsOnline: () => true }));
+
+vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { dismiss: vi.fn(), success: vi.fn(), error: vi.fn(), info: vi.fn() }) }));
 
 /** What was changed; offline.test.ts covers how it gets to the server. */
 const waiting = (cache: QueryClient) =>
@@ -76,6 +79,32 @@ it.each([
   } finally {
     await act(async () => root.unmount());
     container.remove();
+    cache.clear();
+    vi.unstubAllGlobals();
+  }
+});
+
+it("brings back the saved key, capo and version when a removal is undone", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const cache = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
+  const saved = { songId: "song", pinnedVersionId: "arrangement", keyIndex: 7, capo: null };
+  cache.setQueryData(["favorites", "viewer"], [saved]);
+  const song = new SongData({ id: "song", versionId: "displayed", title: "Song", artist: "Artist", chordpro: "[D]Lyrics", capo: 2,
+    externalSource: null, createdAt: "2026-01-01", updatedAt: "2026-01-01" });
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  const pause = () => new Promise((resolve) => setTimeout(resolve, 10));
+  try {
+    await act(async () => root.render(withI18n(<QueryClientProvider client={cache}><FavoriteButton song={song} userId="viewer" /></QueryClientProvider>)));
+    await act(async () => { container.querySelector("button")!.click(); await pause(); });
+    expect(waiting(cache)).toEqual([{ songId: "song", kind: "remove" }]);
+    const [message, options] = vi.mocked(toast).mock.lastCall!;
+    expect(message).toBe("Removed from your songbook");
+    await act(async () => { (options!.action as unknown as { onClick: () => void }).onClick(); await pause(); });
+    expect(waiting(cache)).toEqual([{ kind: "add", ...saved }]);
+    expect(container.querySelector("svg.fill-current")).not.toBeNull();
+  } finally {
+    await act(async () => root.unmount());
     cache.clear();
     vi.unstubAllGlobals();
   }
