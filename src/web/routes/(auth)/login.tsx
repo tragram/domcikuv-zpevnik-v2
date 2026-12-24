@@ -66,7 +66,7 @@ function LoginForm() {
           // redirecting, so the destination renders complete instead of
           // hearts/toolbar icons popping in after arrival.
           await refreshUserData();
-          navigate({ to: redirectURL });
+          navigate({ href: redirectURL });
         },
       },
     ).catch(showError);
@@ -154,7 +154,7 @@ function LoginForm() {
                       setLoginError(undefined);
                     },
                     onSuccess: async () => {
-                      navigate({ to: redirectURL });
+                      navigate({ href: redirectURL });
                     },
                     onError: (ctx) => {
                       showError(ctx.error);
@@ -183,7 +183,7 @@ function LoginForm() {
                       setLoginError(undefined);
                     },
                     onSuccess: async () => {
-                      navigate({ to: redirectURL });
+                      navigate({ href: redirectURL });
                     },
                     onError: (ctx) => {
                       showError(ctx.error);

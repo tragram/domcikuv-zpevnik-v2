@@ -72,7 +72,7 @@ function SignupForm() {
       // redirecting, so the destination renders complete instead of
       // hearts/toolbar icons popping in after arrival.
       await refreshUserData();
-      navigate({ to: safeRedirectURL });
+      navigate({ href: safeRedirectURL });
     }
   };
 

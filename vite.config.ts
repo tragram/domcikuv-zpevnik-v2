@@ -39,7 +39,8 @@ export default defineConfig(({ mode }) => {
       }),
       TanStackRouterVite({
         target: "react",
-        autoCodeSplitting: true,
+        // The code it adds for hot reloading breaks importing a page in a test.
+        autoCodeSplitting: !isTest,
         routesDirectory: "src/web/routes",
         generatedRouteTree: "src/web/routeTree.gen.ts",
       }),

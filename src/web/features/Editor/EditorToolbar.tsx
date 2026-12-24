@@ -1,8 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Link,
-  useLocation,
   useNavigate,
+  useRouter,
 } from "@tanstack/react-router";
 import {
   CloudUpload,
@@ -114,7 +114,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
   editorSettings,
 }) => {
   const navigate = useNavigate();
-  const location = useLocation();
+  const router = useRouter();
   const isOnline = useIsOnline();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmation, setConfirmation] = useState<{ publish: boolean } | null>(null);
@@ -125,12 +125,13 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
   const queryClient = useQueryClient();
 
   const handleLoginRedirect = () => {
-    navigate({
-      to: "/login",
-      search: {
-        redirect: location.pathname,
-      },
+    // Drafts belong to a version. Without naming it, the editor could open the
+    // one saved in the songbook after the login, and the draft would seem lost.
+    const { href } = router.buildLocation({
+      to: ".",
+      search: (search) => ({ ...search, version: versionId }),
     });
+    navigate({ to: "/login", search: { redirect: href } });
   };
 
   const generateIllustrationInBackground = (songId: string, versionId?: string) => {
