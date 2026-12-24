@@ -194,7 +194,7 @@ describe("sortSongs", () => {
     ]);
   });
 
-  it("hides songs without a range when sorting by range in either direction", () => {
+  it("puts songs without a range last when sorting by range in either direction", () => {
     const higher = song({
       id: "higher",
       range: { semitones: 10 } as SongData["range"],
@@ -203,11 +203,11 @@ describe("sortSongs", () => {
       id: "lower",
       range: { semitones: 0 } as SongData["range"],
     });
-    const withoutRange = song({ id: "without", range: undefined });
-    const songs = [higher, withoutRange, lower];
-    expect(sortSongs(songs, "range", "ascending")).toEqual([lower, higher]);
-    expect(sortSongs(songs, "range", "descending")).toEqual([higher, lower]);
-    expect(sortSongs(songs, "title", "ascending")).toContain(withoutRange);
+    const unknownB = song({ id: "b", title: "B", range: undefined });
+    const unknownA = song({ id: "a", title: "A", range: undefined });
+    const songs = [unknownB, higher, unknownA, lower];
+    expect(sortSongs(songs, "range", "ascending")).toEqual([lower, higher, unknownA, unknownB]);
+    expect(sortSongs(songs, "range", "descending")).toEqual([higher, lower, unknownA, unknownB]);
   });
 
   it("does not mutate the input array", () => {

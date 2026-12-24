@@ -126,8 +126,13 @@ const getSortCompareFunction =
     let comparison: number;
 
     if (sortByField === "range") {
-      const aSemi = a.range?.semitones ?? -Infinity;
-      const bSemi = b.range?.semitones ?? -Infinity;
+      const aSemi = a.range?.semitones;
+      const bSemi = b.range?.semitones;
+      // Songs without a known range come last in both directions.
+      if (aSemi === undefined || bSemi === undefined) {
+        if (aSemi !== bSemi) return aSemi === undefined ? 1 : -1;
+        return a.title.localeCompare(b.title);
+      }
       comparison =
         aSemi === bSemi ? a.title.localeCompare(b.title) : aSemi - bSemi;
     } else if (sortByField === "dateAdded") {
@@ -147,7 +152,4 @@ export const sortSongs = (
   field: SortField,
   order: SortOrder,
 ): SongData[] =>
-  (field === "range"
-    ? songs.filter((song) => song.range?.semitones !== undefined)
-    : songs
-  ).toSorted(getSortCompareFunction(field, order));
+  songs.toSorted(getSortCompareFunction(field, order));
