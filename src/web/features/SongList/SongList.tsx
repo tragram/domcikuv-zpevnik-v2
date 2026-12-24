@@ -30,6 +30,7 @@ import { cn } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
 import { SongDB } from "~/types/types";
 import { useFilterSettingsStore } from "../SongView/hooks/filterSettingsStore";
+import { useQueryStore } from "./searchStore";
 import SongRow from "./SongRow";
 import Toolbar from "./Toolbar/Toolbar";
 import { useDisplayedSongs } from "./useDisplayedSongs";
@@ -56,7 +57,7 @@ function SongList({
     { defaultValue: 0, storageSync: false },
   );
 
-  const { songs, bestLocalScore, foreignSongbookOwner, songbookFailed } = useDisplayedSongs(
+  const { songs, bestLocalScore, betterMatchHidden, foreignSongbookOwner, songbookFailed } = useDisplayedSongs(
     songDB,
     userData,
   );
@@ -82,6 +83,7 @@ function SongList({
     }
   }, [songbookFailed, t]);
   const { resetFilters } = useFilterSettingsStore();
+  const { query, setQuery } = useQueryStore();
   const isToolbarVisible = useScrollDirection();
   const isOnline = useIsOnline();
 
@@ -213,6 +215,7 @@ function SongList({
   const showUnifiedEmptyState =
     !hasInternalResults &&
     !hasPendingResults &&
+    !betterMatchHidden &&
     (!canSearchExternal ||
       (hasTriggeredExternalSearch &&
         !isLoadingExternal &&
@@ -360,6 +363,21 @@ function SongList({
         ref={refreshTarget}
         className={cn("pt-[72px] sm:pt-20 pb-2", playlistMode && "pb-24")}
       >
+        {/* The filters also apply to the search, so say when they are in the way. */}
+        {betterMatchHidden && (
+          <div className="container mx-auto flex max-w-3xl flex-col items-center gap-3 px-4 py-6 text-center">
+            <p className="text-sm text-muted-foreground">
+              {hasInternalResults
+                ? <Trans>Your filters hide a better match.</Trans>
+                : <Trans>Your filters hide the songs that match your search.</Trans>}
+            </p>
+            <Button variant="secondary" className="gap-2" onClick={resetFilters}>
+              <Search className="h-4 w-4" />
+              <Trans>Reset filters and search all songs</Trans>
+            </Button>
+          </div>
+        )}
+
         {/* SECTION 1: Internal Songs */}
         {hasInternalResults && renderInternalSongs()}
 
@@ -406,7 +424,7 @@ function SongList({
 
           {showSearchTrigger && (
             <div className="flex flex-col items-center justify-center py-6 gap-3">
-              {!hasInternalResults && !hasPendingResults && (
+              {!hasInternalResults && !hasPendingResults && !betterMatchHidden && (
                 <p className="text-muted-foreground text-sm">
                   <Trans>No local songs found.</Trans>
                 </p>
@@ -469,14 +487,18 @@ function SongList({
         ) : showUnifiedEmptyState && (
           <div className="flex flex-col h-full w-full items-center justify-center">
             <div className="text-primary text-center text-xl font-bold sm:text-2xl border border-dashed p-8 rounded-lg m-6 w-[80%] max-w-[800px] items-center justify-center leading-[1.7] lg:p-16">
-              <p><Trans>No songs fulfill all the filters set!</Trans></p>
+              <p>
+                {query
+                  ? <Trans>No songs match your search.</Trans>
+                  : <Trans>No songs fulfill all the filters set!</Trans>}
+              </p>
               {showNoExternalResults && (
                 <p className="text-sm font-normal text-muted-foreground">
                   <Trans>No results found in external libraries either.</Trans>
                 </p>
               )}
-              <Button variant="outline" className="mt-6" onClick={resetFilters}>
-                <Trans>Reset all filters</Trans>
+              <Button variant="outline" className="mt-6" onClick={query ? () => setQuery("") : resetFilters}>
+                {query ? <Trans>Clear search</Trans> : <Trans>Reset all filters</Trans>}
               </Button>
             </div>
           </div>

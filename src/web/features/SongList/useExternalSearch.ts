@@ -8,6 +8,7 @@ import { useIsOnline } from "~/hooks/use-is-online";
 import { SongData } from "src/lib/songData";
 import type { ExternalSearchResult } from "src/lib/contracts/external-search-schema";
 import { useQueryStore } from "./searchStore";
+import { CLOSE_MATCH_SCORE } from "./songSearch";
 
 // Stable identity so react-query only re-runs the select when the data changes.
 // The cache keeps the raw API rows; SongData is built on read because a class
@@ -21,7 +22,7 @@ const toSongData = (rows: ExternalSearchResult[]) =>
  * search visible if the import itself creates a close local match.
  */
 export const isWorthSearchingOnline = (query: string, bestLocalScore: number, triggered: boolean) =>
-  !!query && (triggered || bestLocalScore > 0.05 || query.trim().length >= 7);
+  !!query && (triggered || bestLocalScore > CLOSE_MATCH_SCORE || query.trim().length >= 7);
 
 /**
  * Online ("external") search against third-party song libraries. Kept separate

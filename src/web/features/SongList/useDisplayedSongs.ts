@@ -9,20 +9,23 @@ import { SongData } from "src/lib/songData";
 import type { SongDB, SortSettings } from "~/types/types";
 import { songbookEntriesQueryOptions, type UserData } from "~/hooks/use-user-data";
 import { useQueryStore } from "./searchStore";
-import { songSearchKeys } from "./songSearch";
+import { CLOSE_MATCH_SCORE, songSearchKeys } from "./songSearch";
 import { useSortSettingsStore } from "./Toolbar/SortMenu";
 import { applyFilters, sortSongs, type AppliedFilters } from "./Toolbar/filters/songFilters";
 import { songsQueryOptions } from "~/hooks/use-songDB";
 import { songbookSheet } from "src/lib/song-selection";
 
 export interface DisplayedSongs {
-  /** The list to render: fuzzy search results while searching, else filtered + sorted. */
+  /** The list to render, always filtered: fuzzy search results while searching, else sorted. */
   songs: SongData[];
   /**
-   * Best (lowest) fuzzy score among local results, or Infinity when not searching.
-   * Consumed by useExternalSearch to decide whether an online search is worth offering.
+   * Best (lowest) fuzzy score among all local songs, even those hidden by the
+   * filters, or Infinity when not searching. Consumed by useExternalSearch to
+   * decide whether an online search is worth offering.
    */
   bestLocalScore: number;
+  /** No listed song is a close match, and the filters hide a better one. */
+  betterMatchHidden: boolean;
   /**
    * The other user whose songbook the list is scoped to (single-select of a
    * foreign songbook), else undefined. Drives both the base list here and the
@@ -32,6 +35,13 @@ export interface DisplayedSongs {
   /** That songbook couldn't be loaded, so only its official songs are listed. */
   songbookFailed: boolean;
 }
+
+const createFuse = (songs: SongData[]) => new Fuse(songs, {
+  includeScore: true,
+  keys: songSearchKeys,
+  ignoreLocation: true,
+  threshold: 0.4,
+});
 
 // Reuse the ordinary browse order across a trip into SongView.
 const browseSongs = memoizeOne((
@@ -98,26 +108,38 @@ export function useDisplayedSongs(
   // songbook below shows its approved subset), then swap to the full set.
   const baseSongs = foreignOwner && ownerSongs ? ownerSongs : songDB.songs;
 
-  const fuse = useMemo(() => new Fuse(baseSongs, {
-    includeScore: true,
-    keys: songSearchKeys,
-    ignoreLocation: true,
-    threshold: 0.4,
-  }), [baseSongs]);
+  // Search respects the filters, but unlike browsing (hence `scopedToSongbook`)
+  // it includes published songs awaiting an official selection.
+  const searchedSongs = useMemo(() => applyFilters(baseSongs, filters, {
+    userData,
+    availableSongbooks: songDB.songbooks,
+    languageCounts: songDB.languages,
+    scopedToSongbook: true,
+  }), [baseSongs, filters, userData, songDB]);
+  const fuse = useMemo(() => createFuse(searchedSongs), [searchedSongs]);
+  // Without active filters, `applyFilters` returns the same array.
+  const allFuse = useMemo(
+    () => searchedSongs === songDB.songs ? undefined : createFuse(songDB.songs),
+    [searchedSongs, songDB.songs],
+  );
 
-  // Search includes published songs awaiting an official selection.
   const results = useMemo(() => {
     if (!query) return null;
-    const matches = fuse.search(to_ascii(query).toLowerCase());
+    const text = to_ascii(query).toLowerCase();
+    const matches = fuse.search(text);
+    const bestListed = matches[0]?.score ?? Infinity;
+    const bestLocalScore = Math.min(bestListed, allFuse?.search(text, { limit: 1 })[0]?.score ?? Infinity);
     return {
       songs: matches.map((match) => match.item),
-      bestLocalScore: matches[0]?.score ?? Infinity,
+      bestLocalScore,
+      betterMatchHidden: bestListed > CLOSE_MATCH_SCORE && bestLocalScore < bestListed,
     };
-  }, [fuse, query]);
+  }, [fuse, allFuse, query]);
 
   return {
     songs: results?.songs ?? browseSongs(baseSongs, songDB, userData, filters, sort, !!foreignOwner && !!ownerEntries),
     bestLocalScore: results?.bestLocalScore ?? Infinity,
+    betterMatchHidden: results?.betterMatchHidden ?? false,
     foreignSongbookOwner: foreignOwner,
     songbookFailed: !!foreignOwner && songbookFailed,
   };

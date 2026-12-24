@@ -9,9 +9,9 @@ import { useDisplayedSongs } from "./useDisplayedSongs";
 
 vi.mock("~/hooks/use-is-online", () => ({ getIsOnline: () => true, useIsOnline: () => true }));
 vi.mock("src/web/lib/auth-client", () => ({ authClient: { getSession: vi.fn() } }));
-const state = vi.hoisted(() => ({ query: "", selectedSongbookId: "owner" as string | null }));
+const state = vi.hoisted(() => ({ query: "", selectedSongbookId: "owner" as string | null, language: "all" }));
 vi.mock("~/features/SongView/hooks/filterSettingsStore", () => ({ useFilterSettingsStore: () => ({
-  selectedSongbookId: state.selectedSongbookId, language: "all", vocalRange: "all", onlyFavorites: false,
+  selectedSongbookId: state.selectedSongbookId, language: state.language, vocalRange: "all", onlyFavorites: false,
 }) }));
 vi.mock("./searchStore", () => ({ useQueryStore: (select: (state: { query: string }) => string) => select(state) }));
 vi.mock("./Toolbar/SortMenu", () => ({ useSortSettingsStore: () => ({ field: "title", order: "ascending" }) }));
@@ -137,4 +137,33 @@ async function displayed(catalog: SongDataApi[], query: string) {
 it.each(["bile klavesy vypsana fixa", "Vypsaná fixa Bílé klávesy"])("finds a song by its title and artist together: %s", async (query) => {
   const catalog = [sheet("a", "Bílé klávesy", "Vypsaná fixa"), sheet("b", "Wonderwall", "Oasis")];
   expect((await displayed(catalog, query)).titles).toEqual(["Bílé klávesy"]);
+});
+
+it("searches only the filtered songs, and says when the filters hide a better match", async () => {
+  const catalog = [
+    sheet("a", "Wonderwall", "Oasis", { language: "english" }),
+    sheet("b", "Wonderful world", "Louis Armstrong", { language: "english" }),
+    sheet("c", "Wonderboy", "Někdo", { language: "czech" }),
+  ];
+  try {
+    const all = await displayed(catalog, "wonderwall");
+    expect(all.titles[0]).toBe("Wonderwall");
+    expect(all.betterMatchHidden).toBe(false);
+
+    state.language = "czech";
+    const vague = await displayed(catalog, "wonderwall");
+    expect(vague.titles).toEqual(["Wonderboy"]);
+    expect(vague.betterMatchHidden).toBe(true);
+    // The song is there, so it doesn't have to be looked for on the internet.
+    expect(vague.bestLocalScore).toBe(all.bestLocalScore);
+
+    const nothing = await displayed(catalog, "armstrong");
+    expect(nothing.titles).toEqual([]);
+    expect(nothing.betterMatchHidden).toBe(true);
+
+    expect((await displayed(catalog, "wonderboy")).betterMatchHidden).toBe(false);
+    expect((await displayed(catalog, "qqqqqqq")).betterMatchHidden).toBe(false);
+  } finally {
+    state.language = "all";
+  }
 });

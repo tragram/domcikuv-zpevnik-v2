@@ -424,6 +424,10 @@ msgstr "Chorus"
 msgid "Clear"
 msgstr "Clear"
 
+#: src/web/features/SongList/SongList.tsx
+msgid "Clear search"
+msgstr "Clear search"
+
 #: src/web/routes/(auth)/profile.tsx
 msgid "Click “Save Changes” to confirm"
 msgstr "Click “Save Changes” to confirm"
@@ -1378,6 +1382,10 @@ msgid "No songs fulfill all the filters set!"
 msgstr "No songs fulfill all the filters set!"
 
 #: src/web/features/SongList/SongList.tsx
+msgid "No songs match your search."
+msgstr "No songs match your search."
+
+#: src/web/features/SongList/SongList.tsx
 msgid "No songs with a video"
 msgstr "No songs with a video"
 
@@ -1773,6 +1781,10 @@ msgstr "Reset bans"
 #: src/web/components/RandomSong.tsx
 msgid "Reset filters"
 msgstr "Reset filters"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Reset filters and search all songs"
+msgstr "Reset filters and search all songs"
 
 #: src/web/features/SongView/settings/TransposeSettings.tsx
 msgid "Reset key & capo"
@@ -2707,6 +2719,14 @@ msgstr "You’ve cycled through all available songs. Would you like to reset the
 #: src/web/features/Editor/EditorSubmitDialog.tsx
 msgid "Your existing draft will be updated."
 msgstr "Your existing draft will be updated."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Your filters hide a better match."
+msgstr "Your filters hide a better match."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Your filters hide the songs that match your search."
+msgstr "Your filters hide the songs that match your search."
 
 #: src/web/features/SongView/settings/Toolbar.tsx
 msgid "Your key & capo for this song are saved here"

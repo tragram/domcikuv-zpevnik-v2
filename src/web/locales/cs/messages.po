@@ -424,6 +424,10 @@ msgstr "Refrén"
 msgid "Clear"
 msgstr "Zahodit"
 
+#: src/web/features/SongList/SongList.tsx
+msgid "Clear search"
+msgstr "Zrušit hledání"
+
 #: src/web/routes/(auth)/profile.tsx
 msgid "Click “Save Changes” to confirm"
 msgstr "Potvrď kliknutím na „Uložit změny“"
@@ -1378,6 +1382,10 @@ msgid "No songs fulfill all the filters set!"
 msgstr "Nastaveným filtrům neodpovídá žádná píseň!"
 
 #: src/web/features/SongList/SongList.tsx
+msgid "No songs match your search."
+msgstr "Hledání neodpovídá žádná píseň."
+
+#: src/web/features/SongList/SongList.tsx
 msgid "No songs with a video"
 msgstr "Žádné písně s videem"
 
@@ -1773,6 +1781,10 @@ msgstr "Vynulovat zobrazené"
 #: src/web/components/RandomSong.tsx
 msgid "Reset filters"
 msgstr "Zrušit filtry"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Reset filters and search all songs"
+msgstr "Zrušit filtry a hledat ve všech písních"
 
 #: src/web/features/SongView/settings/TransposeSettings.tsx
 msgid "Reset key & capo"
@@ -2707,6 +2719,14 @@ msgstr "Došly ti všechny dostupné písně. Chceš vynulovat seznam a začít 
 #: src/web/features/Editor/EditorSubmitDialog.tsx
 msgid "Your existing draft will be updated."
 msgstr "Tvůj stávající koncept se aktualizuje."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Your filters hide a better match."
+msgstr "Filtry skrývají píseň, která hledání odpovídá lépe."
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Your filters hide the songs that match your search."
+msgstr "Písně, které odpovídají hledání, skrývají filtry."
 
 #: src/web/features/SongView/settings/Toolbar.tsx
 msgid "Your key & capo for this song are saved here"
