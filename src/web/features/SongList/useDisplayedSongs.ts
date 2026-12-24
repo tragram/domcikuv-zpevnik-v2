@@ -9,6 +9,7 @@ import { SongData } from "src/lib/songData";
 import type { SongDB, SortSettings } from "~/types/types";
 import { songbookEntriesQueryOptions, type UserData } from "~/hooks/use-user-data";
 import { useQueryStore } from "./searchStore";
+import { songSearchKeys } from "./songSearch";
 import { useSortSettingsStore } from "./Toolbar/SortMenu";
 import { applyFilters, sortSongs, type AppliedFilters } from "./Toolbar/filters/songFilters";
 import { songsQueryOptions } from "~/hooks/use-songDB";
@@ -99,7 +100,7 @@ export function useDisplayedSongs(
 
   const fuse = useMemo(() => new Fuse(baseSongs, {
     includeScore: true,
-    keys: ["title_for_search", "artist_for_search"],
+    keys: songSearchKeys,
     ignoreLocation: true,
     threshold: 0.4,
   }), [baseSongs]);

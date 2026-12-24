@@ -108,3 +108,33 @@ it("finds a published song without an official version only in search", async ()
     vi.unstubAllGlobals();
   }
 });
+
+const sheet = (id: string, title: string, artist: string, extra: Partial<SongDataApi> = {}): SongDataApi => ({
+  id, versionId: `${id}-version`, title, artist, chordpro: "Lyrics", externalSource: null,
+  createdAt: "2026-01-01", updatedAt: "2026-01-01", ...extra,
+});
+
+async function displayed(catalog: SongDataApi[], query: string) {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  state.selectedSongbookId = null;
+  state.query = query;
+  const cache = new QueryClient();
+  const db = buildSongDB(catalog, [], null);
+  let result!: ReturnType<typeof useDisplayedSongs>;
+  function List() {
+    result = useDisplayedSongs(db, null);
+    return null;
+  }
+  const root = createRoot(document.createElement("div"));
+  await act(async () => root.render(<QueryClientProvider client={cache}><List /></QueryClientProvider>));
+  await act(async () => root.unmount());
+  cache.clear();
+  state.query = "";
+  vi.unstubAllGlobals();
+  return { ...result, titles: result.songs.map((song) => song.title) };
+}
+
+it.each(["bile klavesy vypsana fixa", "Vypsaná fixa Bílé klávesy"])("finds a song by its title and artist together: %s", async (query) => {
+  const catalog = [sheet("a", "Bílé klávesy", "Vypsaná fixa"), sheet("b", "Wonderwall", "Oasis")];
+  expect((await displayed(catalog, query)).titles).toEqual(["Bílé klávesy"]);
+});

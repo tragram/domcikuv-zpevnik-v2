@@ -60,3 +60,7 @@ it("stays hidden for short queries, close local matches, duplicates and visitors
 it("shows a waiting import next to a close local match whenever external search is offered", async () => {
   expect(await search("cerna kava", { score: 0.01 })).toBe("Černá káva");
 });
+
+it.each(["cerna kava artist", "artist cerna kava"])("finds a pending song by its title and artist together: %s", async (query) => {
+  expect(await search(query)).toBe("Černá káva");
+});

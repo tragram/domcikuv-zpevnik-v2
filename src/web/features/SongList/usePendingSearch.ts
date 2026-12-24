@@ -9,6 +9,7 @@ import type { SongDataApi } from "src/lib/contracts/api-types";
 import { to_ascii } from "src/lib/song-ids";
 import { SongData } from "src/lib/songData";
 import { useQueryStore } from "./searchStore";
+import { songSearchKeys } from "./songSearch";
 import { isWorthSearchingOnline } from "./useExternalSearch";
 
 const MIN_QUERY_LENGTH = 3;
@@ -46,7 +47,7 @@ export function usePendingSearch(
 
   const fuse = useMemo(() => new Fuse(data ?? [], {
     includeScore: true,
-    keys: ["title_for_search", "artist_for_search"],
+    keys: songSearchKeys,
     ignoreLocation: true,
     // Stricter than the local list: a fallback shouldn't add more vague matches.
     threshold: 0.3,
