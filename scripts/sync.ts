@@ -8,7 +8,8 @@ import path from "node:path";
 import * as schema from "../src/lib/db/schema";
 import { promptFolder, sanitizePathSegment } from "../src/lib/song-ids";
 import { db } from "./shared/remote-db";
-import { R2_BUCKET_NAME, s3 } from "./shared/r2";
+import { backupKey } from "./shared/backups";
+import { R2_BACKUP_NAME, s3 } from "./shared/r2";
 import { renderSnapshotSheet } from "./sync/render-song";
 import { syncIllustrationFile } from "./shared/illustration-files";
 import { assignSnapshotVersions, eligibleSnapshotVersion, reservedVersionsSchema, segment, songManifestSchema } from "./shared/song-snapshot";
@@ -70,11 +71,10 @@ async function main() {
     backupData.metadata.tables.push(tableName);
   }
 
-  const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
   await s3.send(
     new PutObjectCommand({
-      Bucket: R2_BUCKET_NAME,
-      Key: `backups/db-backup-${timestamp}.json`,
+      Bucket: R2_BACKUP_NAME,
+      Key: backupKey(new Date()),
       Body: JSON.stringify(backupData, null, 2),
       ContentType: "application/json",
     }),

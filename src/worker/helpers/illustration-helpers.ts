@@ -272,7 +272,7 @@ export async function addIllustrationFromURL(
     false,
   );
 
-  const imageId = defaultIllustrationId("manual", fakeModelId);
+  const imageId = defaultIllustrationId(prompt.id, fakeModelId);
   const insertData = {
     id: imageId,
     songId: songId,

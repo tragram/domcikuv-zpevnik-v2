@@ -15,7 +15,7 @@ import { withVersionMaintenance, backfillRevisionBaselines } from "./shared/vers
  *   --live:  snapshots the prod D1 database directly (current data; needs
  *            CF_DATABASE_ID + CF_API_TOKEN in .dev.vars)
  * Needs R2 credentials in .dev.vars (CF_ACCOUNT_ID, R2_ACCESS_KEY_ID,
- * R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME) and an existing local DB
+ * R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME, R2_BACKUP_NAME) and an existing local DB
  * (pnpm db:migrate:local).
  */
 import { GetObjectCommand, ListObjectsV2Command } from "@aws-sdk/client-s3";
@@ -26,7 +26,8 @@ import type { SQLiteTable } from "drizzle-orm/sqlite-core";
 import * as schema from "../src/lib/db/schema";
 import { canonicalIllustrationPath } from "./shared/illustration-paths";
 import type { AppDatabase } from "../src/lib/db/database";
-import { R2_BUCKET_NAME, s3 } from "./shared/r2";
+import { BACKUP_PREFIX } from "./shared/backups";
+import { R2_BACKUP_NAME, s3 } from "./shared/r2";
 
 type DBBackup = {
   metadata: { createdAt: string; tables: string[] };
@@ -155,20 +156,20 @@ async function fetchLiveSnapshot(): Promise<{ key: string; backup: DBBackup }> {
 async function fetchLatestBackup(): Promise<{ key: string; backup: DBBackup }> {
   const listResult = await s3.send(
     new ListObjectsV2Command({
-      Bucket: R2_BUCKET_NAME,
-      Prefix: "backups/db-backup-",
+      Bucket: R2_BACKUP_NAME,
+      Prefix: BACKUP_PREFIX,
     }),
   );
   const files = (listResult.Contents ?? []).filter((f) => f.Key);
   if (files.length === 0) {
-    throw new Error("No backups found in R2 under backups/db-backup-");
+    throw new Error(`No backups found in R2 bucket ${R2_BACKUP_NAME} under ${BACKUP_PREFIX}`);
   }
   // Keys embed an ISO timestamp, so lexicographic max = newest.
   const latest = files.reduce((a, b) => (a.Key! > b.Key! ? a : b));
 
   console.log(`Downloading ${latest.Key}...`);
   const object = await s3.send(
-    new GetObjectCommand({ Bucket: R2_BUCKET_NAME, Key: latest.Key! }),
+    new GetObjectCommand({ Bucket: R2_BACKUP_NAME, Key: latest.Key! }),
   );
   const body = await object.Body!.transformToString();
   return { key: latest.Key!, backup: JSON.parse(body) as DBBackup };

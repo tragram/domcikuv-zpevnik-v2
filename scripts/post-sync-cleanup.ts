@@ -12,7 +12,8 @@ import {
   type ArchiveRecord, type CleanupResult, type CleanupStore,
 } from "./shared/illustration-cleanup";
 import { db } from "./shared/remote-db";
-import { R2_BUCKET_NAME, s3 } from "./shared/r2";
+import { BACKUP_PREFIX, backupsToPrune } from "./shared/backups";
+import { R2_BACKUP_NAME, R2_BUCKET_NAME, s3 } from "./shared/r2";
 
 const PROD_BASE_URL = (process.env.PROD_BASE_URL || "https://zpevnik.hodan.page").replace(/\/+$/, "");
 const BUCKET_URL = (process.env.CLOUDFLARE_R2_URL || "https://kyblik.zpevnik.hodan.page").replace(/\/+$/, "");
@@ -118,12 +119,12 @@ const store: CleanupStore = {
   },
 };
 
-async function listObjects(prefix: string): Promise<_Object[]> {
+async function listObjects(prefix: string, bucket = R2_BUCKET_NAME): Promise<_Object[]> {
   const objects: _Object[] = [];
   let token: string | undefined;
   do {
     const page = await s3.send(new ListObjectsV2Command({
-      Bucket: R2_BUCKET_NAME, Prefix: prefix, ContinuationToken: token,
+      Bucket: bucket, Prefix: prefix, ContinuationToken: token,
     }));
     objects.push(...page.Contents ?? []);
     token = page.IsTruncated ? page.NextContinuationToken : undefined;
@@ -133,23 +134,13 @@ async function listObjects(prefix: string): Promise<_Object[]> {
 }
 
 async function cleanupBackups() {
-  const files = await listObjects("backups/db-backup-");
-  const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-  const months = new Set<string>();
-  const toDelete: { Key: string }[] = [];
-  // Keep the newest backup of each older month.
-  files.sort((a, b) => (b.LastModified?.getTime() ?? 0) - (a.LastModified?.getTime() ?? 0));
-  for (const file of files) {
-    if (!file.Key || !file.LastModified || file.LastModified >= cutoff) continue;
-    const month = file.LastModified.toISOString().slice(0, 7);
-    if (!months.has(month)) months.add(month);
-    else toDelete.push({ Key: file.Key });
-  }
+  const files = await listObjects(BACKUP_PREFIX, R2_BACKUP_NAME);
+  const toDelete = backupsToPrune(files.flatMap(file => file.Key ?? []), new Date()).map(Key => ({ Key }));
   console.log(`${dryRun ? "Would prune" : "Pruning"} ${toDelete.length} old backups.`);
   if (dryRun) return;
   for (let offset = 0; offset < toDelete.length; offset += 1000) {
     const result = await s3.send(new DeleteObjectsCommand({
-      Bucket: R2_BUCKET_NAME, Delete: { Objects: toDelete.slice(offset, offset + 1000) },
+      Bucket: R2_BACKUP_NAME, Delete: { Objects: toDelete.slice(offset, offset + 1000) },
     }));
     if (result.Errors?.length) throw new Error(`Backup deletion failed: ${JSON.stringify(result.Errors)}`);
   }

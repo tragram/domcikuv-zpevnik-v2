@@ -10,6 +10,7 @@ import {
   ZPEVNIK_SKOREPOVA_CACHE_KEY,
 } from "../helpers/external-search/zpevnik-skorepova";
 import { setSongbookEntry } from "../helpers/favorite-helpers";
+import { versionActor } from "../helpers/song-versions/revisions";
 import { addIllustrationFromURL } from "../helpers/illustration-helpers";
 import {
   createImportSong,
@@ -170,7 +171,14 @@ export const externalRoutes = buildApp()
         pinnedVersionId: importedVersion.id,
       });
 
-      if (thumbnailURL) {
+      // The thumbnail address comes from the client and the picture is shown to
+      // everyone without review, so only an admin's import may set it, and never
+      // over an existing one. Trusted users add pictures by generating them.
+      if (
+        thumbnailURL &&
+        !existingSong.currentIllustration &&
+        (await versionActor(db, user.id)).isAdmin
+      ) {
         try {
           await addIllustrationFromURL(
             db,
