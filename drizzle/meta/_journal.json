@@ -120,6 +120,13 @@
       "when": 1797767090682,
       "tag": "0018_time_signature",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1798117462027,
+      "tag": "0019_songbook_changes",
+      "breakpoints": true
     }
   ]
 }

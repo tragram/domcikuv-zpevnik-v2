@@ -30,6 +30,7 @@ CREATE TABLE favorites (
  song_id TEXT NOT NULL REFERENCES song(id), added_at INTEGER NOT NULL,
  pinned_version_id TEXT REFERENCES song_version(id), key_index INTEGER, capo INTEGER
 );
+CREATE INDEX favorites_user_song ON favorites (user_id, song_id);
 `;
 
 export const songIllustrationFixture = `

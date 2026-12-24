@@ -13,7 +13,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { ChangeEvent, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { logoutUser } from "src/web/lib/auth-client";
+import { logOut } from "src/web/lib/log-out";
 import type { ProfileUpdateData } from "src/lib/contracts/users";
 import { AvatarWithFallback } from "~/components/ui/avatar";
 import { Button } from "~/components/ui/button";
@@ -297,18 +297,11 @@ function RouteComponent() {
           saving={saving}
           hasChanges={hasChanges()}
           onSave={handleSaveProfile}
-          onLogout={async () => {
-            try {
-              await logoutUser();
-            } catch (error) {
-              console.error("Sign-out failed:", error);
-              toast.error(t`Couldn’t log out`, { description: errorMessage(error) });
-              return;
-            }
-            navigate({
+          onLogout={() => logOut(() => {
+            void navigate({
               to: typeof redirectURL === "string" ? redirectURL : "/",
             }).then(() => router.invalidate());
-          }}
+          })}
         />
       </div>
     </div>

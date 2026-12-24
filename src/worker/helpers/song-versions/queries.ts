@@ -20,6 +20,7 @@ export async function retrieveVersionSummaries(
 
   const pinned = viewerId ? await db.query.userFavoriteSongs.findFirst({
     where: (favorites, { and, eq }) => and(eq(favorites.userId, viewerId), eq(favorites.songId, songId)),
+    columns: { pinnedVersionId: true },
   }) : null;
   const approved = or(eq(songVersion.status, "published"), and(
     eq(songVersion.status, "archived"),

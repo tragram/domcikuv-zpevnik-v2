@@ -1,5 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import type { SongDataApi } from "src/lib/contracts/api-types";
+import { ApiException } from "src/lib/contracts/jsend";
 import { useFilterSettingsStore } from "../features/SongView/hooks/filterSettingsStore";
 import { useViewSettingsStore } from "../features/SongView/hooks/viewSettingsStore";
 import { songQueryKeys } from "../services/song-query-keys";
@@ -15,6 +16,18 @@ const shownAccount = (cache: QueryClient) => cache.getQueryData<Account>(ACCOUNT
 export const accountUserId = (cache: QueryClient) => shownAccount(cache)?.user.id;
 
 export const isLoginExpired = (cache: QueryClient) => !!shownAccount(cache)?.expired;
+
+/** A refusal means that the login has changed, so find out who is logged in. */
+export async function accountRequest<T>(cache: QueryClient, request: () => Promise<T>): Promise<T> {
+  if (isLoginExpired(cache)) throw new ApiException("AUTH_REQUIRED", 401, "AUTH_REQUIRED");
+  try {
+    return await request();
+  } catch (error) {
+    if (error instanceof ApiException && (error.status === 401 || error.code === "ACCOUNT_CHANGED"))
+      void cache.invalidateQueries({ queryKey: ACCOUNT_KEY });
+    throw error;
+  }
+}
 
 // Everything not listed may belong to the account, so new queries are safe by default.
 const publicData = new Set<unknown>([

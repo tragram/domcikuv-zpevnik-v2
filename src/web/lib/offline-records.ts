@@ -2,6 +2,7 @@ import type { QueryKey } from "@tanstack/react-query";
 import type { SongbookEntryApi, SongDataApi } from "src/lib/contracts/api-types";
 import { songQueryKeys } from "../services/song-query-keys";
 import { storageAvailable, transact, type Records } from "./offline-store";
+import type { WaitingChange } from "./songbook-changes";
 
 /**
  * What the app keeps on the device, and the rules for changing it:
@@ -14,6 +15,8 @@ import { storageAvailable, transact, type Records } from "./offline-store";
  *    that account is logged in, and disappear when it logs out.
  * 4. Of two answers, the one requested later wins, also between tabs. The
  *    functions return the winner, so memory shows the same thing as the disk.
+ * 5. Changes of the songbook that the server doesn't have yet are the only data
+ *    that exists nowhere else. Only sending them or logging out deletes them.
  *
  * To save another query, use `download` as its queryFn.
  */
@@ -121,9 +124,17 @@ export const removeDownload = (queryKey: QueryKey) =>
 
 // --- Account ----------------------------------------------------------------
 
-async function removeAccountData(records: Records) {
-  for (const name of await records.names())
-    if ((await records.get<SavedRecord>(name))?.owner !== undefined) records.remove(name);
+const isWaitingChanges = (name: string) => name.startsWith(`["${songQueryKeys.songbookChanges[0]}",`);
+
+/**
+ * Changes waiting for someone who didn't log out themselves stay (someone else
+ * logged in after their login expired): they're sent when that person comes back.
+ */
+async function removeAccountData(records: Records, loggedOut?: string) {
+  for (const name of await records.names()) {
+    const owner = (await records.get<SavedRecord>(name))?.owner;
+    if (owner !== undefined && (owner === loggedOut || !isWaitingChanges(name))) records.remove(name);
+  }
 }
 
 /**
@@ -146,23 +157,44 @@ export function saveAccount<U extends { id: string }>(user: U | null, requestedA
 /** After logging out. The empty record also stops answers that are still on their way. */
 export const forgetAccount = () =>
   withStorage(undefined, () => transact("readwrite", async (records) => {
-    await removeAccountData(records);
+    const account = await records.get<SavedRecord<Account>>(ACCOUNT);
+    await removeAccountData(records, account?.data?.user.id);
     setRecord(records, ACCOUNT_KEY, null, { requestedAt: Date.now() });
   }));
 
-/**
- * Repeats a change that the server has just accepted in the saved songbook.
- * Answers requested before it don't contain it, so they no longer count.
- */
-export const updateSavedSongbook = (
-  userId: string,
-  change: (entries: SongbookEntryApi[]) => SongbookEntryApi[],
-) =>
+// --- Changes of the songbook (see songbook-changes.ts) -----------------------
+
+const waitingChanges = async (records: Records, userId: string) =>
+  (await records.get<SavedRecord<WaitingChange[]>>(recordName(songQueryKeys.waitingChanges(userId))))?.data ?? [];
+
+/** Undefined if the device can't be read. */
+export const readWaitingChanges = (userId: string) =>
+  withStorage(undefined, () => transact("readonly", (records) => waitingChanges(records, userId)));
+
+async function setWaitingChanges(records: Records, userId: string, changes: WaitingChange[]) {
+  setRecord(records, songQueryKeys.waitingChanges(userId), changes, { requestedAt: Date.now(), owner: userId });
+  return changes;
+}
+
+/** Allowed with an expired login too. Returns the result, or undefined if it wasn't saved. */
+export const editWaitingChanges = (userId: string, edit: (changes: WaitingChange[]) => WaitingChange[]) =>
   withStorage(undefined, () => transact("readwrite", async (records) => {
-    const name = recordName(songQueryKeys.userFavorites(userId));
-    const stored = await records.get<SavedRecord<SongbookEntryApi[]>>(name);
-    if (!stored || !(await isLoggedIn(records, userId))) return;
-    records.set(name, { ...stored, data: change(stored.data), requestedAt: Date.now() });
+    const account = await records.get<SavedRecord<Account>>(ACCOUNT);
+    if (account?.data?.user.id !== userId) return undefined;
+    return setWaitingChanges(records, userId, edit(await waitingChanges(records, userId)));
+  }));
+
+/**
+ * After the server answered with the songbook that includes the sent changes. The
+ * answer counts as requested now: a refresh that is still running may have been
+ * answered before the server got the changes.
+ */
+export const saveSentChanges = (userId: string, isLeft: (change: WaitingChange) => boolean, entries?: SongbookEntryApi[]) =>
+  withStorage(undefined, () => transact("readwrite", async (records) => {
+    // Unless someone logged out in the meantime.
+    if (!(await isLoggedIn(records, userId))) return;
+    if (entries) setRecord(records, songQueryKeys.userFavorites(userId), entries, { requestedAt: Date.now(), owner: userId });
+    await setWaitingChanges(records, userId, (await waitingChanges(records, userId)).filter(isLeft));
   }));
 
 // --- Songs ------------------------------------------------------------------
@@ -176,7 +208,7 @@ export const readCatalog = () =>
 /** For repairs: starts again from freshly downloaded songs. Failures are reported. */
 export const replaceEverything = (songs: SongDataApi[], songsDownload: Download) =>
   transact("readwrite", async (records) => {
-    for (const name of await records.names()) records.remove(name);
+    for (const name of await records.names()) if (!isWaitingChanges(name)) records.remove(name);
     setRecord(records, songQueryKeys.catalog, songs, songsDownload);
   });
 

@@ -268,6 +268,7 @@ describe("parallel version snapshots", () => {
         "0009_living_snowbird.sql",
         "0012_unique_import_copies.sql",
         "0018_time_signature.sql",
+        "0019_songbook_changes.sql",
       ]) {
         sqlite.exec(fs.readFileSync(path.join("drizzle", file), "utf8"));
       }

@@ -26,101 +26,126 @@ const PAGE = /* html */ `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Song metadata review</title>
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: dark; --bg: #0e0e11; --card: #17171c; --line: #2c2c34; --muted: #a1a1aa; --dim: #71717a; --text: #ececf1; --blue: #60a5fa; --green: #4ade80; --amber: #fbbf24; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, sans-serif; background: #0f0f12; color: #eee; }
-  header { position: sticky; top: 0; background: #18181d; border-bottom: 1px solid #2a2a31; padding: 12px 16px; z-index: 10; }
-  h1 { font-size: 16px; margin: 0 0 8px; }
-  .bar { height: 6px; background: #2a2a31; border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+  body { margin: 0; font: 14px/1.45 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  header { position: sticky; top: 0; background: #141418; border-bottom: 1px solid var(--line); padding: 12px 20px; z-index: 10; }
+  .head-row { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+  h1 { font-size: 17px; margin: 0; }
+  #summary { color: var(--muted); font-size: 13px; }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
   .bar > div { height: 100%; background: #22c55e; transition: width .2s; }
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .filters button { background: #23232b; color: #ccc; border: 1px solid #33333d; border-radius: 99px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
-  .filters button.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
-  .filters input { margin-left: auto; padding: 5px 10px; border-radius: 99px; border: 1px solid #33333d; background: #0f0f12; color: #eee; font-size: 13px; width: 220px; }
-  main { max-width: 1180px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-  .card { display: flex; gap: 14px; background: #18181d; border: 1px solid #2a2a31; border-radius: 12px; padding: 12px; }
-  .card.done { border-color: #225c39; }
-  .thumb { width: 400px; flex-shrink: 0; }
-  .thumb .ph, .thumb img, .thumb iframe, .thumb .wrap { width: 400px; height: 225px; border-radius: 8px; border: 0; display: block; background: #000; object-fit: cover; }
-  .thumb .ph { display: flex; align-items: center; justify-content: center; color: #666; font-size: 12px; background: #222; cursor: default; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .filters .sep { width: 1px; height: 22px; background: var(--line); margin: 0 6px; }
+  .filters button { background: #22222a; color: #d4d4d8; border: 1px solid #34343d; border-radius: 99px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
+  .filters button .n { color: var(--dim); margin-left: 4px; }
+  .filters button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .filters button.active .n { color: #dbeafe; }
+  .filters input { margin-left: auto; padding: 6px 12px; border-radius: 99px; border: 1px solid #34343d; background: var(--bg); color: var(--text); font-size: 13px; width: 240px; }
+  .legend { color: var(--dim); font-size: 12px; margin-top: 6px; }
+  main { max-width: 1240px; margin: 0 auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
+  .card { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 18px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 12px; padding: 14px; }
+  .card.done { border-left-color: #16a34a; }
+  .card.unverified { border-left-color: #ca8a04; }
+  .thumb .ph, .thumb img, .thumb iframe, .thumb .wrap { width: 360px; height: 203px; border-radius: 8px; border: 0; display: block; background: #000; object-fit: cover; }
+  .thumb .ph { display: flex; align-items: center; justify-content: center; color: var(--dim); background: #222; }
   .thumb .wrap { position: relative; cursor: pointer; }
-  .thumb .wrap img { transition: filter .15s; }
   .thumb .wrap:hover img { filter: brightness(.7); }
-  .thumb .play { position: absolute; inset: 0; margin: auto; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 99px; background: rgba(0,0,0,.55); color: #fff; font-size: 18px; pointer-events: none; }
-  .body { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4px 18px; }
-  .body > .col { min-width: 0; }
-  .title { font-weight: 600; }
-  .artist { color: #999; font-size: 13px; margin-bottom: 6px; }
-  .cand { font-size: 12px; color: #8ab4f8; margin-bottom: 6px; word-break: break-word; }
-  .links { font-size: 12px; margin-bottom: 8px; }
-  .links a { color: #8ab4f8; margin-right: 12px; }
-  .field { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
-  .field > label { font-size: 12px; color: #999; width: 40px; }
-  input.id { flex: 1; min-width: 0; padding: 6px 8px; border-radius: 6px; border: 1px solid #33333d; background: #0f0f12; color: #eee; font-family: monospace; font-size: 12px; }
-  .meta-in { width: 64px; padding: 6px 7px; border-radius: 6px; border: 1px solid #33333d; background: #0f0f12; color: #eee; font-family: monospace; font-size: 12px; }
-  .meta-in.changed { border-color: #b8860b; background: #2a230f; }
-  .meta-in.stored { border-color: #166534; background: #0f2418; }
-  .meta-in.suggested { border-style: dashed; border-color: #4b5563; color: #93c5fd; }
-  button.sm { border: 0; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 12px; font-weight: 600; }
-  button.chip { border: 1px solid #33333d; background: #23232b; color: #ccc; border-radius: 99px; padding: 3px 8px; cursor: pointer; font-size: 11px; font-family: monospace; }
-  button.chip:hover { border-color: #3b82f6; color: #fff; }
-  .ok { background: #22c55e; color: #06210f; }
-  .ghost { background: #2a2a31; color: #ccc; }
-  .tag { font-size: 11px; color: #999; white-space: nowrap; }
-  .tag.saved { color: #4ade80; }
-  .tag.pending { color: #fbbf24; font-weight: 600; }
+  .thumb .play { position: absolute; inset: 0; margin: auto; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; font-size: 20px; pointer-events: none; }
+  .thumb .links { margin-top: 8px; font-size: 13px; }
+  .links a { color: var(--blue); margin-right: 14px; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .main { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .title { font-size: 17px; font-weight: 650; }
+  .artist { color: var(--muted); }
+  .badge { margin-left: auto; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: #27272a; color: var(--muted); }
+  .badge.done { background: #14532d; color: #bbf7d0; } .badge.unverified { background: #713f12; color: #fde68a; }
+  .note { background: #1b2236; border-left: 3px solid var(--blue); padding: 8px 11px; border-radius: 6px; color: #dbe4f3; white-space: pre-wrap; }
+  .note.hint { background: #1d1d23; border-left-color: #52525b; color: #c4c4cc; }
+  .note .who { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); display: block; margin-bottom: 2px; }
+  .note.hint .who { color: var(--dim); }
+  .decide { display: grid; grid-template-columns: auto auto 1fr; gap: 10px 14px; align-items: center; background: #111115; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .decide .lbl { color: var(--muted); font-weight: 600; }
+  .decide .ctrl { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .decide .act { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; }
+  .big-in { width: 84px; padding: 7px 9px; border-radius: 7px; border: 1px solid #3f3f46; background: var(--bg); color: var(--text); font: 600 16px ui-monospace, monospace; }
+  .meta-in { width: 70px; padding: 6px 8px; border-radius: 6px; border: 1px solid #3f3f46; background: var(--bg); color: var(--text); font: 13px ui-monospace, monospace; }
+  .changed { border-color: #ca8a04 !important; background: #2a230f !important; }
+  .stored { border-color: #16a34a !important; background: #0f2418 !important; }
+  .unverified-in { border-style: dashed !important; border-color: #ca8a04 !important; }
+  .suggested { border-style: dashed !important; border-color: #52525b !important; color: #93c5fd !important; }
+  button.sm { border: 0; border-radius: 7px; padding: 7px 12px; cursor: pointer; font-size: 13px; font-weight: 650; }
+  button.primary { background: #22c55e; color: #052e14; padding: 8px 16px; font-size: 14px; }
+  button.chip { border: 1px solid #3f3f46; background: #232329; color: #e4e4e7; border-radius: 99px; padding: 4px 10px; cursor: pointer; font: 13px ui-monospace, monospace; }
+  button.chip:hover { border-color: var(--blue); color: #fff; }
+  .ok { background: #22c55e; color: #052e14; }
+  .ghost { background: #2a2a31; color: #d4d4d8; }
+  .tag { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .tag.saved { color: var(--green); }
+  .tag.pending { color: var(--amber); font-weight: 600; }
   .tag.just { animation: just-saved 1.2s ease-out; }
   @keyframes just-saved { from { background: #166534; color: #fff; } to { background: transparent; } }
-  .audio { font-size: 12px; background: #131317; border: 1px solid #26262d; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
-  .audio .row { display: flex; gap: 6px; align-items: baseline; margin-bottom: 4px; flex-wrap: wrap; }
-  .audio .lbl { color: #888; width: 62px; flex-shrink: 0; }
-  .audio .val { font-family: monospace; }
-  .conf { color: #777; font-size: 11px; }
+  .evidence { display: grid; grid-template-columns: 92px 1fr; gap: 7px 10px; align-items: center; }
+  .evidence .k { color: var(--dim); font-size: 13px; }
+  .evidence .v { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .conf { color: var(--dim); font-size: 12px; }
   .low { color: #f59e0b; }
-  .rel { border-radius: 99px; padding: 1px 7px; font-size: 11px; font-weight: 600; }
-  .rel.same { background: #14361f; color: #4ade80; }
-  .rel.bad { background: #3a2410; color: #fbbf24; }
-  .rel.diff { background: #3a1414; color: #f87171; }
-  .note { background: #1d2333; border-left: 3px solid #3b82f6; padding: 6px 8px; border-radius: 4px; margin-top: 6px; color: #cbd5e1; white-space: pre-wrap; }
-  .lvl { font-size: 11px; padding: 1px 6px; border-radius: 9px; font-weight: 600; }
+  .rel { border-radius: 99px; padding: 1px 8px; font-size: 12px; font-weight: 600; }
+  .rel.same { background: #14361f; color: var(--green); } .rel.bad { background: #3a2410; color: var(--amber); } .rel.diff { background: #3a1414; color: #f87171; }
+  .lvl { font-size: 12px; padding: 1px 8px; border-radius: 99px; font-weight: 650; }
   .lvl.strong { background: #14532d; color: #86efac; } .lvl.good { background: #134e4a; color: #5eead4; }
   .lvl.check { background: #713f12; color: #fde68a; } .lvl.weak { background: #7f1d1d; color: #fca5a5; }
-  .note.hint { background: #1a1a20; border-left-color: #6b7280; color: #a1a1aa; }
   .err { color: #f87171; }
-  .tap { border: 1px dashed #3a3a44; border-radius: 8px; padding: 8px; text-align: center; cursor: pointer; user-select: none; margin-bottom: 8px; outline: none; }
-  .tap:focus { border-color: #3b82f6; border-style: solid; background: #16213a; }
-  .tap .big { font-size: 20px; font-weight: 700; font-family: monospace; }
-  .tap .hint { font-size: 11px; color: #888; }
+  .tap { border: 1px dashed #3f3f46; border-radius: 8px; padding: 8px 12px; cursor: pointer; user-select: none; outline: none; display: flex; align-items: baseline; gap: 12px; }
+  .tap:focus { border-color: var(--blue); border-style: solid; background: #16213a; }
+  .tap .big { font: 700 18px ui-monospace, monospace; min-width: 130px; }
+  .tap .hint { font-size: 12px; color: var(--dim); }
   .tap.flash { background: #1e3a8a; }
-  .empty { text-align: center; color: #777; padding: 40px; }
-  @media (max-width: 1100px) { .card { flex-direction: column; } .body { grid-template-columns: 1fr; } }
+  details.more { border-top: 1px solid var(--line); padding-top: 8px; }
+  details.more summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  details.more .inner { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .field { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .field > label { font-size: 13px; color: var(--muted); width: 48px; }
+  input.id { flex: 1; min-width: 200px; padding: 6px 9px; border-radius: 6px; border: 1px solid #3f3f46; background: var(--bg); color: var(--text); font: 13px ui-monospace, monospace; }
+  .cand { font-size: 13px; color: var(--blue); }
+  .empty { text-align: center; color: var(--dim); padding: 50px; font-size: 15px; }
+  @media (max-width: 1000px) { .card { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>Song metadata review — video · key · capo · tempo · time</h1>
+  <div class="head-row"><h1>Tempo &amp; time review</h1><span id="summary"></span></div>
   <div class="bar"><div id="progress"></div></div>
   <div class="filters"><span id="filters" style="display:contents"></span><input id="search" placeholder="Filter by artist or title" oninput="setSearch(this.value)" /></div>
+  <div class="legend">Groups don't overlap. <b>done</b> = you saved tempo or time here, or it's in the DB from anyone but the detection push. Work top-down: listen → 3/4 or 6/8? → likely right.</div>
 </header>
 <main id="list"></main>
 <script>
-// Filters: the first group is about tempo/time (needs audio analysis), the rest about the video.
-const FILTERS = {
-  "tempo flagged": (it) => it.audio && it.audio.detected && !tempoDone(it) && flagged(it),
-  "tempo todo": (it) => it.audio && it.audio.detected && !tempoDone(it),
-  "todo: 3/4 or 6/8?": (it) => FILTERS["tempo todo"](it) && notFour(it),
-  "todo: likely right": (it) => FILTERS["tempo todo"](it) && sure(it),
-  "todo: listen": (it) => FILTERS["tempo todo"](it) && !sure(it),
-  "tempo done": (it) => tempoDone(it),
+// Every song is in exactly one tempo group. "Done" = you settled it: tempo or
+// time saved here, or set in the DB by anything but yt:push's detection.
+// The todo groups don't overlap: listen → 3/4 or 6/8? → likely right.
+const GROUPS = {
+  "listen": (it) => todo(it) && hasDetection(it) && !sure(it),
+  "3/4 or 6/8?": (it) => todo(it) && sure(it) && notFour(it),
+  "likely right": (it) => todo(it) && sure(it) && !notFour(it),
+  "no detection": (it) => todo(it) && !hasDetection(it),
+  "done": (it) => isDone(it),
+};
+const OTHER = {
   "video todo": (it) => !it.youtubeSaved,
-  "video done": (it) => it.youtubeSaved,
   "all": () => true,
 };
-// Done = saved here, or in the DB (pushed, or set in the app), unless the DB
-// value is a detection yt:push wrote unreviewed.
-const tempoDone = (it) => !!(it.tempoSaved || (it.dbTempo && it.dbTempo !== it.autoTempo));
+const FILTERS = { ...GROUPS, ...OTHER };
+const confirmed = (it, f) => {
+  const cap = f[0].toUpperCase() + f.slice(1);
+  return !!(it[f + "Saved"] || (it["db" + cap] && it["db" + cap] !== it["auto" + cap]));
+};
+const isDone = (it) => confirmed(it, "tempo") || confirmed(it, "timeSignature");
+const todo = (it) => !isDone(it);
+const isUnverified = (it) => !isDone(it) && !!it.autoTempo && it.autoTempo === it.dbTempo;
 let state = { items: [] };
-let filter = "tempo flagged";
+let filter = "listen";
 let search = "";
 const taps = {}; // songId -> tap timestamps (ms) of the current run
 
@@ -143,17 +168,16 @@ function parseId(input) {
   return null;
 }
 
-// A song is flagged when it has a review note or a rule-based hint (see audio-info.ts).
-function flagged(it) { return !!(it.audio.note || it.audio.hint); }
 // The rule-based opinion (audio-info.ts tempoOpinion) matched the reviewer ~9 in 10 times at these levels.
+function sure(it) { const o = it.audio && it.audio.opinion; return !!o && (o.level === "strong" || o.level === "good"); }
+function hasDetection(it) { return !!(it.audio && it.audio.detected && it.audio.detected.bpm); }
 // Detected 1, 2, 3 or 6 beats per bar: the meter is in doubt (6/8 often shows as 2 or 6, waltzes as 3).
 function notFour(it) { const ts = it.audio && it.audio.detected && it.audio.detected.timeSignature; return !ts || ts !== "4/4"; }
-function sure(it) { const o = it.audio && it.audio.opinion; return !!o && (o.level === "strong" || o.level === "good"); }
 
 async function load() {
   state = await (await fetch("/api/data")).json();
-  if (!state.items.some((it) => it.audio)) filter = "video todo";
-  else if (state.items.some(FILTERS["todo: 3/4 or 6/8?"])) filter = "todo: 3/4 or 6/8?";
+  // Start on the first todo group that has songs.
+  filter = ["listen", "3/4 or 6/8?", "likely right", "no detection"].find((g) => state.items.some(GROUPS[g])) || "done";
   renderAll();
 }
 
@@ -182,6 +206,15 @@ function setDraft(songId, field, value) {
   refreshField(songId, field);
 }
 // "✓ saved 64" / "● not saved (saved: 64)" / "DB: ∅": what the file holds vs the input.
+// Tempo/time already in the DB: confirmed (pushed after review, or set in the app),
+// or a detection yt:push wrote unreviewed.
+function dbState(it, field) {
+  if (field !== "tempo" && field !== "timeSignature") return null;
+  const cap = field[0].toUpperCase() + field.slice(1);
+  const db = it["db" + cap];
+  if (it[field + "Saved"] || !db) return null;
+  return db === it["auto" + cap] ? "unverified" : "confirmed";
+}
 function statusTag(it, field, just) {
   const dbKey = "db" + field[0].toUpperCase() + field.slice(1);
   const saved = it[field + "Saved"];
@@ -192,9 +225,11 @@ function statusTag(it, field, just) {
     return '<span class="tag pending" id="' + id + '">● not saved' + (saved ? " (saved: " + esc(String(stored ?? "∅")) + ")" : "") + "</span>";
   }
   if (saved) return '<span class="tag saved' + (just ? " just" : "") + '" id="' + id + '">✓ saved ' + esc(String(stored ?? "∅")) + "</span>";
-  const auto = it["auto" + field[0].toUpperCase() + field.slice(1)];
-  if (auto && auto === it[dbKey])
-    return '<span class="tag pending" id="' + id + '" title="yt:push wrote the detected value; save it here to confirm">DB: ' + esc(String(auto)) + " · detected, unverified</span>";
+  const state = dbState(it, field);
+  if (state === "confirmed")
+    return '<span class="tag saved" id="' + id + '" title="In the DB: pushed after review, or set in the app">✓ in DB ' + esc(String(it[dbKey])) + "</span>";
+  if (state === "unverified")
+    return '<span class="tag pending" id="' + id + '" title="yt:push wrote the detected value; save it here to confirm">DB: ' + esc(String(it[dbKey])) + " · detected, unverified</span>";
   return '<span class="tag" id="' + id + '">DB: ' + esc(String(it[dbKey] ?? "∅")) + "</span>";
 }
 // Re-styles an input and its tag after an edit, without re-rendering the card.
@@ -206,7 +241,8 @@ function refreshField(songId, field) {
   if (tag) tag.outerHTML = statusTag(it, field);
   const pending = document.getElementById("tag-" + field + "-" + songId)?.classList.contains("pending");
   el.classList.toggle("changed", !!pending);
-  el.classList.toggle("stored", !pending && !!it[field + "Saved"]);
+  el.classList.toggle("stored", !pending && (!!it[field + "Saved"] || dbState(it, field) === "confirmed"));
+  el.classList.toggle("unverified-in", !pending && dbState(it, field) === "unverified");
   el.classList.remove("suggested");
 }
 function draftOf(songId, field) {
@@ -265,12 +301,15 @@ function visibleItems() {
 }
 
 function renderHeader() {
-  const analyzed = state.items.filter((it) => it.audio && it.audio.detected);
-  const done = analyzed.filter(tempoDone).length;
-  document.getElementById("progress").style.width = (analyzed.length ? (done / analyzed.length) * 100 : 0) + "%";
-  document.getElementById("filters").innerHTML = Object.keys(FILTERS).map((f) =>
-    \`<button class="\${f === filter ? "active" : ""}" onclick="setFilter('\${f}')">\${f} (\${state.items.filter(FILTERS[f]).length})</button>\`
-  ).join("");
+  const total = state.items.filter((it) => isDone(it) || hasDetection(it) || it.youtubeId || it.dbYoutubeId).length;
+  const done = state.items.filter(isDone).length;
+  const unverified = state.items.filter(isUnverified).length;
+  document.getElementById("progress").style.width = (total ? (done / total) * 100 : 0) + "%";
+  document.getElementById("summary").textContent =
+    \`\${done} done · \${state.items.length - done} to review (\${unverified} of them already in the DB as unverified detections)\`;
+  const btn = (f) => \`<button class="\${f === filter ? "active" : ""}" onclick="setFilter('\${f}')">\${f}<span class="n">\${state.items.filter(FILTERS[f]).length}</span></button>\`;
+  document.getElementById("filters").innerHTML =
+    Object.keys(GROUPS).map(btn).join("") + '<span class="sep"></span>' + Object.keys(OTHER).map(btn).join("");
 }
 
 function renderAll() {
@@ -280,10 +319,12 @@ function renderAll() {
   if (!items.length) { list.innerHTML = '<div class="empty">Nothing here 🎉</div>'; return; }
   list.innerHTML = items.map((it) => {
     const vid = ytView(it);
+    const q = encodeURIComponent(it.artist + " " + it.title);
     const thumb = vid
       ? \`<div class="wrap" onclick="play(this,'\${vid}')" title="Click to play here"><img loading="lazy" src="https://i.ytimg.com/vi/\${vid}/hqdefault.jpg" /><span class="play">▶</span></div>\`
       : '<div class="ph">no video</div>';
-    return \`<div class="card" id="card-\${it.songId}"><div class="thumb">\${thumb}</div><div class="body" id="body-\${it.songId}"></div></div>\`;
+    const links = \`<div class="links">\${vid ? \`<a href="https://www.youtube.com/watch?v=\${vid}" target="_blank" rel="noopener">Open on YouTube ↗</a>\` : ''}<a href="https://www.youtube.com/results?search_query=\${q}" target="_blank" rel="noopener">Search ↗</a></div>\`;
+    return \`<div class="card" id="card-\${it.songId}"><div class="thumb">\${thumb}\${links}</div><div class="main" id="body-\${it.songId}"></div></div>\`;
   }).join("");
   items.forEach(renderBody);
 }
@@ -297,92 +338,97 @@ function ytTag(it) {
   return '<span class="tag">unsaved</span>';
 }
 
-function metaField(it, field, label, opts = {}) {
-  const savedKey = field + "Saved";
+// One input with its status tag. \`big\` = the tempo/time decision inputs.
+function metaInput(it, field, opts = {}) {
   const dbKey = "db" + field[0].toUpperCase() + field.slice(1);
-  const saved = it[savedKey];
+  const saved = it[field + "Saved"];
   const draft = draftOf(it.songId, field);
   const stored = saved ? it[field] : it[dbKey];
   const suggested = draft === undefined && !saved && (stored ?? "") === "" ? suggestion(it, field) : null;
   const view = draft ?? suggested ?? stored ?? "";
   const pending = draft !== undefined && String(draft).trim() !== String(stored ?? "");
-  const cls = pending ? "changed" : saved ? "stored" : suggested ? "suggested" : "";
-  return \`<div class="field">
-    <label>\${label}</label>
-    <input class="meta-in \${cls}" id="\${field}-\${it.songId}" value="\${esc(String(view))}" placeholder="\${opts.placeholder || '—'}" \${opts.type ? 'type="' + opts.type + '"' : ''}
+  const st = dbState(it, field);
+  const cls = pending ? "changed" : saved || st === "confirmed" ? "stored" : st === "unverified" ? "unverified-in" : suggested ? "suggested" : "";
+  return \`<input class="\${opts.big ? "big-in" : "meta-in"} \${cls}" id="\${field}-\${it.songId}" value="\${esc(String(view))}" placeholder="\${opts.placeholder || '—'}" \${opts.type ? 'type="' + opts.type + '"' : ''}
       \${suggested ? 'title="Prefilled from the opinion: not saved yet"' : ''}
       oninput="setDraft('\${it.songId}','\${field}',this.value)"
-      onkeydown="if(event.key==='Enter')saveField('\${it.songId}','\${field}')" />
-    \${opts.extra || ''}
-    <button class="sm ok" onclick="saveField('\${it.songId}','\${field}')">Save</button>
-    \${saved ? \`<button class="sm ghost" onclick="clearField('\${it.songId}','\${field}')" title="Revert to DB">↺</button>\` : ''}
-    \${statusTag(it, field)}
-  </div>\`;
+      onkeydown="if(event.key==='Enter')saveField('\${it.songId}','\${field}')" />\`;
+}
+function revertBtn(it, field) {
+  return it[field + "Saved"] ? \`<button class="sm ghost" onclick="clearField('\${it.songId}','\${field}')" title="Forget the save here (back to the DB value)">↺</button>\` : '';
+}
+function metaField(it, field, label, opts = {}) {
+  return \`<div class="field"><label>\${label}</label>\${metaInput(it, field, opts)}
+    <button class="sm ok" onclick="saveField('\${it.songId}','\${field}')">Save</button>\${revertBtn(it, field)}\${statusTag(it, field)}</div>\`;
 }
 
 const pct = (x) => x === undefined || x === null ? "" : \`<span class="conf \${x < 0.6 ? 'low' : ''}">\${Math.round(x * 100)}%</span>\`;
 
-function audioPanel(it) {
-  const a = it.audio;
-  if (!a) return '<div class="audio"><span class="conf">Not analyzed (no audio-analysis results for this song).</span></div>';
+// The tempo/time decision: the two inputs, quick edits and one Save.
+function decideBox(it) {
   const id = it.songId;
-  let html = '<div class="audio">';
-  if (a.error) html += \`<div class="row"><span class="lbl">Detected</span><span class="err">\${esc(a.error)}</span></div>\`;
+  return \`<div class="decide">
+    <span class="lbl">Tempo</span>\${metaInput(it, "tempo", { big: true, placeholder: "BPM" })}
+    <span class="ctrl"><button class="chip" onclick="scaleTempo('\${id}',1/3)" title="Divide by 3 (eighths → dotted quarters)">÷3</button><button class="chip" onclick="scaleTempo('\${id}',0.5)">½</button><button class="chip" onclick="scaleTempo('\${id}',2)">2×</button>\${revertBtn(it, "tempo")}\${statusTag(it, "tempo")}</span>
+    <span class="lbl">Time</span>\${metaInput(it, "timeSignature", { big: true, placeholder: "4/4" })}
+    <span class="ctrl">\${["2/4", "3/4", "4/4", "6/8", "12/8", "2/2"].map((ts) => \`<button class="chip" onclick="fill('\${id}','timeSignature','\${ts}')">\${ts}</button>\`).join("")}\${revertBtn(it, "timeSignature")}\${statusTag(it, "timeSignature")}</span>
+    <div class="act"><button class="sm primary" onclick="saveBoth('\${id}')" title="Save tempo and time as they are in the fields">Save tempo + time</button><span class="conf">Enter in a field saves just that field. In 6/8 and 12/8 the tempo counts dotted quarters.</span></div>
+  </div>\`;
+}
+
+// What the tempo/time could be: opinion, detection, songbpm, meter readings.
+function evidence(it) {
+  const a = it.audio;
+  if (!a) return '<div class="conf">Not analyzed: no detection for this song. Tap it, or add a video.</div>';
+  const id = it.songId;
+  const rows = [];
+  const o = a.opinion;
+  if (o) rows.push(["Opinion", \`<button class="chip" onclick="fill('\${id}','tempo',\${o.tempo});fill('\${id}','timeSignature','\${o.timeSignature}')" title="Fill both">\${o.tempo} · \${o.timeSignature}</button><span class="lvl \${o.level}">\${o.level}</span><span class="conf">\${esc(o.reason)}</span>\`]);
+  if (a.error) rows.push(["Detected", \`<span class="err">\${esc(a.error)}</span>\`]);
   const d = a.detected;
-  if (d) {
-    const bpm = d.bpm ? Math.round(d.bpm * 10) / 10 : null;
-    html += \`<div class="row"><span class="lbl">Detected</span>
-      \${bpm ? \`<button class="chip" onclick="fill('\${id}','tempo',\${Math.round(bpm)})" title="Use">\${bpm} BPM</button> \${pct(d.bpmConfidence)}
-        <button class="chip" onclick="fill('\${id}','tempo',\${Math.round(bpm / 2)})" title="Use half">½ \${Math.round(bpm / 2)}</button>
-        <button class="chip" onclick="fill('\${id}','tempo',\${Math.round(bpm * 2)})" title="Use double">2× \${Math.round(bpm * 2)}</button>\` : '<span class="conf">no tempo</span>'}
-      \${d.timeSignature ? \`· <button class="chip" onclick="fill('\${id}','timeSignature','\${d.timeSignature}')" title="Use">\${d.timeSignature}</button> \${pct(d.meterConfidence)}\` : ''}
-    </div>\`;
-    if (d.key) html += \`<div class="row"><span class="lbl">Key</span><span class="val">\${esc(d.key)}</span> \${pct(d.keyConfidence)} <span class="conf">· chart \${esc(it.dbKey || '?')}\${it.dbCapo ? ' capo ' + it.dbCapo : ''}: \${esc(d.keyCheck || '')}</span></div>\`;
+  if (d && d.bpm) {
+    const bpm = Math.round(d.bpm * 10) / 10;
+    rows.push(["Detected", \`<button class="chip" onclick="fill('\${id}','tempo',\${Math.round(bpm)})">\${bpm} BPM</button>\${pct(d.bpmConfidence)}
+      \${d.timeSignature ? \`<span class="conf">in</span><button class="chip" onclick="fill('\${id}','timeSignature','\${d.timeSignature}')">\${d.timeSignature}</button>\${pct(d.meterConfidence)}\` : ''}
+      <span class="conf">· also</span><button class="chip" onclick="fill('\${id}','tempo',\${Math.round(bpm / 2)})">½ \${Math.round(bpm / 2)}</button><button class="chip" onclick="fill('\${id}','tempo',\${Math.round(bpm * 2)})">2× \${Math.round(bpm * 2)}</button>\`]);
+    if (d.timeSignature !== "4/4") {
+      const p = Math.round(d.bpm);
+      const pick = (t, ts) => \`<button class="chip" onclick="fill('\${id}','tempo',\${t});fill('\${id}','timeSignature','\${ts}')" title="Fill tempo and time">\${ts} at \${t}</button>\`;
+      const triple = d.timeSignature === "3/4" || d.timeSignature === "6/4";
+      rows.push(["Meter?", triple
+        ? \`\${pick(p, "3/4")}\${pick(Math.round(p / 3), "6/8")}<span class="conf">a waltz in quarters, or 6/8 in dotted quarters</span>\`
+        : \`\${pick(p, "6/8")}\${pick(p, "2/4")}\${pick(p, "4/4")}<span class="conf">beats split in 3 (6/8), in 2 (2/4), or a missed bar line (4/4)</span>\`]);
+    }
   }
   const r = a.reference;
   if (r) {
-    if (r.matches.length) {
-      const rel = r.relation;
-      const relCls = rel === "same" ? "same" : rel === "different" ? "diff" : "bad";
-      html += \`<div class="row"><span class="lbl">songbpm</span>\${r.matches.map((m) =>
-        \`<button class="chip" onclick="fill('\${id}','tempo',\${m.bpm})" title="\${esc(m.title + ' · ' + (m.duration || ''))}">\${m.bpm} BPM\${m.key ? ' · ' + esc(m.key) : ''}</button>\`).join(" ")}
-        \${rel ? \`<span class="rel \${relCls}">\${rel}</span>\` : ''}
-        <a href="https://songbpm.com\${r.matches[0].url}" target="_blank" rel="noopener" style="color:#8ab4f8">↗</a></div>\`;
-    } else {
-      html += '<div class="row"><span class="lbl">songbpm</span><span class="conf">no match found</span></div>';
-    }
+    rows.push(["songbpm", r.matches.length
+      ? r.matches.map((m) => \`<button class="chip" onclick="fill('\${id}','tempo',\${m.bpm})" title="\${esc(m.title + ' · ' + (m.duration || ''))}">\${m.bpm}\${m.key ? ' · ' + esc(m.key) : ''}</button>\`).join("")
+        + (r.relation ? \`<span class="rel \${r.relation === "same" ? "same" : r.relation === "different" ? "diff" : "bad"}">\${r.relation === "same" ? "agrees" : r.relation}</span>\` : '')
+        + \`<a class="links" href="https://songbpm.com\${r.matches[0].url}" target="_blank" rel="noopener" style="color:var(--blue)">↗</a>\`
+      : '<span class="conf">no match</span>']);
   }
-  if (d && d.bpm && d.timeSignature !== "4/4") {
-    const p = Math.round(d.bpm);
-    const pick = (t, ts) => \`<button class="chip" onclick="fill('\${id}','tempo',\${t});fill('\${id}','timeSignature','\${ts}')" title="Fill tempo and time">\${ts} at \${t}</button>\`;
-    const triple = d.timeSignature === "3/4" || d.timeSignature === "6/4";
-    html += triple
-      ? \`<div class="row"><span class="lbl">Meter?</span>\${pick(p, "3/4")} \${pick(Math.round(p / 3), "6/8")}
-          <span class="conf">waltz counted in quarters, or 6/8 counted in dotted quarters</span></div>\`
-      : \`<div class="row"><span class="lbl">Meter?</span>\${pick(p, "6/8")} \${pick(p, "2/4")} \${pick(p, "4/4")}
-          <span class="conf">detected in 2 (or no clear bar): beats split in 3 (6/8), in 2 (2/4), or a missed bar line (4/4)</span></div>\`;
-  }
-  const o = a.opinion;
-  if (o) html += \`<div class="row"><span class="lbl">Opinion</span>
-      <button class="chip" onclick="fill('\${id}','tempo',\${o.tempo});fill('\${id}','timeSignature','\${o.timeSignature}')" title="Use both">\${o.tempo} BPM · \${o.timeSignature}</button>
-      <span class="lvl \${o.level}">\${o.level}</span> <span class="conf">\${esc(o.reason)}</span>
-      <button class="sm ok" onclick="saveBoth('\${id}')" title="Save tempo and time as they are in the fields">Save both</button></div>\`;
-  if (a.note) html += \`<div class="note">\${esc(a.note)}</div>\`;
-  else if (a.hint) html += \`<div class="note hint" title="Automatic hint">\${esc(a.hint)}</div>\`;
-  return html + '</div>';
+  return \`<div class="evidence">\${rows.map(([k, v]) => \`<span class="k">\${k}</span><span class="v">\${v}</span>\`).join("")}</div>\`;
+}
+
+function noteBox(it) {
+  const a = it.audio;
+  if (a && a.note) return \`<div class="note"><span class="who">Claude's review</span>\${esc(a.note)}</div>\`;
+  if (a && a.hint) return \`<div class="note hint"><span class="who">Automatic hint</span>\${esc(a.hint)}</div>\`;
+  return '';
 }
 
 function tapBox(it) {
   return \`<div class="tap" tabindex="0" id="tap-\${it.songId}" onkeydown="tap(event,'\${it.songId}')" onmousedown="this.focus();event.preventDefault()">
-    <div class="big" id="tapv-\${it.songId}">\${tapText(it.songId)}</div>
-    <div class="hint">Click here, then tap any key to the beat · Esc resets · Enter uses it</div>
+    <span class="big" id="tapv-\${it.songId}">\${tapText(it.songId)}</span>
+    <span class="hint">Click, then tap any key to the beat · Enter puts it in Tempo · Esc resets</span>
   </div>\`;
 }
 function tapBpm(t) { return t && t.length >= 2 ? 60000 * (t.length - 1) / (t[t.length - 1] - t[0]) : null; }
 function tapText(id) {
   const t = taps[id] || [];
   const bpm = tapBpm(t);
-  return bpm ? \`\${bpm.toFixed(1)} BPM <span class="conf">(\${t.length} taps)</span>\` : (t.length ? "keep tapping…" : "tap tempo");
+  return bpm ? \`\${bpm.toFixed(1)} <span class="conf">BPM · \${t.length} taps</span>\` : (t.length ? "keep tapping…" : "tap tempo");
 }
 function tap(e, id) {
   if (e.key === "Tab" || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -405,43 +451,40 @@ function tap(e, id) {
   document.getElementById("tapv-" + id).innerHTML = tapText(id);
 }
 
+function statusBadge(it) {
+  if (isDone(it)) return '<span class="badge done">done</span>';
+  if (isUnverified(it)) return '<span class="badge unverified">in DB · unverified</span>';
+  return '<span class="badge">to review</span>';
+}
+
 function renderBody(it) {
   const el = document.getElementById("body-" + it.songId);
   if (!el) return;
-  const vid = ytView(it);
-  const q = encodeURIComponent(it.artist + " " + it.title);
-  const cand = it.candidate
-    ? \`<div class="cand">Auto: \${esc(it.candidate.title)} — \${esc(it.candidate.channelTitle)}</div>\`
-    : (it.searched ? '<div class="cand">Auto-search found nothing.</div>' : '');
-  document.getElementById("card-" + it.songId).classList.toggle("done", filter.startsWith("video") ? !!it.youtubeSaved : tempoDone(it));
   const id = it.songId;
+  const vid = ytView(it);
+  const card = document.getElementById("card-" + id);
+  card.classList.toggle("done", isDone(it));
+  card.classList.toggle("unverified", isUnverified(it));
+  const cand = it.candidate
+    ? \`<div class="cand">Auto-search: \${esc(it.candidate.title)} — \${esc(it.candidate.channelTitle)}</div>\`
+    : (it.searched ? '<div class="cand">Auto-search found nothing.</div>' : '');
+  const d = it.audio && it.audio.detected;
+  const keyInfo = d && d.key ? \`<div class="conf">Recording sounds in \${esc(d.key)} \${pct(d.keyConfidence)} · chart \${esc(it.dbKey || '?')}\${it.dbCapo ? ' capo ' + it.dbCapo : ''}: \${esc(d.keyCheck || '')}</div>\` : '';
   el.innerHTML = \`
-    <div class="col">
-      <div class="title">\${esc(it.title)}</div>
-      <div class="artist">\${esc(it.artist)}</div>
+    <div class="top"><span class="title">\${esc(it.title)}</span><span class="artist">\${esc(it.artist)}</span>\${statusBadge(it)}</div>
+    \${noteBox(it)}
+    \${decideBox(it)}
+    \${evidence(it)}
+    \${tapBox(it)}
+    <details class="more"\${filter === "video todo" ? " open" : ""}><summary>Video · key · capo</summary><div class="inner">
       \${cand}
-      <div class="links">
-        \${vid ? \`<a href="https://www.youtube.com/watch?v=\${vid}" target="_blank" rel="noopener">▶ open</a>\` : ''}
-        <a href="https://www.youtube.com/results?search_query=\${q}" target="_blank" rel="noopener">🔎 search YouTube</a>
-      </div>
-      <div class="field">
-        <input class="id" id="youtube-\${id}" value="\${esc(draftOf(id, "youtube") ?? vid)}" placeholder="YouTube link or id (empty = no video)"
-          oninput="setDraft('\${id}','youtube',this.value)" />
-        <button class="sm ok" onclick="saveField('\${id}','youtube')">Save</button>
-        \${it.youtubeSaved ? \`<button class="sm ghost" onclick="clearField('\${id}','youtube')" title="Revert to DB">↺</button>\` : ''}
-        \${ytTag(it)}
-      </div>
+      <div class="field"><label>Video</label>
+        <input class="id" id="youtube-\${id}" value="\${esc(draftOf(id, "youtube") ?? vid)}" placeholder="YouTube link or id (empty = no video)" oninput="setDraft('\${id}','youtube',this.value)" />
+        <button class="sm ok" onclick="saveField('\${id}','youtube')">Save</button>\${revertBtn(it, "youtube")}\${ytTag(it)}</div>
       \${metaField(it, "key", "Key")}
       \${metaField(it, "capo", "Capo", { type: "number" })}
-    </div>
-    <div class="col">
-      \${audioPanel(it)}
-      \${tapBox(it)}
-      \${metaField(it, "tempo", "Tempo", { placeholder: "BPM", extra:
-        \`<button class="chip" onclick="scaleTempo('\${id}',0.5)">½</button><button class="chip" onclick="scaleTempo('\${id}',2)">2×</button>\` })}
-      \${metaField(it, "timeSignature", "Time", { placeholder: "4/4", extra:
-        ["2/4", "3/4", "4/4", "6/8"].map((ts) => \`<button class="chip" onclick="fill('\${id}','timeSignature','\${ts}')">\${ts}</button>\`).join("") })}
-    </div>\`;
+      \${keyInfo}
+    </div></details>\`;
 }
 
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }

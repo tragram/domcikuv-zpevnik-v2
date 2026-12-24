@@ -1,7 +1,9 @@
 
 import { z } from "zod";
 import { buildApp } from "./utils";
+import { songbookChangesSchema } from "src/lib/contracts/songbook";
 import {
+  applySongbookChanges,
   getOwnSongbookEntries,
   getPublicSongbookEntries,
   removeFavorite,
@@ -56,6 +58,19 @@ const favoritesApp = buildApp()
     );
     return successJSend(c, entries);
   })
+  // Changes waiting in the app, possibly made offline days ago. Answers with the
+  // songbook that results, so the app doesn't have to ask for it again.
+  .post("/changes", zValidatorJSend("json", songbookChangesSchema), async (c) => {
+    const { USER: user, SESSION: session } = c.var;
+    if (!user || !session) return notLoggedInFail(c);
+    const { userId, changes } = c.req.valid("json");
+    if (userId !== user.id) return accountChangedFail(c);
+
+    const gone = await applySongbookChanges(c.var.db, userId, changes, session.id);
+    return successJSend(c, { entries: await getOwnSongbookEntries(c.var.db, userId), gone });
+  })
+  // The three below serve app versions from before the queue (2026-12), which can
+  // still be installed. Their changes count as made right now.
   .post("/", zValidatorJSend("json", AddFavoriteSchema), async (c) => {
     const userData = c.var.USER;
     if (!userData) return notLoggedInFail(c);

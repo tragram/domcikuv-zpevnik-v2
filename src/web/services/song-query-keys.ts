@@ -8,6 +8,7 @@ export const songQueryKeys = {
   favorites: ["favorites"] as const,
   songbooks: ["songbookEntries"] as const,
   publicSongbooks: ["publicSongbooks"] as const,
+  songbookChanges: ["songbookChanges"] as const,
   submissions: ["submissions"] as const,
   pendingSongs: ["pendingSongs"] as const,
   adminVersions: ["versionsAdmin"] as const,
@@ -21,6 +22,7 @@ export const songQueryKeys = {
     ["songRevisions", songId, versionId, viewerId, offset] as const,
   userFavorites: (userId?: string) => ["favorites", userId] as const,
   userSongbook: (userId: string) => ["songbookEntries", userId] as const,
+  waitingChanges: (userId?: string) => ["songbookChanges", userId] as const,
   userSubmissions: (userId?: string) => ["submissions", userId] as const,
   feedSheet: (songId?: string | null, versionId?: string | null, revision?: number | null) =>
     ["song", "feed", songId, versionId, revision ?? null] as const,

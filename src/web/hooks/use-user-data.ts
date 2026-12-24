@@ -1,4 +1,4 @@
-import { QueryClient, queryOptions, useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import memoizeOne from "memoize-one";
 import { queryClient } from "src/web/lib/query-client";
 import client from "src/worker/api-client";
@@ -6,12 +6,13 @@ import type { UserProfileDB } from "src/lib/contracts/users";
 import { SongVersionDB } from "src/lib/db/schema";
 import { fetchFavorites, fetchSubmissions } from "~/services/user-service";
 import { ApiException, makeApiRequest } from "src/lib/contracts/jsend";
-import { accountUserId, isLoginExpired } from "src/web/lib/account";
+import { accountRequest, accountUserId } from "src/web/lib/account";
 import { authClient } from "src/web/lib/auth-client";
 import { quickRequest } from "src/web/lib/error-message";
-import { ACCOUNT_KEY, download, saveAccount, updateSavedSongbook, type Account } from "src/web/lib/offline-records";
+import { ACCOUNT_KEY, download, saveAccount, type Account } from "src/web/lib/offline-records";
 import { keepDataOnDevice } from "src/web/lib/offline-store";
 import { showLoginExpired } from "src/web/lib/login-expired";
+import { getSongbook, waitingChangesQueryOptions, withWaitingChanges } from "src/web/lib/songbook-changes";
 import { parseDBDates } from "../services/song-service";
 import type { SongbookEntryApi, SongVersionApi } from "src/lib/contracts/api-types";
 import { songQueryKeys } from "~/services/song-query-keys";
@@ -60,18 +61,6 @@ export const sessionQueryOptions = () =>
     },
   });
 
-/** A refusal means that the login has changed, so find out who is logged in. */
-async function accountRequest<T>(cache: QueryClient, request: () => Promise<T>): Promise<T> {
-  if (isLoginExpired(cache)) throw new ApiException("AUTH_REQUIRED", 401, "AUTH_REQUIRED");
-  try {
-    return await request();
-  } catch (error) {
-    if (error instanceof ApiException && (error.status === 401 || error.code === "ACCOUNT_CHANGED"))
-      void cache.invalidateQueries({ queryKey: ACCOUNT_KEY });
-    throw error;
-  }
-}
-
 export const favoritesQueryOptions = (userId?: string) =>
   queryOptions({
     queryKey: songQueryKeys.userFavorites(userId),
@@ -91,58 +80,32 @@ export const songbookEntriesQueryOptions = (ownerId: string) =>
     )),
   });
 
+/** The person's songbook, including changes that the server doesn't have yet. */
+function useSongbook(userId: string | undefined, enabled: boolean) {
+  const cache = useQueryClient();
+  const { data, isFetching } = useQuery({ ...favoritesQueryOptions(userId), enabled });
+  const { data: changes } = useQuery(waitingChangesQueryOptions(userId));
+  return { entries: withWaitingChanges(cache, data, changes), changes, isFetching };
+}
+
 /**
- * Reads one song's songbook entry (and whether it's a favorite) from the *live*
- * favorites cache, so optimistic add/remove and auto-saved key/capo are picked
- * up immediately. Falls back to the song's frozen loader snapshot
- * (`fallbackIsFavorite`) only while the cache is still cold. Shared by the heart
- * toggle and the song-view transpose hook so "is it a favorite / what's saved"
- * is read in exactly one way.
+ * One song's songbook entry (and whether it's a favorite), up to date with every
+ * change. Falls back to the song's frozen loader snapshot (`fallbackIsFavorite`)
+ * only until the songbook is loaded. Shared by the heart and the song view, so
+ * "is it a favorite / what's saved" is read in exactly one way.
  */
 export function useSongbookEntry(
   songId: string,
   userId: string | undefined,
   fallbackIsFavorite: boolean,
 ) {
-  const { data: favorites } = useQuery({
-    ...favoritesQueryOptions(userId),
-    enabled: !!userId,
-  });
-  const entry = favorites?.find((e) => e.songId === songId);
+  const { entries, changes } = useSongbook(userId, !!userId);
+  const entry = entries?.find((e) => e.songId === songId);
+  const waiting = changes?.find((change) => change.songId === songId);
   return {
     entry,
-    isFavorite: favorites ? !!entry : fallbackIsFavorite,
+    isFavorite: entries ? !!entry : waiting ? waiting.kind !== "remove" : fallbackIsFavorite,
   };
-}
-
-/** A change of the songbook, as a function of its entries. */
-type SongbookChange = (entries: SongbookEntryApi[]) => SongbookEntryApi[];
-
-export const addEntry = (entry: SongbookEntryApi): SongbookChange => (entries) =>
-  entries.some((e) => e.songId === entry.songId) ? entries : [...entries, entry];
-
-export const removeEntry = (songId: string): SongbookChange => (entries) =>
-  entries.filter((e) => e.songId !== songId);
-
-export const patchEntry = (songId: string, patch: Partial<SongbookEntryApi>): SongbookChange => (entries) =>
-  entries.map((e) => (e.songId === songId ? { ...e, ...patch } : e));
-
-/**
- * The two steps of every songbook change. First show it in memory, while the
- * request is on its way; callers undo that if it fails. Once the server accepts
- * it, `confirmSongbookChange` saves it on the device as well.
- */
-export function showSongbookChange(cache: QueryClient, userId: string | undefined, change: SongbookChange) {
-  cache.setQueryData<SongbookEntryApi[]>(
-    songQueryKeys.userFavorites(userId),
-    (entries) => entries && change(entries),
-  );
-}
-
-export async function confirmSongbookChange(cache: QueryClient, userId: string, change: SongbookChange) {
-  await updateSavedSongbook(userId, change);
-  // Again: a refresh may have replaced the songbook in the meantime.
-  showSongbookChange(cache, userId, change);
 }
 
 export const submissionsQueryOptions = (userId?: string) =>
@@ -185,10 +148,7 @@ export function useUserData({ evenIfExpired = false } = {}) {
 
   const isLoggedIn = !!sessionData && !sessionData.expired;
   const userId = sessionData?.user.id;
-  const { data: favorites, isFetching: isFavoritesSyncing } = useQuery({
-    ...favoritesQueryOptions(userId),
-    enabled: isLoggedIn,
-  });
+  const { entries: favorites, isFetching: isFavoritesSyncing } = useSongbook(userId, isLoggedIn);
 
   const { data: submissions, isFetching: isSubmissionsSyncing } = useQuery({
     ...submissionsQueryOptions(userId),
@@ -217,12 +177,8 @@ export async function getUserData(): Promise<UserData> {
 
   // Favorites/submissions may be unreachable offline; fall back to whatever is
   // already cached rather than failing the route load.
-  const [favorites, submissions] = await Promise.all([
-    queryClient
-      .ensureQueryData(favoritesQueryOptions(userId))
-      .catch(() =>
-        queryClient.getQueryData<SongbookEntryApi[]>(songQueryKeys.userFavorites(userId)),
-      ),
+  const [, submissions] = await Promise.all([
+    queryClient.ensureQueryData(favoritesQueryOptions(userId)).catch(() => undefined),
     queryClient
       .ensureQueryData(submissionsQueryOptions(userId))
       .catch(() =>
@@ -232,7 +188,7 @@ export async function getUserData(): Promise<UserData> {
 
   return {
     profile: sessionToProfile(data),
-    ...indexSongbookEntries(favorites),
+    ...indexSongbookEntries(getSongbook(queryClient, userId)),
     submissions: submissions ?? [],
   } as UserData;
 }

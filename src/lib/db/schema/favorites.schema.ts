@@ -1,4 +1,4 @@
-import { AnySQLiteColumn, index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { AnySQLiteColumn, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { user } from "./auth.schema";
 import { song, songVersion } from "./song.schema";
 
@@ -27,6 +27,12 @@ export const userFavoriteSongs = sqliteTable("favorites", {
   keyIndex: integer("key_index"),
   // Personal absolute capo fret. NULL = use the song's original capo.
   capo: integer("capo"),
-}, (table) => [index("favorites_user_song").on(table.userId, table.songId)]);
+
+  // When the person last changed the entry, in ms. Changes made offline can arrive
+  // late or out of order; the later change wins, not the later upload.
+  changedAt: integer("changed_at").notNull().default(0),
+  // Id of the login (session) that made that change. See favorite-helpers.ts.
+  changedBy: text("changed_by"),
+}, (table) => [uniqueIndex("favorites_user_song").on(table.userId, table.songId)]);
 
 export type SongbookEntryDB = typeof userFavoriteSongs.$inferSelect;

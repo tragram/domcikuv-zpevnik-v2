@@ -14,10 +14,11 @@ import PendingComponent from "~/components/PendingComponent";
 import { Button } from "~/components/ui/button";
 import { accountUserId } from "~/lib/account";
 import { errorMessage } from "~/lib/error-message";
+import { getSongbook } from "~/lib/songbook-changes";
 import { unavailableSheet } from "~/lib/offline-sheets";
 import { getIsOnline, useIsOnline } from "~/hooks/use-is-online";
 import { selectSongVersion, type VersionSelection } from "src/lib/song-selection";
-import type { SongbookEntryApi, SongDataApi } from "src/lib/contracts/api-types";
+import type { SongDataApi } from "src/lib/contracts/api-types";
 import type { Songbook } from "~/types/types";
 import { Trans, useLingui } from "@lingui/react/macro";
 
@@ -126,12 +127,10 @@ const songLoader = async ({
     await queryClient.ensureQueryData(sessionQueryOptions()).catch(() => undefined);
   }
   const viewerId = accountUserId(queryClient);
-  let favorites = viewerId
-    ? queryClient.getQueryData<SongbookEntryApi[]>(favoritesQueryOptions(viewerId).queryKey)
-    : undefined;
   if (!localBrowse && viewerId && !deps.version && (!deps.songbook || deps.songbook === viewerId)) {
-    favorites = await queryClient.ensureQueryData(favoritesQueryOptions(viewerId)).catch(() => favorites);
+    await queryClient.ensureQueryData(favoritesQueryOptions(viewerId)).catch(() => undefined);
   }
+  const favorites = viewerId ? getSongbook(queryClient, viewerId) : undefined;
   const ownEntry = (favorites ?? []).find((entry) => entry.songId === params.songId);
   let songbook: Parameters<typeof selectSongVersion>[0]["songbook"];
   if (deps.songbook && !deps.version) {

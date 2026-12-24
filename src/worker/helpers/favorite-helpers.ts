@@ -1,8 +1,9 @@
-import { and, eq, or, sql } from "drizzle-orm";
+import { and, eq, inArray, lte, or, sql } from "drizzle-orm";
 import { AppDatabase } from "src/lib/db/database";
 import { song, songVersion, user, userFavoriteSongs } from "src/lib/db/schema";
 import { HTTPException } from "hono/http-exception";
 import { SongbookEntryApi } from "src/lib/contracts/api-types";
+import type { SongbookChangeApi } from "src/lib/contracts/songbook";
 import { getPinnedAlternatives } from "./song-helpers";
 
 export const getOwnSongbookEntries = async (
@@ -47,21 +48,74 @@ export const getPublicSongbookEntries = async (
   return getOwnSongbookEntries(db, ownerId);
 };
 
+type EntryFields = {
+  pinnedVersionId?: string | null;
+  keyIndex?: number | null;
+  capo?: number | null;
+};
+
+const { changedAt, changedBy } = userFavoriteSongs;
+const isEntry = (userId: string, songId: string) =>
+  and(eq(userFavoriteSongs.userId, userId), eq(userFavoriteSongs.songId, songId));
+
 /**
- * Sets the caller's personal pin / key / capo for a song, creating the
+ * Applies changes from the app, which can be days old. An entry that was changed
+ * later on another device stays as it is. The same login sends its changes in
+ * order, so its next one always counts: the times are estimates that include the
+ * duration of the request, and a slow request would seem newer than what follows.
+ *
+ * Returns the ids of songs that no longer exist, or whose chosen version doesn't.
+ */
+export const applySongbookChanges = async (
+  db: AppDatabase,
+  userId: string,
+  changes: SongbookChangeApi[],
+  loginId: string,
+) => {
+  const now = Date.now();
+  const saved = changes.filter(({ kind }) => kind !== "remove");
+  const versionIds = saved.flatMap(({ pinnedVersionId }) => pinnedVersionId ?? []);
+  const songs = saved.length ? await db.select({ id: song.id }).from(song)
+    .where(and(inArray(song.id, saved.map(({ songId }) => songId)), eq(song.deleted, false))) : [];
+  const versions = versionIds.length ? await db.select({ id: songVersion.id, songId: songVersion.songId, status: songVersion.status })
+    .from(songVersion).where(inArray(songVersion.id, versionIds)) : [];
+  const songIds = new Set(songs.map(({ id }) => id));
+  const versionSongs = new Map(versions.filter(({ status }) => status !== "deleted").map((version) => [version.id, version.songId]));
+  const isGone = ({ songId, pinnedVersionId }: SongbookChangeApi) =>
+    !songIds.has(songId) || (!!pinnedVersionId && versionSongs.get(pinnedVersionId) !== songId);
+  const gone = saved.filter(isGone);
+
+  const statements = changes.filter((change) => !gone.includes(change)).map((change) => {
+    const { songId, kind, keyIndex, capo, pinnedVersionId } = change;
+    const at = now - Math.max(0, Math.round(change.changedAgo));
+    const isLatest = or(lte(changedAt, at), eq(changedBy, loginId));
+    const mark = { changedAt: sql`max(${changedAt}, ${at})`, changedBy: loginId };
+    if (kind === "remove") return db.delete(userFavoriteSongs).where(and(isEntry(userId, songId), isLatest));
+    if (kind === "edit") return db.update(userFavoriteSongs)
+      .set({ keyIndex, capo, pinnedVersionId, ...mark }).where(and(isEntry(userId, songId), isLatest));
+    const entry = { keyIndex: keyIndex ?? null, capo: capo ?? null, pinnedVersionId: pinnedVersionId ?? null };
+    return db.insert(userFavoriteSongs)
+      .values({ userId, songId, ...entry, changedAt: at, changedBy: loginId })
+      .onConflictDoUpdate({
+        target: [userFavoriteSongs.userId, userFavoriteSongs.songId], set: { ...entry, ...mark }, setWhere: isLatest,
+      });
+  });
+  const [first, ...rest] = statements;
+  if (first) await db.batch([first, ...rest]);
+  return gone.map(({ songId }) => songId);
+};
+
+/**
+ * Sets the caller's personal pin / key / capo for a song right now, creating the
  * songbook (favorite) row if it doesn't exist yet. Only the fields present in
- * `patch` are changed. Used both by the explicit "save my key & capo" action
- * and to auto-pin a freshly created version to the editor's songbook.
+ * `patch` are changed. Used to pin a freshly created version to the editor's
+ * songbook, and by app versions from before the queue of changes.
  */
 export const setSongbookEntry = async (
   db: AppDatabase,
   userId: string,
   songId: string,
-  patch: {
-    pinnedVersionId?: string | null;
-    keyIndex?: number | null;
-    capo?: number | null;
-  },
+  patch: EntryFields,
 ) => {
   const parent = await db.query.song.findFirst({ where: and(eq(song.id, songId), eq(song.deleted, false)), columns: { id: true } });
   if (!parent) throw new HTTPException(404, { message: "Song not found" });
@@ -69,33 +123,12 @@ export const setSongbookEntry = async (
     const version = await db.query.songVersion.findFirst({ where: and(eq(songVersion.id, patch.pinnedVersionId), eq(songVersion.songId, songId)), columns: { status: true } });
     if (!version || version.status === "deleted") throw new HTTPException(400, { message: "Choose an available version of this song." });
   }
-  const existing = await db
-    .select({ id: userFavoriteSongs.id })
-    .from(userFavoriteSongs)
-    .where(
-      and(
-        eq(userFavoriteSongs.userId, userId),
-        eq(userFavoriteSongs.songId, songId),
-      ),
-    )
-    .get();
-
-  if (existing) {
-    if (Object.keys(patch).length === 0) return; // membership already exists
-    await db
-      .update(userFavoriteSongs)
-      .set(patch)
-      .where(and(
-        eq(userFavoriteSongs.id, existing.id),
-        or(
-          patch.pinnedVersionId === undefined ? undefined : sql`${userFavoriteSongs.pinnedVersionId} IS NOT ${patch.pinnedVersionId}`,
-          patch.keyIndex === undefined ? undefined : sql`${userFavoriteSongs.keyIndex} IS NOT ${patch.keyIndex}`,
-          patch.capo === undefined ? undefined : sql`${userFavoriteSongs.capo} IS NOT ${patch.capo}`,
-        ),
-      ));
-  } else {
-    await db.insert(userFavoriteSongs).values({ userId, songId, ...patch });
-  }
+  const change = { ...patch, changedAt: Date.now(), changedBy: null };
+  const insert = db.insert(userFavoriteSongs).values({ userId, songId, ...change });
+  // Without a patch, being in the songbook is all that's asked for.
+  await (Object.keys(patch).length === 0 ? insert.onConflictDoNothing() : insert.onConflictDoUpdate({
+    target: [userFavoriteSongs.userId, userFavoriteSongs.songId], set: change,
+  }));
 };
 
 export const removeFavorite = async (
@@ -105,10 +138,5 @@ export const removeFavorite = async (
 ) => {
   await db
     .delete(userFavoriteSongs)
-    .where(
-      and(
-        eq(userFavoriteSongs.userId, userId),
-        eq(userFavoriteSongs.songId, songId)
-      )
-    );
+    .where(isEntry(userId, songId));
 };

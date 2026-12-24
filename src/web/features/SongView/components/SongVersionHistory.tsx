@@ -22,7 +22,6 @@ interface SongVersionHistoryProps {
   canPreview: boolean;
   savedSheet?: SongDataApi;
   savedVersionId?: string | null;
-  saving: boolean;
   onUse?: () => void;
   history: UseQueryResult<SongVersionSummaryApi[]>;
   isOnline: boolean;
@@ -36,7 +35,6 @@ export function SongVersionHistory({
   canPreview,
   savedSheet,
   savedVersionId,
-  saving,
   onUse,
   history,
   isOnline,
@@ -104,14 +102,12 @@ export function SongVersionHistory({
                   {shown && saved ? null : shown && onUse ? (
                     <button
                       type="button"
-                      disabled={saving || !isOnline}
-                      title={isOnline ? t`Save this version to your songbook` : t`Connect to save your songbook choice`}
-                      aria-busy={saving}
+                      title={t`Save this version to your songbook`}
                       onClick={onUse}
                       aria-label={t`Save ${lowerTitle} from ${createdAt} to your songbook`}
-                      className="inline-flex size-8 items-center justify-center rounded-full bg-control-surface text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-50"
+                      className="inline-flex size-8 items-center justify-center rounded-full bg-control-surface text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
                     >
-                      <Heart aria-hidden="true" className={cn("size-4", saving && "animate-pulse")} />
+                      <Heart aria-hidden="true" className="size-4" />
                     </button>
                   ) : shown ? (
                     <span className="inline-flex items-center gap-1 text-primary text-[0.65rem]"><Check className="size-3" /><Trans>Viewing</Trans></span>

@@ -333,6 +333,7 @@ msgstr "Bridge"
 #: src/web/components/dialogs/confirmation-dialog.tsx
 #: src/web/features/Editor/EditorSubmitDialog.tsx
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
+#: src/web/lib/log-out.ts
 #: src/web/routes/(auth)/profile.tsx
 msgid "Cancel"
 msgstr "Zrušit"
@@ -484,10 +485,6 @@ msgstr "Pro stažení historie verzí se připoj k internetu."
 msgid "Connect to load revision history."
 msgstr "Pro načtení historie revizí se připoj k internetu."
 
-#: src/web/features/SongView/components/SongVersionHistory.tsx
-msgid "Connect to save your songbook choice"
-msgstr "Pro uložení volby do zpěvníku se připoj k internetu."
-
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "Connecting to feed..."
 msgstr "Připojuji se k živému sdílení..."
@@ -593,7 +590,7 @@ msgstr "Písně se nepodařilo načíst"
 msgid "Couldn’t load the whole songbook. Some songs may be missing."
 msgstr "Zpěvník se nepodařilo načíst celý. Některé písně mohou chybět."
 
-#: src/web/routes/(auth)/profile.tsx
+#: src/web/lib/log-out.ts
 msgid "Couldn’t log out"
 msgstr "Odhlášení se nepodařilo"
 
@@ -608,14 +605,6 @@ msgstr "Písně se nepodařilo aktualizovat"
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "Couldn't refresh versions. Showing downloaded history."
 msgstr "Verze se nepodařilo obnovit. Zobrazuji staženou historii."
-
-#: src/web/features/SongView/hooks/useSongTranspose.ts
-msgid "Couldn't save your key & capo"
-msgstr "Tóninu a kapo se nepodařilo uložit"
-
-#: src/web/hooks/use-save-songbook-version.ts
-msgid "Couldn't save your version preference. Please try again."
-msgstr "Zvolenou verzi se nepodařilo uložit. Zkus to prosím znovu."
 
 #: src/web/features/Editor/Editor.tsx
 msgid "Couldn’t transpose the song"
@@ -828,10 +817,6 @@ msgstr "Exportovat ({exportCount})"
 msgid "External sources"
 msgstr "Externí zdroje"
 
-#: src/web/components/FavoriteButton.tsx
-msgid "Failed to add to songbook"
-msgstr "Do zpěvníku se nepodařilo přidat"
-
 #: src/web/routes/(auth)/profile.tsx
 msgid "Failed to copy link"
 msgstr "Odkaz se nepodařilo zkopírovat"
@@ -847,10 +832,6 @@ msgstr "Píseň se nepodařilo importovat"
 #: src/web/features/SongList/Toolbar/SessionView.tsx
 msgid "Failed to load sessions"
 msgstr "Živá sdílení se nepodařilo načíst"
-
-#: src/web/components/FavoriteButton.tsx
-msgid "Failed to remove from songbook"
-msgstr "Ze zpěvníku se nepodařilo odebrat"
 
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Failed to save nickname"
@@ -1203,6 +1184,10 @@ msgstr "Přihlásit se přes Google"
 #: src/web/routes/(auth)/profile.tsx
 msgid "Log out"
 msgstr "Odhlásit se"
+
+#: src/web/lib/log-out.ts
+msgid "Log out anyway"
+msgstr "Přesto se odhlásit"
 
 #: src/web/routes/(auth)/login.tsx
 msgid "Logging in..."
@@ -1906,7 +1891,6 @@ msgstr "Uložená verze není dostupná, zobrazuje se nejnovější zveřejněn�
 msgid "Saving..."
 msgstr "Ukládám..."
 
-#: src/web/components/FavoriteButton.tsx
 #: src/web/features/Editor/EditorSubmitDialog.tsx
 msgid "Saving…"
 msgstr "Ukládám…"
@@ -2105,6 +2089,14 @@ msgstr "Navigace webu"
 #: src/web/features/SongView/settings/LayoutSettings.tsx
 msgid "Smart columns"
 msgstr "Chytré sloupce"
+
+#: src/web/lib/songbook-changes.ts
+msgid "Some changes to your songbook couldn’t be saved, because the song or version doesn’t exist anymore."
+msgstr "Některé změny ve zpěvníku se nepodařilo uložit, protože píseň nebo její verze už neexistuje."
+
+#: src/web/lib/log-out.ts
+msgid "Some changes to your songbook haven’t been saved yet. If you log out now, you’ll lose them."
+msgstr "Některé změny ve zpěvníku se ještě neuložily. Když se teď odhlásíš, přijdeš o ně."
 
 #: src/web/components/CustomError.tsx
 msgid "Something went wrong"
@@ -2421,10 +2413,6 @@ msgstr "Zkouším znovu…"
 msgid "Unavailable"
 msgstr "Nedostupné"
 
-#: src/web/components/FavoriteButton.tsx
-msgid "Unavailable offline"
-msgstr "Offline nedostupné"
-
 #: src/web/features/Editor/EditorToolbar.tsx
 msgid "Undo clear"
 msgstr "Obnovit zahozené"
@@ -2700,9 +2688,9 @@ msgstr "Jsi offline — vyhledávání vyžaduje připojení k internetu."
 msgid "You’re offline — your draft is saved locally. Reconnect to submit."
 msgstr "Jsi offline — koncept je uložený v prohlížeči. Pro odeslání se připoj k internetu."
 
-#: src/web/features/SongView/hooks/useSongTranspose.ts
-msgid "You’re offline, so the key and capo weren’t saved to your songbook."
-msgstr "Jsi offline, takže se tónina a kapo do tvého zpěvníku neuložily."
+#: src/web/lib/songbook-changes.ts
+msgid "You’re offline. Changes to your songbook will be saved once you’re back online."
+msgstr "Jsi offline. Změny ve zpěvníku se uloží, až budeš zase online."
 
 #: src/web/components/CustomError.tsx
 msgid "You’re offline. Try opening the page again once you’re connected."
@@ -2725,8 +2713,8 @@ msgid "Your key & capo for this song are saved here"
 msgstr "Tvoje tónina a kapo pro tuto píseň jsou uložené zde"
 
 #: src/web/lib/login-expired.ts
-msgid "Your login has expired. Log in again to change your songbook."
-msgstr "Tvoje přihlášení vypršelo. Přihlas se znovu, ať můžeš upravovat svůj zpěvník."
+msgid "Your login has expired. Log in again to save changes to your songbook."
+msgstr "Tvoje přihlášení vypršelo. Změny ve zpěvníku se uloží, až se znovu přihlásíš."
 
 #: src/web/routes/(auth)/login.tsx
 msgid "Your login has expired. The songbook of {expiredName} is still on this device."

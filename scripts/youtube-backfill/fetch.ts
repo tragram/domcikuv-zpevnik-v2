@@ -1,8 +1,9 @@
 import { db, sleep } from "../shared/remote-db";
 /**
- * Step 1 — fetch all non-external songs (i.e. not imported from an external
- * source like pisnicky-akordy/cifraclub/zpevnik-skorepova) from the REMOTE DB
- * and auto-search a YouTube video for each one that doesn't already have a
+ * Step 1 — fetch all songs from the REMOTE DB except untouched imports (from an
+ * external source like pisnicky-akordy/cifraclub/zpevnik-skorepova, never
+ * edited since). An import edited in place keeps its import id, but the app
+ * shows it as an own song, so it's reviewed like one. Then auto-search a YouTube video for each one that doesn't already have a
  * link. Results are written to youtube-links.json for manual review (see
  * server.ts).
  *
@@ -13,8 +14,10 @@ import { db, sleep } from "../shared/remote-db";
  *
  *   pnpm run yt:fetch
  */
-import { and, eq, isNull } from "drizzle-orm";
+import { eq } from "drizzle-orm";
+import type { AppDatabase } from "../../src/lib/db/database";
 import { song, songVersion } from "../../src/lib/db/schema";
+import { importVersionIdsWithSheetChanges } from "../../src/worker/helpers/song-versions/revisions";
 import {
   BackfillItem,
   loadData,
@@ -34,9 +37,12 @@ async function main() {
   const reviewed = new Map(existing?.items.map((i) => [i.songId, i]) ?? []);
 
   console.log("Fetching current songs from the remote DB...");
-  const songs = await db
+  const rows = await db
     .select({
       songId: song.id,
+      id: songVersion.id,
+      importId: songVersion.importId,
+      revision: songVersion.revision,
       title: songVersion.title,
       artist: songVersion.artist,
       youtubeId: songVersion.youtubeId,
@@ -47,8 +53,11 @@ async function main() {
     })
     .from(song)
     .innerJoin(songVersion, eq(song.currentVersionId, songVersion.id))
-    .where(and(eq(song.deleted, false), isNull(songVersion.importId)));
-  console.log(`Found ${songs.length} songs.`);
+    .where(eq(song.deleted, false));
+  // Same rule the app uses to drop the "Imported from …" label.
+  const edited = await importVersionIdsWithSheetChanges(db as unknown as AppDatabase, rows);
+  const songs = rows.filter((r) => !r.importId || edited.has(r.id));
+  console.log(`Found ${songs.length} songs (${rows.length - songs.length} untouched imports skipped).`);
 
   // Migrate the WHOLE catalogue up front (combine any prior review with fresh DB
   // values: saved fields kept, unsaved overwritten by DB, old files migrated) and

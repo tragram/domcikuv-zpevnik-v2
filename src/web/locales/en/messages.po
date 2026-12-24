@@ -333,6 +333,7 @@ msgstr "Bridge"
 #: src/web/components/dialogs/confirmation-dialog.tsx
 #: src/web/features/Editor/EditorSubmitDialog.tsx
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
+#: src/web/lib/log-out.ts
 #: src/web/routes/(auth)/profile.tsx
 msgid "Cancel"
 msgstr "Cancel"
@@ -484,10 +485,6 @@ msgstr "Connect to download version history."
 msgid "Connect to load revision history."
 msgstr "Connect to load revision history."
 
-#: src/web/features/SongView/components/SongVersionHistory.tsx
-msgid "Connect to save your songbook choice"
-msgstr "Connect to save your songbook choice"
-
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "Connecting to feed..."
 msgstr "Connecting to feed..."
@@ -593,7 +590,7 @@ msgstr "Couldn’t load the songs"
 msgid "Couldn’t load the whole songbook. Some songs may be missing."
 msgstr "Couldn’t load the whole songbook. Some songs may be missing."
 
-#: src/web/routes/(auth)/profile.tsx
+#: src/web/lib/log-out.ts
 msgid "Couldn’t log out"
 msgstr "Couldn’t log out"
 
@@ -608,14 +605,6 @@ msgstr "Couldn’t refresh the songs"
 #: src/web/features/SongView/components/SongVersionHistory.tsx
 msgid "Couldn't refresh versions. Showing downloaded history."
 msgstr "Couldn't refresh versions. Showing downloaded history."
-
-#: src/web/features/SongView/hooks/useSongTranspose.ts
-msgid "Couldn't save your key & capo"
-msgstr "Couldn't save your key & capo"
-
-#: src/web/hooks/use-save-songbook-version.ts
-msgid "Couldn't save your version preference. Please try again."
-msgstr "Couldn't save your version preference. Please try again."
 
 #: src/web/features/Editor/Editor.tsx
 msgid "Couldn’t transpose the song"
@@ -828,10 +817,6 @@ msgstr "Export ({exportCount})"
 msgid "External sources"
 msgstr "External sources"
 
-#: src/web/components/FavoriteButton.tsx
-msgid "Failed to add to songbook"
-msgstr "Failed to add to songbook"
-
 #: src/web/routes/(auth)/profile.tsx
 msgid "Failed to copy link"
 msgstr "Failed to copy link"
@@ -847,10 +832,6 @@ msgstr "Failed to import song"
 #: src/web/features/SongList/Toolbar/SessionView.tsx
 msgid "Failed to load sessions"
 msgstr "Failed to load sessions"
-
-#: src/web/components/FavoriteButton.tsx
-msgid "Failed to remove from songbook"
-msgstr "Failed to remove from songbook"
 
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Failed to save nickname"
@@ -1203,6 +1184,10 @@ msgstr "Log in with Google"
 #: src/web/routes/(auth)/profile.tsx
 msgid "Log out"
 msgstr "Log out"
+
+#: src/web/lib/log-out.ts
+msgid "Log out anyway"
+msgstr "Log out anyway"
 
 #: src/web/routes/(auth)/login.tsx
 msgid "Logging in..."
@@ -1906,7 +1891,6 @@ msgstr "Saved version unavailable; showing the latest published version."
 msgid "Saving..."
 msgstr "Saving..."
 
-#: src/web/components/FavoriteButton.tsx
 #: src/web/features/Editor/EditorSubmitDialog.tsx
 msgid "Saving…"
 msgstr "Saving…"
@@ -2105,6 +2089,14 @@ msgstr "Site navigation"
 #: src/web/features/SongView/settings/LayoutSettings.tsx
 msgid "Smart columns"
 msgstr "Smart columns"
+
+#: src/web/lib/songbook-changes.ts
+msgid "Some changes to your songbook couldn’t be saved, because the song or version doesn’t exist anymore."
+msgstr "Some changes to your songbook couldn’t be saved, because the song or version doesn’t exist anymore."
+
+#: src/web/lib/log-out.ts
+msgid "Some changes to your songbook haven’t been saved yet. If you log out now, you’ll lose them."
+msgstr "Some changes to your songbook haven’t been saved yet. If you log out now, you’ll lose them."
 
 #: src/web/components/CustomError.tsx
 msgid "Something went wrong"
@@ -2421,10 +2413,6 @@ msgstr "Trying again…"
 msgid "Unavailable"
 msgstr "Unavailable"
 
-#: src/web/components/FavoriteButton.tsx
-msgid "Unavailable offline"
-msgstr "Unavailable offline"
-
 #: src/web/features/Editor/EditorToolbar.tsx
 msgid "Undo clear"
 msgstr "Undo clear"
@@ -2700,9 +2688,9 @@ msgstr "You’re offline — search needs an internet connection."
 msgid "You’re offline — your draft is saved locally. Reconnect to submit."
 msgstr "You’re offline — your draft is saved locally. Reconnect to submit."
 
-#: src/web/features/SongView/hooks/useSongTranspose.ts
-msgid "You’re offline, so the key and capo weren’t saved to your songbook."
-msgstr "You’re offline, so the key and capo weren’t saved to your songbook."
+#: src/web/lib/songbook-changes.ts
+msgid "You’re offline. Changes to your songbook will be saved once you’re back online."
+msgstr "You’re offline. Changes to your songbook will be saved once you’re back online."
 
 #: src/web/components/CustomError.tsx
 msgid "You’re offline. Try opening the page again once you’re connected."
@@ -2725,8 +2713,8 @@ msgid "Your key & capo for this song are saved here"
 msgstr "Your key & capo for this song are saved here"
 
 #: src/web/lib/login-expired.ts
-msgid "Your login has expired. Log in again to change your songbook."
-msgstr "Your login has expired. Log in again to change your songbook."
+msgid "Your login has expired. Log in again to save changes to your songbook."
+msgstr "Your login has expired. Log in again to save changes to your songbook."
 
 #: src/web/routes/(auth)/login.tsx
 msgid "Your login has expired. The songbook of {expiredName} is still on this device."

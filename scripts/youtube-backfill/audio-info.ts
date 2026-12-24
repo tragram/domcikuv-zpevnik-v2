@@ -159,7 +159,8 @@ export function loadAudioContext(): AudioContext {
 
 export function audioInfo(songId: string, youtubeId: string | null, ctx: AudioContext): AudioInfo | null {
   const song = ctx.songs.get(songId);
-  const result = ctx.results.get(song?.youtubeId ?? youtubeId ?? "");
+  // The review's current video first: it may be newer than the export.
+  const result = ctx.results.get(youtubeId ?? song?.youtubeId ?? "");
   const reference = ctx.references.get(songId);
   const note = ctx.notes[songId];
   if (!result && !reference && !note) return null;

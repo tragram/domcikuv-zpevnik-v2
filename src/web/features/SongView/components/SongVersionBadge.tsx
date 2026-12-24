@@ -42,7 +42,6 @@ export function SongVersionBadge({
   const [open, setOpen] = useState(false);
   const [makingOfficial, setMakingOfficial] = useState(false);
   const save = useSaveSongbookVersion(songData.id, userData?.profile.id);
-  const saving = makingOfficial || save.isPending;
   const queryClient = useQueryClient();
   const isOnline = useIsOnline();
   const router = useRouter();
@@ -85,8 +84,9 @@ export function SongVersionBadge({
   }
 
   function saveVersion() {
-    if (!userData || !songData.versionId || saving || !isOnline) return;
-    save.mutate(songData.versionId, { onSuccess: () => setOpen(false) });
+    if (!songData.versionId) return;
+    setOpen(false);
+    void save(songData.versionId);
   }
 
   // Unsaved editor previews and external search previews have no version yet.
@@ -162,7 +162,6 @@ export function SongVersionBadge({
             viewerId={userData?.profile.id}
             savedSheet={entry?.song}
             savedVersionId={entry?.pinnedVersionId}
-            saving={saving}
             onUse={details.canChoose ? saveVersion : undefined}
             canPreview={details.canPreview}
             history={history}
@@ -170,7 +169,7 @@ export function SongVersionBadge({
           />
           {canMakeOfficial && shown?.status === "published" && (needsRevision
             ? <Description><Trans>Save a revision before making this import official.</Trans></Description>
-            : <button className="m-2 text-xs text-primary underline" disabled={!isOnline || saving} onClick={() => void makeOfficial()}><Trans>Make official</Trans></button>)}
+            : <button className="m-2 text-xs text-primary underline" disabled={!isOnline || makingOfficial} onClick={() => void makeOfficial()}><Trans>Make official</Trans></button>)}
 
         </div>
       </PopoverContent>

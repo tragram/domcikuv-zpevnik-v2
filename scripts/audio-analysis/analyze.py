@@ -87,6 +87,19 @@ def reviewed_videos() -> set[str]:
     return reviewed
 
 
+def review_videos() -> list[dict]:
+    """Videos picked in the yt:review page, also those not pushed to the
+    database yet (songs.json only has what the database had at export)."""
+    if not REVIEW_PATH.exists():
+        return []
+    songs = []
+    for item in json.loads(REVIEW_PATH.read_text(encoding="utf-8"))["items"]:
+        vid = item.get("youtubeId") if item.get("youtubeSaved") else item.get("dbYoutubeId")
+        if vid:
+            songs.append({"songId": item["songId"], "title": item["title"], "artist": item["artist"], "youtubeId": vid})
+    return songs
+
+
 class BotCheck(Exception):
     """YouTube wants a signed-in session; every further download would fail too."""
 
@@ -215,6 +228,11 @@ def main() -> None:
     if not SONGS_PATH.exists():
         sys.exit("No songs.json found. Run `pnpm run audio:export` first.")
     songs = json.loads(SONGS_PATH.read_text(encoding="utf-8"))["songs"]
+    exported = {song["youtubeId"] for song in songs}
+    extra = [song for song in review_videos() if song["youtubeId"] not in exported]
+    if extra:
+        print(f"{len(extra)} more videos from the yt:review file (not in songs.json).")
+    songs = songs + extra
 
     cookie_options: dict = {}
     if args.cookies_from_browser:

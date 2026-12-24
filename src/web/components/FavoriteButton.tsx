@@ -1,24 +1,11 @@
 import { PopoverClose } from "@radix-ui/react-popover";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Asterisk, Heart } from "lucide-react";
-import { toast } from "sonner";
 import { Trans, useLingui } from "@lingui/react/macro";
-import client from "src/worker/api-client";
-import type { SongbookEntryApi } from "src/lib/contracts/api-types";
-import { useIsOnline } from "~/hooks/use-is-online";
 import { useSaveSongbookVersion } from "~/hooks/use-save-songbook-version";
-import { makeApiRequest } from "src/lib/contracts/jsend";
-import {
-  addEntry,
-  confirmSongbookChange,
-  favoritesQueryOptions,
-  removeEntry,
-  showSongbookChange,
-  useSongbookEntry,
-} from "~/hooks/use-user-data";
-import { isLoginExpired } from "~/lib/account";
-import { showLoginExpired } from "~/lib/login-expired";
+import { useSongbookEntry } from "~/hooks/use-user-data";
+import { changeSongbook } from "~/lib/songbook-changes";
 import { cn } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
 import { songPanelClassName } from "~/features/SongView/components/songPanel";
@@ -30,9 +17,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 const songbookActionClassName = "h-auto min-h-8 min-w-0 rounded-full bg-control-surface px-2 py-1 text-center text-xs leading-tight whitespace-normal text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary";
 
 /**
- * Shared add/remove-favorite mutation with optimistic cache updates. Used by
- * both the heart button and the "songbook" menu entry, so the toggle behaves
- * identically wherever it's triggered.
+ * Adds the song to the songbook or removes it. Used by both the heart button and
+ * the "songbook" menu entry, so the toggle behaves identically wherever it's
+ * triggered.
  */
 export function useToggleFavorite(
   song: SongData,
@@ -41,77 +28,20 @@ export function useToggleFavorite(
   // opening the song on this device would show (used by lists).
   personalization?: KeyCapo,
 ) {
-  const { t } = useLingui();
   const queryClient = useQueryClient();
-  const queryKey = favoritesQueryOptions(userId).queryKey;
-
-  // Membership is read from the live favorites cache (not the song's frozen
-  // loader snapshot), so revalidation and optimistic changes update the heart
-  // immediately.
+  // Membership is read from the live songbook (not the song's frozen loader
+  // snapshot), so every change updates the heart immediately.
   const { entry, isFavorite } = useSongbookEntry(song.id, userId, song.isFavorite);
 
   // Both the song heart and the version picker save the displayed version ID.
   const pinnedVersionId = song.versionId;
 
-  const addMutationKey = ["add-favorite", userId];
-  const addFavorite = useMutation({
-    mutationKey: addMutationKey,
-    meta: { showsOwnError: true },
-    mutationFn: (keyCapo: KeyCapo) => makeApiRequest(() =>
-      client.api.favorites.$post({
-        json: { songId: song.id, ...keyCapo, pinnedVersionId },
-      }),
-    ),
-    onMutate: async (keyCapo) => {
-      await queryClient.cancelQueries({ queryKey });
-      const previous = queryClient.getQueryData<SongbookEntryApi[]>(queryKey);
-      showSongbookChange(queryClient, userId, addEntry({
-        songId: song.id,
-        pinnedVersionId: pinnedVersionId ?? null,
-        ...keyCapo,
-      }));
-      return { previous };
-    },
-    onError: (_e, _v, ctx) => {
-      if (ctx?.previous) queryClient.setQueryData(queryKey, ctx.previous);
-      toast.error(t`Failed to add to songbook`);
-    },
-    // The reload also saves the change on the device, with the sheet if it needs one.
-    // Liking several songs quickly reloads the songbook once, after the last one.
-    // Also runs on errors: a rollback can drop likes made after the failed one.
-    onSettled: () => {
-      if (queryClient.isMutating({ mutationKey: addMutationKey }) > 1) return;
-      return queryClient.invalidateQueries({ queryKey, refetchType: "all" });
-    },
-  });
-
-  const removeFavorite = useMutation({
-    meta: { showsOwnError: true },
-    mutationFn: () => makeApiRequest(() =>
-      client.api.favorites.$delete({ json: { songId: song.id } }),
-    ),
-    onMutate: async () => {
-      await queryClient.cancelQueries({ queryKey });
-      const previous = queryClient.getQueryData<SongbookEntryApi[]>(queryKey);
-      showSongbookChange(queryClient, userId, removeEntry(song.id));
-      return { previous };
-    },
-    onSuccess: () => confirmSongbookChange(queryClient, userId, removeEntry(song.id)),
-    onError: (_e, _v, ctx) => {
-      if (ctx?.previous) queryClient.setQueryData(queryKey, ctx.previous);
-      toast.error(t`Failed to remove from songbook`);
-    },
-  });
-
   return {
     isFavorite,
     pinnedVersionId: entry?.pinnedVersionId,
-    isLoading: addFavorite.isPending || removeFavorite.isPending,
-    toggle: () => {
-      if (isLoginExpired(queryClient)) showLoginExpired();
-      else if (isFavorite) removeFavorite.mutate();
-      else addFavorite.mutate(personalization ?? getUnsavedKeyCapo(song));
-    },
+    toggle: () => void changeSongbook(queryClient, userId, isFavorite
+      ? { songId: song.id, kind: "remove" }
+      : { songId: song.id, kind: "add", pinnedVersionId: pinnedVersionId ?? null, ...(personalization ?? getUnsavedKeyCapo(song)) }),
   };
 }
 
@@ -136,8 +66,7 @@ export const FavoriteButton = ({
   personalization,
 }: FavoriteButtonProps) => {
   const { t } = useLingui();
-  const isOnline = useIsOnline();
-  const { isFavorite, pinnedVersionId, isLoading, toggle } = useToggleFavorite(
+  const { isFavorite, pinnedVersionId, toggle } = useToggleFavorite(
     song,
     userId,
     personalization,
@@ -180,7 +109,7 @@ export const FavoriteButton = ({
               </Button>
             </PopoverClose>
             {canSaveDisplayedVersion && song.versionId && (
-              <SaveDisplayedVersionButton songId={song.id} userId={userId} versionId={song.versionId} isOnline={isOnline} />
+              <SaveDisplayedVersionButton songId={song.id} userId={userId} versionId={song.versionId} />
             )}
           </div>
         </PopoverContent>
@@ -188,11 +117,7 @@ export const FavoriteButton = ({
     );
   }
 
-  const label = !isOnline
-    ? t`Unavailable offline`
-    : isFavorite
-      ? t`Remove from favorites`
-      : t`Add to favorites`;
+  const label = isFavorite ? t`Remove from favorites` : t`Add to favorites`;
 
   return (
     <button
@@ -202,12 +127,7 @@ export const FavoriteButton = ({
         e.stopPropagation();
         toggle();
       }}
-      disabled={isLoading || !isOnline}
-      className={cn(
-        controlClassName,
-        "transition-transform hover:scale-110",
-        "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100",
-      )}
+      className={cn(controlClassName, "transition-transform hover:scale-110")}
       title={label}
       aria-label={label}
     >
@@ -216,7 +136,6 @@ export const FavoriteButton = ({
         className={cn(
           "transition-colors",
           iconClassName,
-          isLoading && "animate-pulse",
           isFavorite
             ? "fill-current text-primary"
             : "text-primary dark:text-muted-foreground dark:hover:text-primary",
@@ -226,11 +145,10 @@ export const FavoriteButton = ({
   );
 };
 
-function SaveDisplayedVersionButton({ songId, userId, versionId, isOnline }: {
+function SaveDisplayedVersionButton({ songId, userId, versionId }: {
   songId: string;
   userId: string;
   versionId: string;
-  isOnline: boolean;
 }) {
   const save = useSaveSongbookVersion(songId, userId);
   return (
@@ -239,11 +157,9 @@ function SaveDisplayedVersionButton({ songId, userId, versionId, isOnline }: {
       size="sm"
       variant="ghost"
       className={cn(songbookActionClassName, "bg-accent")}
-      disabled={!isOnline || save.isPending}
-      aria-busy={save.isPending}
-      onClick={() => save.mutate(versionId)}
+      onClick={() => void save(versionId)}
     >
-      {save.isPending ? <Trans>Saving…</Trans> : <Trans>Save this version</Trans>}
+      <Trans>Save this version</Trans>
     </Button>
   );
 }

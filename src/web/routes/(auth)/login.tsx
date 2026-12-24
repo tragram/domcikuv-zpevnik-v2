@@ -4,10 +4,10 @@ import { useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "~/lib/error-message";
 import { APP_NAME } from "~/lib/i18n";
-import { logoutUser, signIn } from "src/web/lib/auth-client";
+import { signIn } from "src/web/lib/auth-client";
+import { logOut } from "src/web/lib/log-out";
 import { refreshUserData, sessionQueryOptions } from "~/hooks/use-user-data";
 import { useQuery } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { AuthHeader } from "~/components/AuthHeader";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
@@ -85,7 +85,7 @@ function LoginForm() {
                 variant="link"
                 size="sm"
                 disabled={isLoading || !isOnline}
-                onClick={() => logoutUser().catch((error) => toast.error(errorMessage(error)))}
+                onClick={() => void logOut()}
               >
                 <Trans>Remove it from this device</Trans>
               </Button>

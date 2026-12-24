@@ -107,7 +107,7 @@ Routes are mounted under `/api`:
 |-------------------|-------------------------------|----------------|
 | `/auth/*`         | `api/auth.ts`                 | better-auth handler (Google/GitHub OAuth + email/password) |
 | `/songs/*`        | `api/songDB.ts`                | song list (full + incremental), single-song fetch, songbooks, illustrations/prompts, delegates `/songs/external/*` to `api/external.ts` |
-| `/favorites/*`    | `api/favorites.ts`             | per-user songbook (favorite + pin + personal key/capo) |
+| `/favorites/*`    | `api/favorites.ts`             | per-user songbook (favorite + pin + personal key/capo); the app sends every change to `/changes` |
 | `/editor/*`       | `api/editor.ts`                | create/update song versions, AI chord autofill, submission history |
 | `/youtube/*`      | `api/youtube.ts`               | YouTube metadata lookups |
 | `/profile/*`      | `api/userProfile.ts`           | user profile (nickname, public songbook toggle, etc.) |
@@ -348,9 +348,25 @@ visible until someone logs out, but everything else treats the person as logged
 out: `useUserData()` returns null unless called with `evenIfExpired`, and those
 callers check `loginExpired` before offering anything that needs the server.
 
-A songbook change goes through `showSongbookChange` (memory, right away) and
-`confirmSongbookChange` (device, once the server accepts it), both given the
-change as a function of the entries. Changes made offline aren't queued yet.
+**Changes of the songbook** (songs, key, capo, saved version) all go through
+`changeSongbook` in `songbook-changes.ts`, online and offline alike. They wait in
+a record on the device until the server accepts them, one per song with the wanted
+result, and the app shows them on top of the server's songbook
+(`withWaitingChanges`; read the songbook with `getSongbook` or the hooks in
+`use-user-data.ts`, not from the query directly). They are sent 2 s after the last
+change, at start, after logging in or reconnecting, and when the page is hidden or
+shown again, by one tab at a time. `POST /favorites/changes` answers with the
+resulting songbook.
+
+The latest *change* wins, not the latest upload, per song
+(`applySongbookChanges` in `favorite-helpers.ts`). The app sends how long ago each
+change was made, so a wrong device clock doesn't matter, and `favorites` keeps
+`changed_at` and the login that made the change. An `edit` never brings back a
+removed song; an `add` does, even if it's older than the removal, because removals
+aren't remembered. Every other write to `favorites` must set `changed_at` too, as
+`setSongbookEntry` does.
+
+Logging out with unsent changes asks first (`log-out.ts`).
 
 ### Feature slices (`features/`)
 

@@ -5,6 +5,7 @@ import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import { Toaster } from "sonner";
 import { queryClient } from "./lib/query-client";
+import { startSendingChanges } from "./lib/songbook-changes";
 import { i18n } from "./lib/i18n";
 import client, { API } from "src/worker/api-client";
 import { ThemeProvider } from "./components/ThemeProvider";
@@ -18,6 +19,7 @@ import { assetLoadError } from "./lib/asset-load-error";
 import { startAppUpdates } from "./services/app-updates";
 
 if (import.meta.env.PROD) startAppUpdates();
+startSendingChanges(queryClient);
 
 export interface RouterContext {
   queryClient: QueryClient;

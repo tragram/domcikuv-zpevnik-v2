@@ -44,6 +44,7 @@ beforeEach(async () => {
   sqlite.exec(readFileSync("drizzle/0009_living_snowbird.sql", "utf8"));
   sqlite.exec(readFileSync("drizzle/0012_unique_import_copies.sql", "utf8"));
   sqlite.exec(readFileSync("drizzle/0018_time_signature.sql", "utf8"));
+  sqlite.exec(readFileSync("drizzle/0019_songbook_changes.sql", "utf8"));
   sqlite.exec("PRAGMA foreign_keys = ON");
   const proxy = drizzle(
     async (query, params, method) => {
