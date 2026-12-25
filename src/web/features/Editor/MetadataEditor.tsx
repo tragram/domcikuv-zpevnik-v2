@@ -34,7 +34,6 @@ import { indexEditorCatalog } from "./editor-catalog";
 // Playful Czech example values, deliberately the same in every UI language.
 const EXAMPLE_ARTIST = "František Omáčka";
 const EXAMPLE_TITLE = "Apassionata v F";
-const EXAMPLE_START_MELODY = "c# d e";
 
 interface MetadataEditorProps {
   editingSongId?: string;
@@ -302,7 +301,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
           {...fieldProps("key")}
           label={t`Key`}
           description={t`Use a note name for major (F, Bb) or add m or mi for minor (Dm). Guess key reads the chords in the editor.`}
-          placeholder="Dm"
+          placeholder={t`e.g. Dm`}
           action={
             <Button
               type="button"
@@ -324,11 +323,12 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
         {/* Pairs stay side by side at every panel width. */}
         <div className="grid grid-cols-2 gap-2">
           <MetadataField
+            // "e.g." and an uncommon value, so an empty field does not look filled in.
             {...fieldProps("capo")}
             label={t`Capo`}
             description={t`Fret number. Use 0 for no capo.`}
             inputMode="numeric"
-            placeholder="0"
+            placeholder={t`e.g. 2`}
           />
           <MetadataField
             {...fieldProps("range")}
@@ -342,14 +342,15 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
             // Short label so it fits on one line at half width.
             label={t`Meter`}
             description={t`Time signature: beats per bar and beat unit, e.g. 4/4, 3/4 or 6/8.`}
-            placeholder="4/4"
+            placeholder={t`e.g. 3/4`}
           />
           <MetadataField
             {...fieldProps("tempo")}
             label={t`Tempo`}
             description={t`Beats per minute of the note shown in the field, which follows the meter: a quarter in 4/4 or 3/4, a dotted quarter (the felt beat) in 6/8 or 12/8.`}
             inputMode="numeric"
-            placeholder="96"
+            // No example: it would not fit, and "♩ = … BPM" already reads as empty.
+            placeholder=""
             prefix={
               <>
                 <NoteGlyph note={metronomeBeatNote(metadata.timeSignature)} />
@@ -369,7 +370,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
           {...fieldProps("startMelody")}
           label={t`Start melody`}
           description={t`The opening notes in order, e.g. c# d e. This optional field has no fixed notation.`}
-          placeholder={EXAMPLE_START_MELODY}
+          placeholder={t`e.g. c# d e`}
         />
         <TransposeControl
           content={metadata.chordpro}

@@ -736,8 +736,24 @@ msgid "Drag to move video"
 msgstr "Přetažením přesuneš video"
 
 #: src/web/features/Editor/MetadataEditor.tsx
+msgid "e.g. 2"
+msgstr "např. 2"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "e.g. 3/4"
+msgstr "např. 3/4"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "e.g. c# d e"
+msgstr "např. c# d e"
+
+#: src/web/features/Editor/MetadataEditor.tsx
 msgid "e.g. c1-g2"
 msgstr "např. c1-g2"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "e.g. Dm"
+msgstr "např. Dm"
 
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "e.g. domcik"
