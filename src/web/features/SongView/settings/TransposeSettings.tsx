@@ -5,23 +5,17 @@ import { Button } from "~/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover";
 import TransposeIcon from "./transpose_icon";
 import FancySwitch from "~/components/FancySwitch";
+import { useViewSettingsStore } from "../hooks/viewSettingsStore";
 
 // Chromatic keys from C; the array index is the semitone offset from C and is
 // used directly as the (0..11) sounding-key value.
-const RENDER_KEYS = [
-  "C",
-  "C#",
-  "D",
-  "Es",
-  "E",
-  "F",
-  "F#",
-  "G",
-  "As",
-  "A",
-  "B",
-  "H",
-];
+const CZECH_KEYS = ["C", "C#", "D", "Es", "E", "F", "F#", "G", "As", "A", "B", "H"];
+const ENGLISH_KEYS = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+
+const useKeyNames = () =>
+  useViewSettingsStore((state) => state.chords.czechChordNames)
+    ? CZECH_KEYS
+    : ENGLISH_KEYS;
 
 interface TransposeSettingsProps {
   // Current sounding key as a 0..11 index (what the user hears / sings).
@@ -76,9 +70,10 @@ const TransposeButtons: React.FC<TransposeButtonsProps> = ({
   vertical = false,
 }) => {
   const { t } = useLingui();
+  const keyNames = useKeyNames();
   return (
     <FancySwitch
-      options={RENDER_KEYS.map((k, index) => ({
+      options={keyNames.map((k, index) => ({
         label: k,
         value: index,
       }))}
@@ -120,6 +115,7 @@ const TransposeDropdown: React.FC<TransposeDropdownProps> = ({
   onReset,
 }) => {
   const { t } = useLingui();
+  const keyNames = useKeyNames();
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -135,7 +131,7 @@ const TransposeDropdown: React.FC<TransposeDropdownProps> = ({
       >
         <div className="space-y-4">
           <div className="grid grid-cols-4 gap-2" role="group" aria-label={t`Song key`}>
-            {RENDER_KEYS.map((key, index) => (
+            {keyNames.map((key, index) => (
               <button
                 key={key}
                 type="button"

@@ -1,0 +1,37 @@
+// @vitest-environment happy-dom
+import { expect, it } from "vitest";
+import { Key } from "src/lib/musicTypes";
+import { SongData } from "src/lib/songData";
+import { guessKey } from "./guessKey";
+import { renderSong } from "./songRendering";
+
+function chords(chordpro: string, key: string | undefined, steps: number, czech = true) {
+  const song = Object.assign(SongData.empty(), { chordpro, key: key && Key.parse(key) });
+  const view = document.createElement("div");
+  view.innerHTML = renderSong(song, steps, czech, guessKey(chordpro));
+  return Array.from(view.querySelectorAll(".chord"), (chord) => chord.textContent)
+    .filter(Boolean)
+    .join(" ");
+}
+
+it("shows a song in a flat key with flats", () => {
+  expect(chords("[B]a [Eb]b [F]c [Ab]d", "A#", 0)).toBe("B E♭ F A♭");
+  expect(chords("[C]a [F]b [G]c", "C", 3)).toBe("E♭ A♭ B");
+});
+
+it("transposes Es and As, also without a stored key", () => {
+  expect(chords("[As]a [Es7]b", undefined, 2)).toBe("B F7");
+});
+
+it("names the chords in the chosen notation", () => {
+  expect(chords("[G]a [Hm]b [F/B]c", "G", 0, false)).toBe("G Bm F/B♭");
+  expect(chords("{key: Hm}\n[Hm]a [F#7]b", undefined, 10)).toBe("Am E7");
+});
+
+it("guesses the key from the directive or the first chord", () => {
+  const guess = (text: string) => guessKey(text)?.toString();
+  expect(guess("{key: B}\n[C]a")).toBe("B");
+  expect(guess("[Bridge]\n[Hmi7]a [C]b")).toBe("Hm");
+  expect(guess("[Cmaj7]a")).toBe("C");
+  expect(guess("no chords")).toBeUndefined();
+});

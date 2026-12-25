@@ -5,6 +5,7 @@ import {
   ExternalLink,
   FileInput,
   House,
+  Languages,
   LayoutDashboard,
   ListChecks,
   Music,
@@ -32,7 +33,8 @@ import { msg, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 
 import useLocalStorageState from "use-local-storage-state";
-import { convertToChordPro } from "src/lib/chords2chordpro";
+import { canBeEnglish, convertChords, looksEnglish } from "src/lib/chords";
+import { convertToChordPro, isConvertibleFormat } from "src/lib/chords2chordpro";
 import { errorMessage } from "~/lib/error-message";
 import { cn } from "~/lib/utils";
 import { holdAppReload } from "~/services/app-updates";
@@ -72,7 +74,7 @@ const editorStatesEqual = (a: EditorState, b: EditorState): boolean => {
 };
 
 const isAutofillable = (text: string): boolean => {
-  const hasAnyChords = /\[[A-G][^\]]*\]/.test(text);
+  const hasAnyChords = /\[[A-H][^\]]*\]/.test(text);
   if (!hasAnyChords) return false;
 
   const sectionSplitRegex =
@@ -84,7 +86,7 @@ const isAutofillable = (text: string): boolean => {
     if (!content) continue;
 
     const hasLyrics = content.trim().length > 0;
-    const hasChordsInSection = /\[[A-G][^\]]*\]/.test(content);
+    const hasChordsInSection = /\[[A-H][^\]]*\]/.test(content);
 
     if (hasLyrics && !hasChordsInSection) {
       return true;
@@ -100,22 +102,6 @@ const hasOriginalImportContent = (
 ): boolean => {
   const original = songData?.importOriginalContent ?? songData?.sourceAttribution?.originalContent;
   return !!original && currentContent !== original;
-};
-
-const isConvertibleFormat = (text: string): boolean => {
-  const lines = text.split("\n");
-  let chordLineCount = 0;
-  for (const line of lines) {
-    if (line.trim() === "") continue;
-    if (
-      /^([A-H](is|es|s|[#b])?(m|min|maj|dim|aug|sus)?\d*[\s/]*)+$/i.test(
-        line.trim(),
-      )
-    ) {
-      chordLineCount++;
-    }
-  }
-  return chordLineCount > 1;
 };
 
 export interface SmartFeature {
@@ -173,6 +159,22 @@ const SMART_FEATURES: SmartFeature[] = [
     ),
     disabledReason: (
       <Trans>The content is already in ChordPro format or no convertible chords were detected.</Trans>
+    ),
+  },
+  {
+    id: "convert_english_chords",
+    label: msg`Convert English Chord Names`,
+    loadingLabel: <Trans>Converting...</Trans>,
+    icon: Languages,
+    check: (content: string) => canBeEnglish(content),
+    description: (
+      <Trans>
+        English sheets write B for our H and Bb for our B. This renames the
+        chords, so that they sound right.
+      </Trans>
+    ),
+    disabledReason: (
+      <Trans>There is no B chord, or the sheet already uses H.</Trans>
     ),
   },
   {
@@ -449,6 +451,27 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
     }));
   };
 
+  const convertEnglishChords = useCallback(() => {
+    setEditorState((prev) => {
+      const chordpro = convertChords(prev.chordpro, "english", "czech");
+      return { ...prev, ...parseMetadataFromChordPro(chordpro), chordpro };
+    });
+  }, [setEditorState]);
+
+  const chordsLookEnglish = useMemo(
+    () => looksEnglish(editorState.chordpro),
+    [editorState.chordpro],
+  );
+  useEffect(() => {
+    if (!chordsLookEnglish) return;
+    const offer = toast.info(t`The chords look English`, {
+      description: t`Here, B means B flat and H means the English B. Convert the names?`,
+      duration: 20_000,
+      action: { label: t`Convert`, onClick: convertEnglishChords },
+    });
+    return () => void toast.dismiss(offer);
+  }, [chordsLookEnglish, convertEnglishChords]);
+
   const transpose = (steps: -1 | 1) => {
     try {
       const next = transposeDraft(editorState, steps);
@@ -482,6 +505,8 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
         if (newContent !== editorState.chordpro) {
           contentEditorRef.current?.replaceContentWithUndo(newContent);
         }
+      } else if (featureId === "convert_english_chords") {
+        convertEnglishChords();
       } else if (featureId === "autofill_chords") {
         setIsProcessing(true);
         newContent = await autofillChordpro(editorState.chordpro);

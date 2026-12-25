@@ -1,5 +1,3 @@
-import { convertChordNotation } from "src/lib/utils";
-
 /**
  * Maps for chord name conversion and substitution
  */
@@ -13,7 +11,6 @@ const CHORD_MODIFIER_REGEX = /(♯|♭|2|4|6|7|9|maj|sus|dim|\+|\([^()]*\))/g;
 /**
  * Formats a chord with proper notation and superscripts
  * @param chordText - The chord text to format
- * @param centralEuropeanNotation - Whether to use Central European notation (H/B system)
  * @returns Formatted chord HTML
  */
 export function formatChord(chordText: string): string {
@@ -37,13 +34,14 @@ export function formatChord(chordText: string): string {
   return formatted.replace(CHORD_MODIFIER_REGEX, "<sup>$1</sup>");
 }
 /**
- * Converts chord notation in HTML to Central European notation and adds formatting
+ * Renames the chords in the rendered HTML and adds formatting
  * @param songText - HTML song text to process
+ * @param rename - Turns a chord name into the one to show
  * @returns Processed HTML with converted chord notation
  */
 export function convertHTMLChordNotation(
   songText: string,
-  centralEuropeanNotation: boolean,
+  rename: (chord: string) => string = (chord) => chord,
 ): string {
   const parser = new DOMParser();
   songText = songText
@@ -57,12 +55,7 @@ export function convertHTMLChordNotation(
   // Create a document fragment for batch processing
   for (let i = 0; i < chords.length; i++) {
     const chord = chords[i];
-    // Convert to Central European notation and format
-    let convertedText = chord.textContent ?? "";
-    if (centralEuropeanNotation) {
-      convertedText = convertChordNotation(convertedText || "");
-    }
-    chord.innerHTML = formatChord(convertedText);
+    chord.innerHTML = formatChord(rename(chord.textContent ?? ""));
   }
 
   return doc.body.innerHTML;

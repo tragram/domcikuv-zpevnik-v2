@@ -1,19 +1,9 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import {
   convertToChordPro,
   isConvertibleFormat,
   normalizeChordTokens,
 } from "./chords2chordpro";
-
-// Mock the external dependency so tests remain isolated
-vi.mock("~/features/SongView/utils/chordNotation", () => ({
-  convertChordNotation: vi.fn((chord: string) => {
-    // Simple mock behavior to simulate Czech notation conversion
-    if (chord === "B") return "H";
-    if (chord === "Bb") return "B";
-    return chord;
-  }),
-}));
 
 describe("chords2chordpro", () => {
   describe("isConvertibleFormat", () => {

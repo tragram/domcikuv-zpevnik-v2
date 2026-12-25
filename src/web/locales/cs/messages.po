@@ -519,6 +519,14 @@ msgid "Continue"
 msgstr "Pokračovat"
 
 #: src/web/features/Editor/Editor.tsx
+msgid "Convert"
+msgstr "Převést"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Convert English Chord Names"
+msgstr "Převést anglické názvy akordů"
+
+#: src/web/features/Editor/Editor.tsx
 msgid "Convert to ChordPro"
 msgstr "Převést do ChordPro"
 
@@ -784,6 +792,10 @@ msgstr "Zapni a relaci uživatele {host} přesdílíš i svým sledujícím"
 msgid "Enable to relay the host's session to your own followers"
 msgstr "Zapni a relaci správce přesdílíš i svým sledujícím"
 
+#: src/web/features/Editor/Editor.tsx
+msgid "English sheets write B for our H and Bb for our B. This renames the chords, so that they sound right."
+msgstr "Anglické akordy píšou B místo našeho H a Bb místo našeho B. Tohle akordy přejmenuje, aby seděly."
+
 #: src/web/features/Editor/components/YoutubeField.tsx
 msgid "Enter a title and artist first."
 msgstr "Nejdřív vyplň název a interpreta."
@@ -988,6 +1000,10 @@ msgstr "S připojením jsou potíže, ale budu to dál zkoušet na pozadí. ;-)"
 #: src/web/features/Editor/components/EditorHelp.tsx
 msgid "Help"
 msgstr "Nápověda"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Here, B means B flat and H means the English B. Convert the names?"
+msgstr "Anglické B se u nás píše H, naše B je o půltón níž. Převést názvy?"
 
 #: src/web/components/ToolbarSettings.tsx
 msgid "High contrast"
@@ -2279,6 +2295,10 @@ msgid "The AI found no chords to add."
 msgstr "AI nenašla žádné akordy k doplnění."
 
 #: src/web/features/Editor/Editor.tsx
+msgid "The chords look English"
+msgstr "Akordy vypadají jako anglické"
+
+#: src/web/features/Editor/Editor.tsx
 msgid "The content is already in ChordPro format or no convertible chords were detected."
 msgstr "Obsah už je ve formátu ChordPro, nebo v něm nejsou žádné akordy k převodu."
 
@@ -2333,6 +2353,10 @@ msgstr "Verzi uloženou ve zpěvníku uživatele {owner} se nepodařilo načíst
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "The version saved in the owner's songbook could not be loaded."
 msgstr "Verzi uloženou ve zpěvníku vlastníka se nepodařilo načíst."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "There is no B chord, or the sheet already uses H."
+msgstr "Není tu žádný akord B, nebo už text používá H."
 
 #: src/web/routes/feed/$masterNickname.tsx
 msgid "There’s no user with the nickname “{masterNickname}”."

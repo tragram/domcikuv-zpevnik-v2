@@ -1,3 +1,5 @@
+import { parseNote, pitchClass, spellWithin, writeNote } from "./chords";
+
 type Accidental = "" | "#" | "b";
 
 interface Clonable<T> {
@@ -14,12 +16,12 @@ export class Note implements Clonable<Note> {
     private value: number; // Internal representation: semitone offset (0–11)
 
     constructor(letter: string, accidental: Accidental = "", czech: boolean = true) {
-        const noteIndex = Note.getIndexFromLetter(letter, accidental, czech);
-        if (noteIndex === null) {
+        const fifths = parseNote(letter + accidental, czech ? "czech" : "english");
+        if (fifths === undefined) {
             throw new Error(`Invalid note: ${letter}${accidental}`);
         }
 
-        this.value = noteIndex;
+        this.value = pitchClass(fifths);
     }
 
     static normalizedValue(value: number, steps: number = SEMITONES_IN_OCTAVE): number {
@@ -54,30 +56,6 @@ export class Note implements Clonable<Note> {
         const letter = match[1].toUpperCase(); // Normalize to uppercase
         const accidental = (match[2] || "") as Accidental;
         return new Note(letter, accidental, czech);
-    }
-
-
-    // Converts note letter and accidental to an index
-    private static getIndexFromLetter(letter: string, accidental: string, czech: boolean): number | null {
-        const selectedSharpDict = czech ? Note.sharpDictionaryCZ : Note.sharpDictionary;
-        const selectedFlatDict = czech ? Note.flatDictionaryCZ : Note.flatDictionary;
-        const combined = letter + accidental;
-        const sharpIndex = selectedSharpDict.indexOf(combined);
-        const flatIndex = selectedFlatDict.indexOf(combined);
-
-        const index = sharpIndex !== -1 ? sharpIndex : flatIndex !== -1 ? flatIndex : null;
-        if (index === null) {
-            // Handle enharmonic equivalents not explicitly in the dictionaries
-            if (combined === "E#") return 5;
-            if (combined === "B#" && !czech) return 0;
-            if (combined === "H#" && czech) return 0;
-            if (combined === "Cb") return 11;
-            if (combined === "Fb") return 4;
-            // In Czech notation, B means Bb. So B# is Bb raised by a semitone = B natural = H (index 11).
-            if (combined === "B#" && czech) return 11;
-        }
-
-        return index;
     }
 
     // Converts internal value to a string representation using the specified dictionary
@@ -126,55 +104,58 @@ export enum KeyMode {
 }
 
 export class Key implements Clonable<Key> {
-    // keys that are flat (in Czech)
-    private static readonly flatKeys: Set<string> = new Set([
-        "Eb", "F", "Ab", "Dm", "D#", "G#", "Gm", "Fm", "Cm", "Bm", "A#mi"
-    ]);
+    /**
+     * The tonic with its spelling, on the circle of fifths (see chords.ts).
+     * Spellings nobody uses for a key are corrected: A# major is always B (Bb).
+     */
+    readonly tonic: number;
 
     constructor(
         readonly note: Note,
-        readonly mode: KeyMode = KeyMode.Major
-    ) { }
+        readonly mode: KeyMode = KeyMode.Major,
+        tonic: number = note.getSemitoneValue() * 7,
+    ) {
+        const major = mode === KeyMode.Major;
+        // Gb to C# major or Ebm to D#m stay; the others become Ab to C# or Ebm to G#m.
+        const usable = major ? tonic >= -6 && tonic <= 7 : tonic >= -3 && tonic <= 9;
+        this.tonic = usable ? tonic : spellWithin(tonic, major ? -4 : -3, major ? 7 : 8);
+    }
 
     clone(): Key {
-        return new Key(this.note.clone(), this.mode);
+        return new Key(this.note.clone(), this.mode, this.tonic);
     }
     public static parse(text: string | null, czech: boolean = true): Key | undefined {
         if (!text) {
             return undefined;
         }
 
-        const regex = /^(?<note>[A-H](#{1,2}|b{1,2}|x)?)(?<mode>mi|m?)$/;
-        const matches = text.trim().match(regex);
-
-        if (!matches?.groups) {
+        // Both the English "m" and the Czech "mi" mean minor.
+        const [, name, minor] = /^(.*?)(mi?)?$/.exec(text.trim()) ?? [];
+        const tonic = name ? parseNote(name, czech ? "czech" : "english") : undefined;
+        if (tonic === undefined) {
             return undefined;
         }
-
-        const note = Note.parse(matches.groups["note"], czech);
-        if (!note) {
-            return undefined;
-        }
-        // Accept both the English "m" and the Czech "mi" minor suffix (the regex
-        // captures either); anything starting with "m" is minor.
-        const mode = matches.groups["mode"].startsWith("m") ? KeyMode.Minor : KeyMode.Major;
-        return new Key(note, mode);
+        return new Key(Note.fromValue(pitchClass(tonic)), minor ? KeyMode.Minor : KeyMode.Major, tonic);
     }
 
     public toString(): string {
-        return this.note.toString() + (this.mode == KeyMode.Major ? "" : "m");
+        return writeNote(this.tonic) + (this.mode == KeyMode.Major ? "" : "m");
     }
 
     public equals(key: Key): boolean {
-        return this.toString() == key.toString();
+        // C# and Db are the same key
+        return this.mode === key.mode && pitchClass(this.tonic) === pitchClass(key.tonic);
     }
 
-    public isFlat(): boolean {
-        return Key.flatKeys.has(this.toString());
+    /** Position of the major key with the same key signature (Am: C). */
+    public get signature(): number {
+        return this.mode === KeyMode.Major ? this.tonic : this.tonic - 3;
     }
 
     public transposed(semitones: number): Key {
-        return new Key(this.note.transposed(semitones), this.mode);
+        return semitones % SEMITONES_IN_OCTAVE === 0
+            ? this
+            : new Key(this.note.transposed(semitones), this.mode);
     }
 }
 
@@ -239,4 +220,20 @@ export class SongRange {
         const higherNote = transposedRange.max?.toString().toLowerCase();
         return `${lowerNote}1${prettyPrint ? " - " : "-"}${higherNote}${octaves}`;
     }
+}
+
+/** Transposes a range such as "c1-g2"; undefined if it isn't one (yet). */
+export function transposeRange(text: string, steps: number): string | undefined {
+    const range = new SongRange(text);
+    return range.min && range.max ? range.toString(steps) : undefined;
+}
+
+/** Transposes the notes in a free text such as "c# d e"; the rest stays. */
+export function transposeMelody(text: string, steps: number): string {
+    return text.replace(/(^|[\s,]+)([a-hA-H][#b]?)([0-9]*)(?=[\s,]|$)/g,
+        (match, prefix: string, spelling: string, octave: string) => {
+            const name = Note.parse(spelling)?.transposed(steps).toString();
+            if (!name) return match;
+            return prefix + (spelling[0] === spelling[0].toLowerCase() ? name.toLowerCase() : name) + octave;
+        });
 }

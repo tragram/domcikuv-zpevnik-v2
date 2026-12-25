@@ -4,7 +4,6 @@
  * This module provides functionality for processing ChordPro files:
  * - Handles custom variant directives
  * - Replaces repeated section directives (like chorus)
- * - Converts Czech music notation to English
  */
 
 import {
@@ -680,29 +679,4 @@ export function preparseDirectives(
       .join("\n")
       .trim()
   );
-}
-
-// ==================== NOTATION CONVERSION ====================
-
-/**
- * Converts Czech chord notation to English
- * Specifically: H -> B and B -> Bb
- *
- * @param song - The song content in ChordPro format
- * @returns Processed song with converted notation
- */
-export function czechToEnglish(song: string): string {
-  // Convert key directive (whitespace after the colon is optional and gets normalized).
-  song = song.replace(/\{key:\s*B([ieasm#b]{0,5})\}/g, "{key: Bb$1}");
-  song = song.replace(/\{key:\s*H([ieasm#b]{0,5})\}/g, "{key: B$1}");
-
-  // Convert chords with bass notes
-  song = song.replace(/\[([A-Za-z\d#b,\s/]{0,10})\/B\]/g, "[$1/Bb]");
-  song = song.replace(/\[([A-Za-z\d#b,\s/]{0,10})\/H\]/g, "[$1/B]");
-
-  // Convert regular chords
-  song = song.replace(/\[B([A-Za-z\d#b,\s/]{0,10})\]/g, "[Bb$1]");
-  song = song.replace(/\[H([A-Za-z\d#b,\s/]{0,10})\]/g, "[B$1]");
-
-  return song;
 }

@@ -14,6 +14,12 @@ it("permits explicit clears while preserving required content validation", () =>
   expect(editorContentPatchSchema.safeParse({ chordpro: "" }).success).toBe(false);
 });
 
+it("accepts every way to write a key and stores one", () => {
+  const key = (value: string) => editorContentPatchSchema.safeParse({ key: value }).data?.key;
+  expect(["B", "Bb", "Eb", "Es", "Ami", "H", ""].map(key)).toEqual(["B", "B", "Eb", "Eb", "Am", "H", null]);
+  expect(editorContentPatchSchema.safeParse({ key: "X" }).success).toBe(false);
+});
+
 it("normalizes version details and counts Unicode code points", () => {
   const content = { title: "Song", artist: "Artist", chordpro: "Words" };
   expect(editorSubmitSchema.parse({ ...content, label: "  A   version ", description: " " }))

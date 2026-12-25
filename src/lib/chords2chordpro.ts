@@ -1,6 +1,6 @@
 // Converts song text with chord lines (Ultimate Guitar, pisnicky-akordy.cz...) into ChordPro format
 
-import { convertChordNotation } from "./utils";
+import { convertChord } from "./chords";
 
 interface Token {
   text: string;
@@ -159,7 +159,7 @@ export function normalizeChordTokens(
   return tokens.map((token) => {
     let text = token.text.replace(/[,.]+$/, "");
     if (convertToCzechNotation) {
-      text = convertChordNotation(text);
+      text = convertChord(text, "english", "czech");
     }
     return { ...token, text };
   });
@@ -237,7 +237,7 @@ function formatStandaloneChordLine(line: string, convert: boolean): string {
   let result = line;
 
   for (const token of [...tokens].reverse()) {
-    const chordText = convert ? convertChordNotation(token.text) : token.text;
+    const chordText = convert ? convertChord(token.text, "english", "czech") : token.text;
     result =
       result.slice(0, token.position) +
       `[${chordText}]` +

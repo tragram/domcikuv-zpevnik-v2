@@ -4,16 +4,13 @@
 import { ChordProParser, HtmlDivFormatter } from "chordsheetjs";
 import DOMPurify from "dompurify";
 import memoize from "memoize-one";
+import { convertChord, convertChords, transposeChord } from "src/lib/chords";
 import { SongData } from "src/lib/songData";
 import { convertHTMLChordNotation } from "./chordNotation";
 import { postProcessChordPro } from "./postProcessing";
-import {
-  czechToEnglish,
-  preparseDirectives,
-  type PreparseOptions,
-} from "./preparseChordpro";
+import { preparseDirectives, type PreparseOptions } from "./preparseChordpro";
 import { formatChordpro } from "src/lib/formatChordpro";
-import { Key, KeyMode } from "src/lib/musicTypes";
+import { Key } from "src/lib/musicTypes";
 
 /**
  * Default section classes used by chordsheetjs
@@ -22,7 +19,9 @@ const DEFAULT_RENDERED_SECTIONS = ["verse", "chorus", "bridge", "interlude"];
 
 // Module-level so the last-args cache survives across renders of the same song
 // (e.g. repeated transposition); a per-call memoize would never hit
-const memoizedCzechToEnglish = memoize(czechToEnglish);
+const memoizedCzechToEnglish = memoize((chordpro: string) =>
+  convertChords(chordpro, "czech", "english"),
+);
 
 /**
  * Parses ChordPro format content with various transformations
@@ -64,37 +63,27 @@ export function renderSong(
   fallbackKey?: Key,
   { showEditorWarnings = false }: PreparseOptions = {},
 ): string {
-  // Parse and process the chord pro content
-  let song = parseChordPro(formatChordpro(songData.chordpro), {
+  // Parse and process the chord pro content. ChordSheetJS shortens the chord
+  // qualities, but without a key it leaves the roots as they are written.
+  const song = parseChordPro(formatChordpro(songData.chordpro), {
     showEditorWarnings,
-  });
-  // Inject known key to help the transposer pick sharp/flat accidentals properly
-  const effectiveKey = songData.key ?? fallbackKey;
-  if (effectiveKey) {
-    const isFlat = effectiveKey.isFlat();
-    // Format the note (specifying flat/sharp and disabling Czech notation for the parser)
-    const noteStr = effectiveKey.note.toString(
-      isFlat ? "flat" : "sharp",
-      false,
-    );
-    // Append 'm' for minor keys
-    const modeStr = effectiveKey.mode === KeyMode.Minor ? "m" : "";
-
-    // chordsheetjs Song objects are immutable, so we reassign using setKey
-    song = song.setKey(noteStr + modeStr);
-  }
-
-  // Use ChordSheetJS native transposition
-  if (transposeSteps !== 0) {
-    song = song.transpose(transposeSteps);
-  }
+  }).setKey(null);
 
   // Format the song to HTML using Div Formatter
-  const formatter = new HtmlDivFormatter();
-  let songText = formatter.format(song);
+  let songText = new HtmlDivFormatter().format(song);
 
-  // Apply Central European notation if requested
-  songText = convertHTMLChordNotation(songText, centralEuropeanNotation);
+  // Transpose, spell and name the chords ourselves: ChordSheetJS turns A# in a
+  // song in B into Bb, but also F# in a song in C into Gb.
+  const key = songData.key ?? fallbackKey;
+  const targetKey = key?.transposed(transposeSteps);
+  songText = convertHTMLChordNotation(songText, (name) =>
+    convertChord(
+      name,
+      "english",
+      centralEuropeanNotation ? "czech" : "english",
+      (chord) => (key && targetKey ? transposeChord(chord, key, targetKey) : chord),
+    ),
+  );
 
   // Process repetitions
   const html = postProcessChordPro(songText, DEFAULT_RENDERED_SECTIONS);

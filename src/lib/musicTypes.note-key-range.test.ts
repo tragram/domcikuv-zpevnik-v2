@@ -90,7 +90,7 @@ describe("Key.parse", () => {
   });
 });
 
-describe("Key.transposed / equals / isFlat", () => {
+describe("Key.transposed / equals", () => {
   it("transposes the underlying note but keeps the mode", () => {
     const key = Key.parse("Am")!;
     const transposed = key.transposed(2);
@@ -106,20 +106,31 @@ describe("Key.transposed / equals / isFlat", () => {
     expect(a.equals(c)).toBe(false);
   });
 
-  it("isFlat reports known flat keys", () => {
-    expect(Key.parse("F")!.isFlat()).toBe(true);
-    expect(Key.parse("C")!.isFlat()).toBe(false);
+  it("treats two spellings of a key as equal", () => {
+    expect(Key.parse("C#")!.equals(Key.parse("Db")!)).toBe(true);
+    expect(Key.parse("C")!.equals(Key.parse("H")!)).toBe(false);
+  });
+
+  it("keeps the spelling, but corrects keys nobody writes that way", () => {
+    const written = ["B", "Bb", "Eb", "Es", "Ami", "F#", "Gb", "C#m", "Bm", "A#", "D#", "G#", "A#m"];
+    expect(written.map((key) => Key.parse(key)?.toString())).toEqual(
+      ["B", "B", "Eb", "Eb", "Am", "F#", "Gb", "C#m", "Bm", "B", "Eb", "Ab", "Bm"],
+    );
+  });
+
+  it("names every transposed key the usual way", () => {
+    const from = (key: string) =>
+      Array.from({ length: 12 }, (_, steps) => Key.parse(key)!.transposed(steps).toString());
+    expect(from("C")).toEqual(["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "B", "H"]);
+    expect(from("Cm")).toEqual(["Cm", "C#m", "Dm", "Ebm", "Em", "Fm", "F#m", "Gm", "G#m", "Am", "Bm", "Hm"]);
   });
 
   it("clone produces an independent copy", () => {
-    const key = Key.parse("C")!;
+    const key = Key.parse("Gb")!;
     const cloned = key.clone();
-    // Mutate the original's note (not the clone's — a note produced via
-    // clone()/fromValue() has a read-only value and can't be transpose()'d
-    // in place, only transposed()).
-    key.note.transpose(2);
-    expect(key.note.toString()).toBe("D");
-    expect(cloned.note.toString()).toBe("C");
+    expect(cloned).not.toBe(key);
+    expect(cloned.note).not.toBe(key.note);
+    expect(cloned.toString()).toBe("Gb");
   });
 });
 

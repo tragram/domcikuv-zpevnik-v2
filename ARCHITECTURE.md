@@ -57,6 +57,9 @@ of truth). **`src/lib` imports nothing from `src/web` or `src/worker`.**
   (`jsend.ts`).
 - `chordpro.ts`, `chords2chordpro.ts`, `formatChordpro.ts` — ChordPro
   parsing/generation/formatting.
+- `chords.ts` — the only place that reads, writes, transposes and spells chord
+  names, including the Czech H/B. ChordSheetJS only lays out the sheet and
+  shortens chord qualities; it must not get a key, or it respells the roots.
 - `musicTypes.ts` (Note/Key/SongRange), `songData.ts` (the `SongData` model),
   `song-types.ts` — song domain model, also used by the sync scripts.
 - `song-ids.ts`, `youtube.ts`, `nickname.ts` — small pure-logic helpers, each

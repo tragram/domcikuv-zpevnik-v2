@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 import { ChordProParser, HtmlDivFormatter } from "chordsheetjs";
 import { describe, expect, it } from "vitest";
+import { convertChords } from "src/lib/chords";
 import { formatChordpro } from "src/lib/formatChordpro";
 import { convertHTMLChordNotation } from "./chordNotation";
 import { compareChordLists, postProcessChordPro } from "./postProcessing";
-import { czechToEnglish, preparseDirectives } from "./preparseChordpro";
+import { preparseDirectives } from "./preparseChordpro";
 
 /**
  * Runs the render pipeline (preparse -> ChordSheetJS -> postprocess) and
@@ -27,7 +28,7 @@ function renderSections(chordpro: string) {
 function renderDocument(chordpro: string) {
   const song = new ChordProParser().parse(preparseDirectives(chordpro.trim()));
   const html = new HtmlDivFormatter().format(song);
-  const processed = postProcessChordPro(convertHTMLChordNotation(html, false));
+  const processed = postProcessChordPro(convertHTMLChordNotation(html));
   return new DOMParser().parseFromString(processed, "text/html");
 }
 
@@ -301,7 +302,7 @@ Vyhasnul [A]kotel a náhoda
 [Emi]je štěstí od podko[G]vy. [G/F#][G] 𝄇 (3x)
 {end_of_verse}
   `;
-  const doc = renderDocument(czechToEnglish(formatChordpro(source)));
+  const doc = renderDocument(convertChords(formatChordpro(source), "czech", "english"));
 
   const rows = doc.querySelectorAll(".verse > .row");
   expect(rows).toHaveLength(4);
@@ -321,7 +322,7 @@ ${start} [Em]Na, [Hm]na, na…[D][A] ${end}
 [Em]Na, na, [G]na… [D][A]
 {end_of_chorus}
   `;
-  const doc = renderDocument(czechToEnglish(formatChordpro(source)));
+  const doc = renderDocument(convertChords(formatChordpro(source), "czech", "english"));
 
   const [repeated, following] = doc.querySelectorAll(".chorus > .row");
   const opening = repeated.querySelector(".repetition-count + .repetition");

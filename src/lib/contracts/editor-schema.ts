@@ -1,5 +1,6 @@
 // Shared client/server contract: the editor submission schema. The worker
 // validates requests with it; the client uses it for pre-submit form validation.
+import { Key } from "src/lib/musicTypes";
 import { z } from "zod";
 import { parseYoutubeId } from "src/lib/youtube";
 import { normalizeTimeSignature } from "src/lib/time-signature";
@@ -40,10 +41,10 @@ export const editorSubmitSchema = z.object({
 
   key: z
     .string()
-    .regex(/^[A-H][#b]?(m|mi)?$/, "Invalid key format (e.g., C, C#, Dm, Ami)")
+    .refine((x) => !x || Key.parse(x), "Invalid key format (e.g., C, C#, Dm, Ami)")
     .optional()
-    .or(z.literal("")) // Catch empty strings when user clears the input
-    .transform((x) => x || null),
+    // One spelling in the database: Bb becomes B, Es becomes Eb, Ami becomes Am
+    .transform((x) => (x && Key.parse(x)?.toString()) || null),
 
   capo: z
     .union([z.string(), z.number()])

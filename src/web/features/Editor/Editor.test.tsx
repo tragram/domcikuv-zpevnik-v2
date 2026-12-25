@@ -11,6 +11,7 @@ import { transposeDraft } from "./transpose-draft";
 
 type Actions = {
   onTranspose: (steps: 1 | -1) => void;
+  features: { id: string; isEnabled: boolean }[];
   onExecuteFeature: (feature: { id: string }) => Promise<void>;
   onLoadBackup: () => void;
   onBackupAndInitialize: () => void;
@@ -23,7 +24,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@tanstack/react-router")>()),
   Link: ({ to, children }: { to: string; children: ReactNode }) => <a href={to}>{children}</a>,
 }));
-vi.mock("sonner", () => ({ toast: { error: vi.fn(), info: vi.fn(), success: vi.fn() } }));
+vi.mock("sonner", () => ({ toast: { error: vi.fn(), info: vi.fn(), success: vi.fn(), dismiss: vi.fn() } }));
 vi.mock("src/web/hooks/use-user-data", () => ({ useUserData: () => viewer }));
 vi.mock("src/web/hooks/use-is-online", () => ({ useIsOnline: () => true, getIsOnline: () => true }));
 vi.mock("~/services/editor-service", () => ({ autofillChordpro: vi.fn() }));
@@ -75,6 +76,38 @@ it.each([true, false])("offers the way back to the dashboard after saving only t
   act(() => actions.onSubmitSuccess({ songId: "song", versionId: "version", pending: false }));
   expect(container.textContent).toContain("Song saved");
   expect(!!container.querySelector('a[href="/admin"]')).toBe(isAdmin);
+});
+
+const type = (chordpro: string) => act(() => actions.updateMetadata("chordpro", chordpro));
+const isOffered = (id: string) => actions.features.find((feature) => feature.id === id)?.isEnabled;
+
+it("can convert a Czech sheet with chords above the text", () => {
+  type("Ami     Emi\nPrvní řádek\nDmi     Hmi\nDruhý řádek");
+  expect(isOffered("convert_to_chordpro")).toBe(true);
+  type("Jen text\nbez akordů");
+  expect(isOffered("convert_to_chordpro")).toBe(false);
+});
+
+it("recognises missing chords in a sheet that only has chords on H", async () => {
+  viewer.userData = { profile: { isAdmin: true } };
+  await act(async () => root.render(withI18n(<Editor key="admin" />)));
+  type("{start_of_verse}\n[Hm]Text\n{end_of_verse}\n{start_of_verse}\nText\n{end_of_verse}");
+  expect(isOffered("autofill_chords")).toBe(true);
+});
+
+it("offers to convert a pasted English sheet, once", () => {
+  const draft = () => JSON.parse(localStorage.getItem("editor/state") ?? "null");
+  type("[F]Czech [B]sheet [C]");
+  expect(toast.info).not.toHaveBeenCalled();
+
+  type("{key: Bm}\n[G]English [D]sheet [Bm]");
+  expect(toast.info).toHaveBeenCalledOnce();
+  const { action } = vi.mocked(toast.info).mock.calls[0][1] as unknown as { action: { onClick: () => void } };
+  act(() => action.onClick());
+  expect(draft()).toMatchObject({ chordpro: "{key: Hm}\n[G]English [D]sheet [Hm]", key: "Hm" });
+  expect(toast.info).toHaveBeenCalledOnce();
+  expect(toast.dismiss).toHaveBeenCalled();
+  expect(isOffered("convert_english_chords")).toBe(false);
 });
 
 it("says that there is no backup to bring back", () => {

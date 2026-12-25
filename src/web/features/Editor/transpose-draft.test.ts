@@ -20,6 +20,22 @@ describe("transposeDraft", () => {
     });
   });
 
+  it("reads the key directive as Czech and spells the chords for the key", () => {
+    // Regression: the directive was read as English, so B + 1 gave C
+    expect(transposeDraft({ ...song, chordpro: "{key: B}\n[B][Eb][F]" }, 1).chordpro)
+      .toBe("{key: H}\n[H][E][F#]");
+    expect(transposeDraft({ ...song, chordpro: "[D][G][A][F#m]", key: "D" }, 1))
+      .toMatchObject({ chordpro: "[Eb][Ab][B][Gm]", key: "Eb" });
+    expect(transposeDraft({ ...song, chordpro: "[As][Es7/B]", key: "As" }, 1))
+      .toMatchObject({ chordpro: "[A][E7/H]", key: "A" });
+  });
+
+  it("changes only the notes of a chord", () => {
+    // Regression: Asus4 became Asus, Cadd9 became C(9)
+    expect(transposeDraft({ ...song, chordpro: "[Ami][Asus4][Cadd9][Dmaj7]" }, 1).chordpro)
+      .toBe("[Bmi][Bsus4][Dbadd9][Ebmaj7]");
+  });
+
   it("shifts manual metadata without inserting directives and wraps the capo downwards", () => {
     const shifted = transposeDraft({ ...song, key: "Dm", capo: "11", range: "d1-a1", startMelody: "D2, a1 rest" }, -1);
     expect(shifted).toMatchObject({ capo: 0, range: "c#1-g#1", startMelody: "C#2, g#1 rest" });

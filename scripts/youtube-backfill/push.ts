@@ -28,13 +28,9 @@ import { song, songVersion } from "../../src/lib/db/schema";
 import { normalizeTimeSignature } from "../../src/lib/time-signature";
 import { audioInfo, loadAudioContext } from "./audio-info";
 import { loadData, parseYoutubeId, saveData } from "./common";
-import {
-  guessKeyFromChords,
-  keyStepsBetween,
-  transposeChords,
-  transposeRangeValue,
-  transposeStartMelodyValue,
-} from "../shared/transpose";
+import { transposeChords } from "../../src/lib/chords";
+import { Key, transposeMelody, transposeRange } from "../../src/lib/musicTypes";
+import { guessKeyFromChords, keyStepsBetween } from "../shared/transpose";
 
 type FieldSet = {
   youtubeId?: string | null;
@@ -214,10 +210,10 @@ async function main() {
           if (steps === null) {
             summary.push("⚠ unparseable key — chords NOT transposed");
           } else if (steps !== 0) {
-            set.chordpro = transposeChords(cur.chordpro, steps);
-            if (cur.range) set.range = transposeRangeValue(cur.range, steps);
+            set.chordpro = transposeChords(cur.chordpro, Key.parse(source)!, Key.parse(target)!);
+            if (cur.range) set.range = transposeRange(cur.range, steps) ?? cur.range;
             if (cur.startMelody)
-              set.startMelody = transposeStartMelodyValue(cur.startMelody, steps);
+              set.startMelody = transposeMelody(cur.startMelody, steps);
             summary.push(`transpose ${steps > 0 ? "+" : ""}${steps} st`);
           }
         }

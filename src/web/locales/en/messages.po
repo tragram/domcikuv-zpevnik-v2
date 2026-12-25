@@ -519,6 +519,14 @@ msgid "Continue"
 msgstr "Continue"
 
 #: src/web/features/Editor/Editor.tsx
+msgid "Convert"
+msgstr "Convert"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Convert English Chord Names"
+msgstr "Convert English Chord Names"
+
+#: src/web/features/Editor/Editor.tsx
 msgid "Convert to ChordPro"
 msgstr "Convert to ChordPro"
 
@@ -784,6 +792,10 @@ msgstr "Enable to relay {host}'s session to your own followers"
 msgid "Enable to relay the host's session to your own followers"
 msgstr "Enable to relay the host's session to your own followers"
 
+#: src/web/features/Editor/Editor.tsx
+msgid "English sheets write B for our H and Bb for our B. This renames the chords, so that they sound right."
+msgstr "English sheets write B for our H and Bb for our B. This renames the chords, so that they sound right."
+
 #: src/web/features/Editor/components/YoutubeField.tsx
 msgid "Enter a title and artist first."
 msgstr "Enter a title and artist first."
@@ -988,6 +1000,10 @@ msgstr "Having trouble connecting but I’ll keep trying in the background. ;-)"
 #: src/web/features/Editor/components/EditorHelp.tsx
 msgid "Help"
 msgstr "Help"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Here, B means B flat and H means the English B. Convert the names?"
+msgstr "Here, B means B flat and H means the English B. Convert the names?"
 
 #: src/web/components/ToolbarSettings.tsx
 msgid "High contrast"
@@ -2279,6 +2295,10 @@ msgid "The AI found no chords to add."
 msgstr "The AI found no chords to add."
 
 #: src/web/features/Editor/Editor.tsx
+msgid "The chords look English"
+msgstr "The chords look English"
+
+#: src/web/features/Editor/Editor.tsx
 msgid "The content is already in ChordPro format or no convertible chords were detected."
 msgstr "The content is already in ChordPro format or no convertible chords were detected."
 
@@ -2333,6 +2353,10 @@ msgstr "The version saved in {owner}'s songbook could not be loaded."
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "The version saved in the owner's songbook could not be loaded."
 msgstr "The version saved in the owner's songbook could not be loaded."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "There is no B chord, or the sheet already uses H."
+msgstr "There is no B chord, or the sheet already uses H."
 
 #: src/web/routes/feed/$masterNickname.tsx
 msgid "There’s no user with the nickname “{masterNickname}”."
