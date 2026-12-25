@@ -502,7 +502,20 @@ fully-offline use. Two scheduled GitHub Actions keep the two in sync:
 Other one-off / maintenance scripts: `restoreBackupToLocal.ts` (pull a prod
 R2 backup into the local D1 for dev), `staticData2DB.ts` (seed local D1 from
 `songs/`), `db-query.mjs` (ad hoc D1 queries), `youtube-backfill/*` (fetch →
-manual review server → push pipeline for backfilling YouTube ids),
+manual review on `/dev` → push pipeline for YouTube ids, key, capo, tempo and
+meter), `audio-analysis/*` (detects tempo, meter and key from the videos),
+
+---
+
+### Dev tools (`/dev`)
+
+One page (`src/web/features/DevTools`) with color tuning, the song review and
+the `package.json` commands. The route imports it only when
+`import.meta.env.DEV`, so a build contains none of it; `ci.yml` checks that.
+Its backend can't be the Worker, which has no access to files or processes:
+the Vite plugin `scripts/dev/dev-tools.ts` answers `/__dev/*` in the dev server,
+for this computer only. `src/lib/contracts/dev-commands.ts` lists every command
+and whether the page may run it; writing to production needs a fresh preview.
 
 ---
 

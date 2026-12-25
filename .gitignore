@@ -48,8 +48,6 @@ scripts/youtube-backfill/backup.json
 public/songDB.json
 public/songDB.hash
 
-scripts/__pycache__/*
-
 src/web/routeTree.gen.ts
 
 # SQL dumps are local data, but migrations are source code: without the

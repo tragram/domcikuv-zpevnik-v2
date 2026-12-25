@@ -6,9 +6,9 @@ import { SongData } from "src/lib/songData";
 import FancySwitch from "~/components/FancySwitch";
 import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
-import { songPanelClassName } from "../SongView/components/songPanel";
-import { renderSong } from "../SongView/utils/songRendering";
-import "../SongView/SongView.css";
+import { songPanelClassName } from "~/features/SongView/components/songPanel";
+import { renderSong } from "~/features/SongView/utils/songRendering";
+import "~/features/SongView/SongView.css";
 
 const CHORDPRO = `{start_of_verse}
 [Am]Ráno je [C]šedé a [G]vlak už [Am]jel,

@@ -45,6 +45,14 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      # /dev is for the dev server only. "__dev/" is its backend's address.
+      - name: Check that no dev tools are in the build
+        run: |
+          if grep -rlE '__dev/|features/DevTools' dist/client --include='*.js' --include='*.html'; then
+            echo "::error::The files above contain code of the dev tools (src/web/features/DevTools)."
+            exit 1
+          fi
+
       - name: Typecheck
         run: pnpm run typecheck
 

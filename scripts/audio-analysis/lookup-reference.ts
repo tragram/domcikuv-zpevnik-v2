@@ -1,6 +1,6 @@
 /**
  * Optional: look up reference tempo/key for every exported song on songbpm.com
- * (Spotify's audio features), to cross-check the analyzer in `yt:review`.
+ * (Spotify's audio features), to cross-check the analyzer in the review on /dev.
  *
  * Writes reference.jsonl. Resumable: songs already looked up are skipped.
  * One search per 1.5 s, so ~500 songs take about 15 minutes. Spotify's tempos

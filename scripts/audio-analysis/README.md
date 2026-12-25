@@ -46,7 +46,7 @@ in `audio-cache/`). Videos longer than 15 minutes are skipped.
 Results from early versions of the script have no saved beat times and a BPM
 rounded to beat_this's 20 ms grid; `--redo-quantized` analyzes those again.
 Add `--skip-reviewed` to leave out videos whose tempo is already saved in
-`yt:review` or set in the database.
+the review on `/dev` or set in the database.
 
 - **Tempo and meter:** [beat_this](https://github.com/CPJKU/beat_this) beat and
   downbeat tracking. BPM is 60 / median beat interval. Beats per bar is the most

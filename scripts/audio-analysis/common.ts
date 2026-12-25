@@ -18,10 +18,10 @@ export const SONGS_PATH = path.resolve(__dirname, "songs.json");
 export const RESULTS_PATH = path.resolve(__dirname, "results.jsonl");
 export const CSV_PATH = path.resolve(__dirname, "suggestions.csv");
 export const REFERENCE_PATH = path.resolve(__dirname, "reference.jsonl");
-/** Free-text review notes per songId, shown in `yt:review`. */
+/** Free-text review notes per songId, shown in the review on /dev. */
 export const NOTES_PATH = path.resolve(__dirname, "review-notes.json");
 
-// --- Reference values (lookup-reference.ts -> yt:review) ---------------------
+// --- Reference values (lookup-reference.ts -> review on /dev) ----------------
 
 /** One recording listed on songbpm.com (Spotify's audio features). */
 export type ReferenceMatch = {
@@ -207,6 +207,16 @@ export function describeKeyMatch(audio: Key, chart: Key | undefined, capo: numbe
   if (steps > 6) steps -= 12;
   const sameMode = audio.mode === sounding.mode;
   return `recording ${steps > 0 ? "+" : ""}${steps} st${sameMode ? "" : ", other mode"}`;
+}
+
+/** Capos people actually use; beyond that a mismatch means another key. */
+const MAX_USUAL_CAPO = 7;
+
+/** The capo (0 = none) that makes the chart sound like the recording, or null. */
+export function capoToMatch(audio: Key, chart: Key | undefined): number | null {
+  if (!chart || chart.mode !== audio.mode) return null;
+  const capo = (audio.note.getSemitoneValue() - chart.note.getSemitoneValue() + 12) % 12;
+  return capo <= MAX_USUAL_CAPO ? capo : null;
 }
 
 export type SuggestionRow = {

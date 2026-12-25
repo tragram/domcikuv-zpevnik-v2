@@ -159,7 +159,6 @@
     "db:studio:local": "tsx scripts/db-studio.ts",
     "db:studio:remote": "drizzle-kit studio",
     "yt:fetch": "tsx scripts/youtube-backfill/fetch.ts",
-    "yt:review": "tsx scripts/youtube-backfill/server.ts",
     "yt:push": "tsx scripts/youtube-backfill/push.ts",
     "audio:export": "tsx scripts/audio-analysis/export.ts",
     "audio:analyze": "node scripts/audio-analysis/run-analyze.mjs",

@@ -75,7 +75,7 @@ def load_done(retry_errors: bool, redo_quantized: bool) -> set[str]:
 
 
 def reviewed_videos() -> set[str]:
-    """Video ids whose tempo is settled: saved in the yt:review page or already
+    """Video ids whose tempo is settled: saved in the review on /dev or already
     in the database (as of the last yt:fetch)."""
     if not REVIEW_PATH.exists():
         sys.exit(f"--skip-reviewed needs {REVIEW_PATH.name}; run `pnpm run yt:fetch` first.")
@@ -88,7 +88,7 @@ def reviewed_videos() -> set[str]:
 
 
 def review_videos() -> list[dict]:
-    """Videos picked in the yt:review page, also those not pushed to the
+    """Videos picked in the review on /dev, also those not pushed to the
     database yet (songs.json only has what the database had at export)."""
     if not REVIEW_PATH.exists():
         return []
@@ -210,7 +210,7 @@ def main() -> None:
     parser.add_argument(
         "--skip-reviewed",
         action="store_true",
-        help="skip videos whose tempo is already saved in yt:review or set in the database",
+        help="skip videos whose tempo is already saved in the review on /dev or set in the database",
     )
     parser.add_argument("--keep-audio", action="store_true", help="keep downloaded audio in audio-cache/")
     parser.add_argument("--cpu", action="store_true", help="don't use a GPU even if one is available")
@@ -231,7 +231,7 @@ def main() -> None:
     exported = {song["youtubeId"] for song in songs}
     extra = [song for song in review_videos() if song["youtubeId"] not in exported]
     if extra:
-        print(f"{len(extra)} more videos from the yt:review file (not in songs.json).")
+        print(f"{len(extra)} more videos from the review file (not in songs.json).")
     songs = songs + extra
 
     cookie_options: dict = {}

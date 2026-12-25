@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { tempoHint, tempoOpinion } from "./audio-info";
+import { audioInfo, tempoHint, tempoOpinion, type AudioContext } from "./audio-info";
 
 describe("tempo hints for the review page", () => {
   it("flags the usual beat-tracker mistakes", () => {
@@ -34,5 +34,24 @@ describe("tempo opinion", () => {
     expect(tempoOpinion(69.8, 0.98, 4, [140])).toMatchObject({ tempo: 70, level: "check" });
     expect(tempoOpinion(176.5, 0.8, 4, [])).toMatchObject({ level: "check" });
     expect(tempoOpinion(120, 0.2, 4, [120])).toMatchObject({ level: "weak" });
+  });
+});
+
+describe("comparing the key with the recording", () => {
+  const context = (result: object): AudioContext => ({
+    songs: new Map(), references: new Map(), notes: {},
+    results: new Map([["video", { youtubeId: "video", keyPitchClass: 9, keyMode: "major", ...result } as never]]),
+  });
+  const compare = (key: string, capo: number | null, keyMode = "major") =>
+    audioInfo("s", "video", context({ keyMode }), { key, capo })?.detected;
+
+  it("uses the key and capo the song has now", () => {
+    expect(compare("G", null)).toMatchObject({ key: "A", keyCheck: "recording +2 st", matchingCapo: 2 });
+    expect(compare("G", 2)).toMatchObject({ keyCheck: "matches", matchingCapo: 2 });
+  });
+
+  it("suggests no capo for another mode or above the 7th fret", () => {
+    expect(compare("G", null, "minor")?.matchingCapo).toBeNull();
+    expect(compare("B", null)?.matchingCapo).toBeNull();
   });
 });

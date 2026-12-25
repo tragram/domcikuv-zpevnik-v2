@@ -9,6 +9,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import {
+  chartKeyId,
+  type BackfillField,
+  type BackfillItem,
+  type Candidate,
+} from "../../src/lib/contracts/song-review";
 import { normalizeTimeSignature } from "../../src/lib/time-signature";
 import { parseYoutubeId, youtubeThumbnailUrl } from "../../src/lib/youtube";
 
@@ -18,53 +24,11 @@ export { parseYoutubeId };
 
 // --- The review file ----------------------------------------------------------
 
-export type Candidate = {
-  id: string;
-  title: string;
-  channelTitle: string;
-  thumbnailURL?: string;
-};
-
-// Each editable field (youtube / key / capo) tracks its own value plus a "saved"
-// flag = "the user committed this". Unsaved fields track the DB (overwritten on
-// every fetch); only saved fields are ever pushed. `db*` is the fresh DB snapshot
-// from the last fetch, used as the baseline and as the default for unsaved fields.
-export type BackfillItem = {
-  songId: string;
-  title: string;
-  artist: string;
-  /** Top YouTube auto-search result, if one was found. */
-  candidate: Candidate | null;
-  /** Whether auto-search already ran (so re-runs don't burn quota again). */
-  searched: boolean;
-
-  dbYoutubeId: string | null;
-  dbKey: string | null;
-  dbCapo: number | null;
-  dbTempo: string | null;
-  dbTimeSignature: string | null;
-
-  youtubeId: string | null;
-  youtubeSaved: boolean;
-  key: string | null;
-  keySaved: boolean;
-  capo: number | null;
-  capoSaved: boolean;
-  tempo: string | null;
-  tempoSaved: boolean;
-  timeSignature: string | null;
-  timeSignatureSaved: boolean;
-
-  /** Detected values `yt:push` wrote to the DB unreviewed; cleared once reviewed. */
-  autoTempo?: string | null;
-  autoTimeSignature?: string | null;
-};
+export type { BackfillField, BackfillItem, Candidate };
 
 /** The DB tempo came from the detection and nobody has confirmed it yet. */
 export const tempoUnverified = (i: BackfillItem): boolean =>
   !i.tempoSaved && !!i.dbTempo && i.dbTempo === i.autoTempo;
-
-export type BackfillField = "youtube" | "key" | "capo" | "tempo" | "timeSignature";
 
 export type BackfillFile = {
   generatedAt: string;
@@ -158,6 +122,9 @@ export function mergeItem(prev: Partial<BackfillItem> | undefined, db: SongRow):
   if (item.keySaved && item.key === dbKey) item.keySaved = false;
   if (item.capoSaved && item.capo === dbCapo) item.capoSaved = false;
 
+  // "The key is fine" holds for the key and capo it was said about.
+  item.keyCheckedFor = prev?.keyCheckedFor === chartKeyId(item) ? prev.keyCheckedFor : null;
+
   return item;
 }
 
@@ -174,15 +141,15 @@ function withDefaults(item: BackfillItem): BackfillItem {
 
 export const DATA_PATH = path.resolve(__dirname, "youtube-links.json");
 
-export function loadData(): BackfillFile | null {
-  if (!fs.existsSync(DATA_PATH)) return null;
-  const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf-8")) as BackfillFile;
+export function loadData(file = DATA_PATH): BackfillFile | null {
+  if (!fs.existsSync(file)) return null;
+  const data = JSON.parse(fs.readFileSync(file, "utf-8")) as BackfillFile;
   data.items.forEach(withDefaults);
   return data;
 }
 
-export function saveData(data: BackfillFile): void {
-  fs.writeFileSync(DATA_PATH, JSON.stringify(data, null, 2), "utf-8");
+export function saveData(data: BackfillFile, file = DATA_PATH): void {
+  fs.writeFileSync(file, JSON.stringify(data, null, 2), "utf-8");
 }
 
 // --- YouTube search (page scrape, no Data API quota) --------------------------

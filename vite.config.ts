@@ -11,6 +11,7 @@ import checker from "vite-plugin-checker";
 import { visualizer } from "rollup-plugin-visualizer";
 import { lingui } from "@lingui/vite-plugin";
 import { execSync } from "child_process";
+import { devTools } from "./scripts/dev/dev-tools";
 import { retireServiceWorker } from "./scripts/dev/retire-service-worker";
 
 // Generate YYYY.MM.DD
@@ -34,6 +35,7 @@ export default defineConfig(({ mode }) => {
     test: { setupFiles: ["./src/web/lib/test-setup.ts"] },
     plugins: [
       retireServiceWorker(),
+      devTools(),
       tsConfigPaths({
         projects: ["./tsconfig.json"],
       }),

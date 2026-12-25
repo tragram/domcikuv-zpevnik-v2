@@ -32,23 +32,22 @@ caps at ~100 songs/day, far too little for the whole catalogue). Writes
 
 ## 2. Review in the browser
 
-```bash
-pnpm run yt:review
-```
+Run `pnpm dev` and open <http://localhost:5173/dev?tool=tempo> (tempo and meter)
+or <http://localhost:5173/dev?tool=keys> (key, capo and video). All commands on
+this page can also be run from there.
 
-Opens a local site at <http://localhost:4321>. Work through the **Pending** list:
+Every field is saved on its own. Only **saved** fields are ever pushed; the rest
+keeps tracking the DB and is refreshed by the next `yt:fetch`. Every Save is
+written to `youtube-links.json` immediately. "Undo save" goes back to the DB value.
 
-Each song has three **independently saved** fields — **Video**, **Key**, **Capo**:
+"Fine as is" marks a key and capo as right although the recording is in another
+key. It is only kept in the review file, until the key or capo changes.
 
-- Click a thumbnail to play the video inline; use **search YouTube** if the
-  auto-pick is wrong and paste a better link/id. **Save** commits it (an empty
-  box = "no video"); **↺** clears it back to tracking the DB.
-- Edit **Key** / **Capo** and hit their **Save** buttons (only enter the ones you
-  want to change; changed values are highlighted).
+Don't save in the review while `yt:fetch` or `yt:push -- --apply` runs in a
+terminal: they write the file they read at the start, and your save would be
+lost. Started from `/dev`, they block saving until they finish.
 
-Only **saved** fields are ever pushed. Anything left **unsaved** keeps tracking
-the DB and is refreshed from fresh DB data on the next `yt:fetch`. Every Save is
-written to `youtube-links.json` immediately.
+To try things out on a copy, start `pnpm dev` with `SONG_REVIEW_FILE` set to it.
 
 ## 3. Push to the remote DB
 

@@ -4,6 +4,7 @@
  * scripts/audio-analysis/ (see its README); any file may be missing.
  */
 import {
+  capoToMatch,
   describeKeyMatch,
   keyFromAnalysis,
   loadNotes,
@@ -16,31 +17,8 @@ import {
   type ExportedSong,
   type ReferenceEntry,
 } from "../audio-analysis/common";
+import type { AudioInfo, BackfillItem, TempoOpinion } from "../../src/lib/contracts/song-review";
 import { Key } from "../../src/lib/musicTypes";
-
-export type AudioInfo = {
-  detected?: {
-    bpm?: number;
-    bpmConfidence?: number;
-    timeSignature?: string | null;
-    meterConfidence?: number;
-    key?: string;
-    keyCheck?: string;
-    keyConfidence?: number;
-  };
-  error?: string;
-  reference?: {
-    matches: { bpm: number | null; key: string | null; title: string; duration: string | null; url: string }[];
-    /** detected BPM vs the reference BPMs: same / double / half / 3:2 / 2:3 / different */
-    relation: string | null;
-  };
-  /** Hand-written review note (review-notes.json). */
-  note?: string;
-  /** Rule-based hint about a likely tempo/meter mistake, when there's no note. */
-  hint?: string;
-  /** Detection corrected by rules learned from reviewed songs. */
-  opinion?: TempoOpinion;
-};
 
 const DOTTED = "(the metronome clicks dotted quarters in 6/8 and 12/8)";
 
@@ -76,14 +54,6 @@ export function tempoHint(
   if (confidence < 0.6) return `Confidence ${Math.round(confidence * 100)}%. Tap to confirm.`;
   return null;
 }
-
-export type TempoOpinion = {
-  tempo: number;
-  timeSignature: string;
-  /** strong / good: the rules matched the reviewer ~9 in 10 times; check / weak: listen. */
-  level: "strong" | "good" | "check" | "weak";
-  reason: string;
-};
 
 const near = (a: number, b: number) => Math.abs(a / b - 1) <= 0.05;
 
@@ -157,7 +127,13 @@ export function loadAudioContext(): AudioContext {
   };
 }
 
-export function audioInfo(songId: string, youtubeId: string | null, ctx: AudioContext): AudioInfo | null {
+/** `chart`: the song's key and capo now, if known; else those from the export. */
+export function audioInfo(
+  songId: string,
+  youtubeId: string | null,
+  ctx: AudioContext,
+  chart?: Pick<BackfillItem, "key" | "capo">,
+): AudioInfo | null {
   const song = ctx.songs.get(songId);
   // The review's current video first: it may be newer than the export.
   const result = ctx.results.get(youtubeId ?? song?.youtubeId ?? "");
@@ -178,9 +154,12 @@ export function audioInfo(songId: string, youtubeId: string | null, ctx: AudioCo
     };
     if (result.keyPitchClass !== undefined && result.keyMode) {
       const audio = keyFromAnalysis(result.keyPitchClass, result.keyMode);
-      const capo = (((song?.capo ?? 0) % 12) + 12) % 12;
+      const { key: chartKey, capo: chartCapo } = chart ?? { key: song?.key, capo: song?.capo };
+      const capo = (((chartCapo ?? 0) % 12) + 12) % 12;
+      const written = Key.parse(chartKey ?? song?.chordKey ?? null, true);
       detected.key = audio.toString();
-      detected.keyCheck = describeKeyMatch(audio, Key.parse(song?.key ?? song?.chordKey ?? null, true), capo);
+      detected.keyCheck = describeKeyMatch(audio, written, capo);
+      detected.matchingCapo = capoToMatch(audio, written);
     }
     info.detected = detected;
   }

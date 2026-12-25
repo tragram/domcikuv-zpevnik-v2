@@ -3,9 +3,9 @@ import { db, sleep } from "../shared/remote-db";
  * Step 1 — fetch all songs from the REMOTE DB except untouched imports (from an
  * external source like pisnicky-akordy/cifraclub/zpevnik-skorepova, never
  * edited since). An import edited in place keeps its import id, but the app
- * shows it as an own song, so it's reviewed like one. Then auto-search a YouTube video for each one that doesn't already have a
- * link. Results are written to youtube-links.json for manual review (see
- * server.ts).
+ * shows it as an own song, so it's reviewed like one. Then auto-search a YouTube
+ * video for each one that doesn't already have a link. Results are written to
+ * youtube-links.json for manual review on /dev.
  *
  * Read-only against the DB. Safe to re-run: existing reviews are preserved and
  * only not-yet-searched songs are looked up, so an interrupted run (e.g. YouTube
@@ -134,7 +134,7 @@ async function main() {
       `   ⚠️  Stopped early on quota — re-run to search the remaining ${toSearch}.`,
     );
   }
-  console.log("\nNext: `pnpm run yt:review` to check the results in the browser.");
+  console.log("\nNext: review them under `pnpm dev`, at http://localhost:5173/dev?tool=tempo");
 }
 
 main().catch((e) => {

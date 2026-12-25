@@ -154,13 +154,11 @@ openai:
 anthropic:
   api_key: YOUR_KEY
 ```
-and run `scripts/python/add_missing_chords.py`. Remember to run it again within 24hrs to retrieve the results! 
+and run a `scripts/python/add_missing_chords.py` script, which has since been retired (it's in git history).
 
-The output should be acceptable as long as the incomplete verses follow the same structure (line breaks etc.) but it's still worth checking. The main thing to look out for is AI making "typos" when chords are inserted within words. It may also occasionally delete a repeated part (such as `{chorus}`).
+Today this is the "autofill" action in the editor (`/edit`), with the model chosen in the admin dashboard. The output should be acceptable as long as the incomplete verses follow the same structure (line breaks etc.) but it's still worth checking. The main thing to look out for is AI making "typos" when chords are inserted within words. It may also occasionally delete a repeated part (such as `{chorus}`).
 
 To skip a part from having chords filled in, use the "Rec." label (e.g. `{start_of_verse: Rec.}`).
-
-Note: this is also available directly in the editor (`/edit`) as an "autofill" action, currently backed by OpenAI — the Python/batch route above is mainly useful for bulk backfilling many songs at once.
 
 ### Web scraping for lyrics & chords (history)
 When moving from the old PDF-based songbook, there was a need to recreate almost 300 songs in ChordPro. Naturally, some automation had to be done in order not to spend the rest of my life on this step.
@@ -169,10 +167,11 @@ Originally this meant running a `scripts/python/scrape_songs.py` Selenium script
 
 Both scripts have been retired: the in-app external-source import (`/import`, `src/worker/helpers/external-search/` + `src/worker/api/external.ts`) now does the same job in one step — search Písničky Akordy, CifraClub or Zpěvník Škorepová from the web UI, fetch the source page, and convert it straight to ChordPro (`src/lib/chords2chordpro.ts`) into a new song/version in the DB, instead of leaving an intermediate `.txt` file to reconcile by hand. If you need the old two-step file-based scripts, they're still in git history.
 
-### Checking song aspect ratio (to be updated)
-Because most viewing is done using the `fitXY` feature, it is important to keep in balance the maximum line length and number of lines in the song to ensure proper fit. And wouldn't you know it - there's a Python script even for that! Run `scripts/python/find_font_sizes.py` to automatically evaluate the resulting font-size of each of the songs at a few selected screen sizes (at the time of writing: `Galaxy Tab S7, iPhone XR, Galaxy Z Flip6`).
+### Checking song aspect ratio
+Because most viewing is done using the `fitXY` feature, it is important to keep in balance the maximum line length and number of lines in the song to ensure proper fit. The songs table in the admin dashboard shows how wide each song is and which lines are worth shortening. (This used to be a Selenium script, `find_font_sizes.py`; it's in git history.)
 
-This is done via Selenium again, so expect it to take a while. Also, do not expect it to work at all in fact, since it's prone to breaking with any future changes! :-)
+## Dev tools
+Run `pnpm dev` and open [localhost:5173/dev](http://localhost:5173/dev) (also in the settings menu). It has color tuning, the review of tempo, meter, key, capo and video for each song, and an explanation of every `pnpm` command, most of which can be run right there. None of it is part of the production build.
 
 ## Tech
 Website built on React+Vite, styled by [TailwindCSS](https://tailwindcss.com) and (heavily modified) [shadcn](https://ui.shadcn.com/) and uses (mainly) the following libraries:

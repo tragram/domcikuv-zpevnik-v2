@@ -10,6 +10,7 @@ import {
 import { useViewSettingsStore } from "~/features/SongView/hooks/viewSettingsStore";
 import { ChordSettingsDropdownMenu } from "~/features/SongView/settings/ChordSettingsMenu";
 import { LayoutSettingsDropdownSection } from "~/features/SongView/settings/LayoutSettings";
+import { DevToolsMenuItem } from "~/features/DevTools/DevToolsMenuItem";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { runUpdateAction, updateLabels, useAppUpdate } from "~/services/app-updates";
 import type { SongData } from "src/lib/songData";
@@ -97,6 +98,7 @@ export function ToolbarSettings({
       )}
       <ResetBanListDropdownItems songs={songs} />
       {installItem}
+      {import.meta.env.DEV && <DevToolsMenuItem />}
       <DropdownMenuItem
         onSelect={(event) => {
           event.preventDefault();

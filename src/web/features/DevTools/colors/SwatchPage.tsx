@@ -1,5 +1,5 @@
 /**
- * Dev-only colour tuning page (/swatches).
+ * Colour tuning, the Colors tab of /dev.
  *
  * Reads the theme blocks of main.css straight from the loaded stylesheet, so
  * every token shows its raw value exactly as written (var() references
@@ -9,7 +9,7 @@
  * "Copy main.css" patches the edits into the real main.css source (comments
  * and all), ready to paste over the file.
  */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SOURCE_COLORS } from "src/lib/songData";
 import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
@@ -211,8 +211,16 @@ function DuoSwatch({ original, variable, className }: { original?: Rgba; variabl
   );
 }
 
+/** The theme the app is in now. */
+function currentMode(): Mode {
+  const { classList } = document.documentElement;
+  const theme = classList.contains("dark") ? "dark" : "light";
+  if (!classList.contains("high-contrast")) return theme;
+  return theme === "dark" ? "dark high-contrast" : "high-contrast";
+}
+
 export function SwatchPage() {
-  const [mode, setMode] = useState<Mode>("light");
+  const [mode, setMode] = useState<Mode>(currentMode);
   const [brand, setBrand] = useState<string | null>(null);
   const [overrides, setOverrides] = useState<Overrides>(noOverrides);
   const [blocks] = useState(readThemeBlocks);
@@ -230,8 +238,10 @@ export function SwatchPage() {
   );
 
   // Apply mode classes (restored on leave) and inline overrides on <body>.
+  // A layout effect placed before the one below: it has to see the classes
+  // before they are changed.
   const originalClasses = useRef<string | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     originalClasses.current = document.documentElement.className;
     return () => {
       document.documentElement.className = originalClasses.current ?? "";
@@ -321,7 +331,7 @@ export function SwatchPage() {
     <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-16 sm:px-8">
       {/* Sticky so the actions stay reachable without covering any content. */}
       <header className="sticky top-0 z-40 -mx-4 flex flex-wrap items-center gap-2 border-b bg-background/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8">
-        <h1 className="mr-auto text-2xl font-bold">Swatches</h1>
+        <h1 className="mr-auto text-2xl font-bold">Colors</h1>
         {MODES.map((m) => (
           <Button key={m} size="sm" isActive={m === mode} onClick={() => setMode(m)}>
             {m}
