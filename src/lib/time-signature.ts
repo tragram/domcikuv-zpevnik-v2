@@ -5,8 +5,13 @@
 const TIME_SIGNATURE = /^(\d{1,2})\s*\/\s*(\d{1,2})$/;
 const BEAT_UNITS = new Set([1, 2, 4, 8, 16, 32]);
 
+/** 6/8, 9/8, 12/8…: eighths felt in groups of three. */
+function isCompound(beats: number, unit: number): boolean {
+  return unit === 8 && beats > 3 && beats % 3 === 0;
+}
+
 /**
- * Metronome clicks per bar, i.e. which click gets the accent. Compound meters
+ * Metronome main beats per bar, i.e. which beat gets the accent. Compound meters
  * (6/8, 9/8, 12/8) are counted in dotted-quarter beats, as their tempo
  * usually is; 0 means "no accent" (unknown meter).
  */
@@ -14,8 +19,21 @@ export function metronomeBeatsPerBar(timeSignature: string | null | undefined): 
   const normalized = timeSignature ? normalizeTimeSignature(timeSignature) : null;
   if (!normalized) return 0;
   const [beats, unit] = normalized.split("/").map(Number);
-  if (unit === 8 && beats > 3 && beats % 3 === 0) return beats / 3;
+  if (isCompound(beats, unit)) return beats / 3;
   return beats;
+}
+
+/**
+ * Clicks per main beat; those after the first are weak. Compound meters click
+ * every eighth (three per beat) and half-note meters (2/2) every quarter;
+ * everything else clicks on the beat only.
+ */
+export function metronomeClicksPerBeat(timeSignature: string | null | undefined): number {
+  const normalized = timeSignature ? normalizeTimeSignature(timeSignature) : null;
+  if (!normalized) return 1;
+  const [beats, unit] = normalized.split("/").map(Number);
+  if (isCompound(beats, unit)) return 3;
+  return unit === 2 ? 2 : 1;
 }
 
 export interface BeatNote {
@@ -25,7 +43,7 @@ export interface BeatNote {
 }
 
 /**
- * The note one metronome click (one BPM beat) stands for: the beat unit,
+ * The note one main metronome beat (one BPM beat) stands for: the beat unit,
  * or a dotted quarter in compound meters (see metronomeBeatsPerBar). With no
  * meter it is a quarter, the usual meaning of a bare BPM.
  */
@@ -33,7 +51,7 @@ export function metronomeBeatNote(timeSignature: string | null | undefined): Bea
   const normalized = timeSignature ? normalizeTimeSignature(timeSignature) : null;
   if (!normalized) return { value: 4, dotted: false };
   const [beats, unit] = normalized.split("/").map(Number);
-  if (unit === 8 && beats > 3 && beats % 3 === 0) return { value: 4, dotted: true };
+  if (isCompound(beats, unit)) return { value: 4, dotted: true };
   return { value: unit, dotted: false };
 }
 

@@ -19,12 +19,21 @@ function audioContextClass(): AudioContextClass | undefined {
   );
 }
 
-function scheduleClick(ctx: AudioContext, time: number, accent: boolean) {
+type ClickKind = "accent" | "beat" | "weak";
+
+const CLICK_SOUNDS: Record<ClickKind, { frequency: number; volume: number }> = {
+  accent: { frequency: 1600, volume: 0.9 },
+  beat: { frequency: 1000, volume: 0.55 },
+  weak: { frequency: 800, volume: 0.07 },
+};
+
+function scheduleClick(ctx: AudioContext, time: number, kind: ClickKind) {
+  const { frequency, volume } = CLICK_SOUNDS[kind];
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
-  osc.frequency.value = accent ? 1600 : 1000;
+  osc.frequency.value = frequency;
   gain.gain.setValueAtTime(0.0001, time);
-  gain.gain.exponentialRampToValueAtTime(accent ? 0.9 : 0.55, time + 0.002);
+  gain.gain.exponentialRampToValueAtTime(volume, time + 0.002);
   gain.gain.exponentialRampToValueAtTime(0.0001, time + CLICK_S);
   osc.connect(gain).connect(ctx.destination);
   osc.start(time);
@@ -32,21 +41,29 @@ function scheduleClick(ctx: AudioContext, time: number, accent: boolean) {
 }
 
 /**
- * A click metronome. `beatsPerBar` > 1 accents the first click of each bar;
- * 0 or 1 gives every click the same sound. `beat` is the click being heard
- * (`index` within the bar, running `count`), or null when stopped.
+ * A click metronome. `beatsPerBar` > 1 accents the first beat of each bar;
+ * 0 or 1 gives every beat the same sound. `clicksPerBeat` > 1 fills the beats
+ * with weak clicks; `bpm` always counts the main beats.
+ *
+ * `getBeatPosition` is the number of main beats heard since the start (whole
+ * exactly on a beat, negative just before the first), or null when stopped.
+ * It reads the audio clock, so animations driven by it can't drift from the
+ * sound.
  *
  * Stops on its own when the page is hidden (background timers are throttled,
  * which would make the clicks stumble) and when the component unmounts.
  */
-export function useMetronome(bpm: number | undefined, beatsPerBar: number) {
+export function useMetronome(
+  bpm: number | undefined,
+  beatsPerBar: number,
+  clicksPerBeat = 1,
+) {
   const supported = !!audioContextClass();
   const playable = supported && !!bpm && bpm >= METRONOME_MIN_BPM && bpm <= METRONOME_MAX_BPM;
   const [playing, setPlaying] = useState(false);
-  // Index within the bar of the click being heard, plus a running count so a
-  // visual pulse can restart even when the index repeats (no accent).
-  const [beat, setBeat] = useState<{ index: number; count: number } | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
+  // Audio-clock time of the first click.
+  const startTimeRef = useRef<number | null>(null);
 
   const stop = useCallback(() => setPlaying(false), []);
   const toggle = useCallback(() => {
@@ -64,24 +81,23 @@ export function useMetronome(bpm: number | undefined, beatsPerBar: number) {
   useEffect(() => {
     const ctx = ctxRef.current;
     if (!playing || !ctx || !bpm) return;
-    const interval = 60 / bpm;
-    const accentEvery = beatsPerBar > 1 ? beatsPerBar : 0;
-    let nextTime = ctx.currentTime + 0.05;
+    const interval = 60 / bpm / clicksPerBeat;
+    const start = ctx.currentTime + 0.05;
+    startTimeRef.current = start;
     let count = 0;
-    const timeouts = new Set<number>();
 
     const schedule = () => {
-      while (nextTime < ctx.currentTime + LOOKAHEAD_S) {
-        const index = accentEvery ? count % accentEvery : 0;
-        const clickCount = count;
-        scheduleClick(ctx, nextTime, accentEvery > 0 && index === 0);
-        const delay = Math.max(0, (nextTime - ctx.currentTime) * 1000);
-        const id = window.setTimeout(() => {
-          timeouts.delete(id);
-          setBeat({ index, count: clickCount });
-        }, delay);
-        timeouts.add(id);
-        nextTime += interval;
+      for (;;) {
+        const time = start + count * interval;
+        if (time >= ctx.currentTime + LOOKAHEAD_S) break;
+        const beat = Math.floor(count / clicksPerBeat);
+        const kind =
+          count % clicksPerBeat !== 0
+            ? "weak"
+            : beatsPerBar > 1 && beat % beatsPerBar === 0
+              ? "accent"
+              : "beat";
+        scheduleClick(ctx, time, kind);
         count++;
       }
     };
@@ -89,10 +105,18 @@ export function useMetronome(bpm: number | undefined, beatsPerBar: number) {
     const timer = window.setInterval(schedule, TICK_MS);
     return () => {
       window.clearInterval(timer);
-      timeouts.forEach((id) => window.clearTimeout(id));
-      setBeat(null);
+      startTimeRef.current = null;
     };
-  }, [playing, bpm, beatsPerBar]);
+  }, [playing, bpm, beatsPerBar, clicksPerBeat]);
+
+  const getBeatPosition = useCallback(() => {
+    const ctx = ctxRef.current;
+    if (!ctx || startTimeRef.current === null || !bpm) return null;
+    // What is audible now left the audio clock `outputLatency` ago (long on
+    // Bluetooth). Not every browser reports it.
+    const heardTime = ctx.currentTime - (ctx.outputLatency || ctx.baseLatency || 0);
+    return ((heardTime - startTimeRef.current) * bpm) / 60;
+  }, [bpm]);
 
   useEffect(() => {
     if (!playing) return;
@@ -114,5 +138,5 @@ export function useMetronome(bpm: number | undefined, beatsPerBar: number) {
     [],
   );
 
-  return { playable, playing: playing && playable, beat, toggle, stop };
+  return { playable, playing: playing && playable, getBeatPosition, toggle, stop };
 }

@@ -1,9 +1,15 @@
+import { useEffect, useRef } from "react";
 import { useLingui } from "@lingui/react/macro";
 
 import { cn } from "~/lib/utils";
-import { metronomeBeatNote, metronomeBeatsPerBar } from "src/lib/time-signature";
+import {
+  metronomeBeatNote,
+  metronomeBeatsPerBar,
+  metronomeClicksPerBeat,
+} from "src/lib/time-signature";
 import NoteGlyph from "~/components/NoteGlyph";
 import { useMetronome } from "../hooks/useMetronome";
+import { metronomeArmAngle } from "../utils/metronomeArm";
 
 interface TempoMetaProps {
   tempo?: number;
@@ -11,24 +17,60 @@ interface TempoMetaProps {
   className?: string;
 }
 
-const SWING_DEG = 24;
+// How long the arm takes to leave the middle after the click that starts it.
+const SWING_OUT_MS = 120;
 
 /**
  * A metronome drawn in Lucide's style (24px grid, 2px round strokes; Lucide has
- * none). While playing, the arm swings so it reaches each side exactly on a
- * click, and the weight fills on the first beat of a bar.
+ * none). While playing, the arm reaches a side exactly on each main beat, and
+ * the weight fills on the first beat of a bar. Each frame is drawn from the
+ * audio clock, directly to the DOM, so it stays with the sound.
  */
 function MetronomeIcon({
-  beatCount,
-  accent,
-  beatSeconds,
+  playing,
+  beatsPerBar,
+  getBeatPosition,
 }: {
-  beatCount: number | null;
-  accent: boolean;
-  beatSeconds: number;
+  playing: boolean;
+  beatsPerBar: number;
+  getBeatPosition: () => number | null;
 }) {
-  // On click n the arm sets off towards the side it reaches on click n + 1.
-  const angle = beatCount === null ? 0 : beatCount % 2 === 0 ? SWING_DEG : -SWING_DEG;
+  const armRef = useRef<SVGGElement>(null);
+  const weightRef = useRef<SVGCircleElement>(null);
+
+  useEffect(() => {
+    const arm = armRef.current;
+    const weight = weightRef.current;
+    if (!playing || !arm || !weight) return;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    arm.style.transition = "none";
+    let frame = 0;
+    let firstFrame: number | null = null;
+    const draw = (now: number) => {
+      firstFrame ??= now;
+      const position = getBeatPosition() ?? 0;
+      const beat = Math.floor(position);
+      // Reduced motion: no swing, just a change of side on each beat.
+      // Otherwise the arm sets off at once, without waiting for the first
+      // sound, which can be late (audio start-up, Bluetooth).
+      const swingOut = Math.min(1, (now - firstFrame) / SWING_OUT_MS);
+      const angle = reducedMotion
+        ? metronomeArmAngle(beat)
+        : metronomeArmAngle(position) * swingOut;
+      arm.style.transform = `rotate(${angle}deg)`;
+      const accent = beatsPerBar > 1 && beat >= 0 && beat % beatsPerBar === 0;
+      weight.setAttribute("fill", accent ? "currentColor" : "none");
+      frame = requestAnimationFrame(draw);
+    };
+    frame = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(frame);
+      arm.style.transition = "";
+      arm.style.transform = "";
+      weight.setAttribute("fill", "none");
+    };
+  }, [playing, beatsPerBar, getBeatPosition]);
+
   return (
     <svg
       aria-hidden
@@ -43,15 +85,12 @@ function MetronomeIcon({
       <path d="M9 3h6l4.5 18h-15z" />
       <path d="M6.5 15h11" />
       <g
-        style={{
-          transform: `rotate(${angle}deg)`,
-          transformOrigin: "12px 15px",
-          transitionDuration: beatCount === null ? "150ms" : `${beatSeconds}s`,
-        }}
-        className="transition-transform ease-in-out motion-reduce:transition-none"
+        ref={armRef}
+        style={{ transformOrigin: "12px 15px" }}
+        className="transition-transform duration-150 ease-in-out motion-reduce:transition-none"
       >
         <path d="M12 15V5" />
-        <circle cx="12" cy="8.5" r="1.5" fill={accent ? "currentColor" : "none"} />
+        <circle ref={weightRef} cx="12" cy="8.5" r="1.5" fill="none" />
       </g>
     </svg>
   );
@@ -60,14 +99,14 @@ function MetronomeIcon({
 /**
  * "♩ = 96 · 3/4" in the song heading; the note is the beat the tempo counts
  * (a dotted quarter in 6/8). Clicking the tempo toggles a click
- * metronome at that tempo, accenting the first beat of each bar.
+ * metronome at that tempo, accenting the first beat of each bar (with weak
+ * clicks between the beats in 6/8, 2/2 and the like).
  */
 const TempoMeta: React.FC<TempoMetaProps> = ({ tempo, timeSignature, className }) => {
   const { t } = useLingui();
   const beatsPerBar = metronomeBeatsPerBar(timeSignature);
-  const metronome = useMetronome(tempo, beatsPerBar);
+  const metronome = useMetronome(tempo, beatsPerBar, metronomeClicksPerBeat(timeSignature));
   if (!tempo && !timeSignature) return null;
-  const beat = metronome.playing ? metronome.beat : null;
 
   const bpmLabel = tempo ? (
     <span className="inline-flex items-center gap-[0.2em]">
@@ -96,9 +135,9 @@ const TempoMeta: React.FC<TempoMetaProps> = ({ tempo, timeSignature, className }
     >
       {text}
       <MetronomeIcon
-        beatCount={beat?.count ?? null}
-        accent={!!beat && beatsPerBar > 1 && beat.index === 0}
-        beatSeconds={60 / tempo}
+        playing={metronome.playing}
+        beatsPerBar={beatsPerBar}
+        getBeatPosition={metronome.getBeatPosition}
       />
     </button>
   );

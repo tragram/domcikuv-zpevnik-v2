@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { metronomeBeatNote, metronomeBeatsPerBar, normalizeTimeSignature } from "./time-signature";
+import {
+  metronomeBeatNote,
+  metronomeBeatsPerBar,
+  metronomeClicksPerBeat,
+  normalizeTimeSignature,
+} from "./time-signature";
 import { editorSubmitSchema } from "./contracts/editor-schema";
 
 describe("normalizeTimeSignature", () => {
@@ -32,8 +37,25 @@ describe("metronomeBeatsPerBar", () => {
     ["5/8", 5],
     [null, 0],
     ["junk", 0],
-  ])("%j accents every %i clicks", (input, expected) => {
+  ])("%j accents every %i beats", (input, expected) => {
     expect(metronomeBeatsPerBar(input)).toBe(expected);
+  });
+});
+
+describe("metronomeClicksPerBeat", () => {
+  it.each([
+    ["6/8", 3],
+    ["9/8", 3],
+    ["12/8", 3],
+    ["2/2", 2],
+    ["4/4", 1],
+    ["3/4", 1],
+    ["3/8", 1],
+    ["5/8", 1],
+    [null, 1],
+    ["junk", 1],
+  ])("%j has %i clicks per beat", (input, expected) => {
+    expect(metronomeClicksPerBeat(input)).toBe(expected);
   });
 });
 
