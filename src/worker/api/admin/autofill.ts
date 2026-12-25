@@ -1,6 +1,7 @@
 import {
   autofillSettingsSchema,
   DEFAULT_AUTOFILL_MODEL,
+  DEFAULT_SHEET_REVIEW_MODEL,
   type AutofillSettings,
 } from "src/lib/contracts/autofill";
 import { successJSend, zValidatorJSend } from "../responses";
@@ -11,9 +12,13 @@ const autofillSettingsKey = "autofill-settings";
 export async function getAutofillSettings(
   kv: KVNamespace,
 ): Promise<AutofillSettings> {
-  const stored = await kv.get(autofillSettingsKey, "json");
-  const parsed = autofillSettingsSchema.safeParse(stored);
-  return { model: parsed.success ? parsed.data.model : DEFAULT_AUTOFILL_MODEL };
+  const stored = await kv.get<Partial<AutofillSettings>>(autofillSettingsKey, "json");
+  // Each on its own: settings saved by older versions have only the first one.
+  const { model, reviewModel } = autofillSettingsSchema.shape;
+  return {
+    model: model.catch(DEFAULT_AUTOFILL_MODEL).parse(stored?.model),
+    reviewModel: reviewModel.catch(DEFAULT_SHEET_REVIEW_MODEL).parse(stored?.reviewModel),
+  };
 }
 
 export const autofillSettingsRoutes = buildApp()

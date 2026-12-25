@@ -1,3 +1,4 @@
+import type { SheetReview } from "src/lib/contracts/autofill";
 import type { EditorSubmitSchemaInput } from "src/lib/contracts/editor-schema";
 import type { YoutubeSearchResult } from "src/lib/youtube";
 import client from "src/worker/api-client";
@@ -13,6 +14,12 @@ export const autofillChordpro = async (
   );
   return response.chordpro;
 };
+
+/** Admin only: the sheet as the AI would prepare it for approval. */
+export const reviewSheet = (chordpro: string): Promise<SheetReview> =>
+  makeApiRequest(() =>
+    client.api.admin["sheet-review"].$post({ json: { chordpro } }),
+  );
 
 /** Top YouTube video for the query, or null if nothing was found. */
 export const searchYoutube = async (

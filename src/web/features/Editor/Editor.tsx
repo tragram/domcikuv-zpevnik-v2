@@ -11,6 +11,7 @@ import {
   Music,
   Plus,
   Sparkles,
+  WandSparkles,
 } from "lucide-react";
 import React, {
   useCallback,
@@ -38,7 +39,7 @@ import { convertToChordPro, isConvertibleFormat } from "src/lib/chords2chordpro"
 import { errorMessage } from "~/lib/error-message";
 import { cn } from "~/lib/utils";
 import { holdAppReload } from "~/services/app-updates";
-import { autofillChordpro } from "~/services/editor-service";
+import { autofillChordpro, reviewSheet } from "~/services/editor-service";
 import { SongData } from "src/lib/songData";
 import { EditorState } from "~/types/types";
 import "../SongView/SongView.css";
@@ -51,6 +52,8 @@ import { DEFAULT_EDITOR_SETTINGS, EditorSettings } from "./EditorSettings";
 import EditorToolbar, { type SavedSubmission } from "./EditorToolbar";
 import { editorStateFromSong, parseMetadataFromChordPro } from "./editor-state";
 import MetadataEditor from "./MetadataEditor";
+import { tidySheet } from "./sheet-review";
+import type { AiEdit } from "./components/AiReviewPanel";
 import Preview from "./Preview";
 import {
   getEditorBackupKey,
@@ -114,14 +117,36 @@ export interface SmartFeature {
   // When true, the feature is hidden entirely from non-trusted users rather
   // than shown disabled (matches the server-side trusted gate on its endpoint).
   requiresTrust?: boolean;
+  /** Hidden from everyone but admins, whose endpoint it uses. */
+  requiresAdmin?: boolean;
   check: (content: string, user: UserData, songData?: SongData) => boolean;
 }
 
 export interface EvaluatedFeature extends SmartFeature {
   isEnabled: boolean;
+  /** The suggested next step. */
+  isHighlighted?: boolean;
 }
 
+const AI_FEATURES = ["autofill_chords", "review_sheet"];
+
 const SMART_FEATURES: SmartFeature[] = [
+  {
+    id: "review_sheet",
+    label: msg`Tidy Up with AI`,
+    loadingLabel: <Trans>Tidying up...</Trans>,
+    icon: WandSparkles,
+    requiresAdmin: true,
+    check: (content: string) => !!content.trim() && !isConvertibleFormat(content),
+    description: (
+      <Trans>
+        AI fixes the sections, repeats, line breaks and leftovers from other
+        websites. It takes about half a minute and you check the result before
+        using it.
+      </Trans>
+    ),
+    disabledReason: <Trans>Add the song’s text and convert it to ChordPro first.</Trans>,
+  },
   {
     id: "show_external_original",
     label: msg`Show Original Content`,
@@ -290,10 +315,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
     });
 
   const [isProcessing, setIsProcessing] = useState(false);
-  const [pendingAutofill, setPendingAutofill] = useState<{
-    originalContent: string;
-    newContent: string;
-  } | null>(null);
+  const [pendingAiEdit, setPendingAiEdit] = useState<AiEdit | null>(null);
   // Field errors stay hidden while the user is still editing; only surface
   // them (red borders) once they've tried to submit.
   const [receipt, setReceipt] = useState<Receipt | undefined>(
@@ -303,8 +325,11 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
   // Editor doesn't unmount between songs (e.g. navigating from one song's
   // edit page straight to another's), so reset explicitly on identity change
   // rather than relying on stale state from the previous song.
+  const openEditorKey = useRef(editorStateKey);
   useEffect(() => {
+    openEditorKey.current = editorStateKey;
     setSubmitAttempted(false);
+    setPendingAiEdit(null);
   }, [editorStateKey]);
 
   // Notify once per song/version when we're showing a leftover local draft
@@ -326,21 +351,23 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
     return SMART_FEATURES.filter(
       // Trust-gated features are hidden from non-trusted users entirely
       // (rather than shown disabled), matching the server-side gate.
-      (f) => !f.requiresTrust || canUseTrustedFeatures,
+      (f) => (!f.requiresTrust || canUseTrustedFeatures) &&
+        (!f.requiresAdmin || userData?.profile.isAdmin),
     ).map((f) => {
       const isEnabled = f.check(editorState.chordpro, userData, songData);
-      // Autofill is an AI/server call — unavailable offline. Local features
+      const isHighlighted = f.id === "review_sheet" && songData?.versionStatus === "pending";
+      // AI needs the server — unavailable offline. Local features
       // (convert, transpose, show-original) keep working.
-      if (f.id === "autofill_chords" && !isOnline) {
+      if (AI_FEATURES.includes(f.id) && !isOnline) {
         return {
           ...f,
           isEnabled: false,
           disabledReason: (
-            <Trans>You’re offline — autofill needs an internet connection.</Trans>
+            <Trans>You’re offline — AI needs an internet connection.</Trans>
           ),
         };
       }
-      return { ...f, isEnabled };
+      return { ...f, isEnabled, isHighlighted };
     });
   }, [editorState.chordpro, userData, songData, isOnline]);
 
@@ -512,12 +539,23 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
         newContent = await autofillChordpro(editorState.chordpro);
 
         if (newContent !== editorState.chordpro) {
-          setPendingAutofill({
-            originalContent: previousContent,
-            newContent,
-          });
+          if (openEditorKey.current !== editorStateKey) return; // another song was opened
+          setPendingAiEdit({ originalContent: previousContent, newContent });
         } else {
           toast.info(t`The AI found no chords to add.`);
+        }
+      } else if (featureId === "review_sheet") {
+        setIsProcessing(true);
+        const review = await reviewSheet(tidySheet(previousContent));
+        if (openEditorKey.current !== editorStateKey) return; // another song was opened
+        if (review.chordpro === previousContent && review.notes.length === 0) {
+          toast.info(t`The AI found nothing to tidy up.`);
+        } else {
+          setPendingAiEdit({
+            originalContent: previousContent,
+            newContent: review.chordpro,
+            notes: review.notes,
+          });
         }
       }
     } catch (error) {
@@ -525,6 +563,8 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
       toast.error(
         featureId === "autofill_chords"
           ? t`Couldn’t fill in the missing chords`
+          : featureId === "review_sheet"
+          ? t`Couldn’t tidy up the sheet`
           : t`Couldn’t change the song’s text`,
         { description: errorMessage(error) },
       );
@@ -633,17 +673,17 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
               ref={contentEditorRef}
               editorContent={editorState.chordpro}
               setEditorContent={updateContent}
-              pendingAutofill={pendingAutofill}
+              pendingAiEdit={pendingAiEdit}
               isProcessing={isProcessing}
-              onAcceptAutofill={(editedContent) => {
+              onAcceptAiEdit={(editedContent) => {
                 // Do not rely on CodeMirror's programmatic replacement to
                 // trigger onChange: accepting the dialog unmounts it in the
                 // same React update. Persist the reviewed text explicitly.
                 updateContent(editedContent);
                 contentEditorRef.current?.replaceContentWithUndo(editedContent);
-                setPendingAutofill(null);
+                setPendingAiEdit(null);
               }}
-              onRejectAutofill={() => setPendingAutofill(null)}
+              onRejectAiEdit={() => setPendingAiEdit(null)}
             />
           </CollapsibleMainArea>
           <CollapsibleMainArea panelId="Preview" title={<Trans>Preview</Trans>} className={"basis-[40%]"}>

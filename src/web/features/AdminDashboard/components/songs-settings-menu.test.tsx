@@ -60,9 +60,9 @@ it("passes changed settings on to the table and stays open", async () => {
   });
 });
 
-it("opens the chord autofill settings", async () => {
-  await click("[role=menuitem]", "Chord autofill");
-  expect(document.querySelector("[role=dialog]")?.textContent).toContain("Chord Autofill");
+it("opens the settings of the AI models", async () => {
+  await click("[role=menuitem]", "Editor AI models");
+  expect(document.querySelector("[role=dialog]")?.textContent).toContain("Editor AI Models");
 });
 
 it("resets the DB version only after confirmation", async () => {

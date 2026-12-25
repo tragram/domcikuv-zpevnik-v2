@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: cs\n"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "(editable)"
 msgstr "(lze upravit)"
 
@@ -71,7 +71,7 @@ msgstr "{stuck, plural, one {⚠ Zjištěna smyčka sdílení — # relace uvíz
 msgid "{taps} taps"
 msgstr "{taps} ťuknutí"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "<0>Check carefully:</0> AI occasionally rewrites a word or moves a chord. Red highlights in the diff mean something was removed — make sure it’s only chord syntax, not lyrics."
 msgstr "<0>Pečlivě zkontroluj:</0> AI občas přepíše slovo nebo posune akord. Červeně zvýrazněná místa v porovnání značí, že se něco odstranilo — ověř, že jde jen o zápis akordů, ne o text."
 
@@ -108,7 +108,7 @@ msgstr "Revize zachová tuto verzi a v její historii ponechá původní importo
 msgid "About {label}"
 msgstr "O funkci {label}"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "Accept"
 msgstr "Přijmout"
 
@@ -135,6 +135,10 @@ msgstr "Přidat novou možnost"
 #: src/web/features/SongList/Toolbar/Toolbar.tsx
 msgid "Add song"
 msgstr "Přidat píseň"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Add the song’s text and convert it to ChordPro first."
+msgstr "Nejdřív přidej text písně a převeď ho do ChordPro."
 
 #: src/web/components/FavoriteButton.tsx
 msgid "Add to favorites"
@@ -165,14 +169,26 @@ msgstr "Přidá píseň do tvého zpěvníku a zapamatuje si zvolenou tóninu a 
 msgid "Admin"
 msgstr "Admin"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/Editor.tsx
+msgid "AI fixes the sections, repeats, line breaks and leftovers from other websites. It takes about half a minute and you check the result before using it."
+msgstr "AI opraví části písně, opakování, zalomení řádků a zbytky z jiných webů. Trvá to asi půl minuty a výsledek si před použitím zkontroluješ."
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "AI has filled in chords for sections that were missing them. Edit the result in the text area below — the diff updates live so you can spot any unintended changes to lyrics or existing chords."
 msgstr "AI doplnila akordy do částí, kde chyběly. Výsledek můžeš upravit v textovém poli níže — porovnání se průběžně aktualizuje, takže snadno odhalíš nechtěné změny textu nebo stávajících akordů."
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "AI has prepared the sheet for approval. You can edit the result below. Nothing is saved until you approve or submit the song."
+msgstr "AI připravila píseň ke schválení. Výsledek můžeš níže upravit. Nic se neuloží, dokud píseň neschválíš nebo neodešleš."
 
 #: src/web/features/SongList/SongList.tsx
 #: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
 msgid "All"
 msgstr "Vše"
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "All the original words and chords are still in their places."
+msgstr "Všechna původní slova i akordy zůstaly na svých místech."
 
 #: src/web/routes/(auth)/signup.tsx
 msgid "Already have an account?"
@@ -257,7 +273,7 @@ msgstr "Vyhledat na YouTube"
 msgid "Autofill Missing Chords"
 msgstr "Doplnit chybějící akordy"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "Autofilled result"
 msgstr "Doplněný výsledek"
 
@@ -365,6 +381,10 @@ msgstr "Změnit přezdívku pro sdílení"
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Change your nickname"
 msgstr "Změnit přezdívku"
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Changed or moved chords"
+msgstr "Změněné nebo posunuté akordy"
 
 #: src/web/features/Editor/EditorToolbar.tsx
 msgid "Changes approved and published!"
@@ -619,6 +639,10 @@ msgid "Couldn't refresh versions. Showing downloaded history."
 msgstr "Verze se nepodařilo obnovit. Zobrazuji staženou historii."
 
 #: src/web/features/Editor/Editor.tsx
+msgid "Couldn’t tidy up the sheet"
+msgstr "Píseň se nepodařilo učesat"
+
+#: src/web/features/Editor/Editor.tsx
 msgid "Couldn’t transpose the song"
 msgstr "Píseň se nepodařilo transponovat"
 
@@ -683,7 +707,7 @@ msgstr "Popis"
 msgid "Direction"
 msgstr "Směr"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "Discard"
 msgstr "Zahodit"
 
@@ -1071,7 +1095,7 @@ msgstr "Ve tvém zpěvníku"
 msgid "Indicate separate sections by blank lines."
 msgstr "Jednotlivé části odděl prázdnými řádky."
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "Inline diff"
 msgstr "Porovnání v textu"
 
@@ -1330,6 +1354,10 @@ msgstr "Jméno"
 msgid "New → Old"
 msgstr "Nové → staré"
 
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "New warnings in the song"
+msgstr "Nová varování v písni"
+
 #: src/web/components/SongRevisionHistory.tsx
 msgid "Newer"
 msgstr "Novější"
@@ -1458,6 +1486,10 @@ msgstr "Nestaženo"
 msgid "Notes"
 msgstr "Poznámky"
 
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Notes from the AI"
+msgstr "Poznámky od AI"
+
 #. Badge for the official version of a song
 #. Badge for the official version of a song
 #. Badge for the official version of a song
@@ -1533,7 +1565,7 @@ msgstr "Otevřít píseň"
 msgid "Or"
 msgstr "Nebo"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "Original content"
 msgstr "Původní obsah"
 
@@ -1795,7 +1827,7 @@ msgstr "Opakovat sekce"
 msgid "Repetition"
 msgstr "Repetice"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 #: src/web/features/SongList/Toolbar/filters/Filters.tsx
 #: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
 msgid "Reset"
@@ -1862,9 +1894,13 @@ msgstr "Obnovit tento obsah jako novou revizi? Pozdější historie zůstane zac
 msgid "Restore your archived versions from <0>Submissions</0>."
 msgstr "Archivované verze obnovíš v sekci <0>Příspěvky</0>."
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "Review Autofilled Chords"
 msgstr "Zkontroluj doplněné akordy"
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Review the Tidied Sheet"
+msgstr "Zkontroluj učesanou píseň"
 
 #: src/web/features/Editor/EditorSubmitDialog.tsx
 msgid "Revise this version"
@@ -2306,9 +2342,25 @@ msgstr "Technické podrobnosti"
 msgid "Tempo"
 msgstr "Tempo"
 
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Text missing or moved"
+msgstr "Chybějící nebo přesunutý text"
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Text sung more times than before"
+msgstr "Text, který se zpívá víckrát než předtím"
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Text that was not there"
+msgstr "Text, který v písni nebyl"
+
 #: src/web/features/Editor/Editor.tsx
 msgid "The AI found no chords to add."
 msgstr "AI nenašla žádné akordy k doplnění."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "The AI found nothing to tidy up."
+msgstr "AI nenašla nic k učesání."
 
 #: src/web/features/Editor/Editor.tsx
 msgid "The chords look English"
@@ -2410,6 +2462,18 @@ msgstr "Tato píseň už v katalogu je."
 msgid "This song was not imported from a different source."
 msgstr "Tato píseň nebyla importována z jiného zdroje."
 
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Tidied result"
+msgstr "Učesaný výsledek"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Tidy Up with AI"
+msgstr "Učesat pomocí AI"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Tidying up..."
+msgstr "Učesávám..."
+
 #: src/web/lib/song-content-labels.ts
 msgid "Time signature"
 msgstr "Takt"
@@ -2480,6 +2544,10 @@ msgstr "Obnovit zahozené"
 #: src/web/features/Editor/EditorToolbar.tsx
 msgid "Undo reload"
 msgstr "Vrátit opětovné načtení"
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Unknown chords"
+msgstr "Neznámé akordy"
 
 #: src/web/features/Editor/components/TransposeControl.tsx
 msgid "Up"
@@ -2725,8 +2793,8 @@ msgid "You’re offline"
 msgstr "Jsi offline"
 
 #: src/web/features/Editor/Editor.tsx
-msgid "You’re offline — autofill needs an internet connection."
-msgstr "Jsi offline — doplňování akordů vyžaduje připojení k internetu."
+msgid "You’re offline — AI needs an internet connection."
+msgstr "Jsi offline – AI potřebuje připojení k internetu."
 
 #: src/web/routes/(auth)/login.tsx
 msgid "You’re offline — connect to the internet to log in."

@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ApiException } from "src/lib/contracts/jsend";
 import { withI18n } from "~/lib/test-i18n";
-import { autofillChordpro } from "~/services/editor-service";
+import { autofillChordpro, reviewSheet } from "~/services/editor-service";
 import Editor from "./Editor";
 import { transposeDraft } from "./transpose-draft";
 
@@ -15,6 +15,8 @@ type Actions = {
   onExecuteFeature: (feature: { id: string }) => Promise<void>;
   onLoadBackup: () => void;
   onBackupAndInitialize: () => void;
+  pendingAiEdit: unknown;
+  onAcceptAiEdit: (content: string) => void;
   updateMetadata: (field: string, value: string) => void;
   onSubmitSuccess: (saved: { songId: string; versionId: string; pending: boolean }) => void;
 };
@@ -27,11 +29,11 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
 vi.mock("sonner", () => ({ toast: { error: vi.fn(), info: vi.fn(), success: vi.fn(), dismiss: vi.fn() } }));
 vi.mock("src/web/hooks/use-user-data", () => ({ useUserData: () => viewer }));
 vi.mock("src/web/hooks/use-is-online", () => ({ useIsOnline: () => true, getIsOnline: () => true }));
-vi.mock("~/services/editor-service", () => ({ autofillChordpro: vi.fn() }));
+vi.mock("~/services/editor-service", () => ({ autofillChordpro: vi.fn(), reviewSheet: vi.fn() }));
 vi.mock("./transpose-draft", () => ({ transposeDraft: vi.fn() }));
 vi.mock("./MetadataEditor", () => ({ default: (props: Actions) => { Object.assign(actions, props); return null; } }));
 vi.mock("./EditorToolbar", () => ({ default: (props: Actions) => { Object.assign(actions, props); return null; } }));
-vi.mock("./ContentEditor", () => ({ default: () => null }));
+vi.mock("./ContentEditor", () => ({ default: (props: Actions) => { Object.assign(actions, props); return null; } }));
 vi.mock("./Preview", () => ({ default: () => null }));
 
 let root: Root;
@@ -93,6 +95,36 @@ it("recognises missing chords in a sheet that only has chords on H", async () =>
   await act(async () => root.render(withI18n(<Editor key="admin" />)));
   type("{start_of_verse}\n[Hm]Text\n{end_of_verse}\n{start_of_verse}\nText\n{end_of_verse}");
   expect(isOffered("autofill_chords")).toBe(true);
+});
+
+it("offers tidying up only to admins", async () => {
+  const text = "{start_of_verse: 1}\n[C]Text\n{end_of_verse}";
+  viewer.userData = { profile: { isAdmin: false } };
+  await act(async () => root.render(withI18n(<Editor key="user" />)));
+  type(text);
+  expect(isOffered("review_sheet")).toBeUndefined();
+  viewer.userData = { profile: { isAdmin: true } };
+  await act(async () => root.render(withI18n(<Editor key="admin" />)));
+  expect(isOffered("review_sheet")).toBe(true);
+});
+
+it("shows the tidied sheet for review and uses it only once accepted", async () => {
+  const draft = () => JSON.parse(localStorage.getItem("editor/state") ?? "null").chordpro;
+  const original = "{start_of_verse: 1}\n[C]Text\n{end_of_verse}";
+  const tidied = "{start_of_verse}\n[C]Text\n{end_of_verse}";
+  type(original);
+  vi.mocked(reviewSheet).mockResolvedValueOnce({ chordpro: tidied, notes: [] });
+  await act(() => actions.onExecuteFeature({ id: "review_sheet" }));
+  expect(reviewSheet).toHaveBeenCalledWith(tidied); // the exact rules come first
+  expect(actions.pendingAiEdit).toEqual({ originalContent: original, newContent: tidied, notes: [] });
+  expect(draft()).toBe(original);
+  act(() => actions.onAcceptAiEdit(tidied));
+  expect(draft()).toBe(tidied);
+  expect(actions.pendingAiEdit).toBeNull();
+
+  vi.mocked(reviewSheet).mockResolvedValueOnce({ chordpro: tidied, notes: [] });
+  await act(() => actions.onExecuteFeature({ id: "review_sheet" }));
+  expect(toast.info).toHaveBeenCalledWith("The AI found nothing to tidy up.");
 });
 
 it("offers to convert a pasted English sheet, once", () => {

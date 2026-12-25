@@ -23,7 +23,7 @@ function SmartFeatureItem({ feature, isProcessing, onExecuteFeature }: SmartFeat
 
   return (
     <div className="flex items-center gap-1">
-      <Button type="button" variant="outline" size="sm" disabled={disabled}
+      <Button type="button" variant={feature.isHighlighted ? "default" : "outline"} size="sm" disabled={disabled}
         onMouseDown={event => event.preventDefault()} onClick={() => onExecuteFeature(feature)}
         className="h-auto min-w-0 flex-1 justify-start whitespace-normal py-2 text-left">
         <feature.icon aria-hidden className="size-4" /> {label}

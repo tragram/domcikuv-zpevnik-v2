@@ -65,7 +65,7 @@ export function SongsSettingsMenu({ adminApi }: { adminApi: AdminApi }) {
           </DropdownMenuCheckboxItem>
           <DropdownMenuItem onSelect={() => setAutofillOpen(true)}>
             <WandSparkles />
-            Chord autofill…
+            Editor AI models…
           </DropdownMenuItem>
           <DropdownMenuSeparator className="my-1" />
           <DropdownMenuItem

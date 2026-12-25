@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "(editable)"
 msgstr "(editable)"
 
@@ -71,7 +71,7 @@ msgstr "{stuck, plural, one {⚠ Relay loop detected — # session stuck. Pick a
 msgid "{taps} taps"
 msgstr "{taps} taps"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "<0>Check carefully:</0> AI occasionally rewrites a word or moves a chord. Red highlights in the diff mean something was removed — make sure it’s only chord syntax, not lyrics."
 msgstr "<0>Check carefully:</0> AI occasionally rewrites a word or moves a chord. Red highlights in the diff mean something was removed — make sure it’s only chord syntax, not lyrics."
 
@@ -108,7 +108,7 @@ msgstr "A revision keeps this version and preserves the original imported sheet 
 msgid "About {label}"
 msgstr "About {label}"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "Accept"
 msgstr "Accept"
 
@@ -135,6 +135,10 @@ msgstr "Add new option"
 #: src/web/features/SongList/Toolbar/Toolbar.tsx
 msgid "Add song"
 msgstr "Add song"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Add the song’s text and convert it to ChordPro first."
+msgstr "Add the song’s text and convert it to ChordPro first."
 
 #: src/web/components/FavoriteButton.tsx
 msgid "Add to favorites"
@@ -165,14 +169,26 @@ msgstr "Adds song to your songbook and remembers the selected key & capo"
 msgid "Admin"
 msgstr "Admin"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/Editor.tsx
+msgid "AI fixes the sections, repeats, line breaks and leftovers from other websites. It takes about half a minute and you check the result before using it."
+msgstr "AI fixes the sections, repeats, line breaks and leftovers from other websites. It takes about half a minute and you check the result before using it."
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "AI has filled in chords for sections that were missing them. Edit the result in the text area below — the diff updates live so you can spot any unintended changes to lyrics or existing chords."
 msgstr "AI has filled in chords for sections that were missing them. Edit the result in the text area below — the diff updates live so you can spot any unintended changes to lyrics or existing chords."
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "AI has prepared the sheet for approval. You can edit the result below. Nothing is saved until you approve or submit the song."
+msgstr "AI has prepared the sheet for approval. You can edit the result below. Nothing is saved until you approve or submit the song."
 
 #: src/web/features/SongList/SongList.tsx
 #: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
 msgid "All"
 msgstr "All"
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "All the original words and chords are still in their places."
+msgstr "All the original words and chords are still in their places."
 
 #: src/web/routes/(auth)/signup.tsx
 msgid "Already have an account?"
@@ -257,7 +273,7 @@ msgstr "Auto-search YouTube"
 msgid "Autofill Missing Chords"
 msgstr "Autofill Missing Chords"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "Autofilled result"
 msgstr "Autofilled result"
 
@@ -365,6 +381,10 @@ msgstr "Change sharing nickname"
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Change your nickname"
 msgstr "Change your nickname"
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Changed or moved chords"
+msgstr "Changed or moved chords"
 
 #: src/web/features/Editor/EditorToolbar.tsx
 msgid "Changes approved and published!"
@@ -619,6 +639,10 @@ msgid "Couldn't refresh versions. Showing downloaded history."
 msgstr "Couldn't refresh versions. Showing downloaded history."
 
 #: src/web/features/Editor/Editor.tsx
+msgid "Couldn’t tidy up the sheet"
+msgstr "Couldn’t tidy up the sheet"
+
+#: src/web/features/Editor/Editor.tsx
 msgid "Couldn’t transpose the song"
 msgstr "Couldn’t transpose the song"
 
@@ -683,7 +707,7 @@ msgstr "Description"
 msgid "Direction"
 msgstr "Direction"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "Discard"
 msgstr "Discard"
 
@@ -1071,7 +1095,7 @@ msgstr "In your songbook"
 msgid "Indicate separate sections by blank lines."
 msgstr "Indicate separate sections by blank lines."
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "Inline diff"
 msgstr "Inline diff"
 
@@ -1330,6 +1354,10 @@ msgstr "Name"
 msgid "New → Old"
 msgstr "New → Old"
 
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "New warnings in the song"
+msgstr "New warnings in the song"
+
 #: src/web/components/SongRevisionHistory.tsx
 msgid "Newer"
 msgstr "Newer"
@@ -1458,6 +1486,10 @@ msgstr "Not downloaded"
 msgid "Notes"
 msgstr "Notes"
 
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Notes from the AI"
+msgstr "Notes from the AI"
+
 #. Badge for the official version of a song
 #. Badge for the official version of a song
 #. Badge for the official version of a song
@@ -1533,7 +1565,7 @@ msgstr "Open the song"
 msgid "Or"
 msgstr "Or"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "Original content"
 msgstr "Original content"
 
@@ -1795,7 +1827,7 @@ msgstr "Repeat sections"
 msgid "Repetition"
 msgstr "Repetition"
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 #: src/web/features/SongList/Toolbar/filters/Filters.tsx
 #: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
 msgid "Reset"
@@ -1862,9 +1894,13 @@ msgstr "Restore this content as a new revision? Later history will be preserved.
 msgid "Restore your archived versions from <0>Submissions</0>."
 msgstr "Restore your archived versions from <0>Submissions</0>."
 
-#: src/web/features/Editor/components/AutofillReviewPanel.tsx
+#: src/web/features/Editor/components/AiReviewPanel.tsx
 msgid "Review Autofilled Chords"
 msgstr "Review Autofilled Chords"
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Review the Tidied Sheet"
+msgstr "Review the Tidied Sheet"
 
 #: src/web/features/Editor/EditorSubmitDialog.tsx
 msgid "Revise this version"
@@ -2306,9 +2342,25 @@ msgstr "Technical details"
 msgid "Tempo"
 msgstr "Tempo"
 
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Text missing or moved"
+msgstr "Text missing or moved"
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Text sung more times than before"
+msgstr "Text sung more times than before"
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Text that was not there"
+msgstr "Text that was not there"
+
 #: src/web/features/Editor/Editor.tsx
 msgid "The AI found no chords to add."
 msgstr "The AI found no chords to add."
+
+#: src/web/features/Editor/Editor.tsx
+msgid "The AI found nothing to tidy up."
+msgstr "The AI found nothing to tidy up."
 
 #: src/web/features/Editor/Editor.tsx
 msgid "The chords look English"
@@ -2410,6 +2462,18 @@ msgstr "This song is already in the catalog."
 msgid "This song was not imported from a different source."
 msgstr "This song was not imported from a different source."
 
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Tidied result"
+msgstr "Tidied result"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Tidy Up with AI"
+msgstr "Tidy Up with AI"
+
+#: src/web/features/Editor/Editor.tsx
+msgid "Tidying up..."
+msgstr "Tidying up..."
+
 #: src/web/lib/song-content-labels.ts
 msgid "Time signature"
 msgstr "Time signature"
@@ -2480,6 +2544,10 @@ msgstr "Undo clear"
 #: src/web/features/Editor/EditorToolbar.tsx
 msgid "Undo reload"
 msgstr "Undo reload"
+
+#: src/web/features/Editor/components/AiReviewPanel.tsx
+msgid "Unknown chords"
+msgstr "Unknown chords"
 
 #: src/web/features/Editor/components/TransposeControl.tsx
 msgid "Up"
@@ -2725,8 +2793,8 @@ msgid "You’re offline"
 msgstr "You’re offline"
 
 #: src/web/features/Editor/Editor.tsx
-msgid "You’re offline — autofill needs an internet connection."
-msgstr "You’re offline — autofill needs an internet connection."
+msgid "You’re offline — AI needs an internet connection."
+msgstr "You’re offline — AI needs an internet connection."
 
 #: src/web/routes/(auth)/login.tsx
 msgid "You’re offline — connect to the internet to log in."

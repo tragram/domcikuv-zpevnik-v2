@@ -114,7 +114,7 @@ Routes are mounted under `/api`:
 | `/editor/*`       | `api/editor.ts`                | create/update song versions, AI chord autofill, submission history |
 | `/youtube/*`      | `api/youtube.ts`               | YouTube metadata lookups |
 | `/profile/*`      | `api/userProfile.ts`           | user profile (nickname, public songbook toggle, etc.) |
-| `/admin/*`        | `api/admin/*.ts`                | moderation: songs, users, illustrations, illustration prompts |
+| `/admin/*`        | `api/admin/*.ts`                | moderation: songs, users, illustrations, illustration prompts, AI preparation of sheets for approval |
 | `/illustrations/*`| `api/admin/illustrations.ts`   | AI illustration generation, gated by `adminOrTrustedMiddleware`; also the Queue consumer entry point |
 | `/session/*`      | `api/sessions.ts`              | HTTP bridge into the `SessionSync` Durable Object (WebSocket upgrade + REST snapshot) |
 
@@ -249,7 +249,7 @@ instance via `drizzleAdapter`. Supports email/password plus Google and GitHub
 OAuth. The `user` table carries app-specific fields alongside the auth
 essentials: `nickname`, `isFavoritesPublic`, `isAdmin`, `isTrusted`.
 `isTrusted` gates auto-publish-on-edit and AI autofill; `isAdmin` gates the
-admin dashboard and moderation actions. `src/web/lib/auth-client.ts` is the
+admin dashboard, moderation actions and the editor's "Tidy Up with AI". `src/web/lib/auth-client.ts` is the
 matching browser-side client used by the login/signup/profile routes.
 
 ---
@@ -389,7 +389,11 @@ splitting by technical layer:
     relay bridging.
 - **Editor** — CodeMirror-based ChordPro editor, live preview
   (`react-codemirror-merge` for diffing), metadata form, AI autofill trigger,
-  YouTube field.
+  YouTube field. For admins, "Tidy Up with AI": exact rules run in code
+  (`sheet-review.ts`), then Gemini gets the rest
+  (`worker/helpers/sheet-review-instructions.ts`), and `checkSheetReview`
+  compares the song as it is sung before and after, because the AI can't be
+  trusted to report its own mistakes. Nothing is saved until the admin approves.
 - **Gallery** — illustration browsing grid.
 - **AdminDashboard** — tables + forms for moderating songs, users,
   illustrations, and illustration prompts.

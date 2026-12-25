@@ -11,7 +11,7 @@ import { isConvertibleFormat } from "src/lib/chords2chordpro";
 import { Trans } from "@lingui/react/macro";
 import { cn } from "~/lib/utils";
 import "./Editor.css";
-import { AutofillReviewPanel } from "./components/AutofillReviewPanel";
+import { AiReviewPanel, type AiEdit } from "./components/AiReviewPanel";
 import {
   SnippetButton,
   SnippetButtonSection,
@@ -129,10 +129,10 @@ export interface ContentEditorRef {
 interface ContentEditorProps {
   editorContent: string;
   setEditorContent: (content: string) => void;
-  pendingAutofill: { originalContent: string; newContent: string } | null;
+  pendingAiEdit: AiEdit | null;
   isProcessing: boolean;
-  onAcceptAutofill: (editedContent: string) => void;
-  onRejectAutofill: () => void;
+  onAcceptAiEdit: (editedContent: string) => void;
+  onRejectAiEdit: () => void;
 }
 
 const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
@@ -140,10 +140,10 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
     {
       editorContent,
       setEditorContent,
-      pendingAutofill,
+      pendingAiEdit,
       isProcessing,
-      onAcceptAutofill,
-      onRejectAutofill,
+      onAcceptAiEdit,
+      onRejectAiEdit,
     },
     ref,
   ) => {
@@ -194,12 +194,11 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
 
     return (
       <div className="flex flex-col h-full min-h-0">
-        {pendingAutofill && (
-          <AutofillReviewPanel
-            originalContent={pendingAutofill.originalContent}
-            newContent={pendingAutofill.newContent}
-            onAccept={onAcceptAutofill}
-            onReject={onRejectAutofill}
+        {pendingAiEdit && (
+          <AiReviewPanel
+            edit={pendingAiEdit}
+            onAccept={onAcceptAiEdit}
+            onReject={onRejectAiEdit}
           />
         )}
 

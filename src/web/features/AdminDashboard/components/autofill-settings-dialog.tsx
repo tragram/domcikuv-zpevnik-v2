@@ -1,5 +1,9 @@
 import { useState } from "react";
-import { AUTOFILL_MODELS_API, type AutofillModel } from "src/lib/contracts/autofill";
+import {
+  AUTOFILL_MODELS_API,
+  SHEET_REVIEW_MODELS_API,
+  type AutofillSettings,
+} from "src/lib/contracts/autofill";
 import type { AdminApi } from "src/worker/api-client";
 import { Button } from "~/components/ui/button";
 import {
@@ -24,6 +28,11 @@ import {
   useSaveAutofillSettings,
 } from "~/services/admin-hooks";
 
+const FIELDS = [
+  { name: "model", label: "Filling in missing chords", models: AUTOFILL_MODELS_API },
+  { name: "reviewModel", label: "Tidying up sheets (admins only)", models: SHEET_REVIEW_MODELS_API },
+] as const;
+
 interface AutofillSettingsDialogProps {
   adminApi: AdminApi;
   open: boolean;
@@ -35,15 +44,15 @@ export function AutofillSettingsDialog({
   open,
   onOpenChange,
 }: AutofillSettingsDialogProps) {
-  const [draft, setDraft] = useState<AutofillModel>();
+  const [draft, setDraft] = useState<Partial<AutofillSettings>>({});
   const settings = useAutofillSettings(adminApi);
   const save = useSaveAutofillSettings(adminApi);
-  const model = draft ?? settings.data?.model;
-  const changed = model !== settings.data?.model;
+  const values = settings.data && { ...settings.data, ...draft };
+  const changed = FIELDS.some(({ name }) => values?.[name] !== settings.data?.[name]);
 
   const changeOpen = (next: boolean) => {
     if (save.isPending) return;
-    setDraft(undefined);
+    setDraft({});
     save.reset();
     onOpenChange(next);
   };
@@ -52,19 +61,19 @@ export function AutofillSettingsDialog({
     <Dialog open={open} onOpenChange={changeOpen}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Chord Autofill</DialogTitle>
+          <DialogTitle>Editor AI Models</DialogTitle>
           <DialogDescription>
-            Set the model used by the editor to fill in missing chords.
+            Set the models used by the AI features of the editor.
           </DialogDescription>
         </DialogHeader>
         <form
           className="space-y-4"
           onSubmit={(event) => {
             event.preventDefault();
-            if (!model || !changed || save.isPending) return;
-            save.mutate({ model }, {
+            if (!values || !changed || save.isPending) return;
+            save.mutate(values, {
               onSuccess: () => {
-                setDraft(undefined);
+                setDraft({});
                 onOpenChange(false);
               },
             });
@@ -74,23 +83,25 @@ export function AutofillSettingsDialog({
           {settings.isError && (
             <p role="alert" className="text-destructive">Could not load settings. {errorMessage(settings.error)}</p>
           )}
-          <div className="space-y-2">
-            <Label htmlFor="autofill-model">Model</Label>
-            <Select
-              value={model ?? ""}
-              disabled={!settings.data || save.isPending}
-              onValueChange={(next: AutofillModel) => setDraft(next)}
-            >
-              <SelectTrigger id="autofill-model">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {AUTOFILL_MODELS_API.map((m) => (
-                  <SelectItem key={m} value={m}>{m}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          {FIELDS.map(({ name, label, models }) => (
+            <div key={name} className="space-y-2">
+              <Label htmlFor={`autofill-${name}`}>{label}</Label>
+              <Select
+                value={values?.[name] ?? ""}
+                disabled={!settings.data || save.isPending}
+                onValueChange={(next) => setDraft((prev) => ({ ...prev, [name]: next }))}
+              >
+                <SelectTrigger id={`autofill-${name}`}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {models.map((m) => (
+                    <SelectItem key={m} value={m}>{m}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          ))}
           {save.isError && (
             <p role="alert" className="text-destructive">Could not save settings. {errorMessage(save.error)}</p>
           )}

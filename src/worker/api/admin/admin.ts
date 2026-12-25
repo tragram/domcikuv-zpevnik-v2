@@ -5,6 +5,7 @@ import { buildApp } from "../utils";
 import { autofillSettingsRoutes } from "./autofill";
 import { illustrationPromptRoutes } from "./illustration-prompts";
 import { illustrationRoutes } from "./illustrations";
+import { sheetReviewRoutes } from "./sheet-review";
 import { songRoutes } from "./songs";
 import { userRoutes } from "./users";
 import { failJSend } from "../responses";
@@ -79,6 +80,7 @@ const adminApp = buildApp()
   .route("/illustrations", illustrationRoutes)
   .route("/prompts", illustrationPromptRoutes)
   .route("/autofill", autofillSettingsRoutes)
+  .route("/sheet-review", sheetReviewRoutes)
   .route("/users", userRoutes);
 
 export default adminApp;

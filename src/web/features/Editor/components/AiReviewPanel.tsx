@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useDeferredValue, useMemo, useState } from "react";
 import { Check, X, Sparkles, AlertTriangle } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { Button } from "~/components/ui/button";
@@ -11,20 +11,82 @@ import CodeMirrorMerge from "react-codemirror-merge";
 import { unifiedMergeView } from "@codemirror/merge";
 import { EditorView } from "@codemirror/view";
 import { EditorState } from "@codemirror/state";
+import type { SheetReview } from "src/lib/contracts/autofill";
 import { chordProExtensions, transparentTheme } from "../ContentEditor";
+import { checkSheetReview } from "../sheet-review";
 
 const { Original, Modified } = CodeMirrorMerge;
 
-export interface AutofillReviewPanelProps {
+export interface AiEdit {
   originalContent: string;
   newContent: string;
+  /** Only when the AI tidied up the whole sheet, not for filled in chords. */
+  notes?: SheetReview["notes"];
+}
+
+const SheetFindings = ({ original, result, notes }: {
+  original: string;
+  result: string;
+  notes: SheetReview["notes"];
+}) => {
+  const deferredResult = useDeferredValue(result);
+  const checks = useMemo(() => checkSheetReview(original, deferredResult), [original, deferredResult]);
+  const problems = [
+    { id: "missing", title: <Trans>Text missing or moved</Trans>, items: checks.missingText },
+    { id: "new", title: <Trans>Text that was not there</Trans>, items: checks.newText },
+    { id: "repeated", title: <Trans>Text sung more times than before</Trans>, items: checks.repeatedText },
+    { id: "chords", title: <Trans>Changed or moved chords</Trans>, items: checks.changedChords },
+    { id: "unreadable", title: <Trans>Unknown chords</Trans>, items: checks.unreadableChords },
+    { id: "warnings", title: <Trans>New warnings in the song</Trans>, items: checks.warnings },
+  ].filter(({ items }) => items.length > 0);
+
+  return (
+    <div className="max-h-[25vh] space-y-2 overflow-y-auto text-xs">
+      {problems.length === 0 ? (
+        <p className="flex items-center gap-1.5 text-muted-foreground">
+          <Check className="size-3.5 shrink-0" />
+          <Trans>All the original words and chords are still in their places.</Trans>
+        </p>
+      ) : (
+        <div className="space-y-1.5 rounded-md border border-warning/30 bg-warning/10 px-2.5 py-2">
+          {problems.map(({ id, title, items }) => (
+            <div key={id}>
+              <p className="flex items-center gap-1.5 font-medium text-warning">
+                <AlertTriangle className="size-3.5 shrink-0" />
+                {title}
+              </p>
+              <ul className="list-disc pl-8">
+                {items.map((item) => <li key={item} className="whitespace-pre-wrap">{item}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+      {notes.length > 0 && (
+        <div className="rounded-md border border-border bg-background px-2.5 py-2">
+          <p className="font-medium"><Trans>Notes from the AI</Trans></p>
+          <ul className="list-disc space-y-1 pl-5">
+            {notes.map(({ quote, message }, index) => (
+              <li key={index}>
+                {message}
+                {quote && <span className="block whitespace-pre-wrap text-muted-foreground">{quote}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export interface AiReviewPanelProps {
+  edit: AiEdit;
   onAccept: (editedContent: string) => void;
   onReject: () => void;
 }
 
-export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
-  originalContent,
-  newContent,
+export const AiReviewPanel: React.FC<AiReviewPanelProps> = ({
+  edit: { originalContent, newContent, notes },
   onAccept,
   onReject,
 }) => {
@@ -38,17 +100,24 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
           <div className="flex items-center gap-2">
             <Sparkles className="size-4 text-primary shrink-0" />
             <span className="font-semibold text-sm">
-              <Trans>Review Autofilled Chords</Trans>
+              {notes ? <Trans>Review the Tidied Sheet</Trans> : <Trans>Review Autofilled Chords</Trans>}
             </span>
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            <Trans>
+            {notes ? (
+              <Trans>
+                AI has prepared the sheet for approval. You can edit the result
+                below. Nothing is saved until you approve or submit the song.
+              </Trans>
+            ) : <Trans>
               AI has filled in chords for sections that were missing them. Edit
               the result in the text area below — the diff updates live so you can
               spot any unintended changes to lyrics or existing chords.
-            </Trans>
+            </Trans>}
           </p>
-          <div className="flex items-start gap-1.5 rounded-md bg-warning/10 border border-warning/30 px-2.5 py-2 text-xs text-warning">
+          {notes ? (
+            <SheetFindings original={originalContent} result={editedContent} notes={notes} />
+          ) : <div className="flex items-start gap-1.5 rounded-md bg-warning/10 border border-warning/30 px-2.5 py-2 text-xs text-warning">
             <AlertTriangle className="size-3.5 shrink-0 mt-0.5" />
             <span>
               <Trans>
@@ -57,7 +126,7 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
                 removed — make sure it’s only chord syntax, not lyrics.
               </Trans>
             </span>
-          </div>
+          </div>}
         </div>
 
         {/* ── DESKTOP: Side-by-Side Merge View ─────────────────────────── */}
@@ -71,7 +140,7 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
             </div>
             <div className="flex items-center justify-between w-1/2 px-3 py-1.5">
               <span className="text-xs font-medium text-muted-foreground">
-                <Trans>Autofilled result</Trans>{" "}
+                {notes ? <Trans>Tidied result</Trans> : <Trans>Autofilled result</Trans>}{" "}
                 <span className="ml-1.5 opacity-60 font-normal">
                   <Trans>(editable)</Trans>
                 </span>
