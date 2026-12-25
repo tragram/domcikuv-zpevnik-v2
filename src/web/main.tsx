@@ -3,7 +3,7 @@ import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { I18nProvider } from "@lingui/react";
 import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
-import { Toaster } from "sonner";
+import { Toaster } from "./components/ui/sonner";
 import { queryClient } from "./lib/query-client";
 import { startSendingChanges } from "./lib/songbook-changes";
 import { i18n } from "./lib/i18n";
