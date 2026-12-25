@@ -29,7 +29,10 @@ export function EditorSubmitDialog({ song, state, actor, publishing, submitting,
     makeOfficialOnPublish: song.versionStatus === "pending" ? song.makeOfficialOnPublish : undefined,
   }, actor));
   const { t } = useLingui();
-  const [addToFavorites, setAddToFavorites] = useState(true);
+  // Approving someone else's draft doesn't mean the admin wants it in their own songbook.
+  const [addToFavorites, setAddToFavorites] = useState(
+    song.versionStatus !== "pending" || song.versionAuthorId === actor.id,
+  );
   const [versionDetails, setVersionDetails] = useState<VersionDetails>(() => ({
     label: state.label,
     description: state.description,

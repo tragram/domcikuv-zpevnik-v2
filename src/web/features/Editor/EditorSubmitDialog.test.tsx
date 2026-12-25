@@ -43,17 +43,20 @@ it("defaults substantial edits to a revision and lets users opt out of favorites
   expect(confirm).toHaveBeenCalledWith(expect.objectContaining({ saveMode: "correction", addToFavorites: false }));
 });
 
-it("keeps the submitter's authorship when an admin approves an existing draft", async () => {
+it.each([
+  { draft: "someone else's", actorId: "admin", favorite: false },
+  { draft: "their own", actorId: "owner", favorite: true },
+])("defaults favorites to $favorite when an admin publishes $draft draft", async ({ actorId, favorite }) => {
   const confirm = vi.fn();
   const pending = { ...song, versionStatus: "pending" as const, versionParentId: undefined } as SongData;
   const state = { ...song.toJSON(), chordpro: song.chordpro } as EditorState;
-  await act(async () => root.render(withI18n(<EditorSubmitDialog song={pending} state={state} actor={{ id: "admin", isAdmin: true }}
+  await act(async () => root.render(withI18n(<EditorSubmitDialog song={pending} state={state} actor={{ id: actorId, isAdmin: true }}
     publishing submitting={false} onConfirm={confirm} onClose={vi.fn()} />)));
   const dialog = document.querySelector('[role="dialog"]')!;
   const checkboxes = dialog.querySelectorAll<HTMLButtonElement>('[role="checkbox"]');
   expect(checkboxes).toHaveLength(1);
   await act(async () => [...dialog.querySelectorAll("button")].find((button) => button.textContent === "Publish")!.click());
-  expect(confirm).toHaveBeenCalledWith(expect.objectContaining({ addToFavorites: true }));
+  expect(confirm).toHaveBeenCalledWith(expect.objectContaining({ addToFavorites: favorite }));
 });
 
 it("recommends a revision for a small edit and lets the user cancel without saving", async () => {
