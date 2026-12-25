@@ -1,0 +1,29 @@
+songId: katapult-hlupak_vaha
+official: v1
+versions:
+  v1:
+    id: 03d30e25-89f5-4b87-b810-496db97a4655
+    createdAt: '2026-12-21T14:09:25.000Z'
+    updatedAt: '2026-12-24T13:54:34.000Z'
+    revision: 3
+    youtubeId: P3QOEGvUIqo
+prompts:
+  - id: katapult-hlupak_vaha_gemini-3.5-flash-lite_v9
+    songId: katapult-hlupak_vaha
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      A cinematic 3D render of a lone, petrified businessman standing completely
+      still as a blurred, fast-forward city streaks past him in vibrant motion.
+      The man's expression is one of shock and betrayal, clutching his chest
+      where a frost-like crystal pattern spreads across his jacket. Moody
+      dramatic lighting with cold blue tones and warm streaks of motion blur
+      from passing traffic. The atmosphere is melancholic and urgent, capturing
+      the feeling of being left behind while the world rushes forward.
+    createdAt: 2026-12-24T13:54:37.000Z
+    updatedAt: 2026-12-24T13:54:37.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798120486000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

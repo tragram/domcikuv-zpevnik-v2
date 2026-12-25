@@ -1,6 +1,6 @@
 {title: Johnny B. Goode}
 {artist: Chuck Berry}
-{key: A#}
+{key: B}
 {capo: 0}
 {tempo: 167}
 {language: english}

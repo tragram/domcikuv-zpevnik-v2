@@ -14,7 +14,7 @@
 [D]Když jsi tehdy přinesla
 na [D9]talířku [H7]křupky,
 [Em]musel jsem se zasmát tomu,
-[Gm6]co má [Asus4]být dál[A7],
+[Gm6]co má [Asus4]být [A7]dál,[A]
 [D]ta křupavá srdíčka
 a [D9]zapálená [H7]svíčka
 mi [Em]prozradily, že zas nejde o víc
@@ -37,7 +37,7 @@ a chce se [Hm]žít,
 [D]Posbíral jsem sirky
 a [D9]pytlík na [H7]tabák,
 [Em]dopil jsem a vstal,
-že bude [Gm6]líp to dnes [Asus4]vzdát, [A7]
+že bude [Gm6]líp to dnes [Asus4]vzdát,[A7][A]
 a tys' mi [D]sáhla dlaní na čelo,
 v tu chvíli [D9]moc ti to [H7]slušelo
 a nav[Em]íc venku trochu pršelo,
@@ -59,7 +59,7 @@ a chce se [Hm]létat,
 [D]Pak jsem si skládal na stůl srdíčka,
 [D9]až mi z nich vyšla [H7]osmička,
 [Em]hle, nekonečno ze dvou malých
-[Gm6]vypečených [A4sus]nul, [A7A]
+[Gm6]vypečených [Asus4]nul,[A7][A]
 a ty jsi [D]bez váhání sáhla jen
 a špičku [D9]dovnitř [H7]otočila ven
 a vzniklo [Em]srdce z malých srdíček,

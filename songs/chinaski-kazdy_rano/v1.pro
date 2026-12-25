@@ -25,8 +25,8 @@ a od tý doby [D]od čerta k ďáblu,
 {end_of_verse}
 
 {start_of_bridge: Pre}
-[Bmi]Lás[A]ko, jedi[G]ná
-[Bmi]lásko[A]... [G]
+[Hmi]Lás[A]ko, jedi[G]ná
+[Hmi]lásko[A]... [G]
 {end_of_bridge}
 
 {start_of_chorus}

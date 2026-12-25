@@ -29,7 +29,7 @@ an [E]angry young man some [A]day
 Take a look at [E]you and me
 Are we too [D]blind to [A]see
 Or [D]do we simply [C#mi]turn our heads
-and [Bmi]look the other [E7]way
+and [Hmi]look the other [E7]way
 {end_of_chorus}
 
 {start_of_verse}
@@ -48,7 +48,7 @@ And he [D]learns how to steal and he
 [E]Then one night in desperation
 the [D]young man breaks [A]away
 He [D]buys a gun, he [C#mi7]steals a car,
-He [Bmi]tries to run but he [E7]dont get far
+He [Hmi]tries to run but he [E7]dont get far
 {end_of_chorus}
 
 {start_of_verse}

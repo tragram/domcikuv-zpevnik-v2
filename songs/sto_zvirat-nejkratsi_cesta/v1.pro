@@ -1,6 +1,6 @@
 {title: Nejkratší cesta}
 {artist: Sto zvířat}
-{key: A#}
+{key: B}
 {capo: 0}
 {tempo: 171}
 {language: czech}

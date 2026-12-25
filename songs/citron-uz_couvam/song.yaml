@@ -1,0 +1,28 @@
+songId: citron-uz_couvam
+official: v1
+versions:
+  v1:
+    id: 0a6ba3c6-5704-4d14-939f-6be7fcd4dda1
+    createdAt: '2026-12-22T16:31:56.000Z'
+    updatedAt: '2026-12-25T10:59:32.000Z'
+    revision: 3
+    youtubeId: VWay4B3Tuz0
+prompts:
+  - id: citron-uz_couvam_gemini-3.5-flash-lite_v9
+    songId: citron-uz_couvam
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Melancholic watercolor painting depicting a lonely man standing in a dimly
+      lit hallway of an old apartment building, looking down at a single set of
+      keys on the floor next to a fallen flowerpot. Soft, muted blue and amber
+      lighting illuminates handwritten letters tucked under a doorbell wire on
+      the wall. The atmosphere is wistful and emotionally vulnerable, with soft
+      edges and gentle color bleeds.
+    createdAt: 2026-12-25T10:59:35.000Z
+    updatedAt: 2026-12-25T10:59:35.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798196382000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

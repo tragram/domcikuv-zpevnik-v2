@@ -21,10 +21,10 @@ teď najednou [F#m7]mám jít [E]spát
 {end_of_verse}
 
 {start_of_chorus}
-[Bm]Chtěl jsem už do smrti [D]hrát
+[Hm]Chtěl jsem už do smrti [D]hrát
 jen na bílý [A]klávesy (áá-[D]áá)
-[Bm]zpívat si s tebou a [D]řvát
-že život nás [A]neděsí! (áá-[C#m]áá---[Bm]aa) [A]
+[Hm]zpívat si s tebou a [D]řvát
+že život nás [A]neděsí! (áá-[C#m]áá---[Hm]aa) [A]
 {end_of_chorus}
 
 {start_of_verse}
@@ -41,20 +41,20 @@ je ta dneš[F#m]ní posle[E]dní
 [D]Ty jsi to jediný
 na čem tu zále[F#m]ží [E]
 [D]bez hradů, bez zámků,
-[Bm]bez nebes, bez vě[F#m]ží [E]
+[Hm]bez nebes, bez vě[F#m]ží [E]
 [D]marnivá, divoká, klidná i smysl[F#m]ná [E]
-[D]ty jsi to jediný [Bm]co tady smysl [F#m]má [E]
+[D]ty jsi to jediný [Hm]co tady smysl [F#m]má [E]
 {end_of_bridge}
 
 {start_of_chorus}
-[Bm]Chtěl jsem už do smrti [D]hrát
+[Hm]Chtěl jsem už do smrti [D]hrát
 jen na bílý [A]klávesy (áá-[D]áá)
-[Bm]zpívat si s tebou a [D]řvát
+[Hm]zpívat si s tebou a [D]řvát
 že život nás [A]neděsí! (áá-[D]áá)
 {end_of_chorus}
 
 {start_of_variant: replace_last_line}
-{comment: 3x}𝄆 Že život nás [A]neděsí! (áá-[C#m]áá--[Bm]aa) 𝄇
+{comment: 3x}𝄆 Že život nás [A]neděsí! (áá-[C#m]áá--[Hm]aa) 𝄇
 {end_of_variant}
 
 {chorus}

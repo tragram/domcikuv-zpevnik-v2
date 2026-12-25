@@ -4,8 +4,8 @@ versions:
   v1:
     id: stromae-papaoutai_1544742000000
     createdAt: '2018-12-13T23:00:00.000Z'
-    updatedAt: '2026-12-23T12:02:09.000Z'
-    revision: 2
+    updatedAt: '2026-12-25T09:23:41.000Z'
+    revision: 3
     youtubeId: oiKj0Z_Xnjc
 prompts:
   - id: stromae-papaoutai_gpt-4o-mini_v1

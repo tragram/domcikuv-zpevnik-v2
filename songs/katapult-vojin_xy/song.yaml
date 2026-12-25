@@ -1,0 +1,29 @@
+songId: katapult-vojin_xy
+official: v1
+versions:
+  v1:
+    id: 53e7449b-c3a6-4ac7-b383-3d53d9cefd1e
+    createdAt: '2026-12-17T13:32:39.000Z'
+    updatedAt: '2026-12-25T11:04:46.000Z'
+    revision: 3
+    youtubeId: K2A9Pd4EKas
+prompts:
+  - id: katapult-vojin_xy_gemini-3.5-flash-lite_v9
+    songId: katapult-vojin_xy
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Cinematic melancholic film still, a lonely soldier in a crisp green
+      military uniform standing in a dimly lit, rundown socialist-era hotel
+      hallway, looking down at his wristwatch. The background features peeling
+      wallpaper and a weathered wooden door. Soft, moody lighting from a single
+      overhead bulb casts long shadows. Nostalgic 1970s Eastern European
+      aesthetic, muted color palette of desaturated greens, browns, and grays,
+      emotional and poignant atmosphere, 35mm film grain.
+    createdAt: 2026-12-25T11:04:50.000Z
+    updatedAt: 2026-12-25T11:04:50.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798196699000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

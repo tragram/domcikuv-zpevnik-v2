@@ -1,6 +1,6 @@
 {title: Naruby}
 {artist: Nerez}
-{key: A#}
+{key: B}
 {capo: 0}
 {tempo: 95}
 {language: czech}

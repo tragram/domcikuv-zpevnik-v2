@@ -1,0 +1,30 @@
+songId: zdenek_sverak_jaroslav_uhlir-narozeninova
+official: v1
+versions:
+  v1:
+    id: e708f781-ea01-42b6-8f13-873634b1c290
+    createdAt: '2026-12-22T18:16:04.000Z'
+    updatedAt: '2026-12-24T13:43:55.000Z'
+    revision: 4
+    youtubeId: qyeIi_yNKyU
+prompts:
+  - id: zdenek_sverak_jaroslav_uhlir-narozeninova_gemini-3.5-flash-lite_v9
+    songId: zdenek_sverak_jaroslav_uhlir-narozeninova
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      A festive and joyful cartoon illustration of a cheerful birthday party in
+      a rustic Czech tavern. Friends of all ages are joyfully clinking wooden
+      mugs filled with golden apple cider high in the air in a toast. In the
+      center, a smiling man named Franta is surrounded by warm, glowing
+      candlelight. The atmosphere is lively and heartwarming, featuring folk-art
+      decorative elements on the wooden walls. Bright, cheerful lighting with
+      soft shadows. Digital illustration style with vibrant colors and bold
+      outlines, legible and charming at small sizes.
+    createdAt: 2026-12-24T13:43:58.000Z
+    updatedAt: 2026-12-24T13:43:58.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798119850000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

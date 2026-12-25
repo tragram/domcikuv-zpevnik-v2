@@ -4,8 +4,8 @@ versions:
   v1:
     id: vlasta_redl-vecer_krupavych_srdicek_1487026800000
     createdAt: '2017-02-13T23:00:00.000Z'
-    updatedAt: '2026-12-23T12:02:15.000Z'
-    revision: 2
+    updatedAt: '2026-12-25T09:16:34.000Z'
+    revision: 3
     youtubeId: nuQJQrKBzqA
 prompts:
   - id: vlasta_redl-vecer_krupavych_srdicek_gpt-4o-mini_v1

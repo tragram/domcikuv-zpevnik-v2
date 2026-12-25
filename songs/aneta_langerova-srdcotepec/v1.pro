@@ -1,6 +1,6 @@
 {title: Srdcotepec}
 {artist: Aneta Langerová}
-{key: D#}
+{key: Eb}
 {capo: 0}
 {tempo: 80}
 {language: czech}

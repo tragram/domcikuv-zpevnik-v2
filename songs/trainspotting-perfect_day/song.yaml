@@ -4,8 +4,8 @@ versions:
   v1:
     id: trainspotting-perfect_day_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:02:13.000Z'
-    revision: 2
+    updatedAt: '2026-12-25T09:12:59.000Z'
+    revision: 3
     youtubeId: U4eb7GwMw34
 prompts:
   - id: trainspotting-perfect_day_gpt-4o-mini_v1

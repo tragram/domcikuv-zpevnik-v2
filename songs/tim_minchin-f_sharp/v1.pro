@@ -1,6 +1,6 @@
 {title: F Sharp}
 {artist: Tim Minchin}
-{key: A#}
+{key: B}
 {capo: 0}
 {tempo: 150}
 {range: a1-g2}

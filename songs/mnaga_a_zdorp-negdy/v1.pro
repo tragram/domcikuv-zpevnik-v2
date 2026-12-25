@@ -1,6 +1,6 @@
 {title: Něgdy}
 {artist: Mňága a Žďorp}
-{key: A#}
+{key: B}
 {capo: 0}
 {tempo: 137}
 {range: c1-d2}

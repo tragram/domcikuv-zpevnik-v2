@@ -1,0 +1,28 @@
+songId: zuzana_norisova-s-s-s_sugar_town_sepota
+official: v1
+versions:
+  v1:
+    id: cc2f11a6-074b-4c45-9bad-3c5852b1316b
+    createdAt: '2026-12-21T11:47:53.000Z'
+    updatedAt: '2026-12-24T14:36:59.000Z'
+    revision: 3
+    youtubeId: DPRuUs_jUiI
+prompts:
+  - id: zuzana_norisova-s-s-s_sugar_town_sepota_gemini-3.5-flash-lite_v9
+    songId: zuzana_norisova-s-s-s_sugar_town_sepota
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Stylized anime illustration, melancholic mood. A young woman with wet hair
+      stands beneath blooming white acacia trees in a gentle, hazy rain at
+      twilight. Soft droplets tangle in her hair as she gently presses a finger
+      to her lips, whispering secrets. Moody cinematic lighting with a cool blue
+      and white color palette, soft glowing highlights on the raindrops,
+      nostalgic and poetic atmosphere.
+    createdAt: 2026-12-24T14:37:02.000Z
+    updatedAt: 2026-12-24T14:37:02.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798123031000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

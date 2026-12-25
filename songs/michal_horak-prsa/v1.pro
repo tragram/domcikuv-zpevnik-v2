@@ -10,8 +10,6 @@
 {illustrationId: michal_horak-prsa_gpt-4o-mini_v1_flux.1-dev}
 {promptId: michal_horak-prsa_gpt-4o-mini_v1}
 
-{pdf_filenames:}
-
 {start_of_verse}
 [Dmi]Po večerech [Dmi7+]s děvčaty [Dmi7]často vedu [Dmi6]debaty
 [E7]o tom, zda má kráva práva [A]na pořádnou pastvinu.
@@ -97,7 +95,7 @@ ale [E7]vždy, když to zkusím, [A7]pohled se stočí.
 A [Dmi]když se blíží [Dmi7+]desátá, [Dmi7]rozhodnou se [Dmi6]děvčata,
 [E7]že mi poví dvěma slovy o [A]nejlepším koupání.
 Že v [Gmi]bazénech nešlo to, tak [Dmi]založily bioto[A]py
-beze stopy chemie, [Dmi]lidí jezdí [Cdmi7]hroma[D7]dy,
+beze stopy chemie, [Dmi]lidí jezdí [Cdim7]hroma[D7]dy,
 [E7]vycachtat se tady s žába[A]mi a ovády.
 {end_of_verse}
 

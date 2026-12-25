@@ -38,7 +38,7 @@ Can't [Em7]hold it back any[Cadd9]more
 Let it [G]go, let it [D/F#]go
 Turn a[Em7]way and slam the [Cadd9]door
 [G]I don't [D/F#]care what they're [Em7]going to [Cadd9]say
-[Cadd9]Let the [Bm7]storm rage o[Bb]n
+[Cadd9]Let the [Hm7]storm rage o[B]n
 The [C]cold never bothered me anyway
 {end_of_chorus}
 
@@ -56,14 +56,13 @@ No right, no wrong, no rules for [C]me
 I'm [Cadd9]free
 {end_of_verse}
 
-
 {start_of_chorus}
 Let it [G]go, let it [D/F#]go
 I am [Em7]one with the wind and [Cadd9]sky
 Let it [G]go, let it [D/F#]go
 You'll [Em7]never see me [Cadd9]cry
 [G]Here I [D/F#]stand and [Em7]here I'll [Cadd9]stay
-[Cadd9]Let the [Bm7]storm rage [Bb]on[C]
+[Cadd9]Let the [Hm7]storm rage [B]on[C]
 {end_of_chorus}
 
 {start_of_bridge}
@@ -79,6 +78,6 @@ And I'll [Em7]rise like the break of [Cadd9]dawn
 Let it [G]go, let it [D/F#]go
 That [Em7]perfect girl is [Cadd9]gone
 [G]Here I [D/F#]stand in the[Em7]light of [Cadd9]day
-[Cm]Let the [Bm7]storm rage o[Bb]n
+[Cm]Let the [Hm7]storm rage o[B]n
 The [C]cold never bothered me anyway
 {end_of_chorus}
