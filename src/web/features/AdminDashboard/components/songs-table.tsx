@@ -12,19 +12,16 @@ import {
   ChevronDown,
   ChevronRight,
   Clock,
-  Columns3,
   Edit,
   ExternalLink,
   FileX,
   Globe,
   Library,
-  ListRestart,
   RotateCcw,
   Star,
   ArrowUpDown,
   ArrowUp,
   ArrowDown,
-  Sparkles,
   Trash2,
   User,
   UserRoundPen,
@@ -60,14 +57,12 @@ import {
 } from "~/components/ui/dialog";
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuLabel,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
 import { AdminApi } from "src/worker/api-client";
-import ConfirmationDialog from "../../../components/dialogs/confirmation-dialog";
 import DeletePrompt from "../../../components/dialogs/delete-prompt";
 import {
   useApproveVersion,
@@ -75,7 +70,6 @@ import {
   useDeleteVersion,
   useGenerateIllustration,
   useRejectVersion,
-  useResetVersionDB,
   useRestoreSong,
   useRestoreVersion,
   useSongsAdmin,
@@ -87,7 +81,7 @@ import { ControlPanel } from "./control-panel";
 import { ImportedSourceBadge } from "./imported-source-badge";
 import { Pagination } from "./shared/pagination";
 import { StatsBar } from "./stats-bar";
-import { ToggleCheckbox } from "./toggle-checkbox";
+import { HIDEABLE_COLUMNS, useSongsTableSettings, type HideableColumn } from "./songs-table-settings";
 import { formatChordpro } from "src/lib/formatChordpro";
 import { parseYoutubeId } from "src/lib/youtube";
 import YoutubeField from "~/features/Editor/components/YoutubeField";
@@ -107,20 +101,7 @@ import { isCorrectionSubmission, publicationOptions, needsRevisionToBecomeOffici
 
 // --- TYPES & CONSTANTS ---
 
-const AUTO_ILLUSTRATION_STORAGE_KEY = "admin-auto-generate-illustration";
-const HIDDEN_COLUMNS_STORAGE_KEY = "admin/songs-table/hidden-columns";
 const PAGE_SIZE = 25;
-
-const HIDEABLE_COLUMNS = [
-  { id: "artist", label: "Artist" },
-  { id: "status", label: "Status" },
-  { id: "submittedBy", label: "Author" },
-  { id: "lastModified", label: "Last modified" },
-  { id: "maxRowWidth", label: "Max width" },
-  { id: "widthOpportunity", label: "Width savings" },
-] as const;
-
-type HideableColumn = (typeof HIDEABLE_COLUMNS)[number]["id"];
 
 type ImportAttribution = {
   sourceId: (typeof SONG_SOURCES)[number];
@@ -151,6 +132,11 @@ type SortConfig = {
     | "submittedBy"
   >;
   direction: "ascending" | "descending";
+};
+
+const DEFAULT_SORT: SortConfig = {
+  key: "lastModified",
+  direction: "descending",
 };
 
 type StatusFilter =
@@ -987,124 +973,7 @@ function SongTableRow({
   );
 }
 
-// --- 5. SETTINGS BAR ---
-
-interface SongsTableSettingsBarProps {
-  searchTerm: string;
-  onSearchChange: (term: string) => void;
-  /** Rendered inside the bordered card above the search (e.g. the stats bar). */
-  header?: React.ReactNode;
-  autoGenerateIllustration: boolean;
-  onAutoGenerateIllustrationChange: (val: boolean) => void;
-  isResetPending: boolean;
-  onResetDB: () => void;
-  hiddenColumns: readonly HideableColumn[];
-  onColumnVisibilityChange: (
-    column: HideableColumn,
-    visible: boolean,
-  ) => void;
-}
-
-function SongsTableSettingsBar({
-  searchTerm,
-  onSearchChange,
-  header,
-  autoGenerateIllustration,
-  onAutoGenerateIllustrationChange,
-  isResetPending,
-  onResetDB,
-  hiddenColumns,
-  onColumnVisibilityChange,
-}: SongsTableSettingsBarProps) {
-  return (
-    <ControlPanel
-      searchTerm={searchTerm}
-      onSearchChange={onSearchChange}
-      header={header}
-      searchPosition="bottom"
-    >
-      <div className="p-4">
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-5 gap-y-3 bg-muted px-4 py-2.5 rounded-lg border border-border/50">
-          <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-            Options
-          </span>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="shadow-sm">
-                <Columns3 className="mr-2 h-4 w-4" />
-                Columns
-                {hiddenColumns.length > 0 && (
-                  <span className="ml-1 text-xs text-muted-foreground">
-                    {HIDEABLE_COLUMNS.length - hiddenColumns.length}/
-                    {HIDEABLE_COLUMNS.length}
-                  </span>
-                )}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="min-w-48">
-              <DropdownMenuLabel>Visible columns</DropdownMenuLabel>
-              {HIDEABLE_COLUMNS.map((column) => (
-                <DropdownMenuCheckboxItem
-                  key={column.id}
-                  checked={!hiddenColumns.includes(column.id)}
-                  onCheckedChange={(visible) =>
-                    onColumnVisibilityChange(column.id, visible)
-                  }
-                  onSelect={(event) => event.preventDefault()}
-                >
-                  {column.label}
-                </DropdownMenuCheckboxItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <ToggleCheckbox
-            checked={autoGenerateIllustration}
-            onCheckedChange={onAutoGenerateIllustrationChange}
-            label="Auto-illustrate on approval"
-            title="Auto-illustrate on approval when the song has no illustration yet"
-            icon={Sparkles}
-            iconClassName="text-primary"
-          />
-
-          <ConfirmationDialog
-            trigger={
-              <Button
-                variant="destructive-outline"
-                size="sm"
-                className="shadow-sm w-full sm:w-auto sm:ml-auto"
-                disabled={isResetPending}
-              >
-                <ListRestart className="mr-2 h-4 w-4" />
-                {isResetPending ? "Resetting..." : "Reset DB Version"}
-              </Button>
-            }
-            title="Reset Database Version"
-            description={
-              <div className="space-y-2">
-                <p>
-                  <strong>Warning:</strong> This forces all clients to reload
-                  their song database.
-                </p>
-                <p>Use this when:</p>
-                <ul className="list-disc list-inside space-y-1">
-                  <li>Multiple songs have been updated</li>
-                  <li>Critical changes need immediate propagation</li>
-                </ul>
-              </div>
-            }
-            confirmText="Yes, Reset DB Version"
-            variant="destructive-outline"
-            cancelText="Cancel"
-            onConfirm={onResetDB}
-            isLoading={isResetPending}
-          />
-        </div>
-      </div>
-    </ControlPanel>
-  );
-}
-
-// --- 6. MAIN COMPONENT (Container) ---
+// --- 5. MAIN COMPONENT (Container) ---
 
 export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -1124,9 +993,7 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
     "admin/songs-table/show-unofficial",
     { defaultValue: true },
   );
-  const [hiddenColumns, setHiddenColumns] = useLocalStorageState<
-    HideableColumn[]
-  >(HIDDEN_COLUMNS_STORAGE_KEY, { defaultValue: [] });
+  const { hiddenColumns, autoGenerateIllustration } = useSongsTableSettings();
   const [isolate, setIsolate] = useState<AttrIsolate | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   // Distinguishes a single click (toggle) from a double click (show only). The
@@ -1140,35 +1007,13 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
   const [expandedSongs, setExpandedSongs] = useState<Set<string>>(new Set());
   const [diffView, setDiffView] = useState<DiffViewState | null>(null);
 
-  const [sortConfig, setSortConfig] = useState<SortConfig>({
-    key: "lastModified",
-    direction: "descending",
-  });
+  const [chosenSort, setSortConfig] = useState(DEFAULT_SORT);
+  // A hidden column can't be sorted by: its header is gone.
+  const sortConfig = hiddenColumns.some((column) => column === chosenSort.key)
+    ? DEFAULT_SORT
+    : chosenSort;
 
-  const validHiddenColumns = HIDEABLE_COLUMNS.map((column) => column.id).filter(
-    (column) => hiddenColumns.includes(column),
-  );
-  const visibleColumnCount = 3 + HIDEABLE_COLUMNS.length - validHiddenColumns.length;
-
-  const setColumnVisibility = (
-    column: HideableColumn,
-    visible: boolean,
-  ) => {
-    setHiddenColumns(
-      visible
-        ? hiddenColumns.filter((hidden) => hidden !== column)
-        : [...validHiddenColumns.filter((hidden) => hidden !== column), column],
-    );
-
-    if (!visible && sortConfig.key === column) {
-      setSortConfig({ key: "title", direction: "ascending" });
-    }
-  };
-
-  const [autoGenerateIllustration, setAutoGenerateIllustration] =
-    useLocalStorageState(AUTO_ILLUSTRATION_STORAGE_KEY, {
-      defaultValue: false,
-    });
+  const visibleColumnCount = 3 + HIDEABLE_COLUMNS.length - hiddenColumns.length;
 
   // Queries
   const { data: songs, isLoading: songsLoading, error: songsError } = useSongsAdmin(adminApi);
@@ -1179,7 +1024,6 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
   const updateVersionMutation = useUpdateVersion(adminApi);
   const deleteSongMutation = useDeleteSong(adminApi);
   const restoreSongMutation = useRestoreSong(adminApi);
-  const resetDBMutation = useResetVersionDB(adminApi);
   const approveVersionMutation = useApproveVersion(adminApi);
   const rejectVersionMutation = useRejectVersion(adminApi);
   const deleteVersionMutation = useDeleteVersion(adminApi);
@@ -1501,7 +1345,8 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
           ))}
         </DialogContent>
       </Dialog>
-      <SongsTableSettingsBar
+      <ControlPanel
+        searchPosition="bottom"
         searchTerm={searchTerm}
         onSearchChange={withPageReset(setSearchTerm)}
         header={
@@ -1534,14 +1379,6 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
             ]}
           />
         }
-        autoGenerateIllustration={autoGenerateIllustration}
-        onAutoGenerateIllustrationChange={setAutoGenerateIllustration}
-        hiddenColumns={validHiddenColumns}
-        onColumnVisibilityChange={setColumnVisibility}
-        isResetPending={resetDBMutation.isPending}
-        onResetDB={() => resetDBMutation.mutate(undefined, {
-          onSuccess: () => toast.success("Song database version reset"),
-        })}
       />
 
       <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
@@ -1551,21 +1388,21 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
               <TableRow>
                 <TableHead className="w-12 text-center"></TableHead>
                 {renderHeader("Title", "title")}
-                {!validHiddenColumns.includes("artist") &&
+                {!hiddenColumns.includes("artist") &&
                   renderHeader("Artist", "artist")}
-                {!validHiddenColumns.includes("status") && (
+                {!hiddenColumns.includes("status") && (
                   <TableHead className="whitespace-nowrap">Status</TableHead>
                 )}
-                {!validHiddenColumns.includes("submittedBy") && (
+                {!hiddenColumns.includes("submittedBy") && (
                   <TableHead className="whitespace-nowrap">
                     Author
                   </TableHead>
                 )}
-                {!validHiddenColumns.includes("lastModified") &&
+                {!hiddenColumns.includes("lastModified") &&
                   renderHeader("Last Modified", "lastModified")}
-                {!validHiddenColumns.includes("maxRowWidth") &&
+                {!hiddenColumns.includes("maxRowWidth") &&
                   renderHeader("Max width", "maxRowWidth")}
-                {!validHiddenColumns.includes("widthOpportunity") &&
+                {!hiddenColumns.includes("widthOpportunity") &&
                   renderHeader("Width savings", "widthOpportunity")}
                 <TableHead className="whitespace-nowrap text-right pr-6">
                   Actions
@@ -1654,7 +1491,7 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
                     }
                     isApprovePending={approveVersionMutation.isPending}
                     isYoutubeUpdatePending={updateVersionMutation.isPending}
-                    hiddenColumns={validHiddenColumns}
+                    hiddenColumns={hiddenColumns}
                     visibleColumnCount={visibleColumnCount}
                   />
                 ))

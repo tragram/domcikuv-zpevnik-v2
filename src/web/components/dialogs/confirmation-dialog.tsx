@@ -14,8 +14,8 @@ import {
 import { buttonVariants } from "~/components/ui/button";
 
 export interface ConfirmationDialogProps {
-  /** The trigger element (usually a button) */
-  trigger: ReactNode;
+  /** The trigger element (usually a button); leave out when `open` is controlled */
+  trigger?: ReactNode;
   /** Dialog title */
   title: string;
   /** Dialog description/message */
@@ -87,9 +87,7 @@ function ConfirmationDialog({
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogTrigger asChild>
-        {trigger}
-      </AlertDialogTrigger>
+      {trigger && <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>}
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>

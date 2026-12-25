@@ -9,7 +9,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "~/components/ui/dialog";
 import { Label } from "~/components/ui/label";
 import {
@@ -25,8 +24,17 @@ import {
   useSaveAutofillSettings,
 } from "~/services/admin-hooks";
 
-export function AutofillSettingsDialog({ adminApi }: { adminApi: AdminApi }) {
-  const [open, setOpen] = useState(false);
+interface AutofillSettingsDialogProps {
+  adminApi: AdminApi;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function AutofillSettingsDialog({
+  adminApi,
+  open,
+  onOpenChange,
+}: AutofillSettingsDialogProps) {
   const [draft, setDraft] = useState<AutofillModel>();
   const settings = useAutofillSettings(adminApi);
   const save = useSaveAutofillSettings(adminApi);
@@ -37,16 +45,11 @@ export function AutofillSettingsDialog({ adminApi }: { adminApi: AdminApi }) {
     if (save.isPending) return;
     setDraft(undefined);
     save.reset();
-    setOpen(next);
+    onOpenChange(next);
   };
 
   return (
     <Dialog open={open} onOpenChange={changeOpen}>
-      <DialogTrigger asChild>
-        <Button size="sm" variant="outline" className="ml-auto mr-2">
-          Chord Autofill
-        </Button>
-      </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Chord Autofill</DialogTitle>
@@ -62,7 +65,7 @@ export function AutofillSettingsDialog({ adminApi }: { adminApi: AdminApi }) {
             save.mutate({ model }, {
               onSuccess: () => {
                 setDraft(undefined);
-                setOpen(false);
+                onOpenChange(false);
               },
             });
           }}

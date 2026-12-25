@@ -33,7 +33,7 @@ export function ControlPanel({
 }: ControlPanelProps) {
   const atBottom = searchPosition === "bottom";
   const toolbar = (
-    <div className={cn("p-4 bg-muted", atBottom ? "border-t" : "border-b")}>
+    <div className={cn("p-4 bg-muted", atBottom ? !!children && "border-t" : "border-b")}>
       <TableToolbar searchTerm={searchTerm} onSearchChange={onSearchChange}>
         {toolbarChildren}
       </TableToolbar>
