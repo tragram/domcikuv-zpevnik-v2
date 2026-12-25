@@ -13,7 +13,7 @@ import {
   Upload,
   User,
 } from "lucide-react";
-import React, { useLayoutEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
@@ -272,6 +272,22 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
     }
   };
 
+  const submitRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.key !== "s") return;
+      // Never open the browser's own "Save page" dialog.
+      event.preventDefault();
+      const wrapper = submitRef.current;
+      // An open dialog covers the button, so a real click couldn't reach it either.
+      if (!wrapper || wrapper.closest('[aria-hidden="true"]') || document.querySelector('[aria-modal="true"]')) return;
+      // While the button is disabled, clicking its wrapper still reveals the invalid fields.
+      (wrapper.querySelector<HTMLElement>("button:not([disabled])") ?? wrapper).click();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const requestSubmit = (publish = isApprovalMode) => {
     if (songData) setConfirmation({ publish });
     else void handleSubmit(publish);
@@ -351,7 +367,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
         {userData ? (
           <Tooltip>
             <TooltipTrigger asChild>
-              <span tabIndex={0} onClick={() => onAttemptSubmit?.()}>
+              <span ref={submitRef} tabIndex={0} onClick={() => onAttemptSubmit?.()}>
                 <Button
                   isActive
                   className="rounded-none font-semibold"

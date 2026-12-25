@@ -1,7 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import { Button } from "~/components/ui/button";
 import { Download } from "lucide-react";
-import { useEffect, useCallback } from "react";
 import { SongData } from "src/lib/songData";
 import { EditorState } from "~/types/types";
 
@@ -11,7 +10,7 @@ type DownloadButtonProps = {
 
 const DownloadButton: React.FC<DownloadButtonProps> = ({ editorState }) => {
   // Function to handle the download
-  const handleDownload = useCallback(() => {
+  const handleDownload = () => {
     const songData = SongData.fromEditor(editorState);
     // Create a blob and download it
     const blob = new Blob([songData.toChordpro()], { type: "text/plain" });
@@ -31,26 +30,7 @@ const DownloadButton: React.FC<DownloadButtonProps> = ({ editorState }) => {
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }, 0);
-  }, [editorState]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
-        // Prevent the Save dialog to open
-        e.preventDefault();
-        // download
-        handleDownload();
-      }
-    };
-
-    // Add event listener
-    document.addEventListener("keydown", handleKeyDown);
-
-    // Cleanup function to remove event listener
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [handleDownload]);
+  };
 
   return (
     <Button onClick={handleDownload} variant="toolbar">

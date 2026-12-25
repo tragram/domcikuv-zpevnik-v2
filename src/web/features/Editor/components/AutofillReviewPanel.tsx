@@ -31,7 +31,7 @@ export const AutofillReviewPanel: React.FC<AutofillReviewPanelProps> = ({
   const [editedContent, setEditedContent] = useState(newContent);
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
       <div className="flex flex-col bg-background border-2 border-primary rounded-lg shadow-2xl w-full max-w-6xl h-full max-h-[90vh] overflow-hidden animate-in slide-in-from-bottom-4 duration-300">
         {/* ── Explanation banner ───────────────────────────────────────── */}
         <div className="shrink-0 border-b border-border bg-muted px-4 py-3 space-y-2">
