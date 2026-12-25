@@ -1,3 +1,4 @@
+import { metadataDirectives } from "../../src/lib/chordpro";
 import { isValidYoutubeId } from "../../src/lib/youtube";
 import { z } from "zod";
 
@@ -86,8 +87,8 @@ export function assignSnapshotVersions(versions: SnapshotVersion[], previous: Re
   return { versions: active, reserved: Object.keys(reserved).length ? reserved : undefined };
 }
 
-const headers = new Set(["title", "artist", "key", "capo", "tempo", "time", "range", "language",
-  "startMelody", "createdAt", "updatedAt", "illustrationId", "promptId"]);
+const headers = new Set([...Object.keys(metadataDirectives),
+  "createdAt", "updatedAt", "illustrationId", "promptId"]);
 export function parseSnapshotSheet(content: string) {
   const lines = content.split("\n");
   const metadata: Record<string, string> = {};

@@ -24,6 +24,7 @@ import React, {
 import {
   normalizeWhitespace,
   parseChordPro,
+  parseMetadata,
   replaceRepetitions,
 } from "src/lib/chordpro";
 import { UserData, useUserData } from "src/web/hooks/use-user-data";
@@ -50,7 +51,7 @@ import ContentEditor, { ContentEditorRef } from "./ContentEditor";
 import "./Editor.css";
 import { DEFAULT_EDITOR_SETTINGS, EditorSettings } from "./EditorSettings";
 import EditorToolbar, { type SavedSubmission } from "./EditorToolbar";
-import { editorStateFromSong, parseMetadataFromChordPro } from "./editor-state";
+import { editorStateFromSong } from "./editor-state";
 import MetadataEditor from "./MetadataEditor";
 import { tidySheet } from "./sheet-review";
 import type { AiEdit } from "./components/AiReviewPanel";
@@ -431,15 +432,13 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
           return;
         }
         backupEditorState(editorState);
-        setEditorState((prevState) => ({
-          ...prevState,
-          title: parsed.title || prevState.title,
-          artist: parsed.artist || prevState.artist,
-          key: parsed.key || prevState.key,
-          capo: parsed.capo ? Number(parsed.capo) : prevState.capo,
-          tempo: parsed.tempo || prevState.tempo,
-          timeSignature: parsed.time || prevState.timeSignature,
-          language: parsed.language || prevState.language,
+        // An empty directive keeps the current value.
+        const metadata = Object.fromEntries(
+          Object.entries(parsed.metadata).filter(([, value]) => value !== ""),
+        );
+        setEditorState((prev) => ({
+          ...prev,
+          ...metadata,
           chordpro: parsed.chordpro,
         }));
       };
@@ -465,12 +464,12 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
   };
 
   const extractedMetadata = useMemo(
-    () => parseMetadataFromChordPro(editorState.chordpro),
+    () => parseMetadata(editorState.chordpro),
     [editorState.chordpro],
   );
 
   const updateContent = (content: string) => {
-    const extracted = parseMetadataFromChordPro(content);
+    const extracted = parseMetadata(content);
     setEditorState((prev) => ({
       ...prev,
       ...extracted,
@@ -481,7 +480,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
   const convertEnglishChords = useCallback(() => {
     setEditorState((prev) => {
       const chordpro = convertChords(prev.chordpro, "english", "czech");
-      return { ...prev, ...parseMetadataFromChordPro(chordpro), chordpro };
+      return { ...prev, ...parseMetadata(chordpro), chordpro };
     });
   }, [setEditorState]);
 

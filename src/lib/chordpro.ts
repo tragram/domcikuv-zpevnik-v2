@@ -1,40 +1,56 @@
-export const preambleKeywords = [
-  "title",
-  "artist",
-  "key",
-  "capo",
-  "tempo",
-  "time",
-  "language",
-];
+import type { EditorState } from "./song-types";
 
-export type ParsedChordPro = Record<string, string | undefined> & {
-  chordpro: string;
-};
+/**
+ * Every metadata directive and the song field it fills, in the order they are
+ * written. Reading, writing, stripping and highlighting all follow this table.
+ */
+export const metadataDirectives = {
+  title: "title",
+  artist: "artist",
+  key: "key",
+  capo: "capo",
+  tempo: "tempo",
+  range: "range",
+  language: "language",
+  startMelody: "startMelody",
+  time: "timeSignature", // the standard ChordPro name for the meter
+} as const satisfies Record<string, keyof EditorState>;
 
-export function extractPreamble(
-  content: string
-): Record<string, string | undefined> {
-  const preamble: Record<string, string | undefined> = {};
-  preambleKeywords.forEach((keyword) => {
-    const match = content.match(new RegExp(`{${keyword}:\\s*(.+?)}`, "i"));
-    if (match) {
-      preamble[keyword] = match[1].trim();
-    }
-  });
-  return preamble;
+type MetadataField =
+  (typeof metadataDirectives)[keyof typeof metadataDirectives];
+
+const fieldsByName = new Map<string, MetadataField>([
+  ["t", "title"], // standard short form
+  ...Object.entries(metadataDirectives).map(
+    ([name, field]) => [name.toLowerCase(), field] as const,
+  ),
+]);
+
+/** The accepted names in lower case; sheets may use any case. */
+export const metadataDirectiveNames = [...fieldsByName.keys()];
+
+function readMetadataLine(line: string) {
+  const match = line.match(/^\s*\{([a-z]+):([^}]*)\}\s*$/i);
+  const field = match && fieldsByName.get(match[1].toLowerCase());
+  return field ? { field, value: match[2].trim() } : undefined;
 }
 
-export function removePreamble(content: string): string {
-  const keywordRegex = new RegExp(
-    `{(${preambleKeywords.join("|")}):\\s*(.+?)}`,
-    "i"
-  );
-  return content
-    .split("\n")
-    .filter((line) => !line.trim().match(keywordRegex))
-    .join("\n")
-    .trim();
+export function parseMetadata(content: string): Partial<EditorState> {
+  const metadata: Partial<EditorState> = {};
+  for (const line of content.split("\n")) {
+    const directive = readMetadataLine(line);
+    if (!directive) continue;
+    const { field, value } = directive;
+    if (field === "capo") {
+      // Skip NaN (e.g. while the user is mid-typing "{capo: }") so the
+      // metadata field doesn't flash "NaN".
+      const capo = parseInt(value, 10);
+      if (!Number.isNaN(capo)) metadata.capo = capo;
+    } else {
+      metadata[field] = value;
+    }
+  }
+  return metadata;
 }
 
 export function replaceRepetitions(content: string): string {
@@ -125,13 +141,14 @@ export function normalizeWhitespace(content: string): string {
   return processed.join("\n");
 }
 
-export function parseChordPro(content: string): ParsedChordPro {
-  const preamble = extractPreamble(content);
-  let chordpro = removePreamble(content);
-  chordpro = replaceRepetitions(chordpro);
-  chordpro = normalizeWhitespace(chordpro);
-
-  const result: ParsedChordPro = { ...preamble, chordpro };
-
-  return result;
+/** Splits a sheet into its metadata and the cleaned-up text without it. */
+export function parseChordPro(content: string) {
+  const text = content
+    .split("\n")
+    .filter((line) => !readMetadataLine(line))
+    .join("\n");
+  return {
+    metadata: parseMetadata(content),
+    chordpro: normalizeWhitespace(replaceRepetitions(text)),
+  };
 }

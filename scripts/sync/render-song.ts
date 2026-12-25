@@ -29,5 +29,5 @@ export function renderSnapshotSheet(
     currentIllustration: illustration,
     isFavoriteByCurrentUser: false,
   });
-  return formatChordpro(sheet.toCustomChordpro());
+  return formatChordpro(sheet.toChordpro());
 }

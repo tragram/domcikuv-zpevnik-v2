@@ -6,6 +6,7 @@ import type {
   SongDataApi,
 } from "src/lib/contracts/api-types";
 import type { ExternalSearchResult } from "src/lib/contracts/external-search-schema";
+import { metadataDirectives } from "src/lib/chordpro";
 import { songBaseId, to_ascii } from "src/lib/song-ids";
 import type { SongSourceId } from "src/lib/contracts/song-sources";
 
@@ -355,40 +356,10 @@ export class SongData {
   }
 
   toChordpro(): string {
-    const directives = [
-      "title",
-      "artist",
-      "key",
-      "capo",
-      "tempo",
-    ] as (keyof SongData)[];
-    const preamble = directives
-      .filter((d) => this[d] !== undefined && this[d] !== null)
-      .map((d) => `{${d}: ${this[d]}}`);
-    // Standard ChordPro spells the meter directive "time".
-    if (this.timeSignature) preamble.push(`{time: ${this.timeSignature}}`);
-    return preamble.join("\n") + "\n" + this.chordpro;
-  }
-
-  toCustomChordpro(): string {
-    const directives = [
-      "title",
-      "artist",
-      "key",
-      "capo",
-      "tempo",
-      "range",
-      "language",
-      "startMelody",
-    ] as (keyof SongData)[];
-
-    // Map only the directives that actually have values
-    const preamble = directives
-      .filter(
-        (d) => this[d] !== undefined && this[d] !== null && this[d] !== "",
-      )
-      .map((d) => `{${d}: ${this[d]}}`);
-    if (this.timeSignature) preamble.push(`{time: ${this.timeSignature}}`);
+    const preamble = Object.entries(metadataDirectives)
+      .map(([name, field]) => [name, this[field]] as const)
+      .filter(([, value]) => value != null && value !== "")
+      .map(([name, value]) => `{${name}: ${value}}`);
 
     if (this.currentIllustration?.illustrationId) {
       preamble.push(

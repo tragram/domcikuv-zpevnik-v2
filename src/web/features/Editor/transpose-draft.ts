@@ -1,8 +1,8 @@
+import { parseMetadata } from "src/lib/chordpro";
 import { transposeChords } from "src/lib/chords";
 import { Key, Note, transposeMelody, transposeRange } from "src/lib/musicTypes";
 import type { EditorState } from "~/types/types";
 import { guessKey } from "../SongView/utils/guessKey";
-import { parseMetadataFromChordPro } from "./editor-state";
 
 function transposeCapo(capo: number, steps: number) {
   const fret = (capo - steps) % 12;
@@ -10,7 +10,7 @@ function transposeCapo(capo: number, steps: number) {
 }
 
 export function transposeDraft(draft: EditorState, steps: -1 | 1): EditorState {
-  const directives = parseMetadataFromChordPro(draft.chordpro);
+  const directives = parseMetadata(draft.chordpro);
   const draftKey = Key.parse(draft.key ?? null);
   // The key decides between sharps and flats.
   const songKey = Key.parse(directives.key ?? null) ?? draftKey ??
@@ -31,7 +31,7 @@ export function transposeDraft(draft: EditorState, steps: -1 | 1): EditorState {
     })
     .replace(/\{startmelody:\s*([^}]+)\}/i, (_, value: string) => "{startmelody: " + transposeMelody(value, steps) + "}");
 
-  const next = { ...draft, ...parseMetadataFromChordPro(chordpro), chordpro };
+  const next = { ...draft, ...parseMetadata(chordpro), chordpro };
   if (draftKey && directives.key === undefined) {
     next.key = draftKey.transposed(steps).toString();
   }

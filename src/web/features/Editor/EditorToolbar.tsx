@@ -17,7 +17,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { normalizeWhitespace, replaceRepetitions } from "src/lib/chordpro";
+import { parseChordPro } from "src/lib/chordpro";
 
 import { Button } from "~/components/ui/button";
 import {
@@ -69,33 +69,6 @@ interface EditorToolbarProps {
   userData: UserData;
   editorSettings: EditorSettings;
 }
-
-// Helper to strip exactly the metadata directives we auto-parsed
-const stripMetadataDirectives = (content: string): string => {
-  const keysToStrip = [
-    "title",
-    "t",
-    "artist",
-    "capo",
-    "key",
-    "tempo",
-    "time",
-    "language",
-    "range",
-    "startmelody",
-  ];
-
-  return content
-    .split("\n")
-    .filter((line) => {
-      const match = line.match(/^\s*\{(?<key>[a-zA-Z]+):\s*(?<value>.*)\}\s*$/);
-      if (match && match.groups) {
-        return !keysToStrip.includes(match.groups.key.toLowerCase());
-      }
-      return true;
-    })
-    .join("\n");
-};
 
 const EditorToolbar: React.FC<EditorToolbarProps> = ({
   editorState,
@@ -159,8 +132,6 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
   const handleSubmit = async (publish = isApprovalMode, choice?: EditorSaveChoice) => {
     setIsSubmitting(true);
 
-    const strippedChordpro = stripMetadataDirectives(editorState.chordpro);
-
     // Cast directly to EditorState here. This reassures TypeScript that
     // the required fields are definitively populated.
     const parsedState = {
@@ -174,7 +145,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
       saveMode: choice?.saveMode,
       archivePreviousOnPublish: choice?.archivePreviousOnPublish,
       makeOfficialOnPublish: choice?.makeOfficialOnPublish,
-      chordpro: normalizeWhitespace(replaceRepetitions(strippedChordpro)),
+      chordpro: parseChordPro(editorState.chordpro).chordpro,
     } as EditorState;
 
     // A persisted draft is user content, not authority over which version is

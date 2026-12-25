@@ -156,3 +156,15 @@ it("leaves no draft behind after clearing, and can bring it back", () => {
   act(() => actions.onLoadBackup());
   expect(draft()).toMatchObject({ title: "My song" });
 });
+
+it("takes all metadata from an uploaded sheet and keeps what the file leaves empty", async () => {
+  const draft = () => JSON.parse(localStorage.getItem("editor/state") ?? "null");
+  act(() => actions.updateMetadata("artist", "Artist"));
+  const input = container.querySelector<HTMLInputElement>('input[type="file"]')!;
+  const file = new File(["{title: Song}\n{artist: }\n{range: c1-g2}\n{startMelody: c1}\n{language: czech}\n\n[C]Text"], "song.pro");
+  Object.defineProperty(input, "files", { value: [file] });
+  act(() => void input.dispatchEvent(new Event("change", { bubbles: true })));
+  await vi.waitFor(() => expect(draft()).toMatchObject({
+    title: "Song", artist: "Artist", range: "c1-g2", startMelody: "c1", language: "czech", chordpro: "[C]Text",
+  }));
+});

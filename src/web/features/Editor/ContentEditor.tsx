@@ -7,6 +7,7 @@ import {
 } from "@codemirror/view";
 import CodeMirror, { ReactCodeMirrorRef } from "@uiw/react-codemirror";
 import { forwardRef, useImperativeHandle, useRef } from "react";
+import { metadataDirectiveNames } from "src/lib/chordpro";
 import { isConvertibleFormat } from "src/lib/chords2chordpro";
 import { Trans } from "@lingui/react/macro";
 import { cn } from "~/lib/utils";
@@ -41,9 +42,9 @@ export const chordPlugin = ViewPlugin.fromClass(
 );
 
 // 2. Highlight Directives: e.g. {start_of_chorus}
+const metadataNames = metadataDirectiveNames.join("|");
 const metadataMatcher = new MatchDecorator({
-  regexp:
-    /\{(?:title|t|artist|capo|key|tempo|time|language|range|startmelody)\s*:.*?\}/gi,
+  regexp: new RegExp(`\\{(?:${metadataNames})\\s*:.*?\\}`, "gi"),
   decoration: Decoration.mark({
     // Using opacity and muted text to visually "grey out" the metadata
     class: "opacity-50 text-muted-foreground",
@@ -65,8 +66,7 @@ export const metadataPlugin = ViewPlugin.fromClass(
 
 const directiveMatcher = new MatchDecorator({
   // Uses negative lookahead to match any {...} that is NOT a metadata key
-  regexp:
-    /\{(?!(?:title|t|artist|capo|key|tempo|time|language|range|startmelody)\s*:)(.*?)\}/gi,
+  regexp: new RegExp(`\\{(?!(?:${metadataNames})\\s*:)(.*?)\\}`, "gi"),
   decoration: Decoration.mark({
     class: "text-primary/70 bg-accent font-semibold",
   }),

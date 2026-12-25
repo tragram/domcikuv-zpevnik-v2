@@ -1,42 +1,35 @@
 import { describe, it, expect } from "vitest";
 import {
-  extractPreamble,
+  metadataDirectives,
   normalizeWhitespace,
   parseChordPro,
-  removePreamble,
+  parseMetadata,
   replaceRepetitions,
 } from "./chordpro";
+import { SongData } from "./songData";
 
-describe("extractPreamble", () => {
-  it("extracts known directives", () => {
-    const content = "{title: My Song}\n{artist: Someone}\n{key: C}\n\n[C]lyrics";
-    expect(extractPreamble(content)).toEqual({
-      title: "My Song",
-      artist: "Someone",
-      key: "C",
+describe("parseMetadata", () => {
+  it("reads directives in any case, and the short title", () => {
+    expect(parseMetadata("{TITLE: My Song}\r\n{startmelody: c1}\r\n{time:3/4}")).toEqual({
+      title: "My Song", startMelody: "c1", timeSignature: "3/4",
     });
+    expect(parseMetadata("{t: Short}")).toEqual({ title: "Short" });
   });
 
-  it("ignores unknown directives and missing ones", () => {
-    const content = "{comment: hello}\n[C]lyrics";
-    expect(extractPreamble(content)).toEqual({});
-  });
-
-  it("is case-insensitive on the directive keyword", () => {
-    expect(extractPreamble("{TITLE: My Song}")).toEqual({ title: "My Song" });
+  it("ignores other directives and an unfinished capo", () => {
+    expect(parseMetadata("{comment: hello}\n{capo: }\n[C]lyrics")).toEqual({});
+    expect(parseMetadata("{capo: 0}")).toEqual({ capo: 0 });
   });
 });
 
-describe("removePreamble", () => {
-  it("strips preamble directive lines and trims the rest", () => {
-    const content = "{title: My Song}\n{artist: Someone}\n\n[C]lyrics here";
-    expect(removePreamble(content)).toBe("[C]lyrics here");
-  });
-
-  it("leaves non-preamble directives untouched", () => {
-    const content = "{title: My Song}\n{comment: intro}\n[C]lyrics";
-    expect(removePreamble(content)).toBe("{comment: intro}\n[C]lyrics");
-  });
+it("reads back every metadata directive that a downloaded sheet contains", () => {
+  const metadata = {
+    title: "Song", artist: "Artist", key: "Am", capo: 2, tempo: "90",
+    range: "c1-g2", language: "czech", startMelody: "c1 d1", timeSignature: "3/4",
+  };
+  expect(Object.keys(metadata).sort()).toEqual(Object.values(metadataDirectives).sort());
+  const sheet = SongData.fromEditor({ ...metadata, chordpro: "[Am]Lyrics" }).toChordpro();
+  expect(parseChordPro(sheet)).toEqual({ metadata, chordpro: "[Am]Lyrics" });
 });
 
 describe("replaceRepetitions", () => {
@@ -103,14 +96,17 @@ describe("normalizeWhitespace", () => {
 });
 
 describe("parseChordPro", () => {
-  it("combines preamble extraction, stripping, repeats, and whitespace normalization", () => {
-    const content =
-      "{title: My Song}\n{key: C}\n\n[: [C]la la :]\n{start_of_chorus}\n[C]da\n{end_of_chorus}";
-    const result = parseChordPro(content);
-    expect(result.title).toBe("My Song");
-    expect(result.key).toBe("C");
-    expect(result.chordpro).toBe(
-      "𝄆 [C]la la 𝄇\n\n{start_of_chorus}\n[C]da\n{end_of_chorus}",
+  it("separates the metadata and normalizes the text", () => {
+    const result = parseChordPro(
+      "{title: My Song}\n{key: C}\n{comment: intro}\n\n[: [C]la la :]\n{start_of_chorus}\n[C]da\n{end_of_chorus}",
     );
+    expect(result).toEqual({
+      metadata: { title: "My Song", key: "C" },
+      chordpro: "{comment: intro}\n𝄆 [C]la la 𝄇\n\n{start_of_chorus}\n[C]da\n{end_of_chorus}",
+    });
+  });
+
+  it("keeps lyrics that share a line with a directive", () => {
+    expect(parseChordPro("[C]one {key: D}\n[D]two").chordpro).toBe("[C]one {key: D}\n[D]two");
   });
 });
