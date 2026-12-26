@@ -91,7 +91,7 @@ function Video({ id, search }: { id: string | null; search: string }) {
       ) : (
         <button type="button" className="relative cursor-pointer" aria-label={`Play ${search}`} onClick={() => setPlaying(true)}>
           <img className={frame} loading="lazy" src={youtubeThumbnailUrl(id)} alt="" />
-          <span className="absolute inset-0 m-auto flex size-12 items-center justify-center rounded-full bg-black/60 text-white"><Play className="size-5 fill-current" /></span>
+          <span className="absolute inset-0 m-auto flex size-12 items-center justify-center rounded-full bg-overlay text-overlay-foreground"><Play className="size-5 fill-current" /></span>
         </button>
       )}
       <div className="flex gap-4 text-primary">

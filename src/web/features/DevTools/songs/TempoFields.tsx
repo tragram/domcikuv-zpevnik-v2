@@ -28,7 +28,7 @@ export function TempoFields({ item, ...card }: FieldsProps) {
           ))}
         </ReviewField>
         <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm" isActive disabled={card.locked} onClick={() => card.save("tempo", "timeSignature")}>
+          <Button size="sm" disabled={card.locked} onClick={() => card.save("tempo", "timeSignature")}>
             Save tempo + time
           </Button>
           <span className="text-xs text-muted-foreground">

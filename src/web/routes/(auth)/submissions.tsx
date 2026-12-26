@@ -3,7 +3,9 @@ import { needsRevisionToBecomeOfficial } from "src/lib/song-version-policy";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Button } from "~/components/ui/button";
+import { Label } from "~/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "~/components/ui/select";
+import { VersionActionButton } from "~/components/VersionActionButton";
 import SongVersionStatusBadge from "~/components/SongVersionStatusBadge";
 import { makeApiRequest } from "src/lib/contracts/jsend";
 import { refreshSongVersions, versionAction } from "~/services/version-service";
@@ -76,21 +78,20 @@ function UserSubmissions() {
     context.userData?.profile.isTrusted || context.userData?.profile.isAdmin;
   return (
     <div className="mx-auto w-full max-w-5xl space-y-4 p-4">
-      <h2 className="text-2xl font-bold"><Trans>My Contributions</Trans></h2>
-      <label className="flex min-w-0 items-center gap-2">
-        <Trans>Show</Trans>{" "}
-        <select
-          className="min-w-0 flex-1 rounded border bg-background p-2"
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-        >
-          <option value="active">{t`Active versions and submissions`}</option>
-          <option value="archived">{t`Archived versions`}</option>
-          <option value="closed">
-            {t`Rejected, withdrawn and applied submissions`}
-          </option>
-        </select>
-      </label>
+      <h1 className="text-3xl font-bold tracking-tight"><Trans>My Contributions</Trans></h1>
+      <div className="flex min-w-0 items-center gap-2">
+        <Label htmlFor="submissions-filter"><Trans>Show</Trans></Label>
+        <Select value={filter} onValueChange={setFilter}>
+          <SelectTrigger id="submissions-filter" className="min-w-0 flex-1">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="active">{t`Active versions and submissions`}</SelectItem>
+            <SelectItem value="archived">{t`Archived versions`}</SelectItem>
+            <SelectItem value="closed">{t`Rejected, withdrawn and applied submissions`}</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
       {displayed.map((version) => (
         <article
           key={version.id}
@@ -122,7 +123,7 @@ function UserSubmissions() {
           <div className="flex flex-wrap items-center gap-2">
             {!version.mergedIntoVersionId &&
               ["pending", "published", "archived"].includes(version.status) && (
-                <Button asChild size="sm" variant="outline">
+                <VersionActionButton asChild>
                   <Link
                     to="/edit/$songId"
                     params={{ songId: version.songId }}
@@ -130,7 +131,7 @@ function UserSubmissions() {
                   >
                     <Trans>Edit</Trans>
                   </Link>
-                </Button>
+                </VersionActionButton>
               )}
             <SongRevisionHistory
               songId={version.songId}
@@ -160,10 +161,8 @@ function UserSubmissions() {
                   : []),
               ] as ("archive" | "official" | "restore" | "delete" | "publish")[]
             ).map((action) => (
-              <Button
+              <VersionActionButton
                 key={action}
-                variant="outline"
-                size="sm"
                 disabled={!online || mutation.isPending}
                 onClick={() => mutation.mutate({ version, action })}
               >
@@ -176,7 +175,7 @@ function UserSubmissions() {
                     publish: t`Publish`,
                   }[action]
                 }
-              </Button>
+              </VersionActionButton>
             ))}
           </div>
         </article>

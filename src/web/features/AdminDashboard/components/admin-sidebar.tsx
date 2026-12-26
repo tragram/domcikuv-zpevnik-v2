@@ -57,7 +57,7 @@ export function AdminSidebar({ activeTab, setActiveTab }: AdminSidebarProps) {
           </div>
           <div className="flex flex-col gap-0.5 leading-none">
             <span className="font-semibold">Admin Panel</span>
-            <span className="text-xs text-card-foreground/70">
+            <span className="text-xs text-muted-foreground">
               Domčíkův Zpěvník
             </span>
           </div>

@@ -1,5 +1,5 @@
 import { useRouteContext } from "@tanstack/react-router";
-import { Edit, ExternalLink, Eye, RotateCcw } from "lucide-react";
+import { Edit, ExternalLink, Eye, LoaderCircle, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { IllustrationPromptDB, SongIllustrationDB } from "src/lib/db/schema";
@@ -120,8 +120,8 @@ export function IllustrationCard({
               onClick={() => onPreview(illustration.imageURL)}
             />
             {updateMutation.isPending && (
-              <div className="absolute inset-0 bg-black/20 rounded flex items-center justify-center">
-                <div className="animate-spin h-6 w-6 border-2 border-white border-t-transparent rounded-full"></div>
+              <div className="absolute inset-0 bg-overlay rounded flex items-center justify-center">
+                <LoaderCircle className="size-6 animate-spin text-overlay-foreground" />
               </div>
             )}
           </div>
@@ -179,7 +179,7 @@ export function IllustrationCard({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-7 w-7 p-0 text-success hover:text-success hover:bg-success/10 dark:hover:bg-success/20"
+                  className="h-7 w-7 p-0 text-success hover:bg-success/10"
                   disabled={restoreMutation.isPending}
                 >
                   <RotateCcw className="h-3 w-3" />
@@ -199,7 +199,6 @@ export function IllustrationCard({
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
                   <AlertDialogAction
                     onClick={handleRestoreIllustration}
-                    className="bg-success/15 text-success hover:bg-success/25"
                     disabled={restoreMutation.isPending}
                   >
                     {restoreMutation.isPending ? "Restoring..." : "Restore"}
@@ -212,7 +211,6 @@ export function IllustrationCard({
               onDelete={handleDeleteIllustration}
               title="Are you sure you want to delete this illustration?"
               description="This action cannot be undone."
-              variant="ghost"
               size="sm"
               mini={true}
               disabled={deleteMutation.isPending}
@@ -220,14 +218,12 @@ export function IllustrationCard({
           )}
 
           {!illustration.deleted && (
-            <Badge
-              variant={isActive ? "default" : "secondary"}
-              className={cn(
-                "text-xs cursor-pointer h-7 transition-colors",
-                updateMutation.isPending
-                  ? "pointer-events-none opacity-50"
-                  : "hover:opacity-80",
-              )}
+            <Button
+              size="sm"
+              isActive={isActive}
+              aria-pressed={isActive}
+              className="h-7 text-xs"
+              disabled={updateMutation.isPending}
               onClick={handleToggleActive}
             >
               {updateMutation.isPending
@@ -235,7 +231,7 @@ export function IllustrationCard({
                 : isActive
                   ? "Active"
                   : "Inactive"}
-            </Badge>
+            </Button>
           )}
         </ActionButtons>
       </div>
@@ -269,10 +265,10 @@ export function PendingIllustrationCard({
   isGenerating?: boolean;
 }) {
   return (
-    <div className="border-2 rounded-lg p-1 md:p-3 space-y-2 border-border bg-accent animate-pulse shadow-sm">
+    <div className="border-2 rounded-lg p-1 md:p-3 space-y-2 border-border bg-secondary animate-pulse shadow-sm">
       <div className="relative w-full aspect-square bg-muted rounded flex flex-col items-center justify-center gap-3">
-        <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full"></div>
-        <p className="text-sm font-medium text-primary/80">
+        <LoaderCircle className="size-8 animate-spin text-primary" />
+        <p className="text-sm font-medium text-primary">
           {isGenerating ? "Generating Image..." : "Uploading Image..."}
         </p>
       </div>

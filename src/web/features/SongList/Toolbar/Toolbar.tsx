@@ -225,10 +225,8 @@ function Toolbar({
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
-              className={cn(
-                "hidden min-[1400px]:flex",
-                playlistMode && "ring-2 ring-primary text-primary",
-              )}
+              className="hidden min-[1400px]:flex"
+              isActive={playlistMode}
               size="icon"
               variant="circular"
               onClick={onTogglePlaylistMode}

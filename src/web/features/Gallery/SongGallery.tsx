@@ -42,7 +42,7 @@ function CardThatHides({ song }: { song: SongData }) {
         ></div>
         <div
           className={
-            "image-overlay absolute overflow-hidden rounded-lg z-10 border-1 border-glass/40 backdrop-blur-lg bg-brand/30 " +
+            "image-overlay absolute overflow-hidden rounded-lg z-10 border-1 border-border backdrop-blur-lg bg-overlay text-overlay-foreground " +
             ("opacity-" + overlayOpacity)
           }
           onMouseOver={() => setOverlayOpacity(100)}
@@ -52,22 +52,22 @@ function CardThatHides({ song }: { song: SongData }) {
         >
           <div className="w-full h-full flex flex-col items-center justify-start pt-4 overflow-hidden ">
             <CircleX
-              className="absolute top-4 right-4 w-8 h-8 text-white/80 hover:text-white"
+              className="absolute top-4 right-4 w-8 h-8 hover:scale-110"
               onClick={() => setOverlayOpacity(0)}
             />
-            <h2 className="text-tiny text-white/90 font-bold uppercase text-shadow">
+            <h2 className="text-tiny font-bold uppercase text-shadow">
               {song.artist}
             </h2>
-            <h2 className="text-white font-bold text-shadow">{song.title}</h2>
+            <h2 className="font-bold text-shadow">{song.title}</h2>
             <IllustrationPrompt
               song={song}
               show={showingContent}
-              className={"text-white h-32"}
+              className="h-32"
             />
             <Button
               asChild
               className={
-                "w-full rounded-t-none bg-primary text-primary-foreground text-md backdrop-blur-sm hover:bg-background hover:text-primary dark:hover:text-foreground" +
+                "w-full rounded-t-none text-md" +
                 (showingContent ? "" : " hidden")
               }
             >

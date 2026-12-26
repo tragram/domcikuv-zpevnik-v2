@@ -127,7 +127,7 @@ const SongHeading: React.FC<SongHeadingProps> = ({
         <div className="flex items-center gap-4 md:gap-6">
           <div
             className={cn(
-              "flex shrink-0 flex-col justify-between items-end gap-y-[0.15em] text-right dark:text-muted-foreground",
+              "flex shrink-0 flex-col justify-between items-end gap-y-[0.15em] text-right text-muted-foreground",
               isWrapped && "gap-1",
             )}
           >
@@ -140,7 +140,7 @@ const SongHeading: React.FC<SongHeadingProps> = ({
                     setCapo={setCapo ?? (() => {})}
                     originalCapo={originalCapo}
                     editable={canEditCapo}
-                    className="leading-tight dark:text-muted-foreground"
+                    className="leading-tight text-muted-foreground"
                   />
                 )}
                 {showCapo && showRange && <span aria-hidden>·</span>}
@@ -154,11 +154,11 @@ const SongHeading: React.FC<SongHeadingProps> = ({
             <TempoMeta
               tempo={songData.tempo}
               timeSignature={songData.timeSignature}
-              className="text-[0.6em] leading-tight dark:text-muted-foreground"
+              className="text-[0.6em] leading-tight text-muted-foreground"
             />
             {songData.sourceAttribution && (
               <Link
-                className="text-[0.55em] leading-tight dark:text-muted-foreground"
+                className="text-[0.55em] leading-tight text-muted-foreground"
                 to={songData.sourceAttribution.url}
                 target="_blank"
               >

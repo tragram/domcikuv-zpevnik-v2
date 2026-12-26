@@ -182,19 +182,16 @@ export function SongIllustrationsGroup({
           <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
             {!someActive && (
               <Badge
-                variant="secondary"
-                className="text-xs bg-destructive text-destructive-foreground px-1 sm:px-2"
+                variant="destructive"
+                className="px-1 sm:px-2"
               >
                 <span className="hidden sm:inline">none active</span>
                 <span className="sm:hidden">inactive</span>
               </Badge>
             )}
             <Badge
-              variant="secondary"
-              className={cn(
-                "text-xs px-1 sm:px-2",
-                filteredIllustrations.length === 0 ? "bg-destructive text-destructive-foreground" : "",
-              )}
+              variant={filteredIllustrations.length === 0 ? "destructive" : "secondary"}
+              className="px-1 sm:px-2"
             >
               <span className="hidden sm:inline">
                 {filteredIllustrations.length} total
@@ -204,8 +201,9 @@ export function SongIllustrationsGroup({
             <FormDialog
               trigger={
                 <Button
+                  variant="ghost"
                   size="sm"
-                  className="h-8 w-8 p-0 bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm"
+                  className="h-8 w-8 p-0"
                   onClick={(e) => e.stopPropagation()}
                   disabled={isLoading}
                 >

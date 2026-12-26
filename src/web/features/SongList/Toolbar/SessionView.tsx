@@ -119,7 +119,7 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
       </Tooltip>
 
       <DropdownMenuContent
-        className="m-2 w-[calc(100dvw-1rem)] sm:w-96 text-foreground/80"
+        className="m-2 w-[calc(100dvw-1rem)] sm:w-96"
         align="start"
       >
         <RichItem.Header><Trans>Active sessions</Trans></RichItem.Header>
@@ -157,10 +157,10 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
                     fallbackClassName="text-xs"
                   />
                   <div className="flex items-center gap-3 min-w-0 flex-1 justify-between">
-                    <div className="truncate text-sm w-[6rem] flex-shrink-0 text-foreground">
+                    <div className="truncate text-sm w-[6rem] flex-shrink-0">
                       {session.nickname}
                     </div>
-                    <div className="text-xs hidden xs:flex flex-col flex-1 min-w-0 text-center">
+                    <div className="text-xs text-muted-foreground hidden xs:flex flex-col flex-1 min-w-0 text-center">
                       {session.song && (
                         <>
                           <div className="truncate">
@@ -172,7 +172,7 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
                         </>
                       )}
                     </div>
-                    <div className="text-xs text-primary/80 w-[2rem] flex-shrink-0 text-center">
+                    <div className="text-xs text-primary w-[2rem] flex-shrink-0 text-center">
                       <TimeAgo since={getTimeSince(session.timestamp)} />
                     </div>
                   </div>

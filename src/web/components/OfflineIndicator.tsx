@@ -23,7 +23,7 @@ export function OfflineIndicator() {
       <div
         className={cn(
           "pointer-events-auto flex items-center gap-2 rounded-full px-3 py-1.5",
-          "bg-background/90 text-foreground/90 border-2 border-primary shadow-lg backdrop-blur",
+          "bg-panel text-foreground border-2 border-primary shadow-lg backdrop-blur",
           "text-sm font-medium",
         )}
       >
@@ -44,7 +44,7 @@ export function OfflineInlineNote({ message }: { message: string }) {
   if (isOnline) return null;
   return (
     <div
-      className="flex items-center justify-center gap-2 rounded-md border-2 border-border bg-accent px-3 py-2 text-sm text-foreground/90"
+      className="flex items-center justify-center gap-2 rounded-md border-2 border-border bg-muted px-3 py-2 text-sm text-foreground"
       role="status"
     >
       <WifiOff className="h-4 w-4 shrink-0 text-primary" />

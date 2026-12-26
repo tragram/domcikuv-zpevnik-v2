@@ -35,15 +35,18 @@
    public/site.webmanifest, public/icons/favicon.svg and BRAND_LOGO in
    src/lib/songData.ts. Update them when this changes. */
 :root {
-  --brand: #f99003;
+  --brand: oklch(0.7493 0.1723 61.76);
 }
 
 /* 1. STANDARD LIGHT THEME
-   Roles: surfaces (background, card = popover, muted), brand (primary, with
-   primary-fill and primary-foreground for solid fills), interaction
-   (accent for hover/selected, border, ring), text (foreground,
-   muted-foreground) and status (one lightness/chroma, four hues).
-   Everything else is an alias. */
+   Roles: surfaces (background, card = popover, muted, secondary, panel,
+   toolbar), controls (control, control-foreground, control-hover), brand
+   (primary for text and icons; primary-fill for fills and frames, with
+   primary-foreground on top), interaction (accent for hover/selected, border,
+   ring), text (foreground, muted-foreground), overlay (pictures and
+   behind dialogs) and status (one lightness/chroma, four hues).
+   Less important text is muted-foreground, never a faded foreground: its
+   contrast is checked (contrast.ts lists all pairs), a faded one's is not. */
 :root,
 body {
   --background: oklch(from var(--brand) 0.97 0.018 h);
@@ -58,34 +61,48 @@ body {
   --primary: oklch(from var(--brand) 0.47 0.107 h);
   /* Solid fills (every bg-primary) with --primary-foreground on top. Separate
      from --primary, which has to be dark enough to read as text. Also the color
-     of every border-primary. */
-  --primary-fill: oklch(from var(--brand) 0.7493 0.1723 h);
-  --primary-foreground: oklch(from var(--brand) 0.36 0.08 h);
-  --accent: color-mix(in oklab, var(--brand) 20%, transparent);
+     of every frame: border-primary, outline-primary and ring-primary.
+     A little deeper than the brand, so that the labels can be white (3:1): no
+     dark labels on orange in light mode. Dark mode has the pure brand with
+     background-colored labels. */
+  --primary-fill: oklch(from var(--brand) 0.71 0.1637 h);
+  --primary-foreground: oklch(1 0 0);
+  --accent: color-mix(in oklab, var(--brand) 10%, transparent);
   --accent-foreground: var(--foreground);
-  --secondary: var(--accent);
-  --secondary-foreground: var(--accent-foreground);
+  /* A resting surface that has to stand out on any other: badges, less
+     important buttons. Not the accent, which means hovered or selected. */
+  --secondary: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --secondary-foreground: var(--foreground);
   --muted: oklch(from var(--brand) 0.942 0.02 h);
   --muted-foreground: oklch(from var(--brand) 0.46 0.03 h);
+  /* Toolbar buttons, switches and the search field. The hover color is opaque,
+     so that it looks the same on any toolbar. */
+  --control: color-mix(in oklab, var(--card) 90%, transparent);
+  --control-foreground: var(--primary);
+  --control-hover: color-mix(in oklab, var(--brand) 20%, var(--card));
   /* Status colors are independent of the brand and share one lightness and
      chroma per mode. Red gets more chroma, or it looks brown; the other hues
      (yellow above all) cannot go much higher without leaving sRGB. */
-  --status-l: 0.52;
+  --status-l: 0.515;
   --status-c: 0.1;
   --success: oklch(var(--status-l) var(--status-c) 153);
   --warning: oklch(var(--status-l) var(--status-c) 75);
   --info: oklch(var(--status-l) var(--status-c) 256);
   --destructive: oklch(var(--status-l) calc(var(--status-c) * 1.4) 25);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: color-mix(in oklab, var(--brand) 60%, transparent);
+  --border: color-mix(in oklab, var(--brand) 40%, transparent);
   --input: var(--muted-foreground);
   --ring: var(--primary);
   --radius: 0.5rem;
 
-  /* Translucent surface for panels floating over the illustration. */
-  --glass: color-mix(in oklab, var(--background) 80%, transparent);
-  /* The bar behind the controls of the song list and song view (light only). No
-     text sits directly on it, so it can be the bright brand. */
+  /* Over a blurred illustration: rows of the song list and floating panels.
+     Opaque enough for --muted-foreground on a dark picture. */
+  --panel: color-mix(in oklab, var(--background) 82%, transparent);
+  /* Text on pictures, and the page behind a dialog. The same in all modes. */
+  --overlay: color-mix(in oklab, hsl(0 0% 0%) 60%, transparent);
+  --overlay-foreground: hsl(0 0% 100%);
+  /* The bar behind the controls of the song list and song view. No text sits
+     directly on it, so it can be the bright brand. */
   --toolbar: oklch(from var(--brand) 0.93 0.045 h);
   /* Laid over the blurred illustration behind the song view. */
   --illustration-tint: color-mix(in oklab, var(--background) 82%, transparent);
@@ -101,9 +118,10 @@ body {
   --primary: oklch(from var(--brand) 0.365 0.079 h);
   --primary-fill: var(--primary);
   --primary-foreground: var(--background);
-  --toolbar: var(--glass);
+  --toolbar: var(--panel);
   --accent: hsl(0 0% 90%);
   --accent-foreground: var(--foreground);
+  --control-hover: var(--accent);
   --muted: var(--accent);
   --muted-foreground: hsl(0 0% 15%);
   --border: var(--primary);
@@ -122,7 +140,7 @@ body {
   --foreground: oklch(from var(--brand) 0.9 0.005 h);
   --card: oklch(from var(--brand) 0.25 0.04 h);
   --primary: var(--brand);
-  --primary-fill: var(--primary);
+  --primary-fill: var(--brand);
   --primary-foreground: var(--background);
   --accent: color-mix(in oklab, var(--brand) 20%, var(--card));
   --muted: oklch(from var(--brand) 0.22 0.02 h);
@@ -132,9 +150,9 @@ body {
   --destructive-foreground: oklch(0.17 0.02 25);
   --input: var(--border);
 
-  --glass: color-mix(in oklab, hsl(0 0% 0%) 65%, transparent);
-  --toolbar: var(--glass);
-  --illustration-tint: color-mix(in oklab, hsl(0 0% 0%) 50%, transparent);
+  --panel: color-mix(in oklab, hsl(0 0% 0%) 70%, transparent);
+  --toolbar: color-mix(in oklab, hsl(0 0% 0%) 7%, transparent);
+  --illustration-tint: color-mix(in oklab, hsl(0 0% 0%) 52%, transparent);
   --border: color-mix(in oklab, var(--brand) 40%, transparent);
 }
 
@@ -161,9 +179,12 @@ body {
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
-  /* bg-primary and border-primary; text-primary uses --color-primary. */
+  /* Fills and frames; text-primary, fill-primary and stroke-primary use
+     --color-primary. */
   --background-color-primary: var(--primary-fill);
   --border-color-primary: var(--primary-fill);
+  --outline-color-primary: var(--primary-fill);
+  --ring-color-primary: var(--primary-fill);
   --color-primary-foreground: var(--primary-foreground);
   --color-brand: var(--brand);
   --color-secondary: var(--secondary);
@@ -185,10 +206,14 @@ body {
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --color-glass: var(--glass);
+  --color-control: var(--control);
+  --color-control-foreground: var(--control-foreground);
+  --color-control-hover: var(--control-hover);
+  --color-panel: var(--panel);
+  --color-overlay: var(--overlay);
+  --color-overlay-foreground: var(--overlay-foreground);
   --color-toolbar: var(--toolbar);
   --color-illustration-tint: var(--illustration-tint);
-  --color-control-surface: color-mix(in oklab, var(--card) 90%, transparent);
 }
 
 @layer base {
@@ -203,6 +228,8 @@ body {
 
 body {
   touch-action: pan-x pan-y;
+  /* Native checkboxes, radio buttons and sliders. */
+  accent-color: var(--primary-fill);
 }
 
 

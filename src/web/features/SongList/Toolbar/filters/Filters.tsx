@@ -128,7 +128,7 @@ const FilterControls = ({
           <TooltipTrigger asChild>
             <Button
               variant="circular"
-              className="rounded-l-none font-bold shadow-none outline-0 disabled:opacity-100 disabled:text-primary/50"
+              className="rounded-l-none font-bold shadow-none outline-0 disabled:opacity-100 disabled:text-control-foreground/50"
               onClick={resetFilters}
               disabled={isFilterInactive}
               aria-label={t`Reset all filters`}

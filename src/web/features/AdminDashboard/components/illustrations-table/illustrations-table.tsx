@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
 import {
   DropdownMenu,
@@ -85,7 +86,7 @@ function SelectCard({
     <Select value={value} onValueChange={onValueChange}>
       <SelectTrigger
         className={cn(
-          "h-auto! w-full min-w-35 flex-1 items-center gap-3 rounded-xl border bg-card p-3 text-left shadow-sm transition-all",
+          "h-auto! w-full min-w-35 flex-1 items-center gap-3 rounded-xl border border-border bg-card p-3 text-left shadow-sm transition-all dark:bg-card dark:hover:bg-card",
           "hover:border-border hover:shadow-md",
           "data-[state=open]:border-primary data-[state=open]:ring-2 data-[state=open]:ring-border",
         )}
@@ -164,7 +165,8 @@ function MultiSelectCard({
           className={cn(
             "flex h-auto w-full min-w-35 flex-1 items-center gap-3 rounded-xl border bg-card p-3 text-left shadow-sm transition-all",
             "hover:border-border hover:shadow-md",
-            active && "border-primary ring-2 ring-border",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            active && "border-primary ring-2 ring-border bg-accent",
           )}
         >
           <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -454,17 +456,11 @@ export function IllustrationsTable({ adminApi }: IllustrationsTableProps) {
 
   if (isError) {
     return (
-      <div className="rounded-lg border border-destructive/50 text-destructive p-4 flex gap-3 items-start bg-destructive/10 my-8">
-        <AlertCircle className="h-5 w-5 mt-0.5" />
-        <div>
-          <h3 className="font-semibold leading-none tracking-tight mb-2">
-            Error Loading Data
-          </h3>
-          <p className="text-sm opacity-90">
-            {errorMessage(error)}
-          </p>
-        </div>
-      </div>
+      <Alert variant="destructive" className="my-8">
+        <AlertCircle />
+        <AlertTitle>Failed to load illustrations</AlertTitle>
+        <AlertDescription>{errorMessage(error)}</AlertDescription>
+      </Alert>
     );
   }
 
@@ -576,7 +572,7 @@ export function IllustrationsTable({ adminApi }: IllustrationsTableProps) {
             <Layers className="w-4 h-4 mr-2" /> Expand All
           </Button>
           <Button
-            variant="ghost"
+            variant="outline"
             size="sm"
             onClick={() => setExpandedGroups(new Set())}
           >

@@ -4,7 +4,7 @@ import {
   CheckCheck,
   Clock,
   Globe,
-  Loader2,
+  LoaderCircle,
   RefreshCw,
   Search,
   X,
@@ -349,7 +349,7 @@ function SongList({
               onClick={exportPlaylist}
             >
               {isExporting ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <LoaderCircle className="h-4 w-4 animate-spin" />
               ) : (
                 <Youtube className="h-4 w-4" />
               )}
@@ -371,7 +371,7 @@ function SongList({
                 ? <Trans>Your filters hide a better match.</Trans>
                 : <Trans>Your filters hide the songs that match your search.</Trans>}
             </p>
-            <Button variant="secondary" className="gap-2" onClick={resetFilters}>
+            <Button variant="outline" className="gap-2" onClick={resetFilters}>
               <Search className="h-4 w-4" />
               <Trans>Reset filters and search all songs</Trans>
             </Button>
@@ -430,7 +430,7 @@ function SongList({
                 </p>
               )}
               <Button
-                variant="secondary"
+                variant="outline"
                 onClick={triggerExternalSearch}
                 className="gap-2"
               >
@@ -452,7 +452,7 @@ function SongList({
           {externalSearchError && (
             <div role="alert" className="flex flex-col items-center gap-3 py-6 text-center text-sm">
               <p><Trans>Searching external sources failed.</Trans> {errorMessage(externalSearchError)}</p>
-              <Button variant="secondary" onClick={() => void retryExternalSearch()}>
+              <Button variant="outline" onClick={() => void retryExternalSearch()}>
                 <Trans>Try again</Trans>
               </Button>
             </div>

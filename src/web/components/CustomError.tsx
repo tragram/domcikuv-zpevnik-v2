@@ -87,7 +87,7 @@ export function CustomError({ error }: ErrorComponentProps) {
       {repairFailed && <p role="alert" className="text-sm text-muted-foreground"><Trans>The repair couldn’t finish. Please try again.</Trans></p>}
       {!assetError && (
         <ConfirmationDialog
-          trigger={<Button variant="ghost" size="sm" disabled={!online || busy}>{repairLabel}</Button>}
+          trigger={<Button variant="outline" size="sm" disabled={!online || busy}>{repairLabel}</Button>}
           title={t`Repair the songbook?`}
           description={t`Repair downloads the songs and your songbook again, then reloads the app. Reopen any other sheets you need while you’re online to save them again. Repair keeps your settings and saved drafts.`}
           confirmText={t`Repair and reload`}

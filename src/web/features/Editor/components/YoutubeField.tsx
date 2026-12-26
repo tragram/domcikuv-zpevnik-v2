@@ -1,4 +1,4 @@
-import { ExternalLink, Loader2, Play, Search } from "lucide-react";
+import { ExternalLink, LoaderCircle, Play, Search } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { t } from "@lingui/core/macro";
@@ -93,7 +93,7 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
             }
           >
             {isSearching ? (
-              <Loader2 className="size-4 animate-spin" />
+              <LoaderCircle className="size-4 animate-spin" />
             ) : (
               <Search className="size-4" />
             )}
@@ -125,8 +125,8 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
                 alt=""
                 className="size-full object-cover"
               />
-              <span className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover:bg-black/10">
-                <span className="flex size-12 items-center justify-center rounded-full bg-black/70 text-white">
+              <span className="absolute inset-0 flex items-center justify-center bg-overlay/30 transition-colors group-hover:bg-overlay/15">
+                <span className="flex size-12 items-center justify-center rounded-full bg-overlay text-overlay-foreground">
                   <Play className="ml-0.5 size-5 fill-current" />
                 </span>
               </span>
@@ -136,7 +136,7 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
             href={youtubeWatchUrl(videoId)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-end gap-1 px-2 py-1 text-xs text-primary/80 hover:text-primary"
+            className="flex items-center justify-end gap-1 px-2 py-1 text-xs text-primary hover:underline"
           >
             <ExternalLink className="h-3 w-3 shrink-0" />
             <Trans>Open on YouTube</Trans>

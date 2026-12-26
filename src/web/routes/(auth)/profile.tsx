@@ -4,6 +4,7 @@ import {
   BookOpen,
   Camera,
   Copy,
+  LoaderCircle,
   LogOut,
   QrCode,
   Save,
@@ -374,8 +375,8 @@ function ProfilePictureSection({
               avatarClassName="h-24 w-24 border-4 border-background shadow-lg transition-all group-hover:border-border"
               fallbackClassName="text-xl font-semibold"
             />
-            <div className="absolute inset-0 bg-black/50 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <Camera className="h-6 w-6 text-white" />
+            <div className="absolute inset-0 bg-overlay rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <Camera className="h-6 w-6 text-overlay-foreground" />
             </div>
           </div>
 
@@ -419,7 +420,7 @@ function ProfilePictureSection({
               )}
               {(pendingAvatarFile || avatarToDelete) && (
                 <Button
-                  variant="ghost"
+                  variant="outline"
                   size="sm"
                   onClick={onCancelAvatarChange}
                 >
@@ -664,7 +665,7 @@ function ActionButtons({
       >
         {saving ? (
           <>
-            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-b-current mr-2" />
+            <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
             <Trans>Saving...</Trans>
           </>
         ) : (

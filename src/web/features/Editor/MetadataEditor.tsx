@@ -234,7 +234,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
         />
         <div role="status" className="empty:sr-only">
           {matchingSongs.length > 0 && (
-            <div className="rounded-md border border-border bg-accent p-2 text-sm">
+            <div className="rounded-md border border-border bg-muted p-2 text-sm">
               <p>
                 {matchingSongs.length === 1 ? (
                   <Trans>This song is already in the catalog.</Trans>
@@ -248,7 +248,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
                     <Link
                       to="/song/$songId"
                       params={{ songId: song.id }}
-                      className="font-medium underline underline-offset-2"
+                      className="text-primary underline underline-offset-2"
                     >
                       {song.artist} — {song.title}
                     </Link>

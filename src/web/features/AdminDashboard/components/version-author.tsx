@@ -92,7 +92,7 @@ function AuthorPicker({ adminApi, version, disabled, saving, error, onCancel, on
           <fieldset className="max-h-64 space-y-1 overflow-y-auto" disabled={saving}>
             <legend className="sr-only">New author</legend>
             {users.data.users.map((user) => (
-              <label key={user.id} className="flex items-center gap-2 rounded px-2 py-1.5 text-sm hover:bg-muted">
+              <label key={user.id} className="flex items-center gap-2 rounded px-2 py-1.5 text-sm hover:bg-accent">
                 <input type="radio" name={id} checked={selectedId === user.id}
                   disabled={user.id === version.userId} onChange={() => setSelectedId(user.id)} />
                 <span className="min-w-0 break-words">

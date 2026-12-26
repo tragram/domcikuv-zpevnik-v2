@@ -262,7 +262,8 @@ const SortMenu = (): JSX.Element => {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
-                className="rounded-r-full bg-transparent shadow-none hover:bg-transparent hover:text-primary"
+                variant="ghost"
+                className="rounded-r-full"
                 onClick={() => setSortOrder(toggleSortOrder(sortOrder))}
               >
                 {activeCategory.sorting_icons[sortOrder]}

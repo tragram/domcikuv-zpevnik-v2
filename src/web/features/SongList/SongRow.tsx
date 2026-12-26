@@ -23,7 +23,7 @@ interface SongInfoProps {
 const SongInfo = memo(({ title, artist, className = "" }: SongInfoProps) => (
   <div className={cn("min-w-36 flex-col content-center text-left", className)}>
     <h2 className="song-title truncate text-sm font-bold">{title}</h2>
-    <h3 className="song-artist truncate text-sm opacity-50 hc:opacity-80">
+    <h3 className="song-artist truncate text-sm text-muted-foreground">
       {artist}
     </h3>
   </div>
@@ -47,10 +47,10 @@ const DateDisplay = memo(({ month, year, className = "" }: DateDisplayProps) => 
     >
       {month && year && (
         <>
-          <h3 className="text-xs opacity-70 hc:opacity-80">
+          <h3 className="text-xs text-muted-foreground">
             {monthName(month, i18n.locale)}
           </h3>
-          <h2 className="text-sm opacity-70 hc:opacity-80">{year}</h2>
+          <h2 className="text-sm text-muted-foreground">{year}</h2>
         </>
       )}
     </div>
@@ -75,8 +75,8 @@ const CapoDisplay = memo(({ capo, className = "" }: CapoDisplayProps) => (
       className,
     )}
   >
-    <h2 className="text-xs opacity-70 hc:opacity-80"><Trans>Capo</Trans></h2>
-    <h3 className="text-sm opacity-70 hc:opacity-80">{capo}</h3>
+    <h2 className="text-xs text-muted-foreground"><Trans>Capo</Trans></h2>
+    <h3 className="text-sm text-muted-foreground">{capo}</h3>
   </div>
 ));
 
@@ -149,7 +149,7 @@ const SongRow = memo(
     // No backdrop-filter here: the row behind is already blurred, so blurring
     // it again looked identical but cost a second blur pass on every frame.
     const linkClassName =
-      "song-row bg-glass/80 dark:bg-glass hover:bg-background dark:hover:bg-black/90 relative flex h-12 w-full rounded-full";
+      "song-row bg-panel hover:bg-background dark:hover:bg-black/90 relative flex h-12 w-full rounded-full";
 
     const linkInnerContent = (
       <>
@@ -223,10 +223,10 @@ const SongRow = memo(
                   className={cn(
                     "h-full w-full border-2 transition-colors",
                     !hasVideo
-                      ? "border-muted-foreground/30"
+                      ? "border-border"
                       : isSelected
                         ? "border-primary"
-                        : "border-white/50",
+                        : "border-overlay-foreground/50",
                   )}
                 >
                   <AvatarImage
@@ -237,7 +237,7 @@ const SongRow = memo(
                 {hasVideo ? (
                   <div
                     className={cn(
-                      "absolute inset-0 flex items-center justify-center rounded-full bg-brand/60 transition-opacity",
+                      "absolute inset-0 flex items-center justify-center rounded-full bg-primary/80 transition-opacity",
                       isSelected ? "opacity-100" : "opacity-0",
                     )}
                   >
@@ -283,7 +283,7 @@ const SongRow = memo(
                   title={t`No YouTube video — can't add to the playlist`}
                   className={cn(
                     linkClassName,
-                    "cursor-not-allowed opacity-40 hover:bg-glass/80 dark:hover:bg-glass",
+                    "cursor-not-allowed opacity-40 hover:bg-panel dark:hover:bg-panel",
                   )}
                 >
                   {linkInnerContent}

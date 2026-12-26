@@ -85,7 +85,7 @@ export function SongVersionHistory({
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                       <p className={cn(shown && "text-primary")}>{title}</p>
-                      {version.isCurrent && <Badge variant="outline" className="border-border bg-accent px-1.5 py-0 text-tiny font-normal text-primary">{t({ message: "Official", comment: "Badge for the official version of a song" })}</Badge>}
+                      {version.isCurrent && <Badge variant="secondary" className="px-1.5 py-0 text-tiny font-normal">{t({ message: "Official", comment: "Badge for the official version of a song" })}</Badge>}
                     </div>
                     <p className="text-tiny leading-tight text-muted-foreground break-words">{createdAt} · {authorName}</p>
                     <p className="text-tiny leading-tight text-muted-foreground">
@@ -105,7 +105,7 @@ export function SongVersionHistory({
                       title={t`Save this version to your songbook`}
                       onClick={onUse}
                       aria-label={t`Save ${lowerTitle} from ${createdAt} to your songbook`}
-                      className="inline-flex size-8 items-center justify-center rounded-full bg-control-surface text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
+                      className="inline-flex size-8 items-center justify-center rounded-full bg-control text-control-foreground hover:bg-control-hover focus-visible:outline-2 focus-visible:outline-ring"
                     >
                       <Heart aria-hidden="true" className="size-4" />
                     </button>
@@ -117,7 +117,7 @@ export function SongVersionHistory({
                       params={{ songId }}
                       search={{ version: version.id }}
                       aria-label={t`View ${lowerTitle} from ${createdAt}`}
-                      className="inline-flex rounded-full bg-control-surface px-2 py-1 text-xs text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
+                      className="inline-flex rounded-full bg-control px-2 py-1 text-xs text-control-foreground hover:bg-control-hover focus-visible:outline-2 focus-visible:outline-ring"
                     ><Trans>View</Trans></Link>
                   ) : canPreview && !isOnline ? <span className="text-[0.65rem] text-muted-foreground"><Trans>Not downloaded</Trans></span> : null}
                   </div>

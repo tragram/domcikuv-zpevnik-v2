@@ -195,7 +195,7 @@ function SignupForm() {
         <Link
           to="/login"
           search={{ redirect: redirectURL }}
-          className="underline underline-offset-4"
+          className="text-primary underline underline-offset-2"
         >
           <Trans>Log in</Trans>
         </Link>

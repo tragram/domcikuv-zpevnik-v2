@@ -93,7 +93,7 @@ export const AiReviewPanel: React.FC<AiReviewPanelProps> = ({
   const [editedContent, setEditedContent] = useState(newContent);
 
   return (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 bg-overlay backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
       <div className="flex flex-col bg-background border-2 border-primary rounded-lg shadow-2xl w-full max-w-6xl h-full max-h-[90vh] overflow-hidden animate-in slide-in-from-bottom-4 duration-300">
         {/* ── Explanation banner ───────────────────────────────────────── */}
         <div className="shrink-0 border-b border-border bg-muted px-4 py-3 space-y-2">
@@ -141,7 +141,7 @@ export const AiReviewPanel: React.FC<AiReviewPanelProps> = ({
             <div className="flex items-center justify-between w-1/2 px-3 py-1.5">
               <span className="text-xs font-medium text-muted-foreground">
                 {notes ? <Trans>Tidied result</Trans> : <Trans>Autofilled result</Trans>}{" "}
-                <span className="ml-1.5 opacity-60 font-normal">
+                <span className="ml-1.5 font-normal">
                   <Trans>(editable)</Trans>
                 </span>
               </span>
@@ -186,7 +186,7 @@ export const AiReviewPanel: React.FC<AiReviewPanelProps> = ({
           <div className="flex items-center justify-between border-b border-border bg-muted shrink-0 px-3 py-1.5">
             <span className="text-xs font-medium text-muted-foreground">
               <Trans>Inline diff</Trans>{" "}
-              <span className="ml-1.5 opacity-60 font-normal"><Trans>(editable)</Trans></span>
+              <span className="ml-1.5 font-normal"><Trans>(editable)</Trans></span>
             </span>
             <button
               onClick={() => setEditedContent(newContent)}

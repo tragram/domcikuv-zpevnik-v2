@@ -1,4 +1,4 @@
-import { ListRestart, Settings, Sparkles, WandSparkles } from "lucide-react";
+import { ListRestart, Settings2, Sparkles, WandSparkles } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import type { AdminApi } from "src/worker/api-client";
@@ -34,7 +34,7 @@ export function SongsSettingsMenu({ adminApi }: { adminApi: AdminApi }) {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button size="sm" variant="outline" className="ml-auto mr-2">
-            <Settings className="mr-2 h-4 w-4" />
+            <Settings2 className="mr-2 h-4 w-4" />
             Settings
           </Button>
         </DropdownMenuTrigger>

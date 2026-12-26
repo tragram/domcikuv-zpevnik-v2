@@ -8,7 +8,7 @@ import {
   CloudUpload,
   Home,
   RefreshCcw,
-  Trash,
+  Trash2,
   Undo,
   Upload,
   User,
@@ -317,7 +317,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
             </>
           ) : (
             <>
-              <Trans>Clear</Trans> <Trash />
+              <Trans>Clear</Trans> <Trash2 />
             </>
           )}
         </Button>
@@ -340,7 +340,6 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
             <TooltipTrigger asChild>
               <span ref={submitRef} tabIndex={0} onClick={() => onAttemptSubmit?.()}>
                 <Button
-                  isActive
                   className="rounded-none font-semibold"
                   onClick={() => requestSubmit()}
                   disabled={!canBeSubmitted || isSubmitting || !isOnline}

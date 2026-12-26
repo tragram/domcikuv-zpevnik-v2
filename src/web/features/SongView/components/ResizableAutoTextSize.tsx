@@ -173,7 +173,7 @@ export function ResizableAutoTextSize({
             className,
             chordSettingsClassNames(chords),
             layoutSettingsClassNames(layout),
-            "dark:text-foreground h-fit max-w-full",
+            "text-foreground h-fit max-w-full",
           )}
           style={{
             fontSize: `${layout.fontSize}px`,

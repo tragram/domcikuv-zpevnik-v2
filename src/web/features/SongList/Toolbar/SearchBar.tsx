@@ -18,7 +18,7 @@ const ClearButton = ({
     variant="ghost"
     size="icon"
     className={cn(
-      "absolute right-1 top-1/2 transition-all duration-300 ease-in-out -translate-y-1/2 h-7 w-7 !bg-transparent !hover:bg-transparent hover:scale-125 hover:text-primary",
+      "absolute right-1 top-1/2 transition-all duration-300 ease-in-out -translate-y-1/2 h-7 w-7 bg-transparent hover:bg-transparent hover:scale-125",
       query ? "scale-100" : "scale-0",
     )}
     onClick={onClear}
@@ -91,9 +91,9 @@ function SearchBar() {
           </Button>
           <div
             className={cn(
-              "absolute left-0 top-0 flex h-full items-center overflow-hidden transition-[width,opacity,box-shadow] duration-300 ease-in-out bg-control-surface rounded-full",
+              "absolute left-0 top-0 flex h-full items-center overflow-hidden transition-[width,opacity,box-shadow] duration-300 ease-in-out bg-control rounded-full",
               isExpanded
-                ? "opacity-100 outline-border outline-2 shadow-[0_0_12px_8px_var(--color-control-surface)]"
+                ? "opacity-100 outline-border outline-2 shadow-[0_0_12px_8px_var(--control)]"
                 : "opacity-0",
             )}
             style={{ width: isExpanded ? `calc(100vw - 32px)` : "0" }}
@@ -105,7 +105,7 @@ function SearchBar() {
               onChange={search}
               value={query}
               placeholder={t`Search...`}
-              className="pl-3 pr-7 text-base md:text-sm font-medium placeholder:font-normal border-none rounded-full rounded-l-none dark:bg-transparent text-primary placeholder:text-primary dark:placeholder:text-primary/30 h-full focus-visible:ring-0"
+              className="pl-3 pr-7 text-base md:text-sm font-medium placeholder:font-normal border-none rounded-full rounded-l-none dark:bg-transparent text-control-foreground dark:placeholder:text-control-foreground/30 dark:hc:placeholder:text-muted-foreground h-full focus-visible:ring-0"
             />
             <ClearButton query={query} onClear={handleClear} />
           </div>
@@ -115,7 +115,7 @@ function SearchBar() {
       {/* Desktop Search */}
       <div
         className={cn(
-          "relative hidden min-[400px]:flex h-full items-center text-primary dark:text-primary/30 transition-all duration-300 ease-in-out shadow-md rounded-full flex-1 outline-border outline-2",
+          "relative hidden min-[400px]:flex h-full items-center text-muted-foreground dark:text-control-foreground/30 dark:hc:text-muted-foreground transition-all duration-300 ease-in-out shadow-md rounded-full flex-1 outline-border outline-2",
         )}
       >
         <Input
@@ -123,13 +123,13 @@ function SearchBar() {
           value={query}
           placeholder={t`Search...`}
           id="search-desktop"
-          className="pl-10 pr-7 text-sm h-[40px] font-medium placeholder:font-normal border-none rounded-full peer bg-control-surface dark:bg-control-surface text-primary placeholder:text-primary dark:placeholder:text-primary/30"
+          className="pl-10 pr-7 text-sm h-[40px] font-medium placeholder:font-normal border-none rounded-full peer bg-control dark:bg-control text-control-foreground dark:placeholder:text-control-foreground/30 dark:hc:placeholder:text-muted-foreground"
         />
         <ClearButton query={query} onClear={handleClear} />
         <div
           className={cn(
-            "absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none peer-focus:scale-110 peer-focus:text-primary duration-300 ease-in-out transform",
-            query ? "scale-110 text-primary" : "",
+            "absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none peer-focus:scale-110 peer-focus:text-control-foreground duration-300 ease-in-out transform",
+            query ? "scale-110 text-control-foreground" : "",
           )}
         >
           <SearchIcon className="w-5 h-5" />

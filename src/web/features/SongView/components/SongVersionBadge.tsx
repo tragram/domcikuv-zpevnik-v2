@@ -7,6 +7,7 @@ import { ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { Description } from "~/components/ui/description";
 import { Badge } from "~/components/ui/badge";
+import { Button } from "~/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover";
 import { Separator } from "~/components/ui/separator";
 import { useSongbookEntry, type UserData } from "~/hooks/use-user-data";
@@ -108,7 +109,7 @@ export function SongVersionBadge({
         <Badge
           asChild
           variant="outline"
-          className="max-w-full gap-[0.4em] rounded-full border-transparent bg-control-surface/50 px-[0.65em] py-[0.3em] text-[0.55em] leading-normal text-primary [&>svg]:size-[1em] cursor-pointer hover:bg-accent data-[state=open]:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
+          className="max-w-full gap-[0.4em] rounded-full border-transparent bg-control/50 px-[0.65em] py-[0.3em] text-[0.55em] leading-normal text-control-foreground [&>svg]:size-[1em] cursor-pointer hover:bg-control-hover data-[state=open]:bg-control-hover focus-visible:outline-2 focus-visible:outline-ring"
         >
           <button type="button" aria-label={t`Version details: ${displayLabel}`}>
             <span className="min-w-0 whitespace-normal break-words text-left" title={displayLabel}>{displayLabel}</span>
@@ -169,7 +170,7 @@ export function SongVersionBadge({
           />
           {canMakeOfficial && shown?.status === "published" && (needsRevision
             ? <Description><Trans>Save a revision before making this import official.</Trans></Description>
-            : <button className="m-2 text-xs text-primary underline" disabled={!isOnline || makingOfficial} onClick={() => void makeOfficial()}><Trans>Make official</Trans></button>)}
+            : <Button variant="link" size="sm" disabled={!isOnline || makingOfficial} onClick={() => void makeOfficial()}><Trans>Make official</Trans></Button>)}
 
         </div>
       </PopoverContent>

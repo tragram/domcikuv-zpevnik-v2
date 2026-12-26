@@ -19,10 +19,9 @@ import { SOURCE_COLORS } from "src/lib/songData";
 import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
 import mainCss from "~/main.css?raw";
+import { describePair, pairContrast, PAIRS, surfaceCss } from "./contrast";
 import { formatOklch, maxChroma, parseOklch, resolveHue, type Oklch } from "./oklch";
 import SongViewSample from "./SongViewSample";
-import { ThemeGallery } from "./ThemeGallery";
-import type { LightTheme } from "./themes";
 
 type Mode = "light" | "dark" | "high-contrast" | "dark high-contrast";
 const MODES: Mode[] = ["light", "dark", "high-contrast", "dark high-contrast"];
@@ -83,23 +82,6 @@ function patchCss(source: string, edits: [block: string, name: string, value: st
 const PARAMS = ["--status-l", "--status-c"];
 const IGNORED = ["--radius"];
 
-// Text/background pairs whose contrast matters.
-const PAIRS: [string, string][] = [
-  ["--foreground", "--background"],
-  ["--foreground", "--card"],
-  ["--muted-foreground", "--background"],
-  ["--muted-foreground", "--muted"],
-  ["--primary-foreground", "--primary-fill"],
-  ["--primary", "--background"],
-  ["--primary", "--accent"],
-  ["--accent-foreground", "--accent"],
-  ["--destructive-foreground", "--destructive"],
-  ["--destructive", "--background"],
-  ["--success", "--background"],
-  ["--warning", "--background"],
-  ["--info", "--background"],
-];
-
 const norm = (selector: string) => selector.replace(/\s*,\s*/g, ",").replace(/\s+/g, " ").trim();
 
 /** Raw custom-property declarations of every theme block, by selector. */
@@ -156,8 +138,12 @@ function rawTokens(blocks: Map<string, Map<string, string>>, mode: Mode) {
 
 // --- colour maths ---------------------------------------------------------
 type Rgba = [number, number, number, number];
-const toColor = ([r, g, b]: Rgba) => new Color("srgb", [r / 255, g / 255, b / 255]);
-const contrast = (a: Rgba, b: Rgba) => toColor(a).contrastWCAG21(toColor(b));
+/** The contrast of a pair, in colors read by resolveColors. */
+const contrastIn = (pair: (typeof PAIRS)[number], colors: Record<string, Rgba>) =>
+  pairContrast(pair, (name) => {
+    const [r, g, b, a] = colors[name];
+    return { rgb: [r / 255, g / 255, b / 255], alpha: a / 255 };
+  });
 const hex = ([r, g, b]: Rgba) => "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
 const rgbaCss = ([r, g, b, a]: Rgba) => `rgb(${r} ${g} ${b} / ${(a / 255).toFixed(3)})`;
 const describe = (c: Rgba) => `${hex(c)}${c[3] < 255 ? ` α${(c[3] / 255).toFixed(2)}` : ""}`;
@@ -311,7 +297,7 @@ export function SwatchPage() {
     [mode, raw],
   );
 
-  // Undo covers the coarse actions (resets, themes and brand presets); a snapshot is
+  // Undo covers the coarse actions (resets and brand presets); a snapshot is
   // taken right before each of them.
   const checkpoint = () => setHistory((h) => [...h, { brand, overrides }]);
   const undo = () => {
@@ -329,12 +315,6 @@ export function SwatchPage() {
   const pickBrand = (value: string | null) => {
     checkpoint();
     setBrand(value);
-  };
-  // Replaces all light edits: a theme only makes sense as a whole.
-  const applyTheme = ({ tokens }: Pick<LightTheme, "tokens">) => {
-    checkpoint();
-    const edits = Object.entries(tokens).filter(([name, value]) => value !== raw.get(name));
-    setOverrides((prev) => ({ ...prev, light: Object.fromEntries(edits) }));
   };
   // Turns the previewed sRGB version of a colour into an edit.
   const fitToken = (name: string, value: Oklch) => {
@@ -404,15 +384,6 @@ export function SwatchPage() {
         </Button>
       </header>
 
-      {/* The samples would pick up the dark: and hc: styles in other modes. */}
-      {mode === "light" ? (
-        <ThemeGallery base={raw} brand={brand ?? defaultBrand} valueOf={valueOf} onPick={applyTheme} />
-      ) : (
-        <Button size="sm" variant="outline" className="self-start" onClick={() => setMode("light")}>
-          choose a light theme (switches to light)
-        </Button>
-      )}
-
       {/* Brand */}
       <section className="flex flex-col gap-3 rounded-lg border bg-card p-4">
         <div className="flex flex-wrap items-center gap-2">
@@ -443,9 +414,9 @@ export function SwatchPage() {
         <h2 className="font-semibold">Preview</h2>
         <div className="flex flex-wrap gap-2">
           <Button>default</Button>
-          <Button isActive>active</Button>
+          <Button isActive>toggle on</Button>
+          <Button isActive={false}>toggle off</Button>
           <Button variant="outline">outline</Button>
-          <Button variant="secondary">secondary</Button>
           <Button variant="ghost">ghost</Button>
           <Button variant="destructive">destructive</Button>
           <Button variant="destructive-outline">destructive outline</Button>
@@ -459,7 +430,11 @@ export function SwatchPage() {
           <span className="text-muted-foreground">muted text</span>
           <span className="rounded bg-muted px-1">bg-muted</span>
           <span className="rounded bg-accent px-1 text-accent-foreground">accent</span>
-          <span className="rounded bg-control-surface px-1 text-primary">control-surface</span>
+          <span className="rounded bg-secondary px-1 text-secondary-foreground">secondary</span>
+          <span className="rounded bg-control px-1 text-control-foreground">control</span>
+          <span className="rounded bg-control-hover px-1 text-control-foreground">control-hover</span>
+          <span className="rounded bg-panel px-1">panel</span>
+          <span className="rounded bg-overlay px-1 text-overlay-foreground">overlay</span>
           <span className="rounded bg-illustration-tint px-1">illustration-tint</span>
         </div>
         <div className="rounded-md border bg-card p-3 font-semibold">
@@ -507,7 +482,7 @@ export function SwatchPage() {
                   </div>
                 </div>
                 {edited && (
-                  <Button size="sm" variant="ghost" onClick={() => resetToken(name)}>
+                  <Button size="sm" variant="outline" onClick={() => resetToken(name)}>
                     reset
                   </Button>
                 )}
@@ -534,21 +509,25 @@ export function SwatchPage() {
 
       {/* Contrast */}
       <section className="rounded-lg border bg-card p-4">
-        <h2 className="mb-2 font-semibold">Contrast (WCAG; 4.5 for text, 3 for large text / icons)</h2>
-        <div className="grid gap-1 sm:grid-cols-2">
-          {PAIRS.filter(([fg, bg]) => resolved[fg] && resolved[bg]).map(([fg, bg]) => {
-            const ratio = contrast(resolved[fg], resolved[bg]);
-            const before = baseline[fg] && baseline[bg] ? contrast(baseline[fg], baseline[bg]) : ratio;
+        <h2 className="mb-2 font-semibold">Contrast</h2>
+        <p className="mb-2 text-sm text-muted-foreground">
+          WCAG: 4.5 for text, 3 for large text and icons; the main text aims for 7. Transparent colors are measured on what is below them, listed from the top.
+        </p>
+        <div className="grid gap-x-6 gap-y-1 lg:grid-cols-2">
+          {Object.keys(resolved).length > 0 && PAIRS.map((pair) => {
+            const name = describePair(pair);
+            const ratio = contrastIn(pair, resolved);
+            const before = contrastIn(pair, baseline);
             return (
-              <div key={fg + bg} className="flex items-center gap-2 font-mono text-xs">
-                <span className="rounded px-2 py-1 font-sans text-sm font-semibold" style={{ color: `var(${fg})`, background: `var(${bg})` }}>
+              <div key={name} className="flex items-center gap-2 font-mono text-xs">
+                <span className="rounded px-2 py-1 font-sans text-sm font-semibold" style={{ color: `var(${pair.text})`, background: surfaceCss(pair.on) }}>
                   Aa
                 </span>
-                <span className="flex-1 truncate">{fg} on {bg}</span>
+                <span className="flex-1 truncate" title={name}>{name}</span>
                 {before.toFixed(1) !== ratio.toFixed(1) && (
                   <span className="text-muted-foreground">{before.toFixed(1)} →</span>
                 )}
-                <span className={cn("font-semibold", ratio < 3 ? "text-destructive" : ratio < 4.5 ? "text-warning" : "text-success")}>
+                <span className={cn("font-semibold", ratio < 3 ? "text-destructive" : ratio < pair.min ? "text-warning" : "text-success")}>
                   {ratio.toFixed(1)}
                 </span>
               </div>

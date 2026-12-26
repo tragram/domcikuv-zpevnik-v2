@@ -100,7 +100,6 @@ function LoginForm() {
                 name="email"
                 type="email"
                 placeholder="hello@example.com"
-                className="!placeholder:text-muted-foreground/50"
                 readOnly={isLoading}
                 required
               />
@@ -204,7 +203,7 @@ function LoginForm() {
         <Link
           to="/signup"
           search={{ redirect: redirectURL }}
-          className="underline underline-offset-4"
+          className="text-primary underline underline-offset-2"
         >
           <Trans>Sign up</Trans>
         </Link>

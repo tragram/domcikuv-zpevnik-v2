@@ -93,8 +93,8 @@ function ImportErrorComponent({ error }: ErrorComponentProps) {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4">
       <div className="max-w-md w-full outline-primary outline-2 rounded-lg shadow-lg p-6">
-        <h1 className="text-2xl font-bold text-primary"><Trans>Import Failed</Trans></h1>
-        <p className="text-700 mb-6">
+        <h1 className="text-2xl font-bold"><Trans>Import Failed</Trans></h1>
+        <p className="text-muted-foreground mb-6">
           {/* Anything else comes from the address: its parameters didn't validate. */}
           {error instanceof ImportError ? error.message : t`This import link isn’t valid.`}
         </p>

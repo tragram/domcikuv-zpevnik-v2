@@ -6,6 +6,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "~/components/ui/popover";
+import { songPanelClassName } from "~/features/SongView/components/songPanel";
 import { cn } from "~/lib/utils";
 
 const MAX_CAPO = 11;
@@ -58,7 +59,7 @@ const CapoControl: React.FC<CapoControlProps> = ({
         side="bottom"
         align="end"
         sideOffset={12}
-        className="w-fit p-3 rounded-2xl bg-glass dark:bg-glass/50 backdrop-blur-md outline-primary dark:outline-border outline-2 border-none shadow-lg"
+        className={cn(songPanelClassName, "w-fit p-3")}
       >
         <div className="flex flex-col items-center gap-2">
           <span className="text-sm font-medium"><Trans>Capo</Trans></span>
@@ -89,7 +90,7 @@ const CapoControl: React.FC<CapoControlProps> = ({
             type="button"
             onClick={() => setCapo(originalCapo)}
             className={cn(
-              "text-xs opacity-70 underline-offset-2 hover:underline hover:opacity-100",
+              "text-xs text-muted-foreground underline-offset-2 hover:underline hover:text-foreground",
               capo === originalCapo && "invisible",
             )}
           >

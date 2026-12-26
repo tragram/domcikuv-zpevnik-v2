@@ -60,7 +60,7 @@ export default function SongViewSample() {
         <div className="p-3">
           <div
             id="toolbar"
-            className="flex w-full flex-wrap items-center gap-2 rounded-[1.75rem] bg-toolbar p-2 shadow-md outline-2 outline-border backdrop-blur-md dark:bg-glass/10"
+            className="flex w-full flex-wrap items-center gap-2 rounded-[1.75rem] bg-toolbar p-2 shadow-md outline-2 outline-border backdrop-blur-md"
           >
             <Button size="icon" variant="circular"><Undo2 /></Button>
             <Button size="icon" variant="circular" isActive><Guitar /></Button>
@@ -91,7 +91,7 @@ export default function SongViewSample() {
                 <h2 className="font-semibold uppercase">Ukázková kapela</h2>
                 <h2 className="text-[1.125em] font-bold">Vlak v šest</h2>
               </div>
-              <div className="text-right text-[0.6em] dark:text-muted-foreground">Capo: 2</div>
+              <div className="text-right text-[0.6em] text-muted-foreground">Capo: 2</div>
             </div>
             <div id="song-content-wrapper" dangerouslySetInnerHTML={{ __html: html }} />
           </div>
@@ -110,7 +110,7 @@ export default function SongViewSample() {
                   <p>Your version</p>
                   <p className="text-tiny text-muted-foreground">Key A · Capo 2</p>
                 </div>
-                <span className="inline-flex size-8 items-center justify-center rounded-full bg-control-surface text-primary">
+                <span className="inline-flex size-8 items-center justify-center rounded-full bg-control text-control-foreground">
                   <Heart className="size-4" />
                 </span>
               </li>

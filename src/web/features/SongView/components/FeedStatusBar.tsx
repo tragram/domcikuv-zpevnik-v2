@@ -127,7 +127,7 @@ export const FeedStatusBar = ({ feedStatus }: FeedStatusBarProps) => {
         py-2 px-4
         flex justify-center items-center
         text-center text-primary text-xs
-        bg-glass dark:bg-glass/80
+        bg-panel
         backdrop-blur-md
         border-t-2 border-border
         z-50

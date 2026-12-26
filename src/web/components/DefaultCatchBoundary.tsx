@@ -7,6 +7,7 @@ import {
 } from '@tanstack/react-router'
 import type { ErrorComponentProps } from '@tanstack/react-router'
 import { Trans } from '@lingui/react/macro'
+import { Button } from '~/components/ui/button'
 
 export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
   const router = useRouter()
@@ -21,32 +22,23 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
     <div className="min-w-0 flex-1 p-4 flex flex-col items-center justify-center gap-6">
       <ErrorComponent error={error} />
       <div className="flex gap-2 items-center flex-wrap">
-        <button
+        <Button
           onClick={() => {
             router.invalidate()
           }}
-          className={`px-2 py-1 bg-secondary rounded-sm text-secondary-foreground uppercase font-extrabold`}
         >
           <Trans>Try Again</Trans>
-        </button>
+        </Button>
         {isRoot ? (
-          <Link
-            to="/"
-            className={`px-2 py-1 bg-secondary rounded-sm text-secondary-foreground uppercase font-extrabold`}
-          >
-            <Trans>Home</Trans>
-          </Link>
+          <Button variant="outline" asChild>
+            <Link to="/">
+              <Trans>Home</Trans>
+            </Link>
+          </Button>
         ) : (
-          <Link
-            to="/"
-            className={`px-2 py-1 bg-secondary rounded-sm text-secondary-foreground uppercase font-extrabold`}
-            onClick={(e) => {
-              e.preventDefault()
-              window.history.back()
-            }}
-          >
+          <Button variant="outline" onClick={() => window.history.back()}>
             <Trans>Go Back</Trans>
-          </Link>
+          </Button>
         )}
       </div>
     </div>

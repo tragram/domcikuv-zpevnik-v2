@@ -22,7 +22,7 @@ export function SongMaxWidth({
   if (!pressure || (metric === "opportunity" && !opportunity)) {
     return (
       <span
-        className="font-mono text-sm tabular-nums text-muted-foreground/50"
+        className="font-mono text-sm tabular-nums text-muted-foreground"
         aria-label={pressure ? "No standout lines" : "Layout estimate unavailable"}
       >
         —
@@ -51,7 +51,7 @@ export function SongMaxWidth({
         </TooltipTrigger>
         <TooltipContent className="max-w-sm space-y-1">
           <p>{description} to {opportunity.targetWidthEm.toFixed(1)} em or less.</p>
-          <ul className="space-y-1 opacity-80">
+          <ul className="space-y-1">
             {opportunity.lines.map((line) => (
               <li key={line.number} className="wrap-anywhere">
                 Line {line.number} · {line.text}
@@ -74,7 +74,7 @@ export function SongMaxWidth({
           className="inline-flex min-w-16 items-baseline gap-1 whitespace-nowrap rounded px-1.5 py-0.5 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label={description}
         >
-          <span className="font-mono text-sm font-semibold tabular-nums text-foreground/90">
+          <span className="font-mono text-sm font-semibold tabular-nums text-foreground">
             {width}
           </span>
           <span className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
@@ -85,11 +85,11 @@ export function SongMaxWidth({
       <TooltipContent className="max-w-sm space-y-1">
         <p>{description}</p>
         {pressure.widestLine && (
-          <p className="truncate opacity-80">
+          <p className="truncate">
             Widest: {pressure.widestLine}
           </p>
         )}
-        <p className="opacity-70">
+        <p>
           Estimated from the source with inline chords and collapsed recalls.
           The actual fit also depends on section labels and screen layout.
         </p>

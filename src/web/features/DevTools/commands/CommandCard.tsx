@@ -48,7 +48,6 @@ export function CommandCard({ command, commands }: { command: DevCommand; comman
     <Button
       size="sm"
       variant={production ? "destructive" : "default"}
-      isActive={production ? undefined : true}
       disabled={!state || !!state.running || (production && !ready)}
       onClick={confirmation ? undefined : start}
     >
@@ -108,7 +107,7 @@ export function CommandCard({ command, commands }: { command: DevCommand; comman
         <code className="min-w-0 rounded bg-muted px-2 py-1 text-xs break-all">{line}</code>
         <Button
           size="sm"
-          variant="ghost"
+          variant="outline"
           onClick={() => {
             void navigator.clipboard.writeText(line);
             setCopied(true);

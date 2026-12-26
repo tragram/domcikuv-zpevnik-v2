@@ -20,7 +20,9 @@ import {
 } from "~/components/ui/dialog";
 import { Label } from "~/components/ui/label";
 import { Switch } from "~/components/ui/switch";
+import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import {
+  AlertCircle,
   Edit,
   ArrowUpDown,
   ArrowUp,
@@ -139,12 +141,11 @@ export function UsersTable({ adminApi }: UsersTableProps) {
 
   if (error) {
     return (
-      <div className="space-y-4 p-8 text-center border-2 border-dashed border-destructive/40 bg-destructive/10 rounded-xl">
-        <h3 className="text-lg font-bold text-destructive">Failed to load users</h3>
-        <p className="text-foreground">
-          {errorMessage(error)}
-        </p>
-      </div>
+      <Alert variant="destructive" className="my-8">
+        <AlertCircle />
+        <AlertTitle>Failed to load users</AlertTitle>
+        <AlertDescription>{errorMessage(error)}</AlertDescription>
+      </Alert>
     );
   }
 
@@ -273,7 +274,6 @@ export function UsersTable({ adminApi }: UsersTableProps) {
                         {user.isAdmin && (
                           <Badge
                             variant="default"
-                            className="bg-primary shadow-sm"
                           >
                             Admin
                           </Badge>
@@ -323,7 +323,6 @@ export function UsersTable({ adminApi }: UsersTableProps) {
                             }
                             title={`Delete ${user.name}?`}
                             description="This is permanent."
-                            variant="ghost"
                             size="icon"
                           />
                         </ActionButtons>
@@ -441,7 +440,6 @@ function UserForm({
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             required
             disabled={isLoading}
-            className="bg-muted"
           />
         </div>
         <div className="space-y-2.5">
@@ -460,7 +458,6 @@ function UserForm({
             }
             required
             disabled={isLoading}
-            className="bg-muted"
           />
         </div>
         <div className="space-y-2.5 sm:col-span-2">
@@ -477,7 +474,6 @@ function UserForm({
               setFormData({ ...formData, nickname: e.target.value })
             }
             disabled={isLoading}
-            className="bg-muted"
           />
         </div>
       </div>
@@ -600,7 +596,6 @@ function PasswordSection({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             disabled={isLoading}
-            className="bg-muted"
             placeholder="At least 8 characters"
           />
           {tooShort && (
@@ -620,7 +615,6 @@ function PasswordSection({
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
             disabled={isLoading}
-            className="bg-muted"
           />
           {mismatch && (
             <p className="text-xs text-destructive">Passwords do not match.</p>
@@ -630,7 +624,7 @@ function PasswordSection({
       <div className="flex justify-end">
         <Button
           type="submit"
-          variant="secondary"
+          variant="outline"
           disabled={!canSubmit}
           className="w-full sm:w-auto"
         >

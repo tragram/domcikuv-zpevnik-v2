@@ -100,7 +100,7 @@ export default function FancySwitch<T extends string | number>({
   return (
     <div
       className={cn(
-        "flex select-none rounded-full bg-control-surface font-bold shadow-md outline-2 outline-border transition-all",
+        "flex select-none rounded-full bg-control text-control-foreground font-bold shadow-md outline-2 outline-border transition-all",
         "overflow-hidden",
         vertical ? "min-h-[40px] flex-col w-fit" : "h-[40px] flex-row",
         full && !vertical ? "w-full justify-center" : "w-fit",
@@ -109,7 +109,7 @@ export default function FancySwitch<T extends string | number>({
       <div
         ref={containerRef}
         className={cn(
-          "relative flex h-full w-full text-sm text-primary",
+          "relative flex h-full w-full text-sm",
           vertical ? "flex-col" : "flex-row",
           children && "pr-1",
         )}
@@ -143,7 +143,7 @@ export default function FancySwitch<T extends string | number>({
                 roundedClassForOption(index),
                 isSelected && showHighlight
                   ? "text-primary-foreground hover:bg-primary/90"
-                  : "hover:bg-accent",
+                  : "hover:bg-control-hover",
               )}
             >
               <div className="flex items-center justify-center gap-2">

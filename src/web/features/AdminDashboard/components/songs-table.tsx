@@ -6,6 +6,7 @@ import { errorMessage } from "~/lib/error-message";
 import { refreshSongVersions, versionAction, type VersionMutationInput } from "~/services/version-service";
 import { Link, useRouter } from "@tanstack/react-router";
 import {
+  AlertCircle,
   Archive,
   Ban,
   CheckCircle2,
@@ -37,6 +38,7 @@ import useLocalStorageState from "use-local-storage-state";
 import ReactDiffViewer from "react-diff-viewer-continued";
 import { useTheme } from "next-themes";
 import SongVersionStatusBadge from "~/components/SongVersionStatusBadge";
+import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { Label } from "~/components/ui/label";
@@ -448,16 +450,14 @@ function SongVersionItem({
           className={`flex items-center justify-center w-8 h-8 rounded-full transition-colors enabled:cursor-pointer ${
             isCurrentActive
               ? "bg-primary text-primary-foreground enabled:hover:bg-primary/90"
-              : "bg-muted text-muted-foreground/30 enabled:hover:bg-accent enabled:hover:text-primary"
+              : "bg-muted text-muted-foreground enabled:hover:bg-accent enabled:hover:text-primary"
           }`}
         >
-          <Star
-            className={`h-4 w-4 ${isCurrentActive ? "fill-primary" : ""}`}
-          />
+          <Star className="h-4 w-4" />
         </button>
         <div className="flex min-w-0 flex-col gap-1.5">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-semibold text-foreground/90">
+            <span className="font-semibold text-foreground">
               {versionLabel(version)}
             </span>
             {!song.deleted && version.status !== "deleted" && !version.mergedIntoVersionId && (
@@ -531,7 +531,7 @@ function SongVersionItem({
           onCheckedChange={(checked) => setPublication({ reviewState, makeOfficial, archivePrevious: checked })}
         />}
       </VersionPublicationOptions>}
-      {stale && <div className="w-full space-y-2 rounded-lg border border-warning/40 bg-warning/5 p-3 text-sm">
+      {stale && <div className="w-full space-y-2 rounded-lg border border-warning/30 bg-warning/10 p-3 text-sm">
         <p className="font-medium">{targetChanged ? "The target version changed after this suggestion was submitted." : "The official selection changed after this suggestion was submitted."}</p>
         <p className="text-muted-foreground">{isCorrection ? "Approving will replace the current sheet with this suggestion. Compare the changes before continuing." : "Publishing will apply the requested official selection and archival changes. Review the current version first."}</p>
         <label className="flex cursor-pointer items-start gap-3"><Checkbox className="mt-0.5" checked={override} onCheckedChange={(checked) => setOverrideFor(checked === true ? reviewState : null)} />I reviewed the current changes. Apply this suggestion anyway.</label>
@@ -557,15 +557,14 @@ function SongVersionItem({
             <Button
               size="sm"
               variant="outline"
-              className="text-success hover:text-success hover:bg-success/10 border-success/30 dark:hover:bg-success/20 dark:border-success/30"
+              className="border-success/30 text-success hover:bg-success/10"
               onClick={() => onApprove(isCorrection ? { force: override } : { force: override, makeOfficial, archivePrevious: archivePrevious && canArchivePrevious })} disabled={!review || isApprovePending || (stale && !override)}
             >
               <CheckCircle2 className="w-4 h-4 mr-1.5" /> {isCorrection ? "Approve revision" : "Publish version"}
             </Button>
             <Button
               size="sm"
-              variant="ghost"
-              className="text-destructive hover:text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/20"
+              variant="destructive-outline"
               onClick={onReject}
             >
               Reject
@@ -647,7 +646,7 @@ function VersionHistoryTimeline({
 
   return (
     <div className="p-6 pl-14 border-l-4 border-border my-2 mx-4 bg-background rounded-r-xl shadow-inner overflow-x-auto">
-      <h4 className="font-semibold mb-4 flex items-center gap-2 text-primary/80">
+      <h4 className="font-semibold mb-4 flex items-center gap-2 text-primary">
         <Clock className="h-4 w-4" />
         Version Timeline
         <Badge variant="secondary" className="ml-2 font-mono">
@@ -858,7 +857,7 @@ function SongTableRow({
               {song.submittedBy}
             </span>
           ) : (
-            <span className="text-muted-foreground/40">—</span>
+            <span className="text-muted-foreground">—</span>
           )}
           </TableCell>
         )}
@@ -875,7 +874,7 @@ function SongTableRow({
               chordpro={workingVersion.chordpro}
             />
           ) : (
-            <span className="text-muted-foreground/40">â€”</span>
+            <span className="text-muted-foreground">—</span>
           )}
           </TableCell>
         )}
@@ -916,9 +915,9 @@ function SongTableRow({
               </Button>
               {song.deleted ? (
                 <Button
-                  variant="ghost"
+                  variant="outline"
                   size="sm"
-                  className="text-success hover:text-success hover:bg-success/10 dark:hover:bg-success/20"
+                  className="border-success/30 text-success hover:bg-success/10"
                   onClick={() => onRestoreSong(song.id)}
                 >
                   <RotateCcw className="h-4 w-4 mr-1" /> Restore
@@ -1196,9 +1195,11 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
   if (songsLoading || versionsLoading) return <div>Loading...</div>;
   if (!songs || !versions)
     return (
-      <div role="alert" className="text-destructive">
-        Could not load the songs. {errorMessage(songsError ?? versionsError)}
-      </div>
+      <Alert variant="destructive" className="my-8">
+        <AlertCircle />
+        <AlertTitle>Failed to load songs</AlertTitle>
+        <AlertDescription>{errorMessage(songsError ?? versionsError)}</AlertDescription>
+      </Alert>
     );
 
   const totalPages = Math.max(
@@ -1338,7 +1339,7 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
           <DialogHeader><DialogTitle>Restore deleted version</DialogTitle></DialogHeader>
           <p>The earliest saved revision is already deleted. Choose how this version should return.</p>
           {(["pending", "archived", "published"] as const).map(status => (
-            <Button key={status} disabled={restoreVersionMutation.isPending}
+            <Button key={status} variant="outline" disabled={restoreVersionMutation.isPending}
               onClick={() => legacyRestore && restoreVersion(legacyRestore, status)}>
               Restore as {status}
             </Button>

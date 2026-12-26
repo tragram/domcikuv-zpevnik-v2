@@ -95,7 +95,7 @@ export default function TapTempo({
           </span>
         </span>
         {/* Collapsed to the title until the pad is clicked (focused). */}
-        <span className="hidden text-xs text-muted-foreground/80 group-focus:block">
+        <span className="hidden text-xs text-muted-foreground group-focus:block">
           {hasVideo ? (
             <Trans>Tap here, or click and press any key, to the beat · Esc resets · play the video below</Trans>
           ) : (

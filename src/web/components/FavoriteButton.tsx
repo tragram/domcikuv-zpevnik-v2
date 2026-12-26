@@ -16,7 +16,7 @@ import { getUnsavedKeyCapo } from "~/features/SongView/hooks/useSongTranspose";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
-const songbookActionClassName = "h-auto min-h-8 min-w-0 rounded-full bg-control-surface px-2 py-1 text-center text-xs leading-tight whitespace-normal text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary";
+const songbookActionClassName = "h-auto min-h-8 min-w-0 rounded-full px-2 py-1 text-center text-xs leading-tight whitespace-normal focus-visible:outline-2 focus-visible:outline-ring";
 
 type KeyCapoVersion = Pick<SongbookEntryApi, "keyIndex" | "capo" | "pinnedVersionId">;
 
@@ -127,7 +127,7 @@ export const FavoriteButton = ({
           <p><Trans>Your songbook has a different version of this song.</Trans></p>
           <div className="grid auto-cols-fr grid-flow-col gap-2">
             <PopoverClose asChild>
-              <Button asChild size="sm" variant="ghost" className={songbookActionClassName}>
+              <Button asChild size="sm" variant="outline" className={songbookActionClassName}>
                 <Link to="/song/$songId" params={{ songId: song.id }} search={{ version: savedVersionId }}>
                   <Trans>View saved version</Trans>
                 </Link>
@@ -163,7 +163,7 @@ export const FavoriteButton = ({
           iconClassName,
           isFavorite
             ? "fill-current text-primary"
-            : "text-primary dark:text-muted-foreground dark:hover:text-primary",
+            : "text-muted-foreground hover:text-primary",
         )}
       />
     </button>
@@ -180,8 +180,7 @@ function SaveDisplayedVersionButton({ songId, userId, versionId }: {
     <Button
       type="button"
       size="sm"
-      variant="ghost"
-      className={cn(songbookActionClassName, "bg-accent")}
+      className={songbookActionClassName}
       onClick={() => void save(versionId)}
     >
       <Trans>Save this version</Trans>

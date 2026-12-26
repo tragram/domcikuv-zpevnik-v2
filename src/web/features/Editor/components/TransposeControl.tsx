@@ -24,7 +24,7 @@ export default function TransposeControl({ content, isProcessing, onTranspose }:
           {!hasChords && <p className="font-medium text-foreground"><Trans>No chords detected to transpose.</Trans></p>}
         </EditorInfo>
       </div>
-      <div className="grid h-10 grid-cols-2 overflow-hidden rounded-md border border-border bg-control-surface [&>button]:h-full">
+      <div className="grid h-10 grid-cols-2 overflow-hidden rounded-md border border-border bg-control text-control-foreground [&>button]:h-full">
         <Button type="button" variant="ghost" size="sm" className="rounded-none border-r border-border shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2" disabled={disabled} aria-label={t`Transpose down one semitone`}
           onMouseDown={event => event.preventDefault()} onClick={() => onTranspose(-1)}>
           <Minus aria-hidden className="size-4" /> <Trans>Down</Trans>

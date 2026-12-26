@@ -218,7 +218,7 @@ export const Toolbar: FC<ToolbarProps> = ({
               <CompactItem.Shell>
                 <CompactItem.Icon>
                   <Heart
-                    className={isFavorite ? "fill-primary text-primary" : ""}
+                    className={isFavorite ? "fill-current" : ""}
                   />
                 </CompactItem.Icon>
                 <CompactItem.Body

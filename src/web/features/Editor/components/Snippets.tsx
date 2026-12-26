@@ -174,7 +174,7 @@ export const SnippetButton: React.FC<SnippetButtonProps> = ({
           <button
             onClick={() => onInsert(snippetKey)}
             className={cn(
-              "text-base font-bold py-1 px-2 text-primary-foreground rounded-md hover:bg-background/20 grow max-w-16",
+              "text-base font-bold py-1 px-2 text-primary-foreground rounded-md hover:bg-primary-foreground/15 grow max-w-16",
               className,
             )}
           >

@@ -54,7 +54,7 @@ export function ReviewField({ name, label, placeholder, className, children, sav
       {children}
       {saveButton && <Button size="sm" disabled={locked} onClick={() => card.save(name)}>Save</Button>}
       {kind === "saved" && (
-        <Button size="sm" variant="ghost" disabled={locked} title="Forget what was saved here and use the DB value" onClick={() => card.revert(name)}>
+        <Button size="sm" variant="outline" disabled={locked} title="Forget what was saved here and use the DB value" onClick={() => card.revert(name)}>
           Undo save
         </Button>
       )}

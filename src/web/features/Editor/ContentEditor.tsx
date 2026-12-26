@@ -46,8 +46,7 @@ const metadataNames = metadataDirectiveNames.join("|");
 const metadataMatcher = new MatchDecorator({
   regexp: new RegExp(`\\{(?:${metadataNames})\\s*:.*?\\}`, "gi"),
   decoration: Decoration.mark({
-    // Using opacity and muted text to visually "grey out" the metadata
-    class: "opacity-50 text-muted-foreground",
+    class: "text-muted-foreground",
   }),
 });
 
@@ -68,7 +67,7 @@ const directiveMatcher = new MatchDecorator({
   // Uses negative lookahead to match any {...} that is NOT a metadata key
   regexp: new RegExp(`\\{(?!(?:${metadataNames})\\s*:)(.*?)\\}`, "gi"),
   decoration: Decoration.mark({
-    class: "text-primary/70 bg-accent font-semibold",
+    class: "text-primary bg-accent font-semibold",
   }),
 });
 

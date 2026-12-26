@@ -6,8 +6,8 @@ import { useRouter } from "@tanstack/react-router";
 import { History } from "lucide-react";
 import { toast } from "sonner";
 import { Trans, useLingui } from "@lingui/react/macro";
+import ConfirmationDialog from "~/components/dialogs/confirmation-dialog";
 import { Button } from "~/components/ui/button";
-import { VersionActionButton } from "~/components/VersionActionButton";
 import {
   Dialog,
   DialogContent,
@@ -69,13 +69,7 @@ export function SongRevisionHistory({
     status !== "deleted" &&
     (status === "pending" || viewer?.isAdmin || viewer?.isTrusted);
   async function restore(number: number) {
-    if (
-      !currentRevision ||
-      !window.confirm(
-        t`Restore this content as a new revision? Later history will be preserved.`,
-      )
-    )
-      return;
+    if (!currentRevision) return;
     setRestoring(true);
     try {
       await restoreSongRevision(songId, versionId, number, currentRevision);
@@ -92,14 +86,16 @@ export function SongRevisionHistory({
   if (!allowed) return null;
   return (
     <>
-      <VersionActionButton
+      <Button
+        variant={iconOnly ? "ghost" : "outline"}
+        size="sm"
         onClick={() => setOpen(true)}
         aria-label={t`Revision history`}
         title={t`Revision history`}
         className={iconOnly ? "size-8 p-0" : undefined}
       >
         <History className="size-4" />{!iconOnly && t`Revision history`}
-      </VersionActionButton>
+      </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-4xl [&>*]:min-w-0">
           <DialogHeader>
@@ -114,7 +110,7 @@ export function SongRevisionHistory({
           {history.isError && (
             <p role="alert">
               <Trans>Could not load history.</Trans> {errorMessage(history.error)}{" "}
-              <button onClick={() => void history.refetch()}><Trans>Try again</Trans></button>
+              <Button variant="link" size="sm" onClick={() => void history.refetch()}><Trans>Try again</Trans></Button>
             </p>
           )}
           {!history.data && (
@@ -220,13 +216,17 @@ export function SongRevisionHistory({
                       </pre>
                     </details>
                     {canRestore && revision.number !== currentRevision && (
-                      <Button
-                        className="mt-3"
-                        disabled={!online || restoring || !currentRevision}
-                        onClick={() => void restore(revision.number)}
-                      >
-                        <Trans>Restore this content</Trans>
-                      </Button>
+                      <ConfirmationDialog
+                        trigger={
+                          <Button className="mt-3" disabled={!online || restoring || !currentRevision}>
+                            <Trans>Restore this content</Trans>
+                          </Button>
+                        }
+                        title={t`Restore this content`}
+                        description={t`Restore this content as a new revision? Later history will be preserved.`}
+                        confirmText={t`Restore`}
+                        onConfirm={() => restore(revision.number)}
+                      />
                     )}
                   </div>
                 )}

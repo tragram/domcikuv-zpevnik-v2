@@ -103,7 +103,7 @@ export function StatsBar({
             <div className="flex items-baseline gap-2 px-0.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               <span>{group.label}</span>
               {group.hint && (
-                <span className="font-normal normal-case tracking-normal text-muted-foreground/70">
+                <span className="font-normal normal-case tracking-normal text-muted-foreground">
                   · {group.hint}
                 </span>
               )}

@@ -76,7 +76,7 @@ export function IllustrationPopup({
 
         <DialogContent
           animate={false}
-          className="w-full max-w-[512px] rounded-lg backdrop-blur-sm p-0 avatar-modal-dialog overflow-hidden content-radix bg-glass/20 dark:bg-glass/80 gap-0 flex flex-col duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-5 data-[state=open]:zoom-in-5"
+          className="w-full max-w-[512px] rounded-lg backdrop-blur-sm p-0 avatar-modal-dialog overflow-hidden content-radix bg-overlay text-overlay-foreground gap-0 flex flex-col duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-5 data-[state=open]:zoom-in-5"
           style={{
             // Apply the dynamic calculation
             transformOrigin: `calc(50% + ${originOffset.x}px) calc(50% + ${originOffset.y}px)`,
@@ -86,7 +86,7 @@ export function IllustrationPopup({
           {/* The Safari-safe wrapper: No `h-full` or `h-fit` to prevent cyclic height dependency collapse */}
           <div className="w-full flex flex-col relative">
             {/* Aspect square with flex-shrink-0 protects the image proportions */}
-            <div className="relative w-full aspect-square bg-black/20 overflow-hidden flex-shrink-0">
+            <div className="relative w-full aspect-square overflow-hidden flex-shrink-0">
               {/* Permanent LQ Backdrop (no scale-110 so it matches perfectly) */}
               <img
                 src={song.thumbnailURL()}
@@ -112,7 +112,7 @@ export function IllustrationPopup({
             <IllustrationPrompt
               song={song}
               show={isOpen && Boolean(song.currentIllustration)}
-              className="text-center text-white font-bold flex items-center justify-center h-[256px] [@media(max-height:1000px)]:h-[150px] [@media(max-height:800px)]:h-[100px] [@media(max-height:700px)]:hidden"
+              className="text-center font-bold flex items-center justify-center h-[256px] [@media(max-height:1000px)]:h-[150px] [@media(max-height:800px)]:h-[100px] [@media(max-height:700px)]:hidden"
             />
           </div>
         </DialogContent>

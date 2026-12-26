@@ -89,7 +89,6 @@ export function PromptCard({ prompt }: PromptCardProps) {
               onDelete={handleDelete}
               title="Delete Prompt?"
               description="This cannot be undone. You cannot delete prompts currently used by illustrations."
-              variant="ghost"
               size="sm"
               mini={true}
               disabled={deleteMutation.isPending}
