@@ -107,6 +107,14 @@
    2. CHORDSHEETJS BASE STRUCTURE
    ========================================================================== */
 
+/* A registered length, so that its em is always the font size of .chord-sheet,
+   also when used on children with a smaller font (.literal). */
+@property --paragraph-gap {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
 .chord-sheet {
     /* Shared controls for the section bars and name badges. */
     --section-bar-width: 1.6em;
@@ -126,10 +134,15 @@
 
     line-height: 1;
     white-space: nowrap;
-    display: flex;
-    flex-direction: column;
     height: fit-content;
-    gap: var(--paragraph-gap);
+    /* Cancels the first visible section's margin (they collapse together). */
+    margin-top: calc(-1 * var(--paragraph-gap));
+}
+
+/* Block layout with margins, not a flexbox with a gap: Safari ignores
+   break-inside on flex items and cuts lines in half between the columns. */
+.chord-sheet > * {
+    margin-top: var(--paragraph-gap);
 }
 
 .high-contrast .chord-sheet {
@@ -140,7 +153,8 @@
 }
 
 .paragraph {
-    display: block;
+    /* keeps the margins of its lines inside */
+    display: flow-root;
     break-inside: avoid-column;
     width: fit-content;
     max-width: 100%;
@@ -162,7 +176,7 @@
 
 .paragraph.note:last-child {
     margin-bottom: 0;
-    margin-top: calc(var(--note-gap) - var(--paragraph-gap));
+    margin-top: var(--note-gap);
 }
 
 /* An inline section badge is taller than its line: keep a comment below it
@@ -172,6 +186,8 @@
 }
 
 .row {
+    /* for sections taller than a column, which have to break somewhere */
+    break-inside: avoid-column;
     display: flex;
     align-items: flex-end;
     flex-wrap: nowrap;

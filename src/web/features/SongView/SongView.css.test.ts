@@ -48,3 +48,11 @@ describe("SongView comment layout", () => {
     });
   });
 });
+
+describe("SongView columns", () => {
+  it("lays sections out as blocks, because Safari cuts lines in half when it splits a flexbox or grid into columns", () => {
+    expect(declarationsFor(".chord-sheet").display).toBeUndefined();
+    expect(declarationsFor(".paragraph")["break-inside"]).toBe("avoid-column");
+    expect(declarationsFor(".row")["break-inside"]).toBe("avoid-column");
+  });
+});
