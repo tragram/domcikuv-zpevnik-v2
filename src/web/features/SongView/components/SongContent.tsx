@@ -6,6 +6,7 @@ import { renderSong } from "../utils/songRendering";
 import BackgroundImage from "./BackgroundImage";
 import ResizableAutoTextSize from "./ResizableAutoTextSize";
 import SongHeading from "./SongHeading";
+import SongSheet from "./SongSheet";
 import { UserData } from "src/web/hooks/use-user-data";
 import { FeedStatus } from "../hooks/useSessionSync";
 import { SongTranspose } from "../hooks/songTransposeMath";
@@ -58,10 +59,7 @@ export const SongContent = ({
           versionSelection={versionSelection}
         />
 
-        <div
-          id="song-content-wrapper"
-          dangerouslySetInnerHTML={{ __html: parsedContent }}
-        />
+        <SongSheet html={parsedContent} />
       </ResizableAutoTextSize>
     </>
   );

@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { Key } from "src/lib/musicTypes";
 import { SongData } from "src/lib/songData";
 import { guessKey } from "./guessKey";
-import { renderSong } from "./songRendering";
+import { isAllowedStyle, renderSong } from "./songRendering";
 
 function chords(chordpro: string, key: string | undefined, steps: number, czech = true) {
   const song = Object.assign(SongData.empty(), { chordpro, key: key && Key.parse(key) });
@@ -34,4 +34,20 @@ it("guesses the key from the directive or the first chord", () => {
   expect(guess("[Bridge]\n[Hmi7]a [C]b")).toBe("Hm");
   expect(guess("[Cmaj7]a")).toBe("C");
   expect(guess("no chords")).toBeUndefined();
+});
+
+// DOMPurify itself does not work in happy-dom (it even keeps scripts), so only
+// the rule that its hook applies can be tested here
+it("allows only the inline style that strumming emits", () => {
+  const song = Object.assign(SongData.empty(), {
+    chordpro: "{start_of_interlude}\n[C]du d\n{end_of_interlude}",
+  });
+  const styles = Array.from(renderSong(song, 0, true).matchAll(/style="([^"]*)"/g), (m) => m[1]);
+  expect(styles).toContain("--strum-span: 5");
+  expect(styles.every(isAllowedStyle)).toBe(true);
+
+  expect(isAllowedStyle("position: fixed; inset: 0")).toBe(false);
+  expect(isAllowedStyle("--strum-span: 2; position: fixed")).toBe(false);
+  expect(isAllowedStyle("--strum-span: 2\n; color: red")).toBe(false);
+  expect(isAllowedStyle("--strum-span: url(https://example.com)")).toBe(false);
 });

@@ -123,7 +123,6 @@
     --section-bar-opacity: 30%;
     --section-letter-size: 0.85em;
     --section-letter-color: var(--primary);
-    --section-stacked-letter-spacing: -0.35em;
     --section-sideways-letter-spacing: 0.05em;
     --section-sideways-rotation: 180deg;
     --section-lyric-gap: 0.6em;
@@ -300,29 +299,43 @@
 }
 
 /* --- STRUMMING PATTERNS (interlude lines, built by postProcessing) ---
-   Chords stay on the text line (level with the section marker) and the
-   strumming runs below them. Every stroke cell has a chord line, empty or
-   not, so arrows and counts line up. Measures wrap as a whole; inside a beat
-   the cells share the width evenly. */
+   Consecutive lines share one grid, so the same beat is at the same place in
+   all of them. Lines and measures have no box of their own: their cells follow
+   one another on the grid, and a line starts in the first column again.
+   --strum-span says how many columns the grid has and each stroke takes; signs
+   before and after a measure (.strum-lead, .strum-tail) have one of their own.
+   A grid does not wrap by itself: where it is too wide, columnLayout.ts moves
+   measures to a new row (.strum-measure--wrapped). Every measure has the same
+   columns, so the beats still line up. */
 .strum-row,
 .fit-screen-none .strum-row {
     --strum-chord-line: 1.3em;
+    --strum-line-thin: max(1px, 0.07em);
     display: flex;
-    flex-wrap: wrap;
     align-items: flex-start;
-    row-gap: 0.3em;
     white-space: nowrap;
 }
 
-.strum-measure,
-.strum-beat {
-    display: flex;
-    align-items: flex-start;
+.strum-grid {
+    display: grid;
+    /* not auto: those could shrink to the min-width of the cells, and the chords
+       would overlap instead of overflowing, which is what gets them wrapped */
+    grid-template-columns: repeat(var(--strum-span), max-content);
+    row-gap: 0.45em;
+    /* only for a single measure wider than the screen */
+    overflow-x: auto;
+    overflow-y: clip;
+    scrollbar-width: none;
 }
 
-.strum-beat {
-    min-width: calc(var(--strum-beat-length, 1) * 1.6em);
-    margin-inline-end: 0.15em;
+.strum-line,
+.strum-measure {
+    display: contents;
+}
+
+.strum-measure:first-child > .strum-lead,
+.strum-measure--wrapped > .strum-lead {
+    grid-column-start: 1;
 }
 
 /* Everything starts at the cell's left edge, so a chord begins right above
@@ -330,19 +343,25 @@
    width (0.8em of the row's font). */
 .strum-slot {
     display: flex;
-    flex: 1 0 auto;
+    grid-column: span var(--strum-span);
     flex-direction: column;
     align-items: flex-start;
-    min-width: 0.8em;
+    min-width: 1.1em;
+}
+
+.strum-slot--whole-beat {
+    min-width: 1.7em;
 }
 
 .strum-slot > .chord,
 .strum-slot > .chord:empty {
     display: block;
+    /* smaller than over lyrics: a chord on every stroke sets the width here */
+    font-size: 0.85em;
     /* a fixed height, so superscripts (D♭, maj7) do not push the arrow down */
     height: var(--strum-chord-line);
     line-height: var(--strum-chord-line);
-    margin-inline-end: 0.2em;
+    padding-inline-end: 0.25em;
 }
 
 /* keeps superscripts from growing the line box, which would push such
@@ -388,43 +407,95 @@
     stroke-width: 2.6;
 }
 
+/* the beats stand out, what is between them does not */
 .strum-count {
-    width: calc(0.8em / 0.6);
-    min-height: 1.2em;
-    font-size: 0.6em;
-    line-height: 1.2;
+    width: calc(0.8em / 0.65);
+    min-height: 1.3em;
+    font-size: 0.65em;
+    font-weight: 400;
+    line-height: 1.3;
     text-align: center;
-    opacity: 60%;
+    opacity: 65%;
 }
 
-/* a bar line is just a wider gap between measures */
-.strum-bar {
-    width: 1em;
+.strum-slot--on-beat .strum-count {
+    font-weight: 700;
+    opacity: 100%;
 }
 
-/* repeat signs, counts and the time signature sit in the strumming line,
-   below the chord line */
+.strum-lead,
+.strum-tail {
+    display: flex;
+    align-items: center;
+    color: var(--primary);
+}
 
+.strum-lead {
+    justify-content: flex-end;
+}
+
+.strum-measure + .strum-measure:not(.strum-measure--wrapped) > .strum-lead {
+    padding-inline-start: 0.4em;
+}
+
+.strum-lead > .repetition-count {
+    margin-inline-end: 0.4em;
+}
+
+.strum-tail > .repetition-count {
+    margin-inline-start: 0.4em;
+}
+
+/* Bar lines and repeat signs are drawn, as high as the whole line. */
+.strum-bar,
 .strum-repeat {
-    margin-block-start: var(--strum-chord-line);
-    margin-inline: 0.05em 0.25em;
-    font-size: 1.3em;
-    line-height: 1;
+    align-self: stretch;
+    margin-block: 0.15em;
+    print-color-adjust: exact;
 }
 
-.strum-row .repetition-count {
-    margin-block-start: calc(var(--strum-chord-line) + 0.2em);
-    margin-inline-end: 0.3em;
+/* a border, as its width is rounded to whole pixels: all lines look the same */
+.strum-bar {
+    border-inline-start: var(--strum-line-thin) solid;
+}
+
+/* thick line, thin line, two dots */
+.strum-repeat {
+    width: 0.72em;
+    background:
+        linear-gradient(currentColor 0 0) 0 0 / 0.18em 100%,
+        linear-gradient(currentColor 0 0) 0.3em 0 / var(--strum-line-thin) 100%,
+        radial-gradient(circle closest-side, currentColor 85%, transparent) 0.5em calc(50% - 0.25em) / 0.22em 0.22em,
+        radial-gradient(circle closest-side, currentColor 85%, transparent) 0.5em calc(50% + 0.25em) / 0.22em 0.22em;
+    background-repeat: no-repeat;
+}
+
+.strum-repeat--start {
+    margin-inline-end: 0.2em;
+}
+
+.strum-repeat--end {
+    scale: -1 1;
 }
 
 .strum-time {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-block-start: var(--strum-chord-line);
-    margin-inline-end: 0.4em;
+    color: var(--primary);
+    font-size: var(--section-letter-size);
     font-weight: 800;
-    line-height: 0.9;
+    line-height: 0.95;
+}
+
+/* Under the section's name. Out of the flow, so that it does not change how
+   the name lines up with the first line; the space below it is empty. The
+   margin clears the pill, which is taller than its line. */
+.section-marker > .strum-time {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    margin-block-start: 0.6em;
 }
 
 .empty-line {
@@ -614,6 +685,12 @@
             }
         }
 
+        /* inside the bar, like the letter */
+        .section-marker > .strum-time {
+            margin-block-start: 0.3em;
+            color: inherit;
+        }
+
         .section-marker {
             anchor-name: --section-marker;
             order: -1;
@@ -655,27 +732,39 @@
     block-size: auto;
     min-block-size: var(--section-bar-width);
     align-items: start;
+    align-content: start;
     padding-block: 0.35em;
+
+    > .strum-time {
+        position: static;
+        margin-block-start: 0.3em;
+        color: inherit;
+    }
 
     &::before {
         content: none;
     }
 
+    /* One character per line. Not upright vertical text: Safari spaces that
+       differently, and printed the characters over each other. */
     .section-marker-letter {
-        writing-mode: vertical-rl;
-        text-orientation: upright;
+        inline-size: min-content;
+        white-space: normal;
+        word-break: break-all;
+        text-align: center;
         text-box: normal;
-        letter-spacing: var(--section-stacked-letter-spacing);
-        /* letter-spacing is also added after the last glyph, so the box is shorter than
-           the ink; shift by half of it to keep the letters centered in the pill. */
-        translate: 0 calc(var(--section-stacked-letter-spacing) / 2);
+        line-height: 1.1;
     }
 }
 
 .section-marker--sideways {
     align-items: center;
+    align-content: center;
 
     .section-marker-letter {
+        inline-size: auto;
+        white-space: nowrap;
+        writing-mode: vertical-rl;
         text-orientation: sideways;
         letter-spacing: var(--section-sideways-letter-spacing);
         rotate: var(--section-sideways-rotation);
@@ -761,20 +850,24 @@
     }
 }
 
-.section-repeat-heading {
-    padding-block-end: 0.2em;
-}
-
+/* The same badge everywhere: before a repeat sign in lyrics and strumming, in
+   a section's bar and beside its name. Its size is set by the narrowest place,
+   the bar, and by counts in two lines without chords right below each other. */
 .repetition-count {
     display: inline-block;
     align-self: center;
     color: var(--primary);
-    border: 2px solid currentColor;
-    border-radius: 0.4em;
-    padding: 0.08em 0.4em;
-    font-size: 0.85em;
-    font-variant-numeric: tabular-nums;
+    border: max(1px, 0.13em) solid currentColor;
+    border-radius: 0.45em;
+    padding: 0.22em 0.25em;
+    /* takes the outline out of the line's height */
+    margin-block: -0.4em;
+    font-size: 0.72em;
+    font-weight: 700;
     line-height: 1;
+    text-box: trim-both cap alphabetic;
+    /* centred on the capitals of the larger text beside it */
+    vertical-align: 0.14em;
 }
 
 .section-marker + .repetition-count {
@@ -782,37 +875,50 @@
 }
 
 .lyrics > .repetition-count {
-    /* Match the section marker's one-line grid without increasing the lyric line height. */
-    position: relative;
-    display: inline-grid;
-    place-items: center;
-    block-size: 1lh;
-    border: 0;
-    padding: 0 0.34em;
-    margin-inline: 0.1em 0.4em;
-    font-size: inherit;
-    line-height: inherit;
-    vertical-align: top;
+    margin-inline-end: 0.35em;
 }
 
-.lyrics > .repetition-count::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    margin-block: auto;
-    block-size: 0.85em;
-    outline: 2px solid currentColor;
-    border-radius: 0.34em;
+/* a repeated section without a name */
+.section-title > .repetition-count:first-child {
+    margin-inline-end: 0.2em;
 }
 
-.lyrics .repetition-count-label {
-    font-size: 0.85em;
-    text-box: trim-both cap alphabetic;
+/* in the section's bar, below the name */
+.section-marker--stacked > .repetition-count {
+    margin-block: 0.35em 0;
+    color: inherit;
 }
 
 @supports (top: anchor(top)) and (anchor-scope: --section-marker) {
     .section-marker--single + .repetition-count {
         margin-inline-start: 0;
+    }
+
+    .paragraph:not(.shorthand-section) .section-marker--single {
+        + .repetition-count {
+            position: absolute;
+            z-index: 1;
+            top: anchor(--section-marker bottom);
+            left: anchor(--section-marker left);
+            right: anchor(--section-marker right);
+            inline-size: fit-content;
+            margin: 0 auto;
+            color: var(--section-letter-color);
+        }
+
+        &:has(+ .repetition-count) > .strum-time {
+            margin-block-start: 1.4em;
+        }
+    }
+
+    /* two lines are just high enough: keep the badge off the bar's round end */
+    .paragraph:not(.shorthand-section) > .row:has(.section-marker--single + .repetition-count) + .row:last-child {
+        padding-block-end: 0.25em;
+    }
+
+    /* a single line of strumming is a little too low for name, count and time */
+    .paragraph:has(.section-marker--single + .repetition-count):has(.strum-time) {
+        min-block-size: 4.2em;
     }
 }
 

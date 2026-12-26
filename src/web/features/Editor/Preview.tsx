@@ -1,12 +1,14 @@
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { cn } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
 import { EditorState } from "~/types/types";
 import SongHeading from "../SongView/components/SongHeading";
+import SongSheet from "../SongView/components/SongSheet";
 import { useViewSettingsStore } from "../SongView/hooks/viewSettingsStore";
 import { chordSettingsClassNames } from "../SongView/settings/ChordSettingsMenu";
 import { layoutSettingsClassNames } from "../SongView/settings/LayoutSettings";
+import { wrapOverflowingStrumming } from "../SongView/utils/columnLayout";
 import { guessKey } from "../SongView/utils/guessKey";
 import { renderSong } from "../SongView/utils/songRendering";
 
@@ -32,9 +34,25 @@ const Preview: React.FC<PreviewProps> = ({ editorState }) => {
     renderedContent = `<p>${t`Error rendering song content.`}</p>`;
   }
 
+  // The preview is not fitted to its panel like the song view, only wrapped.
+  const contentRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const content = contentRef.current;
+    if (!content) return;
+    const wrap = () => wrapOverflowingStrumming(content);
+    const observer = new ResizeObserver(wrap);
+    observer.observe(content);
+    document.fonts?.addEventListener("loadingdone", wrap);
+    return () => {
+      observer.disconnect();
+      document.fonts?.removeEventListener("loadingdone", wrap);
+    };
+  }, [renderedContent, layout, chords]);
+
   return (
     <div className="relative h-full">
       <div
+        ref={contentRef}
         className={cn(
           "main-container editor-preview-container",
           chordSettingsClassNames(chords),
@@ -43,10 +61,7 @@ const Preview: React.FC<PreviewProps> = ({ editorState }) => {
         )}
       >
         <SongHeading songData={songData} layoutSettings={layout} />
-        <div
-          id="song-content-wrapper"
-          dangerouslySetInnerHTML={{ __html: renderedContent }}
-        />
+        <SongSheet html={renderedContent} />
       </div>
     </div>
   );

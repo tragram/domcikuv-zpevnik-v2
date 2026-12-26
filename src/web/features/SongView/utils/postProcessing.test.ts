@@ -33,18 +33,17 @@ function renderDocument(chordpro: string) {
 }
 
 describe("strumming in interludes (via postProcessChordPro)", () => {
-  /** Each strum row as text: chords in brackets, arrows, counts in parens. */
+  /** Each strumming line as text: chords in brackets, arrows, counts in parens. */
   const strumRows = (root: ParentNode) =>
-    Array.from(root.querySelectorAll(".strum-row"), (row) =>
+    Array.from(root.querySelectorAll(".strum-line"), (row) =>
       Array.from(
         row.querySelectorAll(
-          ".strum-time, .strum-slot, .strum-bar, .strum-repeat, .repetition-count",
+          ".strum-slot, .strum-bar, .strum-repeat, .repetition-count",
         ),
         (element) => {
-          if (element.matches(".strum-time")) return `${element.textContent}`;
           if (element.matches(".strum-bar")) return "|";
           if (element.matches(".repetition-count")) return element.textContent;
-          if (element.matches(".strum-repeat")) return element.textContent;
+          if (element.matches(".strum-repeat")) return (element as HTMLElement).dataset.symbol;
           const chord = element.querySelector(".chord")?.textContent;
           const stroke =
             element.querySelector<HTMLElement>(".strum-stroke")?.dataset.symbol ?? "";
@@ -56,13 +55,13 @@ describe("strumming in interludes (via postProcessChordPro)", () => {
       ).join(" "),
     );
 
-  it("renders strum lines with chords, counts, bars, repeats and the time signature", () => {
+  it("renders strum lines with chords, counts, bars and repeats", () => {
     const doc = renderDocument(`
 {start_of_interlude 4/4}
 𝄆 [C]d du -u W | [G]D dU m ux 𝄇 (2x)
 {end_of_interlude}`);
     expect(strumRows(doc)).toEqual([
-      "44 ×2 𝄆 [C]↓(1) ↓(2) ↑(&) ·(3) ↑(&) ↓!×(4) | [G]↓!(1) ↓(2) ↑!(&) ↑×(3) ↑✕(4) 𝄇",
+      "2× 𝄆 [C]↓(1) ↓(2) ↑(&) ·(3) ↑(&) ↓!×(4) | [G]↓!(1) ↓(2) ↑!(&) ↑×(3) ↑✕(4) 𝄇",
     ]);
     expect(doc.body.textContent).not.toContain("%time_signature");
   });
@@ -90,9 +89,83 @@ d du
 [C]Lyrics
 {interlude: I1}`);
     expect(strumRows(doc)).toEqual([
-      "34 [Am]↓(1) ↓(2) ↑(&) ↓(3) ↑(&)",
-      "34 [Am]↓(1) ↓(2) ↑(&) ↓(3) ↑(&)",
+      "[Am]↓(1) ↓(2) ↑(&) ↓(3) ↑(&) |",
+      "[Am]↓(1) ↓(2) ↑(&) ↓(3) ↑(&) |",
     ]);
+  });
+
+  it("puts consecutive lines on one grid whose measures all have the same columns", () => {
+    const doc = renderDocument(`
+{start_of_interlude}
+𝄆 [C]du -u d d 𝄇 (3x) [G]d d d d
+[Am]d udu
+{comment: Slower}
+[F]d d
+{end_of_interlude}`);
+    expect(strumRows(doc)).toEqual([
+      "3× 𝄆 [C]↓(1) ↑(&) ·(2) ↑(&) ↓(3) ↓(4) 𝄇 [G]↓(1) ↓(2) ↓(3) ↓(4) |",
+      "[Am]↓(1) ↑(2) ↓(&) ↑(a) |",
+      "[F]↓(1) ↓(2) |",
+    ]);
+    // the comment splits the strumming into two grids
+    const grids = Array.from(doc.querySelectorAll(".strum-row > .strum-grid"));
+    expect(grids.map((grid) => grid.querySelectorAll(".strum-line").length)).toEqual([2, 1]);
+
+    const span = (element: Element) =>
+      Number(element.getAttribute("style")?.match(/^--strum-span: (\d+)$/)?.[1]);
+    const measures = Array.from(grids[0].querySelectorAll(".strum-measure"));
+    // strokes at 1, 1½, 2, 2⅓, 2½, 2⅔, 3 and 4
+    // each measure fills all 8 stroke columns
+    expect(measures.map((measure) =>
+      Array.from(measure.querySelectorAll(".strum-slot"), span),
+    )).toEqual([[1, 1, 2, 2, 1, 1], [2, 4, 1, 1], [2, 1, 2, 3]]);
+    expect(span(grids[0])).toBe(20);
+  });
+
+  it("keeps a count and chords that have no measure of their own", () => {
+    const doc = renderDocument(`
+{start_of_interlude}
+𝄆 [C]d d
+[G]d d 𝄇 (2x)
+| d d | [Am]d d [F]
+{end_of_interlude}`);
+    expect(strumRows(doc)).toEqual([
+      "𝄆 [C]↓(1) ↓(2) |",
+      "[G]↓(1) ↓(2) 𝄇 2×",
+      "↓(1) ↓(2) | [Am]↓(1) ↓(2) | [F] |",
+    ]);
+  });
+
+  it.each([
+    { name: "I", lines: "[C]d d\n[G]d d", recalls: "", parent: "section-marker--single" },
+    { name: "Solo", lines: "[C]d d", recalls: "", parent: "section-marker--horizontal" },
+    { name: "Solo", lines: "[C]d d\n[G]d d", recalls: "", parent: "section-marker--stacked" },
+    { name: "I", lines: "[C]d d", recalls: "\n{interlude: I}", parent: "section-marker--single" },
+  ])("puts the time signature under the section's name ($parent)", ({ name, lines, recalls, parent }) => {
+    const doc = renderDocument(
+      `{start_of_interlude 2/4: ${name}}\n${lines}\n{end_of_interlude}${recalls}`,
+    );
+    const times = doc.querySelectorAll(".strum-time");
+    expect(Array.from(times, (time) => time.textContent)).toEqual(["24"]);
+    expect(times[0].parentElement?.classList).toContain(parent);
+  });
+
+  it("shows the time signature only when it differs from the song's", () => {
+    const source = "{start_of_interlude 4/4}\n[C]d d d d\n{end_of_interlude}";
+    const html = new HtmlDivFormatter().format(new ChordProParser().parse(preparseDirectives(source)));
+    expect(postProcessChordPro(html, undefined, "4/4")).not.toContain("strum-time");
+    expect(postProcessChordPro(html, undefined, "3/4")).toContain("strum-time");
+    expect(postProcessChordPro(html, undefined, "4/4")).not.toContain("%time_signature");
+  });
+
+  it.each([
+    { name: "I", lines: "[C]d d\n[G]d d", layout: "section-marker--single" },
+    { name: "I", lines: "[C]d d", layout: "section-marker--single" },
+    { name: "Intro", lines: "[C]d d\n[G]d d", layout: "section-marker--stacked" },
+    { name: "Intro", lines: "[C]d d", layout: "section-marker--horizontal" },
+  ])("puts strumming beside a bar if the name fits ($name, $layout)", ({ name, lines, layout }) => {
+    const doc = renderDocument(`{start_of_interlude: ${name}}\n${lines}\n{end_of_interlude}`);
+    expect(doc.querySelector(`.${layout}`)?.textContent).toBe(name);
   });
 });
 
@@ -267,16 +340,20 @@ ${chorus}
 
   const definition = doc.querySelector(".chorus:not(.expanded-section, .shorthand-section)");
   const expanded = doc.querySelector(".expanded-section");
-  for (const [section, count] of [[definition, "×3"], [expanded, "×2"]] as const) {
-    const heading = section?.querySelector(".section-repeat-heading");
-    expect(heading?.querySelector(".repetition-count")?.textContent).toBe(count);
-    const lyrics = heading?.nextElementSibling?.querySelectorAll(".lyrics") ?? [];
+  for (const [section, count] of [[definition, "3×"], [expanded, "2×"]] as const) {
+    // in the bar with a long name, after a single letter; never on a line of its own
+    const counts = section?.querySelectorAll(
+      ".section-marker--stacked > .repetition-count, .section-marker--single + .repetition-count",
+    );
+    expect(Array.from(counts ?? [], (element) => element.textContent)).toEqual([count]);
+    const rows = section?.querySelectorAll(".row:has(.lyrics)") ?? [];
+    expect(rows).toHaveLength(2);
+    const lyrics = rows[0].querySelectorAll(".lyrics");
     expect(Array.from(lyrics, (cell) => cell.textContent).join("")).toBe("First line");
-    expect(section?.querySelectorAll(".row:has(.lyrics)")).toHaveLength(2);
   }
 
   const collapsed = doc.querySelector(".shorthand-section");
-  expect(collapsed?.querySelector(".section-marker + .repetition-count")?.parentElement?.textContent).toBe(`${name || "R"}×2`);
+  expect(collapsed?.querySelector(".section-marker + .repetition-count")?.parentElement?.textContent).toBe(`${name || "R"}2×`);
   expect(collapsed?.querySelector(".lyrics")).toBeNull();
 });
 
@@ -288,9 +365,9 @@ Only line
 {verse}
   `);
 
-  const heading = doc.querySelector(".verse .section-repeat-heading");
-  expect(heading?.querySelector(".repetition-count")?.textContent).toBe("×2");
-  expect(heading?.nextElementSibling?.textContent).toBe("Only line");
+  const row = doc.querySelector(".verse > .row");
+  expect(row?.querySelector(".repetition-count")?.textContent).toBe("2×");
+  expect(row?.textContent).toBe("2×Only line");
 });
 
 it("styles the count before the opening sign of a multiline lyric repeat", () => {
@@ -307,7 +384,7 @@ Vyhasnul [A]kotel a náhoda
   const rows = doc.querySelectorAll(".verse > .row");
   expect(rows).toHaveLength(4);
   const opening = rows[0].querySelector(".lyrics > .repetition-count + .repetition");
-  expect(opening?.previousElementSibling?.textContent).toBe("×3");
+  expect(opening?.previousElementSibling?.textContent).toBe("3×");
   expect(opening?.textContent).toBe("𝄆");
   expect(rows[3].querySelector(".lyrics > .repetition")?.parentElement?.textContent).toBe("𝄇");
   const chords = Array.from(rows[3].querySelectorAll(".chord"), (chord) => chord.textContent);
@@ -326,7 +403,7 @@ ${start} [Em]Na, [Hm]na, na…[D][A] ${end}
 
   const [repeated, following] = doc.querySelectorAll(".chorus > .row");
   const opening = repeated.querySelector(".repetition-count + .repetition");
-  expect(opening?.parentElement?.textContent?.trim()).toBe("×3𝄆");
+  expect(opening?.parentElement?.textContent?.trim()).toBe("3×𝄆");
   expect(repeated.querySelectorAll(".repetition")[1]?.textContent).toBe("𝄇");
   const followingLyrics = Array.from(following.querySelectorAll(".lyrics"), (cell) => cell.textContent);
   expect(followingLyrics.join("").trim()).toBe("Na, na, na…");
@@ -336,7 +413,7 @@ ${start} [Em]Na, [Hm]na, na…[D][A] ${end}
 it.each(["x3", "3x", "(x3)", "×3"])("moves the trailing count %s to the opening repeat sign", (count) => {
   const doc = renderDocument(`𝄆 [C]Sing 𝄇 ${count} then stop`);
 
-  expect(doc.querySelector(".repetition-count + .repetition")?.previousElementSibling?.textContent).toBe("×3");
+  expect(doc.querySelector(".repetition-count + .repetition")?.previousElementSibling?.textContent).toBe("3×");
   expect(doc.body.textContent).toContain("𝄇 then stop");
 });
 
@@ -361,7 +438,7 @@ Unmatched 𝄇 (5x)
   `);
 
   const openings = doc.querySelectorAll(".repetition-count + .repetition");
-  expect(Array.from(openings, (sign) => sign.previousElementSibling?.textContent)).toEqual(["×3", "×4"]);
+  expect(Array.from(openings, (sign) => sign.previousElementSibling?.textContent)).toEqual(["3×", "4×"]);
   expect(doc.body.textContent).toContain("𝄇 after");
   expect(doc.body.textContent).toContain("Unclosed 6x 𝄆");
   expect(doc.body.textContent).toContain("Unmatched 𝄇 (5x)");

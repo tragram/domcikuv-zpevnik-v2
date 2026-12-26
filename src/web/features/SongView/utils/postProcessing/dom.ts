@@ -11,13 +11,10 @@ export function createElement(
   return element;
 }
 
-/** The "×N" badge shown before a repeated part. */
+/** The "N×" badge shown before a repeated part. */
 export function createRepetitionCount(doc: Document, count: string): HTMLSpanElement {
   const badge = doc.createElement("span");
   badge.className = "repetition-count";
-  const label = doc.createElement("span");
-  label.className = "repetition-count-label";
-  label.textContent = `×${count}`;
-  badge.appendChild(label);
+  badge.textContent = `${count}×`;
   return badge;
 }

@@ -142,14 +142,6 @@ export function processSectionTitles(doc: Document): void {
     column.className = "column";
     column.appendChild(title);
 
-    if (repeatPrefix && !commentRow.closest(".shorthand-section")) {
-      const heading = doc.createElement("div");
-      heading.className = "row section-repeat-heading";
-      heading.appendChild(column);
-      commentRow.replaceWith(heading);
-      continue;
-    }
-
     let row = commentRow.nextElementSibling;
     while (row && !(row instanceof HTMLDivElement && row.matches(".row"))) {
       row = row.nextElementSibling;
@@ -165,7 +157,7 @@ export function processSectionTitles(doc: Document): void {
   }
 }
 
-function getInlineMarkerRow(paragraph: Element, markerOnlyRow?: Element | null): Element | undefined {
+function getInlineMarkerRow(paragraph: Element, nameLength: number, markerOnlyRow?: Element | null): Element | undefined {
   if (paragraph.querySelector(".tab")) return;
   const rows = Array.from(paragraph.children).filter((row) =>
     row.matches(".row") && Array.from(row.querySelectorAll(".lyrics, .chord")).some(
@@ -173,6 +165,10 @@ function getInlineMarkerRow(paragraph: Element, markerOnlyRow?: Element | null):
     ),
   );
   if (rows.length === 0) return markerOnlyRow ?? undefined;
+  // Strumming lines share one row, but still count as lines. Even one is high
+  // enough for a bar with a short name and the time signature.
+  const strumLines = rows[0].querySelectorAll(".strum-line").length;
+  if (strumLines > 1 || (strumLines === 1 && nameLength <= 2)) return;
   return rows.length === 1 ? rows[0] : undefined;
 }
 
@@ -192,9 +188,9 @@ export function layOutSectionNames(doc: Document): void {
 
     const titleColumn = marker.closest(".column");
     const titleRow = titleColumn?.parentElement;
-    const songRow = getInlineMarkerRow(paragraph, nameLength === 1 ? titleRow : undefined);
+    const songRow = getInlineMarkerRow(paragraph, nameLength, nameLength === 1 ? titleRow : undefined);
     if (songRow) {
-      if (titleColumn && titleRow && titleRow !== songRow && !titleRow.classList.contains("section-repeat-heading")) {
+      if (titleColumn && titleRow && titleRow !== songRow) {
         // Comment lines between the name and the line it moves to belong to
         // the section: left there, they would sit above its name.
         let between: Element[] = [];
@@ -223,6 +219,8 @@ export function layOutSectionNames(doc: Document): void {
     if (nameLength >= 3) {
       marker.classList.add("section-marker--sideways");
     }
+    const count = marker.nextElementSibling;
+    if (count) marker.appendChild(count);
     marker.remove();
     if (!titleColumn?.textContent) titleColumn?.remove();
 

@@ -56,3 +56,11 @@ describe("SongView columns", () => {
     expect(declarationsFor(".row")["break-inside"]).toBe("avoid-column");
   });
 });
+
+describe("SongView strumming", () => {
+  it("never makes a column narrower than its chord, so that chords cannot overlap", () => {
+    expect(declarationsFor(".strum-grid")["grid-template-columns"]).toBe(
+      "repeat(var(--strum-span), max-content)",
+    );
+  });
+});

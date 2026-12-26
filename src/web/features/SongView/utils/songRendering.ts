@@ -86,7 +86,11 @@ export function renderSong(
   );
 
   // Process repetitions
-  const html = postProcessChordPro(songText, DEFAULT_RENDERED_SECTIONS);
+  const html = postProcessChordPro(
+    songText,
+    DEFAULT_RENDERED_SECTIONS,
+    songData.timeSignature,
+  );
 
   // This HTML is injected via dangerouslySetInnerHTML, and chordsheetjs does NOT
   // escape lyrics/comments/titles — so a crafted chordpro (which can reach other
@@ -111,3 +115,16 @@ const SONG_HTML_ALLOWLIST = {
     "class", "viewBox", "aria-hidden", "transform", "d", "cx", "cy", "r",
   ],
 };
+
+/**
+ * The one inline style that strumming needs (setSpan in strumming.ts). All
+ * others stay forbidden: a crafted one could cover the page or load an image.
+ */
+export const isAllowedStyle = (style: string) => /^--strum-span: \d{1,4}$/.test(style);
+
+// Optional call: without a DOM, DOMPurify has no hooks (nor does it sanitize)
+DOMPurify.addHook?.("uponSanitizeAttribute", (_node, attribute) => {
+  if (attribute.attrName === "style" && isAllowedStyle(attribute.attrValue)) {
+    attribute.forceKeepAttr = true;
+  }
+});
