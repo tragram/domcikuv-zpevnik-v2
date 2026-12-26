@@ -49,6 +49,16 @@ describe("SongView comment layout", () => {
   });
 });
 
+describe("SongView tabs", () => {
+  it("never wraps a tab, not even zoomed in, but scrolls it horizontally", () => {
+    expect(declarationsFor(".chord-sheet .tab .literal")["white-space"]).toBe("pre");
+    expect(declarationsFor(".tab")).toMatchObject({
+      "max-width": "100%",
+      "overflow-x": "auto",
+    });
+  });
+});
+
 describe("SongView columns", () => {
   it("lays sections out as blocks, because Safari cuts lines in half when it splits a flexbox or grid into columns", () => {
     expect(declarationsFor(".chord-sheet").display).toBeUndefined();

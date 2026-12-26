@@ -297,6 +297,12 @@
     scrollbar-width: none;
 }
 
+/* The strings only line up if nothing wraps (also zoomed in, where other rows
+   do) and no spaces collapse. The whole tab scrolls sideways instead. */
+.chord-sheet .tab .literal {
+    white-space: pre;
+}
+
 /* --- STRUMMING PATTERNS (interlude lines, built by postProcessing) ---
    Consecutive lines share one grid, so the same beat is at the same place in
    all of them. Lines and measures have no box of their own: their cells follow
