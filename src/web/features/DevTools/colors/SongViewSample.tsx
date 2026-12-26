@@ -60,7 +60,7 @@ export default function SongViewSample() {
         <div className="p-3">
           <div
             id="toolbar"
-            className="flex w-full flex-wrap items-center gap-2 rounded-[1.75rem] bg-glass p-2 shadow-md outline-2 outline-border backdrop-blur-md dark:bg-glass/10"
+            className="flex w-full flex-wrap items-center gap-2 rounded-[1.75rem] bg-toolbar p-2 shadow-md outline-2 outline-border backdrop-blur-md dark:bg-glass/10"
           >
             <Button size="icon" variant="circular"><Undo2 /></Button>
             <Button size="icon" variant="circular" isActive><Guitar /></Button>

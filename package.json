@@ -105,6 +105,7 @@
     "@types/web-app-manifest": "^1.0.9",
     "@typescript-eslint/parser": "^8.56.0",
     "@vitejs/plugin-react": "5.1.2",
+    "colorjs.io": "^0.7.1",
     "dotenv": "^16.5.0",
     "drizzle-kit": "^0.31.10",
     "drizzle-seed": "^0.3.1",

@@ -8,13 +8,21 @@
  * palette, so the whole page (and every derived colour) updates live.
  * "Copy main.css" patches the edits into the real main.css source (comments
  * and all), ready to paste over the file.
+ *
+ * "Limit to sRGB" stops the sliders at the edge of sRGB. Colours that are
+ * already outside it are shown with less chroma on the whole page, but that is
+ * a preview only: it is neither an edit nor part of the copied file.
  */
+import Color from "colorjs.io";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SOURCE_COLORS } from "src/lib/songData";
 import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
 import mainCss from "~/main.css?raw";
+import { formatOklch, maxChroma, parseOklch, resolveHue, type Oklch } from "./oklch";
 import SongViewSample from "./SongViewSample";
+import { ThemeGallery } from "./ThemeGallery";
+import type { LightTheme } from "./themes";
 
 type Mode = "light" | "dark" | "high-contrast" | "dark high-contrast";
 const MODES: Mode[] = ["light", "dark", "high-contrast", "dark high-contrast"];
@@ -71,16 +79,6 @@ function patchCss(source: string, edits: [block: string, name: string, value: st
   return css;
 }
 
-// Proposal B for the light theme: neutrals ignore the brand hue, so the
-// brand is the only warm color on the page.
-const NEUTRAL_LIGHT: Record<string, string> = {
-  "--background": "oklch(0.985 0.002 80)",
-  "--card": "oklch(1 0 0)",
-  "--foreground": "oklch(0.25 0.005 260)",
-  "--muted": "oklch(0.955 0.003 260)",
-  "--muted-foreground": "oklch(0.5 0.01 260)",
-};
-
 // Non-colour variables: shown as plain numeric parameters.
 const PARAMS = ["--status-l", "--status-c"];
 const IGNORED = ["--radius"];
@@ -91,7 +89,7 @@ const PAIRS: [string, string][] = [
   ["--foreground", "--card"],
   ["--muted-foreground", "--background"],
   ["--muted-foreground", "--muted"],
-  ["--primary-foreground", "--primary"],
+  ["--primary-foreground", "--primary-fill"],
   ["--primary", "--background"],
   ["--primary", "--accent"],
   ["--accent-foreground", "--accent"],
@@ -156,25 +154,10 @@ function rawTokens(blocks: Map<string, Map<string, string>>, mode: Mode) {
   return merged;
 }
 
-// oklch(L C H) or oklch(from var(--brand) L C H), with numeric L/C (or the
-// `c` keyword) and H a number, `h`, or calc(h ± n).
-const OKLCH = /^oklch\((from var\(--brand\) )?([\d.]+) ([\d.]+|c) (h|[\d.]+|calc\(h [+-] [\d.]+\))\)$/;
-type Oklch = { from: string; l: number; c: number | "c"; h: string };
-const parseOklch = (raw: string): Oklch | undefined => {
-  const m = raw.match(OKLCH);
-  return m ? { from: m[1] ?? "", l: +m[2], c: m[3] === "c" ? "c" : +m[3], h: m[4] } : undefined;
-};
-const formatOklch = ({ from, l, c, h }: Oklch) => `oklch(${from}${+l.toFixed(3)} ${c === "c" ? "c" : +c.toFixed(3)} ${h})`;
-
 // --- colour maths ---------------------------------------------------------
 type Rgba = [number, number, number, number];
-const toLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-const luminance = ([r, g, b]: Rgba) =>
-  0.2126 * toLinear(r / 255) + 0.7152 * toLinear(g / 255) + 0.0722 * toLinear(b / 255);
-const contrast = (a: Rgba, b: Rgba) => {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
+const toColor = ([r, g, b]: Rgba) => new Color("srgb", [r / 255, g / 255, b / 255]);
+const contrast = (a: Rgba, b: Rgba) => toColor(a).contrastWCAG21(toColor(b));
 const hex = ([r, g, b]: Rgba) => "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
 const rgbaCss = ([r, g, b, a]: Rgba) => `rgb(${r} ${g} ${b} / ${(a / 255).toFixed(3)})`;
 const describe = (c: Rgba) => `${hex(c)}${c[3] < 255 ? ` α${(c[3] / 255).toFixed(2)}` : ""}`;
@@ -195,6 +178,45 @@ function resolveColors(names: string[]): Record<string, Rgba> {
   }
   probe.remove();
   return out;
+}
+
+// Half a step of 8-bit colour: less is invisible, and color-mix() rounds that
+// much even for plain white.
+const HALF_STEP = 0.5 / 255;
+
+/** A variable's colour as seen inside <body>, unclipped. */
+function readColor(probe: HTMLElement, name: string) {
+  probe.style.color = `var(${name})`;
+  return new Color(getComputedStyle(probe).color);
+}
+
+/**
+ * The variables whose colour is outside sRGB, with the highest chroma that
+ * fits. `limit` also shows them with that chroma, as inline properties on
+ * <body>. Names go in declaration order, so a colour derived from a limited
+ * one is measured after the limit.
+ */
+function findOutsideSrgb(names: string[], limit: boolean): Record<string, number> {
+  const probe = document.createElement("div");
+  document.body.appendChild(probe);
+  const outside: Record<string, number> = {};
+  for (const name of names) {
+    const color = readColor(probe, name);
+    if (color.inGamut("srgb", { epsilon: HALF_STEP })) continue;
+    const [l, , h] = color.to("oklch").coords.map((v) => v ?? 0);
+    outside[name] = maxChroma(l, h);
+    if (limit) document.body.style.setProperty(name, `oklch(${l} ${outside[name]} ${h} / ${color.alpha})`);
+  }
+  probe.remove();
+  return outside;
+}
+
+function readBrandHue(): number {
+  const probe = document.createElement("div");
+  document.body.appendChild(probe);
+  const hue = readColor(probe, "--brand").to("oklch").coords[2] ?? 0;
+  probe.remove();
+  return hue;
 }
 
 type Overrides = Record<Mode, Record<string, string>>;
@@ -229,6 +251,10 @@ export function SwatchPage() {
   const [baseline, setBaseline] = useState<Record<string, Rgba>>({});
   const [history, setHistory] = useState<Snapshot[]>([]);
   const [copied, setCopied] = useState(false);
+  const [limitSrgb, setLimitSrgb] = useState(true);
+  // Variables outside sRGB, with the highest chroma that would fit.
+  const [outside, setOutside] = useState<Record<string, number>>({});
+  const [brandHue, setBrandHue] = useState(0);
 
   const defaultBrand = blocks.get(BLOCK.root)?.get("--brand") ?? "";
   const raw = useMemo(() => rawTokens(blocks, mode), [blocks, mode]);
@@ -252,21 +278,26 @@ export function SwatchPage() {
     html.classList.remove("light", "dark", "high-contrast");
     html.classList.add(...mode.split(" "));
     const body = document.body;
-    const names = [...colorNames, "--brand"];
+    // The brand first: the others derive from it.
+    const names = ["--brand", ...colorNames];
     // The previous run's cleanup removed its overrides, so this is the original.
     const original = resolveColors(names);
     const applied = { ...overrides[mode], ...(brand ? { "--brand": brand } : {}) };
     for (const [name, value] of Object.entries(applied)) body.style.setProperty(name, value);
+    const hue = readBrandHue();
+    const outsideSrgb = findOutsideSrgb(names, limitSrgb);
     // Read the resulting colours back from the DOM once the styles apply.
     const frame = requestAnimationFrame(() => {
       setBaseline(original);
       setResolved(resolveColors(names));
+      setOutside(outsideSrgb);
+      setBrandHue(hue);
     });
     return () => {
       cancelAnimationFrame(frame);
-      for (const name of Object.keys(applied)) body.style.removeProperty(name);
+      for (const name of [...Object.keys(applied), ...Object.keys(outsideSrgb)]) body.style.removeProperty(name);
     };
-  }, [mode, brand, overrides, colorNames]);
+  }, [mode, brand, overrides, colorNames, limitSrgb]);
 
   const valueOf = (name: string) => overrides[mode][name] ?? raw.get(name) ?? "";
   const setValue = useCallback(
@@ -280,7 +311,7 @@ export function SwatchPage() {
     [mode, raw],
   );
 
-  // Undo covers the coarse actions (resets and brand presets); a snapshot is
+  // Undo covers the coarse actions (resets, themes and brand presets); a snapshot is
   // taken right before each of them.
   const checkpoint = () => setHistory((h) => [...h, { brand, overrides }]);
   const undo = () => {
@@ -299,11 +330,18 @@ export function SwatchPage() {
     checkpoint();
     setBrand(value);
   };
-  // Light theme proposal: neutral canvas and text, the brand only as accent.
-  const applyNeutralProposal = () => {
+  // Replaces all light edits: a theme only makes sense as a whole.
+  const applyTheme = ({ tokens }: Pick<LightTheme, "tokens">) => {
     checkpoint();
-    setOverrides((prev) => ({ ...prev, light: { ...prev.light, ...NEUTRAL_LIGHT } }));
-    setMode("light");
+    const edits = Object.entries(tokens).filter(([name, value]) => value !== raw.get(name));
+    setOverrides((prev) => ({ ...prev, light: Object.fromEntries(edits) }));
+  };
+  // Turns the previewed sRGB version of a colour into an edit.
+  const fitToken = (name: string, value: Oklch) => {
+    checkpoint();
+    const fitted = formatOklch({ ...value, c: maxChroma(value.l, resolveHue(value.h, brandHue)) });
+    if (name === "--brand") setBrand(fitted);
+    else setValue(name, fitted);
   };
   const resetToken = (name: string) => {
     checkpoint();
@@ -338,8 +376,14 @@ export function SwatchPage() {
           </Button>
         ))}
         <span className="mx-1 h-6 w-px bg-border" />
-        <Button size="sm" variant="outline" onClick={applyNeutralProposal}>
-          proposal B
+        <Button
+          size="sm"
+          isActive={limitSrgb}
+          aria-pressed={limitSrgb}
+          title="Sliders stop at the edge of sRGB; colors outside it are shown with less chroma (preview only)"
+          onClick={() => setLimitSrgb(!limitSrgb)}
+        >
+          limit to sRGB
         </Button>
         <Button size="sm" variant="outline" disabled={!history.length} onClick={undo}>
           undo{history.length ? ` (${history.length})` : ""}
@@ -360,6 +404,15 @@ export function SwatchPage() {
         </Button>
       </header>
 
+      {/* The samples would pick up the dark: and hc: styles in other modes. */}
+      {mode === "light" ? (
+        <ThemeGallery base={raw} brand={brand ?? defaultBrand} valueOf={valueOf} onPick={applyTheme} />
+      ) : (
+        <Button size="sm" variant="outline" className="self-start" onClick={() => setMode("light")}>
+          choose a light theme (switches to light)
+        </Button>
+      )}
+
       {/* Brand */}
       <section className="flex flex-col gap-3 rounded-lg border bg-card p-4">
         <div className="flex flex-wrap items-center gap-2">
@@ -379,8 +432,9 @@ export function SwatchPage() {
             onChange={(e) => setBrand(e.target.value)}
           />
         </div>
+        <SrgbNote max={outside["--brand"]} limited={limitSrgb} onFit={brandParsed && !brandParsed.from ? () => fitToken("--brand", brandParsed) : undefined} />
         {brandParsed && !brandParsed.from && (
-          <OklchSliders value={brandParsed} hueEditable onChange={(v) => setBrand(formatOklch(v))} />
+          <OklchSliders value={brandParsed} hue={+brandParsed.h} hueEditable limitSrgb={limitSrgb} onChange={(v) => setBrand(formatOklch(v))} />
         )}
       </section>
 
@@ -463,8 +517,15 @@ export function SwatchPage() {
                 value={value}
                 onChange={(e) => setValue(name, e.target.value)}
               />
+              <SrgbNote max={outside[name]} limited={limitSrgb} onFit={parsed && (() => fitToken(name, parsed))} />
               {parsed && (
-                <OklchSliders value={parsed} hueEditable={/^[\d.]+$/.test(parsed.h)} onChange={(v) => setValue(name, formatOklch(v))} />
+                <OklchSliders
+                  value={parsed}
+                  hue={resolveHue(parsed.h, brandHue)}
+                  hueEditable={/^[\d.]+$/.test(parsed.h)}
+                  limitSrgb={limitSrgb}
+                  onChange={(v) => setValue(name, formatOklch(v))}
+                />
               )}
             </div>
           );
@@ -507,19 +568,63 @@ export function SwatchPage() {
   );
 }
 
-function OklchSliders({ value, hueEditable, onChange }: { value: Oklch; hueEditable: boolean; onChange: (v: Oklch) => void }) {
-  const slider = (label: string, v: number, max: number, step: number, set: (n: number) => void) => (
+/** Marks a colour outside sRGB; "apply" makes the reduced chroma an edit. */
+function SrgbNote({ max, limited, onFit }: { max?: number; limited: boolean; onFit?: () => void }) {
+  if (max === undefined) return null;
+  return (
+    <div className="flex items-center gap-2 text-xs text-warning">
+      <span className="flex-1">
+        outside sRGB, {limited ? "shown with" : "fits with"} C {max}
+      </span>
+      {onFit && (
+        <Button size="sm" variant="outline" onClick={onFit}>
+          apply
+        </Button>
+      )}
+    </div>
+  );
+}
+
+type OklchSlidersProps = {
+  value: Oklch;
+  /** The hue in degrees, also when `value.h` is relative to the brand. */
+  hue: number;
+  hueEditable: boolean;
+  limitSrgb: boolean;
+  onChange: (v: Oklch) => void;
+};
+
+function OklchSliders({ value, hue, hueEditable, limitSrgb, onChange }: OklchSlidersProps) {
+  // The chroma from before L or H lowered it, so that it comes back when they
+  // move back. Valid only while the value is still the one set here.
+  const [lowered, setLowered] = useState<{ chroma: number; result: string } | null>(null);
+  const max = maxChroma(value.l, hue);
+  const change = (next: Oklch, nextHue: number) => {
+    if (!limitSrgb || next.c === "c") return onChange(next);
+    const chroma = lowered?.result === formatOklch(value) ? lowered.chroma : next.c;
+    const result = { ...next, c: Math.min(chroma, maxChroma(next.l, nextHue)) };
+    setLowered({ chroma, result: formatOklch(result) });
+    onChange(result);
+  };
+  const changeChroma = (c: number) => {
+    setLowered(null);
+    onChange({ ...value, c: limitSrgb ? Math.min(c, max) : c });
+  };
+  const slider = (label: string, v: number, sliderMax: number, step: number, set: (n: number) => void, note = "") => (
     <label className="flex items-center gap-2 font-mono text-xs">
       <span className="w-3">{label}</span>
-      <input type="range" min={0} max={max} step={step} value={v} onChange={(e) => set(+e.target.value)} className="flex-1 accent-(--primary)" />
-      <span className="w-12 text-right">{+v.toFixed(3)}</span>
+      <input type="range" min={0} max={sliderMax} step={step} value={v} onChange={(e) => set(+e.target.value)} className="min-w-0 flex-1 accent-(--primary)" />
+      <span className="w-24 text-right">
+        {+v.toFixed(4)}
+        <span className="text-muted-foreground">{note}</span>
+      </span>
     </label>
   );
   return (
     <div className="flex flex-col gap-1">
-      {slider("L", value.l, 1, 0.005, (l) => onChange({ ...value, l }))}
-      {value.c !== "c" && slider("C", value.c, 0.37, 0.001, (c) => onChange({ ...value, c }))}
-      {hueEditable && slider("H", +value.h, 360, 1, (h) => onChange({ ...value, h: String(h) }))}
+      {slider("L", value.l, 1, 0.005, (l) => change({ ...value, l }, hue))}
+      {value.c !== "c" && slider("C", value.c, 0.37, 0.001, changeChroma, ` / ${max}`)}
+      {hueEditable && slider("H", +value.h, 360, 1, (h) => change({ ...value, h: String(h) }, h))}
     </div>
   );
 }
