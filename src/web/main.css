@@ -50,7 +50,7 @@
 :root,
 body {
   --background: oklch(from var(--brand) 0.97 0.018 h);
-  --foreground: oklch(from var(--brand) 0.32 0.04 h);
+  --foreground: oklch(from var(--brand) 0.25 0.0576 h);
   --card: oklch(from var(--brand) 0.992 0.005 h);
   --card-foreground: var(--foreground);
   --popover: var(--card);
@@ -58,14 +58,14 @@ body {
   /* The brand as text: labels, icons and chords. On a light background the
      brand itself is too pale, so light mode uses a deeper shade of it; dark
      mode uses the brand as is. */
-  --primary: oklch(from var(--brand) 0.47 0.107 h);
+  --primary: var(--foreground);
   /* Solid fills (every bg-primary) with --primary-foreground on top. Separate
      from --primary, which has to be dark enough to read as text. Also the color
      of every frame: border-primary, outline-primary and ring-primary.
      A little deeper than the brand, so that the labels can be white (3:1): no
      dark labels on orange in light mode. Dark mode has the pure brand with
      background-colored labels. */
-  --primary-fill: oklch(from var(--brand) 0.71 0.1637 h);
+  --primary-fill: var(--brand);
   --primary-foreground: oklch(1 0 0);
   --accent: color-mix(in oklab, var(--brand) 10%, transparent);
   --accent-foreground: var(--foreground);
@@ -90,7 +90,7 @@ body {
   --info: oklch(var(--status-l) var(--status-c) 256);
   --destructive: oklch(var(--status-l) calc(var(--status-c) * 1.4) 25);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: color-mix(in oklab, var(--brand) 40%, transparent);
+  --border: color-mix(in oklab, var(--brand) 30%, transparent);
   --input: var(--muted-foreground);
   --ring: var(--primary);
   --radius: 0.5rem;
