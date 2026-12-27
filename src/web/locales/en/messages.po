@@ -1878,6 +1878,7 @@ msgstr "Restart open tabs to update"
 msgid "Restarting…"
 msgstr "Restarting…"
 
+#: src/web/components/SongRevisionHistory.tsx
 #: src/web/routes/(auth)/submissions.tsx
 msgid "Restore"
 msgstr "Restore"

@@ -1878,6 +1878,7 @@ msgstr "Pro aktualizaci restartuj otevřené karty"
 msgid "Restarting…"
 msgstr "Restartuji…"
 
+#: src/web/components/SongRevisionHistory.tsx
 #: src/web/routes/(auth)/submissions.tsx
 msgid "Restore"
 msgstr "Obnovit"
