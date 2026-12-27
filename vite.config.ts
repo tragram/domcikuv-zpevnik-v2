@@ -45,6 +45,7 @@ export default defineConfig(({ mode }) => {
         autoCodeSplitting: !isTest,
         routesDirectory: "src/web/routes",
         generatedRouteTree: "src/web/routeTree.gen.ts",
+        routeFileIgnorePattern: "\\.test\\.tsx?$",
       }),
       react(),
       // Compiles .po catalogs on import and transforms the t``/<Trans> macros.
