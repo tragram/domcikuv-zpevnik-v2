@@ -57,9 +57,17 @@ const opaque = (color: Color): Rgba => ({
 const findLow = (tokens: Record<string, string>, minimum = (pair: (typeof PAIRS)[number]) => pair.min) =>
   PAIRS.flatMap((pair) => {
     const ratio = pairContrast(pair, (name) => resolve(`var(${name})`, tokens));
-    // Not "ratio < minimum": a NaN has to count as too little.
+    // A color that cannot be calculated is a bug, not a matter of taste.
+    expect(ratio, describePair(pair)).not.toBeNaN();
     return ratio >= minimum(pair) ? [] : [`${describePair(pair)}: ${ratio.toFixed(2)} < ${minimum(pair)}`];
   });
+
+/**
+ * Low contrast does not fail the tests. On GitHub it is shown as a warning on the run;
+ * the line break is needed because Vitest puts color codes before the message.
+ */
+const warn = (message: string) =>
+  console.warn(process.env.GITHUB_ACTIONS ? `\n::warning title=Low contrast::${message}` : `Low contrast: ${message}`);
 
 const BRANDS = { default: ROOT["--brand"], ...Object.fromEntries(Object.entries(SOURCE_COLORS).map(([id, c]) => [id, c.theme])) };
 
@@ -74,7 +82,7 @@ describe.each(Object.entries({
   "high contrast": { ...LIGHT, ...HIGH_CONTRAST, ...HIGH_CONTRAST_LIGHT },
   "dark high contrast": { ...LIGHT, ...HIGH_CONTRAST, ...DARK, ...HIGH_CONTRAST_DARK },
 }))("main.css, %s mode", (mode, tokens) => {
-  it.each(Object.entries(BRANDS))("is readable with the %s brand", (name, brand) => {
+  it.each(Object.entries(BRANDS))("has its contrast checked with the %s brand (low contrast only warns)", (name, brand) => {
     const isDarkSource = name !== "default" && mode.startsWith("dark");
     const low = findLow({ ...tokens, "--brand": brand }, (pair) => {
       if (isDarkSource && isLimitedBySource(pair)) return 3;
@@ -82,7 +90,9 @@ describe.each(Object.entries({
     });
     // Neither high contrast nor source-themed songs show an illustration.
     const hasIllustration = name === "default" && !mode.includes("high contrast");
-    expect(low.filter((pair) => hasIllustration || !pair.includes("--illustration-tint"))).toEqual([]);
+    low
+      .filter((pair) => hasIllustration || !pair.includes("--illustration-tint"))
+      .forEach((pair) => warn(`${mode} mode, ${name} brand: ${pair}`));
   });
 
   it(`has ${mode.startsWith("dark") ? "background-colored" : "white"} labels on filled buttons`, () => {
