@@ -358,13 +358,14 @@ export const buildSongDB = (
     }))
     .map((enriched) => new SongData(enriched));
 
-  // add personal favorites songbook if not public
-  if (
-    userData &&
-    userData.favoriteIds &&
-    !songbooks.map((s) => s.user).includes(userData.profile.id)
-  ) {
-    const user = userData.profile;
+  // The public list can be half an hour old, so the person's own songbook always
+  // shows their current favorites, once those are loaded.
+  const user = userData?.profile;
+  if (user && songbooks.some((s) => s.user === user.id)) {
+    if (!userData.songbookMissing)
+      songbooks = songbooks.map((s) => s.user === user.id ? { ...s, songIds: userData.favoriteIds } : s);
+  } else if (user) {
+    // Not public, so only they see it.
     songbooks = [
       ...songbooks,
       {

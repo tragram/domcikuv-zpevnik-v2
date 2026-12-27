@@ -24,6 +24,8 @@ export type UserData = {
   favoriteIds: Set<string>;
   // Per-song personal pin / key / capo, keyed by songId.
   songbookEntries: Map<string, SongbookEntryApi>;
+  // The songbook isn't loaded, so the two above are empty for now.
+  songbookMissing?: boolean;
   // The songbook can be shown, but the server won't accept anything from them.
   loginExpired?: boolean;
 } | null;
@@ -36,6 +38,7 @@ export const indexSongbookEntries = (
   return {
     favoriteIds: new Set(list.map((e) => e.songId)),
     songbookEntries: new Map(list.map((e) => [e.songId, e])),
+    songbookMissing: !entries,
   };
 };
 
