@@ -110,11 +110,9 @@ export const Toolbar: FC<ToolbarProps> = ({
 
         {!feedStatus || !feedStatus.enabled || feedStatus.isMaster ? (
           <RandomSong
-            songs={songDB.songs}
+            songDB={songDB}
             currentSong={songData}
             userData={userData}
-            languageCounts={songDB.languages}
-            availableSongbooks={songDB.songbooks}
           />
         ) : (
           <Button

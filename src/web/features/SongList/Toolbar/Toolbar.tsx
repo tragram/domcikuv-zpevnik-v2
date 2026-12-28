@@ -323,12 +323,7 @@ function Toolbar({
 
         <SessionView isOnline={isOnline} songDB={songDB} userData={userData} />
 
-        <RandomSong
-          songs={songDB.songs}
-          userData={userData}
-          languageCounts={songDB.languages}
-          availableSongbooks={songDB.songbooks}
-        />
+        <RandomSong songDB={songDB} userData={userData} />
 
         <Tooltip>
           <TooltipTrigger asChild>

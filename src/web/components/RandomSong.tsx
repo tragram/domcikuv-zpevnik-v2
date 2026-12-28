@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
 import { Dices, ListRestart } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import useLocalStorageState from "use-local-storage-state";
@@ -16,13 +16,14 @@ import {
   applyFilters,
   filterBrowseSongs,
 } from "~/features/SongList/Toolbar/filters/songFilters";
+import { useBaseSongs } from "~/features/SongList/useBaseSongs";
 import { useFilterSettingsStore } from "~/features/SongView/hooks/filterSettingsStore";
 import { UserData } from "~/hooks/use-user-data";
 import { toast } from "sonner";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { getLocalStorageItem, setLocalStorageItem } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
-import { LanguageCount, Songbook } from "~/types/types";
+import type { SongDB } from "~/types/types";
 import { CompactItem } from "./RichDropdown";
 import { Button } from "./ui/button";
 import { DropdownMenuCheckboxItem, DropdownMenuItem } from "./ui/dropdown-menu";
@@ -128,20 +129,16 @@ const chooseRandomSong = (
 };
 
 interface RandomSongProps {
-  songs: SongData[];
+  songDB: SongDB;
   // currentSong - when shown in SongView, this allows us to ban songs not entered via the shuffle button
   currentSong?: SongData | null;
-  userData?: UserData;
-  languageCounts?: LanguageCount;
-  availableSongbooks?: Songbook[];
+  userData: UserData;
 }
 
 function RandomSong({
-  songs,
+  songDB,
   currentSong = null,
   userData,
-  languageCounts,
-  availableSongbooks = [],
 }: RandomSongProps) {
   const { t } = useLingui();
   const navigate = useNavigate();
@@ -155,7 +152,6 @@ function RandomSong({
     { defaultValue: [] },
   );
   const {
-
     vocalRange,
     language,
     onlyFavorites,
@@ -184,10 +180,12 @@ function RandomSong({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentSong]);
 
+  const { songs, foreignOwner, scopedToSongbook } = useBaseSongs(songDB, userData);
+
   // Count songs eligible for browse before applying the user's filters.
   const relevantSongCount = useMemo(
-    () => filterBrowseSongs(songs, userData ?? null).length,
-    [songs, userData],
+    () => filterBrowseSongs(songDB.songs, userData).length,
+    [songDB.songs, userData],
   );
 
   // Expensive filter pipeline — depends only on the filters, not the ban list,
@@ -197,24 +195,27 @@ function RandomSong({
       applyFilters(
         songs,
         {
-
           vocalRange,
           language,
           onlyFavorites,
           selectedSongbookId,
         },
-        { userData: userData ?? null, languageCounts, availableSongbooks },
+        {
+          userData,
+          languageCounts: songDB.languages,
+          availableSongbooks: songDB.songbooks,
+          scopedToSongbook,
+        },
       ),
     [
       songs,
-
       vocalRange,
       language,
       onlyFavorites,
       selectedSongbookId,
       userData,
-      languageCounts,
-      availableSongbooks,
+      songDB,
+      scopedToSongbook,
     ],
   );
 
@@ -224,13 +225,18 @@ function RandomSong({
     [pool, currentSong, ignoreSeenSongs, bannedSongs],
   );
   const poolSize = pool.length;
+  const target = chosenSong && linkOptions({
+    to: "/song/$songId",
+    params: { songId: chosenSong.id },
+    search: foreignOwner ? { songbook: foreignOwner } : {},
+  });
 
   useEffect(() => {
-    if (pendingNavigation.current && chosenSong) {
+    if (pendingNavigation.current && target) {
       pendingNavigation.current = false;
-      navigate({ to: chosenSong.url() });
+      navigate(target);
     }
-  }, [chosenSong, navigate]);
+  }, [target, navigate]);
 
   const handleClick = () => {
     if (!chosenSong) {
@@ -252,12 +258,11 @@ function RandomSong({
           <Button
             size="icon"
             variant="circular"
-            asChild
+            asChild={!!target}
+            aria-label={t`Pick random song`}
             onClick={handleClick}
           >
-            <Link to={chosenSong?.url()}>
-              <Dices />
-            </Link>
+            {target ? <Link {...target}><Dices /></Link> : <Dices />}
           </Button>
         </TooltipTrigger>
         <TooltipContent>
