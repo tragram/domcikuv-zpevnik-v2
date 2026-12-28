@@ -985,6 +985,10 @@ msgstr "Font size"
 msgid "For best results:"
 msgstr "For best results:"
 
+#: src/web/routes/(auth)/login.tsx
+msgid "Forgot your password?"
+msgstr "Forgot your password?"
+
 #: src/web/features/Editor/components/YoutubeField.tsx
 msgid "Found: {resultTitle}"
 msgstr "Found: {resultTitle}"
@@ -1062,6 +1066,10 @@ msgstr "How to install"
 #: src/web/components/RandomSong.tsx
 msgid "I’m good"
 msgstr "I’m good"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "If your Google or GitHub account has the same email, log in with it below. Otherwise, ask an admin to set a new password for you."
+msgstr "If your Google or GitHub account has the same email, log in with it below. Otherwise, ask an admin to set a new password for you."
 
 #: src/web/components/IllustrationPopup.tsx
 msgid "Illustration"

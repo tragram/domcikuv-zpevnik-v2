@@ -985,6 +985,10 @@ msgstr "Velikost písma"
 msgid "For best results:"
 msgstr "Pro nejlepší výsledek:"
 
+#: src/web/routes/(auth)/login.tsx
+msgid "Forgot your password?"
+msgstr "Nepamatuješ si heslo?"
+
 #: src/web/features/Editor/components/YoutubeField.tsx
 msgid "Found: {resultTitle}"
 msgstr "Nalezeno: {resultTitle}"
@@ -1062,6 +1066,10 @@ msgstr "Jak nainstalovat"
 #: src/web/components/RandomSong.tsx
 msgid "I’m good"
 msgstr "Nechci"
+
+#: src/web/routes/(auth)/login.tsx
+msgid "If your Google or GitHub account has the same email, log in with it below. Otherwise, ask an admin to set a new password for you."
+msgstr "Pokud má tvůj účet Google nebo GitHub stejný e-mail, přihlas se níže přes něj. Jinak požádej správce webu, ať ti nastaví nové heslo."
 
 #: src/web/components/IllustrationPopup.tsx
 msgid "Illustration"

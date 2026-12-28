@@ -113,6 +113,19 @@ function LoginForm() {
                 readOnly={isLoading}
                 required
               />
+              {/* There is no way to send e-mails, so a password can't be reset by a link. */}
+              <details className="text-sm text-muted-foreground">
+                <summary className="w-fit cursor-pointer text-primary underline underline-offset-2">
+                  <Trans>Forgot your password?</Trans>
+                </summary>
+                <p className="mt-1">
+                  <Trans>
+                    If your Google or GitHub account has the same email, log in
+                    with it below. Otherwise, ask an admin to set a new password
+                    for you.
+                  </Trans>
+                </p>
+              </details>
             </div>
             <Button
               type="submit"
