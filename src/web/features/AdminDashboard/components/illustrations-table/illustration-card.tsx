@@ -7,17 +7,6 @@ import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { ActionButtons } from "../shared/action-buttons";
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "~/components/ui/alert-dialog";
-import {
   Dialog,
   DialogContent,
   DialogHeader,
@@ -30,6 +19,7 @@ import {
   useRestoreIllustration,
   useUpdateIllustration,
 } from "../../../../services/admin-hooks";
+import ConfirmationDialog from "~/components/dialogs/confirmation-dialog";
 import DeletePrompt from "~/components/dialogs/delete-prompt";
 import type { IllustrationSong } from "~/services/illustration-service";
 import type { IllustrationModifySchema } from "src/lib/contracts/api-types";
@@ -69,22 +59,15 @@ export function IllustrationCard({
     }
   };
 
+  // A failure keeps the confirmation open; the shared mutation toast reports it.
   const handleDeleteIllustration = async () => {
-    try {
-      await deleteMutation.mutateAsync(illustration.id);
-      toast.success("Illustration deleted successfully");
-    } catch {
-      /* the shared mutation toast already reported it */
-    }
+    await deleteMutation.mutateAsync(illustration.id);
+    toast.success("Illustration deleted successfully");
   };
 
   const handleRestoreIllustration = async () => {
-    try {
-      await restoreMutation.mutateAsync(illustration.id);
-      toast.success("Illustration restored successfully");
-    } catch {
-      /* the shared mutation toast already reported it */
-    }
+    await restoreMutation.mutateAsync(illustration.id);
+    toast.success("Illustration restored successfully");
   };
 
   const handleToggleActive = async () => {
@@ -174,8 +157,8 @@ export function IllustrationCard({
           </Button>
 
           {illustration.deleted ? (
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
+            <ConfirmationDialog
+              trigger={
                 <Button
                   variant="ghost"
                   size="sm"
@@ -184,28 +167,12 @@ export function IllustrationCard({
                 >
                   <RotateCcw className="h-3 w-3" />
                 </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle className="flex items-center gap-2">
-                    <RotateCcw className="h-5 w-5 text-success" />
-                    Restore Illustration
-                  </AlertDialogTitle>
-                  <AlertDialogDescription>
-                    Are you sure you want to restore this illustration?
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
-                  <AlertDialogAction
-                    onClick={handleRestoreIllustration}
-                    disabled={restoreMutation.isPending}
-                  >
-                    {restoreMutation.isPending ? "Restoring..." : "Restore"}
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
+              }
+              title="Restore Illustration"
+              description="Are you sure you want to restore this illustration?"
+              confirmText="Restore"
+              onConfirm={handleRestoreIllustration}
+            />
           ) : (
             <DeletePrompt
               onDelete={handleDeleteIllustration}

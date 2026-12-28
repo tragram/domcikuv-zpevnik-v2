@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import {
   AlertDialog,
@@ -24,8 +24,12 @@ export interface ConfirmationDialogProps {
   confirmText?: string;
   /** Text for the cancel button */
   cancelText?: string;
-  /** Callback when user confirms */
-  onConfirm: () => void | Promise<void>;
+  /**
+   * Callback when user confirms. Return the promise of a longer action: the
+   * dialog then stays open until it finishes, and if it fails, for another try.
+   * The caller reports the error.
+   */
+  onConfirm: () => void | Promise<unknown>;
   /** Callback when user cancels (optional) */
   onCancel?: () => void;
   /** Visual variant for the confirm button */
@@ -70,14 +74,25 @@ function ConfirmationDialog({
   confirmText ??= t`Continue`;
   cancelText ??= t`Cancel`;
   const [internalOpen, setInternalOpen] = useState(false);
-  
+  const [confirming, setConfirming] = useState(false);
+  const busy = isLoading || confirming;
+
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : internalOpen;
   const setOpen = isControlled ? controlledOnOpenChange! : setInternalOpen;
 
-  const handleConfirm = async () => {
-    await onConfirm();
-    setOpen(false);
+  const handleConfirm = async (event: MouseEvent) => {
+    // Radix would close the dialog right away.
+    event.preventDefault();
+    setConfirming(true);
+    try {
+      await onConfirm();
+      setOpen(false);
+    } catch (error) {
+      console.error("Confirmed action failed:", error);
+    } finally {
+      setConfirming(false);
+    }
   };
 
   const handleCancel = () => {
@@ -86,7 +101,7 @@ function ConfirmationDialog({
   };
 
   return (
-    <AlertDialog open={open} onOpenChange={setOpen}>
+    <AlertDialog open={open} onOpenChange={(next) => { if (next || !busy) setOpen(next); }}>
       {trigger && <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>}
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -96,15 +111,15 @@ function ConfirmationDialog({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={handleCancel} disabled={isLoading}>
+          <AlertDialogCancel onClick={handleCancel} disabled={busy}>
             {cancelText}
           </AlertDialogCancel>
           <AlertDialogAction
             onClick={handleConfirm}
-            disabled={isLoading}
+            disabled={busy}
             className={buttonVariants({ variant })}
           >
-            {isLoading ? t`Processing...` : confirmText}
+            {busy ? t`Processing...` : confirmText}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

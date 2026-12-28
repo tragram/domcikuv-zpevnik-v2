@@ -304,7 +304,7 @@ export function UsersTable({ adminApi }: UsersTableProps) {
                           </Button>
                           <DeletePrompt
                             onDelete={() =>
-                              deleteUserMutation.mutate(user.id, {
+                              deleteUserMutation.mutateAsync(user.id, {
                                 onSuccess: () => toast.success(`User deleted`),
                               })
                             }

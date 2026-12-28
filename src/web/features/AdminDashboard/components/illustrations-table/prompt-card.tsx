@@ -39,13 +39,10 @@ export function PromptCard({ prompt }: PromptCardProps) {
     }
   };
 
+  // A failure keeps the confirmation open; the shared mutation toast reports it.
   const handleDelete = async () => {
-    try {
-      await deleteMutation.mutateAsync(prompt.id);
-      toast.success("Prompt deleted successfully");
-    } catch {
-      /* the shared mutation toast already reported it */
-    }
+    await deleteMutation.mutateAsync(prompt.id);
+    toast.success("Prompt deleted successfully");
   };
 
   return (

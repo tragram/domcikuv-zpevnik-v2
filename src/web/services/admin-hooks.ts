@@ -541,38 +541,9 @@ export const useSetUserPassword = (adminApi: AdminApi) => {
 export const useDeleteUser = (adminApi: AdminApi) => {
   const queryClient = useQueryClient();
   return useMutation({
+    // The row stays until the server confirms: its confirmation dialog shows the
+    // progress, and would disappear with it.
     mutationFn: (userId: string) => deleteUserAdmin(adminApi.users, userId),
-    onMutate: async (userId) => {
-      await queryClient.cancelQueries({ queryKey: ["usersAdmin"] });
-
-      const previousData = queryClient.getQueriesData({
-        queryKey: ["usersAdmin"],
-      });
-
-      queryClient.setQueriesData(
-        { queryKey: ["usersAdmin"] },
-        (old: UsersResponse | undefined) => {
-          if (!old) return old;
-          return {
-            ...old,
-            users: old.users.filter((user) => user.id !== userId),
-            pagination: {
-              ...old.pagination,
-              total: old.pagination.total - 1,
-            },
-          };
-        },
-      );
-
-      return { previousData };
-    },
-    onError: (err, variables, context) => {
-      if (context?.previousData) {
-        context.previousData.forEach(([queryKey, data]) => {
-          queryClient.setQueryData(queryKey, data);
-        });
-      }
-    },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["usersAdmin"] });
     },

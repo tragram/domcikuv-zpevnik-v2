@@ -105,7 +105,7 @@ export function SongsSettingsMenu({ adminApi }: { adminApi: AdminApi }) {
         variant="destructive-outline"
         cancelText="Cancel"
         onConfirm={() =>
-          resetDB.mutate(undefined, {
+          resetDB.mutateAsync(undefined, {
             onSuccess: () => toast.success("Song database version reset"),
           })
         }

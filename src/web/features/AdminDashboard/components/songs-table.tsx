@@ -608,7 +608,7 @@ interface VersionHistoryTimelineProps {
   onApproveVersion: (input: VersionMutationInput & ApprovalChoices) => void;
   onRejectVersion: (input: VersionMutationInput) => void;
   onRestoreVersion: (input: VersionMutationInput) => void;
-  onDeleteVersion: (input: VersionMutationInput) => void;
+  onDeleteVersion: (input: VersionMutationInput) => Promise<unknown>;
   onSetCurrentVersion: (input: VersionMutationInput & { clearOfficial?: boolean }) => void;
   onDiff: (
     version: SongVersionDB,
@@ -695,7 +695,7 @@ interface SongTableRowProps extends VersionHistoryTimelineProps {
   isExpanded: boolean;
   onToggleExpand: (id: string) => void;
   onRestoreSong: (songId: string) => void;
-  onDeleteSong: (songId: string) => void;
+  onDeleteSong: (songId: string) => Promise<unknown>;
   onUpdateYoutube: (input: VersionMutationInput & { youtubeId: string }) => void;
   isYoutubeUpdatePending: boolean;
   hiddenColumns: readonly HideableColumn[];
@@ -1436,7 +1436,7 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
                       })
                     }
                     onDeleteSong={(songId) =>
-                      deleteSongMutation.mutate(songId, {
+                      deleteSongMutation.mutateAsync(songId, {
                         onSuccess: () => toast.success("Song deleted"),
                       })
                     }
@@ -1449,7 +1449,7 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
                     }
                     onRestoreVersion={restoreVersion}
                     onDeleteVersion={(input) =>
-                      deleteVersionMutation.mutate(
+                      deleteVersionMutation.mutateAsync(
                         input,
                         {
                           onSuccess: () => toast.success(

@@ -9,7 +9,7 @@ import { useSongsTableSettings } from "./songs-table-settings";
 
 const resetDB = vi.hoisted(() => vi.fn());
 vi.mock("~/services/admin-hooks", () => ({
-  useResetVersionDB: () => ({ mutate: resetDB, isPending: false }),
+  useResetVersionDB: () => ({ mutateAsync: resetDB, isPending: false }),
   useAutofillSettings: () => ({ data: undefined, isPending: true }),
   useSaveAutofillSettings: () => ({ isPending: false, reset: vi.fn() }),
 }));

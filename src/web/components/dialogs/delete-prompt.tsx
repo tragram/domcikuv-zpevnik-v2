@@ -4,7 +4,7 @@ import { VariantProps } from "class-variance-authority";
 import ConfirmationDialog from "./confirmation-dialog";
 
 type Props = {
-  onDelete: () => void | Promise<void>;
+  onDelete: () => void | Promise<unknown>;
   title: string;
   description: string;
   buttonText?: string;
