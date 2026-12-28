@@ -4,15 +4,14 @@ import { useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "~/lib/error-message";
 import { APP_NAME } from "~/lib/i18n";
-import { signIn, signUp } from "src/web/lib/auth-client";
+import { signUp } from "src/web/lib/auth-client";
 import { refreshUserData } from "~/hooks/use-user-data";
 import { AuthHeader } from "~/components/AuthHeader";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { redirectSearchSchema } from "~/types/types";
-import GithubIcon from "~/components/ui/github_icon";
-import GoogleIcon from "~/components/ui/google_icon";
+import { SocialLogin } from "~/components/SocialLogin";
 import { OfflineInlineNote } from "~/components/OfflineIndicator";
 import { useIsOnline } from "~/hooks/use-is-online";
 
@@ -35,8 +34,6 @@ function SignupForm() {
     setSignupError(errorMessage(error));
     setIsLoading(false);
   };
-  // The auth client returns the server's refusals, but a lost connection rejects.
-  const rejected = (error: unknown) => ({ error });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -58,12 +55,13 @@ function SignupForm() {
     setIsLoading(true);
     setSignupError(undefined);
 
+    // The auth client returns the server's refusals, but a lost connection rejects.
     const { error } = await signUp.email({
       name,
       email,
       password,
       callbackURL: safeRedirectURL,
-    }).catch(rejected);
+    }).catch((error: unknown) => ({ error }));
 
     if (error) {
       showError(error);
@@ -143,50 +141,16 @@ function SignupForm() {
             </span>
           )}
 
-          <div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
-            <span className="bg-background text-muted-foreground relative z-10 px-2">
-              <Trans>Or</Trans>
-            </span>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Button
-              variant="outline"
-              className="w-full"
-              type="button"
-              disabled={isLoading || !isOnline}
-              onClick={async () => {
-                setIsLoading(true);
-                setSignupError(undefined);
-                const { error } = await signIn.social({
-                  provider: "github",
-                  callbackURL: safeRedirectURL,
-                }).catch(rejected);
-                if (error) showError(error);
-              }}
-            >
-              <GithubIcon />
-              <Trans>Sign up with GitHub</Trans>
-            </Button>
-            <Button
-              variant="outline"
-              className="w-full"
-              type="button"
-              disabled={isLoading || !isOnline}
-              onClick={async () => {
-                setIsLoading(true);
-                setSignupError(undefined);
-                const { error } = await signIn.social({
-                  provider: "google",
-                  callbackURL: safeRedirectURL,
-                }).catch(rejected);
-                if (error) showError(error);
-              }}
-            >
-              <GoogleIcon />
-              <Trans>Sign up with Google</Trans>
-            </Button>
-          </div>
+          <SocialLogin
+            signUp
+            redirectURL={safeRedirectURL}
+            disabled={isLoading || !isOnline}
+            onStart={() => {
+              setIsLoading(true);
+              setSignupError(undefined);
+            }}
+            onError={showError}
+          />
         </div>
       </form>
 

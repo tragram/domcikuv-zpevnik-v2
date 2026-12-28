@@ -13,8 +13,7 @@ import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { redirectSearchSchema } from "~/types/types";
-import GithubIcon from "~/components/ui/github_icon";
-import GoogleIcon from "~/components/ui/google_icon";
+import { SocialLogin } from "~/components/SocialLogin";
 import { OfflineInlineNote } from "~/components/OfflineIndicator";
 import { useIsOnline } from "~/hooks/use-is-online";
 
@@ -130,71 +129,15 @@ function LoginForm() {
               {loginError}
             </span>
           )}
-          <div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
-            <span className="bg-background text-muted-foreground relative z-10 px-2">
-              <Trans>Or</Trans>
-            </span>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Button
-              variant="outline"
-              className="w-full"
-              type="button"
-              disabled={import.meta.env.DEV || isLoading || !isOnline}
-              onClick={() =>
-                signIn.social(
-                  {
-                    provider: "github",
-                    callbackURL: redirectURL,
-                  },
-                  {
-                    onRequest: () => {
-                      setIsLoading(true);
-                      setLoginError(undefined);
-                    },
-                    onSuccess: async () => {
-                      navigate({ href: redirectURL });
-                    },
-                    onError: (ctx) => {
-                      showError(ctx.error);
-                    },
-                  },
-                ).catch(showError)
-              }
-            >
-              <GithubIcon />
-              <Trans>Log in with GitHub</Trans>
-            </Button>
-            <Button
-              variant="outline"
-              className="w-full"
-              type="button"
-              disabled={isLoading || !isOnline}
-              onClick={() =>
-                signIn.social(
-                  {
-                    provider: "google",
-                    callbackURL: redirectURL,
-                  },
-                  {
-                    onRequest: () => {
-                      setIsLoading(true);
-                      setLoginError(undefined);
-                    },
-                    onSuccess: async () => {
-                      navigate({ href: redirectURL });
-                    },
-                    onError: (ctx) => {
-                      showError(ctx.error);
-                    },
-                  },
-                ).catch(showError)
-              }
-            >
-              <GoogleIcon />
-              <Trans>Log in with Google</Trans>
-            </Button>
-          </div>
+          <SocialLogin
+            redirectURL={redirectURL}
+            disabled={isLoading || !isOnline}
+            onStart={() => {
+              setIsLoading(true);
+              setLoginError(undefined);
+            }}
+            onError={showError}
+          />
         </div>
       </form>
 

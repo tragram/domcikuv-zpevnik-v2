@@ -1233,11 +1233,11 @@ msgstr "Přihlásit se"
 msgid "Log in to submit"
 msgstr "Pro odeslání se přihlas"
 
-#: src/web/routes/(auth)/login.tsx
+#: src/web/components/SocialLogin.tsx
 msgid "Log in with GitHub"
 msgstr "Přihlásit se přes GitHub"
 
-#: src/web/routes/(auth)/login.tsx
+#: src/web/components/SocialLogin.tsx
 msgid "Log in with Google"
 msgstr "Přihlásit se přes Google"
 
@@ -1560,8 +1560,7 @@ msgstr "Otevřít hledání"
 msgid "Open the song"
 msgstr "Otevřít píseň"
 
-#: src/web/routes/(auth)/login.tsx
-#: src/web/routes/(auth)/signup.tsx
+#: src/web/components/SocialLogin.tsx
 msgid "Or"
 msgstr "Nebo"
 
@@ -2154,11 +2153,11 @@ msgstr "Zaregistrovat se"
 msgid "Sign up for {APP_NAME}!"
 msgstr "Zaregistruj se do {APP_NAME}!"
 
-#: src/web/routes/(auth)/signup.tsx
+#: src/web/components/SocialLogin.tsx
 msgid "Sign up with GitHub"
 msgstr "Zaregistrovat se přes GitHub"
 
-#: src/web/routes/(auth)/signup.tsx
+#: src/web/components/SocialLogin.tsx
 msgid "Sign up with Google"
 msgstr "Zaregistrovat se přes Google"
 

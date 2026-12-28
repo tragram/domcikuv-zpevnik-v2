@@ -1233,11 +1233,11 @@ msgstr "Log in"
 msgid "Log in to submit"
 msgstr "Log in to submit"
 
-#: src/web/routes/(auth)/login.tsx
+#: src/web/components/SocialLogin.tsx
 msgid "Log in with GitHub"
 msgstr "Log in with GitHub"
 
-#: src/web/routes/(auth)/login.tsx
+#: src/web/components/SocialLogin.tsx
 msgid "Log in with Google"
 msgstr "Log in with Google"
 
@@ -1560,8 +1560,7 @@ msgstr "Open search"
 msgid "Open the song"
 msgstr "Open the song"
 
-#: src/web/routes/(auth)/login.tsx
-#: src/web/routes/(auth)/signup.tsx
+#: src/web/components/SocialLogin.tsx
 msgid "Or"
 msgstr "Or"
 
@@ -2154,11 +2153,11 @@ msgstr "Sign up"
 msgid "Sign up for {APP_NAME}!"
 msgstr "Sign up for {APP_NAME}!"
 
-#: src/web/routes/(auth)/signup.tsx
+#: src/web/components/SocialLogin.tsx
 msgid "Sign up with GitHub"
 msgstr "Sign up with GitHub"
 
-#: src/web/routes/(auth)/signup.tsx
+#: src/web/components/SocialLogin.tsx
 msgid "Sign up with Google"
 msgstr "Sign up with Google"
 
