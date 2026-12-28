@@ -78,3 +78,19 @@ it("holds nicknames set by admins to the same rules as everyone's", async () => 
   expect((await set("  ")).status).toBe(200);
   expect(saved()).toBeNull();
 });
+
+it("accepts only pictures without scripts as avatars", async () => {
+  const upload = (type: string, name: string) => {
+    const body = new FormData();
+    body.set("name", "Zoe");
+    body.set("nickname", "zoe");
+    body.set("isFavoritesPublic", "false");
+    body.set("avatarFile", new File(["data"], name, { type }));
+    return request("administrator", "/profile", { method: "PUT", body });
+  };
+  expect((await upload("image/svg+xml", "picture.svg")).status).toBe(400);
+  expect(put).not.toHaveBeenCalled();
+  expect((await upload("image/png", "picture.svg")).status).toBe(200);
+  expect(put).toHaveBeenCalledExactlyOnceWith(
+    expect.stringMatching(/^avatars\/.*\.png$/), expect.anything(), { httpMetadata: { contentType: "image/png" } });
+});

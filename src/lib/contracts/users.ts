@@ -83,6 +83,17 @@ export const updateUserProfileSchema = z.object({
   isFavoritesPublic: z.boolean(),
 });
 
+/**
+ * Allowed avatar formats and their file extensions. SVG must never be here: it
+ * can contain scripts, which would run for anyone who opens the file.
+ */
+export const AVATAR_EXTENSIONS: ReadonlyMap<string, string> = new Map([
+  ["image/jpeg", "jpg"],
+  ["image/png", "png"],
+  ["image/gif", "gif"],
+  ["image/webp", "webp"],
+]);
+
 export type UserProfileDB = null | {
   id: string;
   name: string;

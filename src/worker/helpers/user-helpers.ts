@@ -5,6 +5,7 @@ import { user, UserDB } from "src/lib/db/schema";
 import { moveToTrashR2 } from "./illustration-helpers";
 import type { auth } from "src/worker/auth";
 import {
+  AVATAR_EXTENSIONS,
   type CreateUserSchema,
   type UpdateUserSchema,
   type UserRoleFilter,
@@ -345,8 +346,8 @@ export const updateAvatar = async (
   userData: Awaited<ReturnType<typeof getUserProfile>>,
   avatarFile: File,
 ) => {
-  // generate new file name
-  const fileExtension = avatarFile.name.split(".").pop() || "jpg";
+  const fileExtension = AVATAR_EXTENSIONS.get(avatarFile.type);
+  if (!fileExtension) throw new HTTPException(400, { message: "Unsupported image format" });
   const fileName = `avatars/${userData.id}-${
     userData.nickname
   }-${Date.now()}.${fileExtension}`;

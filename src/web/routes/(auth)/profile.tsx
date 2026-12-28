@@ -37,6 +37,7 @@ import { Switch } from "~/components/ui/switch";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { redirectSearchSchema } from "~/types/types";
 import { ApiException, handleApiResponse } from "src/lib/contracts/jsend";
+import { AVATAR_EXTENSIONS } from "src/lib/contracts/users";
 import { errorMessage } from "~/lib/error-message";
 import { cn } from "~/lib/utils";
 type ProfileUpdateResponse = {
@@ -193,8 +194,8 @@ function RouteComponent() {
       return;
     }
 
-    if (!file.type.startsWith("image/")) {
-      toast.error(t`Please select an image file`);
+    if (!AVATAR_EXTENSIONS.has(file.type)) {
+      toast.error(t`Please select a JPG, PNG, GIF or WebP image`);
       return;
     }
 
@@ -399,7 +400,7 @@ function ProfilePictureSection({
             <input
               ref={fileInputRef}
               type="file"
-              accept="image/*"
+              accept={[...AVATAR_EXTENSIONS.keys()].join()}
               onChange={onAvatarChange}
               className="hidden"
             />
@@ -429,7 +430,7 @@ function ProfilePictureSection({
               )}
             </div>
             <p className="text-xs text-muted-foreground text-center max-w-xs">
-              <Trans>JPG, PNG, or GIF up to 5 MB.</Trans>
+              <Trans>JPG, PNG, GIF or WebP up to 5 MB.</Trans>
             </p>
           </div>
         </div>

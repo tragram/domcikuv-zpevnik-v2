@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { user } from "src/lib/db/schema";
 import {
+  AVATAR_EXTENSIONS,
   updateUserProfileSchema,
   type ProfileUpdateData,
   type UserProfileDB,
@@ -63,8 +64,8 @@ const profileApp = buildApp()
     const currentImage = currentUserProfile?.image;
 
     if (avatarFile && avatarFile.size > 0) {
-      if (!avatarFile.type.startsWith("image/")) {
-        return failJSend(c, "File must be an image!", 400, "FILE_NOT_IMAGE");
+      if (!AVATAR_EXTENSIONS.has(avatarFile.type)) {
+        return failJSend(c, "File must be a JPG, PNG, GIF or WebP image", 400, "FILE_NOT_IMAGE");
       }
       if (avatarFile.size > 5 * 1024 * 1024) {
         return failJSend(

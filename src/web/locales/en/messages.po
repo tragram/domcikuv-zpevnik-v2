@@ -1141,8 +1141,8 @@ msgid "John Doe"
 msgstr "John Doe"
 
 #: src/web/routes/(auth)/profile.tsx
-msgid "JPG, PNG, or GIF up to 5 MB."
-msgstr "JPG, PNG, or GIF up to 5 MB."
+msgid "JPG, PNG, GIF or WebP up to 5 MB."
+msgstr "JPG, PNG, GIF or WebP up to 5 MB."
 
 #: src/web/components/ToolbarSettings.tsx
 msgid "Keep screen on"
@@ -1638,8 +1638,8 @@ msgid "Please fix the errors before saving."
 msgstr "Please fix the errors before saving."
 
 #: src/web/routes/(auth)/profile.tsx
-msgid "Please select an image file"
-msgstr "Please select an image file"
+msgid "Please select a JPG, PNG, GIF or WebP image"
+msgstr "Please select a JPG, PNG, GIF or WebP image"
 
 #: src/web/routes/import.tsx
 msgid "Please wait while the lyrics are being fetched..."
