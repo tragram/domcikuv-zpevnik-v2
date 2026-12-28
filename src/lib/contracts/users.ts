@@ -21,14 +21,19 @@ export type PaginatedResponse<T, K extends string> = {
   };
 };
 
+const nicknameSchema = z
+  .string()
+  .max(NICKNAME_MAX_LENGTH, NICKNAME_TOO_LONG_MESSAGE)
+  .regex(NICKNAME_REGEX, NICKNAME_RULES_MESSAGE);
+
 export const createUserSchema = z.object({
   name: z.string(),
   email: z.string().email(),
   emailVerified: z.boolean().optional(),
   image: z.string().optional().nullable(),
-  // Pre-process empty strings into nulls before validation
+  // An empty nickname means none
   nickname: z
-    .preprocess((val) => (val === "" ? null : val), z.string().nullable())
+    .preprocess((val) => (typeof val === "string" ? val.trim() || null : val), nicknameSchema.nullable())
     .optional(),
   isTrusted: z.boolean().optional(),
   isAdmin: z.boolean().optional(),
@@ -74,11 +79,7 @@ export const updateUserProfileSchema = z.object({
     .string()
     .min(1, "Display name is required")
     .max(100, "Display name too long"),
-  nickname: z
-    .string()
-    .max(NICKNAME_MAX_LENGTH, NICKNAME_TOO_LONG_MESSAGE)
-    .regex(NICKNAME_REGEX, NICKNAME_RULES_MESSAGE)
-    .optional(),
+  nickname: nicknameSchema.optional(),
   isFavoritesPublic: z.boolean(),
 });
 

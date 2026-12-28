@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, like, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, like, ne, or, sql } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
 import { AppDatabase } from "src/lib/db/database";
 import { user, UserDB } from "src/lib/db/schema";
@@ -23,6 +23,20 @@ const SORT_COLUMNS = {
   email: sql`lower(${user.email})`,
   createdAt: user.createdAt,
   lastLogin: user.lastLogin,
+};
+
+/** Nicknames are the address of a shared session, so each can be used only once. */
+export const isNicknameTaken = async (db: AppDatabase, nickname: string, exceptUserId?: string) =>
+  !!(await db
+    .select({ id: user.id })
+    .from(user)
+    .where(and(eq(user.nickname, nickname), exceptUserId ? ne(user.id, exceptUserId) : undefined))
+    .get());
+
+const refuseTakenNickname = async (db: AppDatabase, nickname?: string | null, exceptUserId?: string) => {
+  if (nickname && await isNicknameTaken(db, nickname, exceptUserId)) {
+    throw new HTTPException(409, { message: "This nickname is already taken" });
+  }
 };
 
 export const getUsers = async (
@@ -134,6 +148,8 @@ export const createUser = async (
     }
   }
 
+  await refuseTakenNickname(db, userData.nickname);
+
   const newUser = await db
     .insert(user)
     .values({
@@ -202,6 +218,8 @@ export const updateUser = async (
       throw new HTTPException(409, { message: "A user with this email already exists" });
     }
   }
+
+  await refuseTakenNickname(db, userData.nickname, userId);
 
   await db
     .update(user)

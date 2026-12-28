@@ -49,7 +49,8 @@ import { errorMessage } from "~/lib/error-message";
 import DeletePrompt from "../../../components/dialogs/delete-prompt";
 import { UserEditsDialog } from "./user-edits-dialog";
 import { UserDB } from "src/lib/db/schema";
-import type { UserRoleFilter, UserSort } from "src/lib/contracts/users";
+import { NICKNAME_MAX_LENGTH } from "src/lib/nickname";
+import type { UpdateUserSchema, UserRoleFilter, UserSort } from "src/lib/contracts/users";
 
 interface UsersTableProps {
   adminApi: AdminApi;
@@ -391,10 +392,10 @@ function UserForm({
   isLoading,
 }: {
   user: UserDB | null;
-  onSave: (data: Partial<UserDB>) => void;
+  onSave: (data: UpdateUserSchema) => void;
   isLoading?: boolean;
 }) {
-  const [formData, setFormData] = useState({
+  const savedData = {
     name: user?.name || "",
     email: user?.email || "",
     nickname: user?.nickname || "",
@@ -402,13 +403,18 @@ function UserForm({
     isTrusted: user?.isTrusted || false,
     isAdmin: user?.isAdmin || false,
     isFavoritesPublic: user?.isFavoritesPublic || false,
-  });
+  };
+  const [formData, setFormData] = useState(savedData);
 
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        onSave(formData);
+        // Only what changed, so that an old nickname that breaks the rules
+        // doesn't block changes of anything else.
+        onSave(Object.fromEntries(
+          Object.entries(formData).filter(([key, value]) => value !== savedData[key as keyof typeof savedData]),
+        ));
       }}
       className="space-y-6"
     >
@@ -456,6 +462,7 @@ function UserForm({
           <Input
             id="nickname"
             value={formData.nickname}
+            maxLength={NICKNAME_MAX_LENGTH}
             onChange={(e) =>
               setFormData({ ...formData, nickname: e.target.value })
             }

@@ -1,4 +1,4 @@
-import { and, eq, ne } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { user } from "src/lib/db/schema";
 import {
   updateUserProfileSchema,
@@ -8,6 +8,7 @@ import {
 import {
   deleteAvatar,
   getUserProfile,
+  isNicknameTaken,
   updateAvatar,
 } from "../helpers/user-helpers";
 import { failJSend, successJSend } from "./responses";
@@ -43,24 +44,13 @@ const profileApp = buildApp()
     const db = c.var.db;
 
     // Handle Nickname Uniqueness
-    if (validated.nickname) {
-      // Check if ANY user exists with this nickname AND it is NOT the current user
-      const existingUser = await db
-        .select({ id: user.id })
-        .from(user)
-        .where(
-          and(eq(user.nickname, validated.nickname), ne(user.id, userData.id)),
-        )
-        .get();
-
-      if (existingUser) {
-        return failJSend(
-          c,
-          "This nickname is already taken. Please choose another.",
-          409, // Conflict status code
-          "NICKNAME_TAKEN",
-        );
-      }
+    if (validated.nickname && await isNicknameTaken(db, validated.nickname, userData.id)) {
+      return failJSend(
+        c,
+        "This nickname is already taken. Please choose another.",
+        409, // Conflict status code
+        "NICKNAME_TAKEN",
+      );
     }
 
     let newImageUrl: string | null = null;

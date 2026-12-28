@@ -40,6 +40,8 @@ const request = (userId: string, path: string, init?: RequestInit) =>
     .route("/profile", profileApp)
     .onError((error, c) => c.text(error.message, error instanceof HTTPException ? error.status : 500))
     .request(path, init, env);
+const json = (method: string, body: unknown): RequestInit =>
+  ({ method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 
 it("lets only admins into the administration", async () => {
   await addUser("trusted-user", { isTrusted: true });
@@ -60,4 +62,19 @@ it("sorts users across all pages", async () => {
   expect(await names("sort=name&order=asc&offset=2")).toEqual(["Cyril", "eva"]);
   expect(await names("sort=lastLogin&order=desc")).toEqual(["bara", "Cyril"]);
   expect((await request("administrator", "/admin/users?sort=password")).status).toBe(400);
+});
+
+it("holds nicknames set by admins to the same rules as everyone's", async () => {
+  await addUser("reader-user");
+  const set = (nickname: string) => request("administrator", "/admin/users/reader-user", json("PATCH", { nickname }));
+  const saved = () => sqlite.prepare("SELECT nickname FROM user WHERE id = 'reader-user'").get()?.nickname;
+  expect((await set("not / valid")).status).toBe(400);
+  expect((await set("x".repeat(31))).status).toBe(400);
+  expect((await set("zoe")).status).toBe(409);
+  expect(saved()).toBeNull();
+  expect((await set(" Žluťoučký ")).status).toBe(200);
+  expect(saved()).toBe("Žluťoučký");
+  expect((await set("Žluťoučký")).status).toBe(200);
+  expect((await set("  ")).status).toBe(200);
+  expect(saved()).toBeNull();
 });
