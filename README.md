@@ -41,7 +41,7 @@ Changing the chordpro files does not affect the production website. However, you
 ### File format
 Each folder contains a `song.yaml` manifest with the official version, the exported versions, and the illustration prompts. Sheets are named `v1.pro`, `v2.pro`, and so on. Their database IDs, labels, descriptions, UTC dates, revisions, and YouTube IDs are stored in YAML. A number stays tied to its version ID. Archived versions keep their numbers reserved, including when a song temporarily has no exported sheets.
 
-GitHub sync includes published, unmerged versions. An imported version becomes eligible after its initial revision. The R2 backup includes the full version history. The build serves illustrations at `/songs/<song-id>/<prompt>/...` and also publishes legacy thumbnails during the URL cutover. After deploying the build, run `pnpm exec tsx scripts/migrate-illustration-urls.ts --apply` to update existing production D1 URLs. The migration verifies the deployed image files before changing any rows.
+GitHub sync includes published, unmerged versions. An imported version becomes eligible after its initial revision. The R2 backup includes the full version history. The build serves illustrations at `/songs/<song-id>/<prompt>/...` and still publishes thumbnails at their old `/songs/illustrations/...` addresses.
 
 A song shall have the following preamble (tempo may be left empty - it's currently not used):
 ```chordpro
