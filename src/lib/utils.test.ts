@@ -14,6 +14,16 @@ describe("guessLanguage", () => {
     expect(guessLanguage("Řekla: ľúbim ťa")).toBe("czech");
   });
 
+  it("reads only the lyrics, also inside words split by chords", () => {
+    expect(guessLanguage("{comment: Předehra}\nWhat would you do with that")).toBe("english");
+    expect(guessLanguage("Žijem a n[C]ie")).toBe("slovak");
+  });
+
+  it("waits for enough words of lyrics", () => {
+    expect(guessLanguage("{title: Tři slova}\n[Ami]Já bych řekl", 4)).toBeUndefined();
+    expect(guessLanguage("{title: Tři slova}\n[Ami]Já bych řekl že", 4)).toBe("czech");
+  });
+
   it("detects English via common function words", () => {
     expect(
       guessLanguage("I know because I'm the one which would know the truth"),

@@ -1,4 +1,12 @@
-export function guessLanguage(lyrics: string) {
+const ENGLISH_WORDS =
+  /(?<![\p{L}'’])(the|you|and|your|with|of|that|this|what|when|would|which|because|i['’]m|don['’]t|it['’]s|i['’]ll)(?![\p{L}'’])/giu;
+
+/** Undefined if the language isn't clear, or if there are fewer than `minWords` words of lyrics. */
+export function guessLanguage(chordpro: string, minWords = 0) {
+  // Chords can split words, and directives aren't always in the song's language.
+  const lyrics = chordpro.replace(/\{[^}]*\}|\[[^\]]*\]/g, "");
+  if ((lyrics.match(/\p{L}{2,}/gu) ?? []).length < minWords) return undefined;
+
   // extremely basic heuristic to guess which language a song is
   // apart from special characters and words it also takes into account the prior of importing that actual language...
   if (/[řěů]/i.test(lyrics)) return "czech";
@@ -8,15 +16,7 @@ export function guessLanguage(lyrics: string) {
     return /[ľĺŕôä]|(?<!\p{L})(som|nie|čo|sa)(?!\p{L})/iu.test(lyrics) ? "slovak" : "czech";
   }
 
-  if (
-    (lyrics.match(/ the /g) || []).length > 3 ||
-    lyrics.search("would") !== -1 ||
-    lyrics.search("which") !== -1 ||
-    lyrics.search("because") !== -1 ||
-    lyrics.search("I'm") !== -1
-  ) {
-    return "english";
-  }
+  if ((lyrics.match(ENGLISH_WORDS) ?? []).length >= 3) return "english";
 
   if (
     lyrics.search("ñ") !== -1 ||

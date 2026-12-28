@@ -51,7 +51,7 @@ import ContentEditor, { ContentEditorRef } from "./ContentEditor";
 import "./Editor.css";
 import { DEFAULT_EDITOR_SETTINGS, EditorSettings } from "./EditorSettings";
 import EditorToolbar, { type SavedSubmission } from "./EditorToolbar";
-import { editorStateFromSong } from "./editor-state";
+import { editorStateFromSong, withContent } from "./editor-state";
 import MetadataEditor from "./MetadataEditor";
 import { tidySheet } from "./sheet-review";
 import type { AiEdit } from "./components/AiReviewPanel";
@@ -432,11 +432,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
         const metadata = Object.fromEntries(
           Object.entries(parsed.metadata).filter(([, value]) => value !== ""),
         );
-        setEditorState((prev) => ({
-          ...prev,
-          ...metadata,
-          chordpro: parsed.chordpro,
-        }));
+        setEditorState((prev) => withContent(prev, parsed.chordpro, metadata, !songData));
       };
       reader.onerror = () => {
         console.error("Reading the uploaded file failed:", reader.error);
@@ -456,6 +452,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
     setEditorState((prev) => ({
       ...prev,
       [field]: value,
+      ...(field === "language" && { languageGuessed: false }),
     }));
   };
 
@@ -466,11 +463,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
 
   const updateContent = (content: string) => {
     const extracted = parseMetadata(content);
-    setEditorState((prev) => ({
-      ...prev,
-      ...extracted,
-      chordpro: content,
-    }));
+    setEditorState((prev) => withContent(prev, content, extracted, !songData));
   };
 
   const convertEnglishChords = useCallback(() => {

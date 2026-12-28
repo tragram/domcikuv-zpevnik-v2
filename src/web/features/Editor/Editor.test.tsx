@@ -20,6 +20,7 @@ type Actions = {
   pendingAiEdit: unknown;
   onAcceptAiEdit: (content: string) => void;
   updateMetadata: (field: string, value: string) => void;
+  setEditorContent: (content: string) => void;
   onSubmitSuccess: (saved: { songId: string; versionId: string; pending: boolean }) => void;
 };
 const actions = vi.hoisted(() => ({}) as Actions);
@@ -158,6 +159,43 @@ it("still knows after a reload whether anything was changed", async () => {
   act(() => actions.updateMetadata("capo", "2"));
   await reload("third");
   expect(actions.canBeSubmitted).toBe(false);
+});
+
+const CZECH = "{start_of_verse}\n[C]Řekni mi\n{end_of_verse}\n" + "něco dalšího ".repeat(20);
+const ENGLISH = "when you would be with me ".repeat(8);
+const language = () => JSON.parse(localStorage.getItem("editor/state")!).language;
+
+it("guesses the language of a new song once there is enough text, and follows the text", () => {
+  act(() => actions.setEditorContent("[C]Řekni mi"));
+  expect(language()).toBe("other");
+  act(() => actions.setEditorContent(CZECH));
+  expect(language()).toBe("czech");
+  act(() => actions.setEditorContent(ENGLISH));
+  expect(language()).toBe("english");
+});
+
+it.each(["other", "czech", "finnish"])("never replaces a language chosen by a person: %s", async (chosen) => {
+  act(() => actions.setEditorContent(CZECH));
+  act(() => actions.updateMetadata("language", chosen));
+  act(() => actions.setEditorContent(ENGLISH));
+  expect(language()).toBe(chosen);
+  await act(async () => root.render(withI18n(<Editor key="reload" />)));
+  act(() => actions.setEditorContent(ENGLISH + ENGLISH));
+  expect(language()).toBe(chosen);
+});
+
+it("keeps the language written in the sheet", () => {
+  act(() => actions.setEditorContent("{language: finnish}\n" + ENGLISH));
+  act(() => actions.setEditorContent(ENGLISH));
+  expect(language()).toBe("finnish");
+});
+
+it("doesn't guess the language of a song that already exists", async () => {
+  const song = new SongData({ id: "song", versionId: "v", title: "Song", artist: "Artist", chordpro: "[C]Text",
+    language: "other", publishedVersionIds: ["v"], externalSource: null, createdAt: "2026-01-01", updatedAt: "2026-01-01" });
+  await act(async () => root.render(withI18n(<Editor key="existing" songData={song} />)));
+  act(() => actions.setEditorContent(ENGLISH));
+  expect(JSON.parse(localStorage.getItem("editor/state/song/unversioned")!).language).toBe("other");
 });
 
 it("says that there is no backup to bring back", () => {

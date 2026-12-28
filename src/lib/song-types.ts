@@ -5,7 +5,10 @@ export type int = number; // dumb TS doesn't have int...
 
 export type ChordPro = string;
 
-export type EditorState = EditorSubmitSchemaInput;
+export type EditorState = EditorSubmitSchemaInput & {
+  /** For new songs: true if the editor guessed the language, false if a person set it. */
+  languageGuessed?: boolean;
+};
 
 export const SONG_LANGUAGES = [
   "all",
