@@ -67,6 +67,9 @@ export const layoutSettingsValues: Record<
   },
 };
 
+/** In "Scroll", the song always takes the whole width in a single column. */
+const columnsUnavailable = (layout: LayoutSettings) => layout.fitScreenMode === "fitX";
+
 export const layoutSettingsClassNames = (layout: LayoutSettings) => {
   return [
     layout.repeatPartsChords ? "" : "repeated-chords-hidden",
@@ -105,7 +108,8 @@ export const LayoutSettingsToolbar: React.FC<{
         size="icon"
         variant="circular"
         className="max-[525px]:hidden"
-        isActive={layout.multiColumns}
+        isActive={layout.multiColumns && !columnsUnavailable(layout)}
+        disabled={columnsUnavailable(layout)}
         aria-label={t`Multicolumn view`}
         onClick={() =>
           actions.setLayoutSettings({ multiColumns: !layout.multiColumns })
@@ -224,6 +228,7 @@ export const LayoutSettingsDropdownSection: React.FC = () => {
           <DropdownMenuCheckboxItem
             key={k}
             checked={layoutSettings[k]}
+            disabled={(k === "multiColumns" || k === "smartColumns") && columnsUnavailable(layoutSettings)}
             onCheckedChange={() =>
               ["repeatParts", "repeatPartsChords"].includes(k)
                 ? setBothSettings({ [k]: !layoutSettings[k] })
