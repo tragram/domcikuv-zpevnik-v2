@@ -45,3 +45,27 @@ it.each([
   expect(value("SELECT count(*) FROM song_version")).toBe(1);
   expect(value("SELECT count(*) FROM favorites")).toBe(favorites);
 });
+
+it("lets only an admin bring a deleted song back by creating it again", async () => {
+  await submit("admin");
+  sqlite.exec("UPDATE song SET deleted = 1");
+  for (const userId of ["ordinary", "trusted"]) {
+    const response = await submit(userId);
+    expect(response.status).toBe(409);
+    expect(await response.text()).toContain("This song was deleted");
+  }
+  expect(value("SELECT deleted FROM song")).toBe(1);
+
+  expect((await submit("admin", { chordpro: "[G]New text" })).status).toBe(200);
+  expect(value("SELECT deleted FROM song")).toBe(0);
+  expect(value("SELECT chordpro FROM song_version WHERE id = (SELECT current_version_id FROM song)")).toBe("[G]New text");
+  expect(value("SELECT count(*) FROM song_version")).toBe(2);
+});
+
+it("leaves the deleted song as it was if the new version can't be saved", async () => {
+  await submit("admin");
+  sqlite.exec("PRAGMA foreign_keys = OFF; UPDATE song SET deleted = 1, current_illustration_id = 'picture'");
+  expect((await submit("admin", { baseVersionId: "unknown" })).status).toBe(404);
+  expect(value("SELECT deleted FROM song")).toBe(1);
+  expect(value("SELECT current_illustration_id FROM song")).toBe("picture");
+});

@@ -1,6 +1,6 @@
 import { HTTPException } from "hono/http-exception";
 import { versionNumbers } from "./song-versions/numbering";
-import { importVersionIdsWithSheetChanges } from "./song-versions/revisions";
+import { importVersionIdsWithSheetChanges, versionActor } from "./song-versions/revisions";
 import { withSubmission } from "src/lib/song-submission";
 import {
   and,
@@ -452,8 +452,27 @@ export const createSong = async (
 
   const existingSong = await db.query.song.findFirst({
     where: eq(song.id, songId),
-    columns: { id: true },
+    columns: { deleted: true, currentIllustrationId: true },
   });
+
+  if (existingSong?.deleted) {
+    // Bringing a song back is up to admins, as in the dashboard. An import isn't
+    // a decision to do so: search only offers songs that weren't deleted.
+    if (importId || !(await versionActor(db, userId)).isAdmin) {
+      throw new HTTPException(409, { message: "This song was deleted. Only an admin can bring it back." });
+    }
+    // Its illustrations were deleted with it.
+    await db.update(song)
+      .set({ deleted: false, currentIllustrationId: null, updatedAt: now })
+      .where(eq(song.id, songId));
+    try {
+      const newVersion = await createSongVersion(db, { ...submission, makeOfficialOnPublish: true }, songId, userId);
+      return { newSong: await getSongBase(db, songId), newVersion };
+    } catch (error) {
+      await db.update(song).set({ ...existingSong, updatedAt: new Date() }).where(eq(song.id, songId));
+      throw error;
+    }
+  }
 
   if (!existingSong) {
     await db.insert(song).values({
