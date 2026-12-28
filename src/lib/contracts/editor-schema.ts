@@ -117,9 +117,12 @@ export const editorSubmitSchema = z.object({
     }),
 });
 
-export const editorUpdateSchema = editorSubmitSchema.extend({
-  publish: z.boolean().optional(),
+export const editorCreateSchema = editorSubmitSchema.extend({
   addToFavorites: z.boolean().optional(),
+});
+
+export const editorUpdateSchema = editorCreateSchema.extend({
+  publish: z.boolean().optional(),
 });
 
 // Put undefined first: wrapping a transforming field in .partial() can turn an

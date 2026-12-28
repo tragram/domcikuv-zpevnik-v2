@@ -149,6 +149,7 @@ msgid "Add to songbook"
 msgstr "Add to songbook"
 
 #: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/features/Editor/NewSongDialog.tsx
 msgid "Add to your favorites"
 msgstr "Add to your favorites"
 
@@ -348,6 +349,7 @@ msgstr "Bridge"
 
 #: src/web/components/dialogs/confirmation-dialog.tsx
 #: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/features/Editor/NewSongDialog.tsx
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 #: src/web/lib/log-out.ts
 #: src/web/routes/(auth)/profile.tsx
@@ -1992,6 +1994,7 @@ msgid "Saving..."
 msgstr "Saving..."
 
 #: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/features/Editor/NewSongDialog.tsx
 msgid "Saving…"
 msgstr "Saving…"
 
@@ -2297,6 +2300,7 @@ msgid "Submissions"
 msgstr "Submissions"
 
 #: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/features/Editor/NewSongDialog.tsx
 msgid "Submit"
 msgstr "Submit"
 
@@ -2306,6 +2310,7 @@ msgid "Submit changes"
 msgstr "Submit changes"
 
 #: src/web/features/Editor/EditorToolbar.tsx
+#: src/web/features/Editor/NewSongDialog.tsx
 msgid "Submit new song"
 msgstr "Submit new song"
 

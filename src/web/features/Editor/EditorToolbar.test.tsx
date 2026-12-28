@@ -56,11 +56,18 @@ const pressSave = async () => {
   expect(event.defaultPrevented).toBe(true);
 };
 
-it("submits a new song with Ctrl+S", async () => {
+it.each([true, false])("asks before submitting a new song with Ctrl+S (add to favorites: %s)", async (favorite) => {
   await render();
   await pressSave();
-  expect(submitSongVersion).toHaveBeenCalledOnce();
   expect(onAttemptSubmit).toHaveBeenCalledOnce();
+  expect(submitSongVersion).not.toHaveBeenCalled();
+  const dialog = document.querySelector('[role="dialog"]')!;
+  const checkbox = dialog.querySelector<HTMLButtonElement>('[role="checkbox"]')!;
+  expect(checkbox.getAttribute("aria-checked")).toBe("true");
+  if (!favorite) await act(async () => checkbox.click());
+  await act(async () => [...dialog.querySelectorAll("button")].find((button) => button.textContent === "Submit")!.click());
+  expect(submitSongVersion).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({ title: "Song" }), undefined, expect.objectContaining({ addToFavorites: favorite }));
 });
 
 it("opens the save options of an existing song, and doesn't confirm them on a second Ctrl+S", async () => {

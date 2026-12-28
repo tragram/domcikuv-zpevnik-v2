@@ -54,7 +54,9 @@ export const submitSongVersion = async (
           param: { id: songId },
           json: { ...payload, ...options },
         })
-      : client.api.editor.$post({ json: payload }),
+      : client.api.editor.$post({
+          json: { ...payload, addToFavorites: options?.addToFavorites },
+        }),
   );
 };
 

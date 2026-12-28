@@ -149,6 +149,7 @@ msgid "Add to songbook"
 msgstr "Přidat do zpěvníku"
 
 #: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/features/Editor/NewSongDialog.tsx
 msgid "Add to your favorites"
 msgstr "Přidat do oblíbených"
 
@@ -348,6 +349,7 @@ msgstr "Bridge"
 
 #: src/web/components/dialogs/confirmation-dialog.tsx
 #: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/features/Editor/NewSongDialog.tsx
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 #: src/web/lib/log-out.ts
 #: src/web/routes/(auth)/profile.tsx
@@ -1992,6 +1994,7 @@ msgid "Saving..."
 msgstr "Ukládám..."
 
 #: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/features/Editor/NewSongDialog.tsx
 msgid "Saving…"
 msgstr "Ukládám…"
 
@@ -2297,6 +2300,7 @@ msgid "Submissions"
 msgstr "Příspěvky"
 
 #: src/web/features/Editor/EditorSubmitDialog.tsx
+#: src/web/features/Editor/NewSongDialog.tsx
 msgid "Submit"
 msgstr "Odeslat"
 
@@ -2306,6 +2310,7 @@ msgid "Submit changes"
 msgstr "Odeslat změny"
 
 #: src/web/features/Editor/EditorToolbar.tsx
+#: src/web/features/Editor/NewSongDialog.tsx
 msgid "Submit new song"
 msgstr "Odeslat novou píseň"
 

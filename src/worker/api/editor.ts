@@ -21,7 +21,7 @@ import { setSongbookEntry } from "../helpers/favorite-helpers";
 import { aiRequest } from "../helpers/ai-request";
 import {
   autofillChordproSchema,
-  editorSubmitSchema,
+  editorCreateSchema,
   editorUpdateSchema,
 } from "src/lib/contracts/editor-schema";
 
@@ -176,8 +176,9 @@ const editorApp = buildApp()
       return successJSend(c, { chordpro: filledChordpro });
     },
   )
-  .post("/", zValidatorJSend("json", editorSubmitSchema), async (c) => {
-    const submission = c.req.valid("json");
+  .post("/", zValidatorJSend("json", editorCreateSchema), async (c) => {
+    // Older versions of the app don't ask, and always add the song.
+    const { addToFavorites = true, ...submission } = c.req.valid("json");
     const userId = c.var.USER?.id;
 
     if (!userId) {
@@ -186,15 +187,17 @@ const editorApp = buildApp()
 
     const db = c.var.db;
     const result = await createSong(db, submission, userId);
-    try {
-      // Pin the author's songbook to their new version so it shows for them
-      // regardless of approval status (also adds it to their favorites).
-      await setSongbookEntry(db, userId, result.newSong.id, {
-        pinnedVersionId: result.newVersion.id,
-      });
-    } catch (error) {
-      // Non-fatal: the song itself is saved.
-      console.error("Could not pin the new song to the songbook:", error);
+    if (addToFavorites) {
+      try {
+        // Pin the author's songbook to their new version so it shows for them
+        // regardless of approval status.
+        await setSongbookEntry(db, userId, result.newSong.id, {
+          pinnedVersionId: result.newVersion.id,
+        });
+      } catch (error) {
+        // Non-fatal: the song itself is saved.
+        console.error("Could not pin the new song to the songbook:", error);
+      }
     }
     return successJSend(c, {
       song: result.newSong,

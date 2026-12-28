@@ -44,6 +44,7 @@ import { hasPendingAppUpdate, holdAppReload } from "~/services/app-updates";
 import { refreshSongVersions } from "~/services/version-service";
 import { OfflineToolbarBadge } from "~/components/OfflineIndicator";
 import { EditorSubmitDialog, type EditorSaveChoice } from "./EditorSubmitDialog";
+import { NewSongDialog } from "./NewSongDialog";
 
 export interface SavedSubmission {
   songId: string;
@@ -129,7 +130,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
         toast.error(t`Failed to start illustration generation`);
       });
   };
-  const handleSubmit = async (publish = isApprovalMode, choice?: EditorSaveChoice) => {
+  const handleSubmit = async (publish = isApprovalMode, choice?: Partial<EditorSaveChoice>) => {
     setIsSubmitting(true);
 
     // Cast directly to EditorState here. This reassures TypeScript that
@@ -259,10 +260,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const requestSubmit = (publish = isApprovalMode) => {
-    if (songData) setConfirmation({ publish });
-    else void handleSubmit(publish);
-  };
+  const requestSubmit = (publish = isApprovalMode) => setConfirmation({ publish });
 
   return (
     <div
@@ -404,6 +402,9 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
       {confirmation && songData && userData && <EditorSubmitDialog song={songData} state={editorState}
         actor={userData.profile} publishing={confirmation.publish} submitting={isSubmitting}
         onClose={() => setConfirmation(null)} onConfirm={(choice) => void handleSubmit(confirmation.publish, choice)} />}
+      {confirmation && !songData && userData && <NewSongDialog title={`${editorState.artist} – ${editorState.title}`}
+        submitting={isSubmitting} onClose={() => setConfirmation(null)}
+        onConfirm={(choice) => void handleSubmit(confirmation.publish, choice)} />}
     </div>
   );
 };
