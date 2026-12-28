@@ -12,11 +12,7 @@ import {
 
 export const userRoutes = buildApp()
   .get("/", zValidatorJSend("query", userSearchSchema), async (c) => {
-    const { search, limit, offset, role } = c.req.valid("query");
-    return successJSend(
-      c,
-      await getUsers(c.var.db, search, limit, offset, role),
-    );
+    return successJSend(c, await getUsers(c.var.db, c.req.valid("query")));
   })
   .post("/", zValidatorJSend("json", createUserSchema), async (c) => {
     const userData = c.req.valid("json");

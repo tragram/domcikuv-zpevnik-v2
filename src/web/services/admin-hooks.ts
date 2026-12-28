@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { refreshSongVersions, type VersionMutationInput } from "./version-service";
 import { songQueryKeys } from "./song-query-keys";
@@ -21,7 +21,7 @@ import {
   SUMMARY_PROMPT_VERSIONS,
   type IllustrationDefaults,
 } from "src/lib/contracts/image-generation";
-import type { CreateUserSchema, UpdateUserSchema, UserRoleFilter, UsersResponse } from "src/lib/contracts/users";
+import type { CreateUserSchema, UpdateUserSchema, UserSearchSchema, UsersResponse } from "src/lib/contracts/users";
 import { makeApiRequest } from "src/lib/contracts/jsend";
 import {
   deleteVersionAdmin,
@@ -88,22 +88,13 @@ export const useVersionsAdmin = (adminApi: AdminApi) =>
 
 export const useUsersAdmin = (
   adminApi: AdminApi,
-  params: {
-    limit: number;
-    offset: number;
-    search?: string;
-    role?: UserRoleFilter;
-  },
+  params: Partial<UserSearchSchema>,
 ) =>
   useQuery({
-    queryKey: [
-      "usersAdmin",
-      params.limit,
-      params.offset,
-      params.search,
-      params.role,
-    ],
+    queryKey: ["usersAdmin", params],
     queryFn: () => fetchUsersAdmin(adminApi.users, params),
+    // Keep showing the table while another page or order loads.
+    placeholderData: keepPreviousData,
   });
 
 export const useUpdateSong = (adminApi: AdminApi) => {

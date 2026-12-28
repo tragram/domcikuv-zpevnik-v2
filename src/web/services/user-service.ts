@@ -2,7 +2,7 @@ import { UserDB } from "src/lib/db/schema/auth.schema";
 import client from "src/worker/api-client";
 import { makeApiRequest } from "src/lib/contracts/jsend";
 import type { SessionsResponseData } from "src/lib/contracts/session-sync";
-import type { CreateUserSchema, SetUserPasswordSchema, UpdateUserSchema, UserRoleFilter, UsersResponse } from "src/lib/contracts/users";
+import type { CreateUserSchema, SetUserPasswordSchema, UpdateUserSchema, UserSearchSchema, UsersResponse } from "src/lib/contracts/users";
 
 import { quickRequest } from "~/lib/error-message";
 import { parseDBDates } from "./song-service";
@@ -24,13 +24,6 @@ const parseUserDates = (user: UserFromAPI): UserDB => ({
   updatedAt: new Date(user.updatedAt),
   lastLogin: new Date(user.lastLogin),
 });
-
-interface UserSearchParams {
-  search?: string;
-  role?: UserRoleFilter;
-  limit?: number;
-  offset?: number;
-}
 
 export async function fetchProfile(): Promise<UserProfileDB> {
   const profile = await makeApiRequest(client.api.profile.$get);
@@ -63,13 +56,15 @@ export async function fetchActiveSessions(): Promise<SessionsResponseData> {
  */
 export async function fetchUsersAdmin(
   api: UsersApi,
-  params?: UserSearchParams,
+  params?: Partial<UserSearchSchema>,
 ): Promise<UsersResponse> {
   const response = await makeApiRequest(() =>
     api.$get({
       query: {
         search: params?.search,
         role: params?.role,
+        sort: params?.sort,
+        order: params?.order,
         limit: params?.limit?.toString(),
         offset: params?.offset?.toString(),
       },

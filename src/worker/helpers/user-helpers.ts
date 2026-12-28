@@ -1,14 +1,15 @@
-import { and, count, desc, eq, like, or } from "drizzle-orm";
+import { and, asc, count, desc, eq, like, or, sql } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
 import { AppDatabase } from "src/lib/db/database";
 import { user, UserDB } from "src/lib/db/schema";
 import { moveToTrashR2 } from "./illustration-helpers";
 import type { auth } from "src/worker/auth";
-import type {
-  CreateUserSchema,
-  UpdateUserSchema,
-  UserRoleFilter,
-  UsersResponse,
+import {
+  type CreateUserSchema,
+  type UpdateUserSchema,
+  type UserRoleFilter,
+  type UserSearchSchema,
+  type UsersResponse,
 } from "src/lib/contracts/users";
 
 const ROLE_CONDITIONS: Record<UserRoleFilter, ReturnType<typeof eq>> = {
@@ -17,12 +18,16 @@ const ROLE_CONDITIONS: Record<UserRoleFilter, ReturnType<typeof eq>> = {
   verified: eq(user.emailVerified, true),
 };
 
+const SORT_COLUMNS = {
+  name: sql`lower(${user.name})`,
+  email: sql`lower(${user.email})`,
+  createdAt: user.createdAt,
+  lastLogin: user.lastLogin,
+};
+
 export const getUsers = async (
   db: AppDatabase,
-  search?: string,
-  limit = 50,
-  offset = 0,
-  role?: UserRoleFilter,
+  { search, limit, offset, role, sort, order }: UserSearchSchema,
 ): Promise<UsersResponse> => {
   // Build where clause for search
   let searchClause = undefined;
@@ -48,6 +53,9 @@ export const getUsers = async (
       ? and(searchClause, roleClause)
       : (roleClause ?? searchClause);
 
+  // The id keeps the pages stable when the sorted values are equal.
+  const orderBy = [(order === "asc" ? asc : desc)(SORT_COLUMNS[sort]), asc(user.id)];
+
   // Execute queries with proper where clause handling
   const [
     users,
@@ -57,21 +65,13 @@ export const getUsers = async (
     trustedCountResult,
     verifiedCountResult,
   ] = await Promise.all([
-    // Users query with conditional where clause
-    listClause
-      ? db
-          .select()
-          .from(user)
-          .where(listClause)
-          .orderBy(desc(user.createdAt))
-          .limit(limit)
-          .offset(offset)
-      : db
-          .select()
-          .from(user)
-          .orderBy(desc(user.createdAt))
-          .limit(limit)
-          .offset(offset),
+    db
+      .select()
+      .from(user)
+      .where(listClause)
+      .orderBy(...orderBy)
+      .limit(limit)
+      .offset(offset),
 
     // Count for pagination (search + role).
     listClause

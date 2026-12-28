@@ -50,12 +50,18 @@ export type SetUserPasswordSchema = z.infer<typeof setUserPasswordSchema>;
 export const USER_ROLE_FILTERS = ["admin", "trusted", "verified"] as const;
 export type UserRoleFilter = (typeof USER_ROLE_FILTERS)[number];
 
+export const USER_SORTS = ["name", "email", "createdAt", "lastLogin"] as const;
+export type UserSort = (typeof USER_SORTS)[number];
+
 export const userSearchSchema = z.object({
   search: z.string().optional(),
   role: z.enum(USER_ROLE_FILTERS).optional(),
+  sort: z.enum(USER_SORTS).default("createdAt"),
+  order: z.enum(["asc", "desc"]).default("desc"),
   limit: z.coerce.number().min(1).max(100).default(50),
   offset: z.coerce.number().min(0).default(0),
 });
+export type UserSearchSchema = z.infer<typeof userSearchSchema>;
 
 export type UsersResponse = PaginatedResponse<UserDB[], "users"> & {
   // `total` is the search-scoped count ignoring the role filter, so the stat

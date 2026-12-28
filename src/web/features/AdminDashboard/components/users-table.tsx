@@ -1,5 +1,5 @@
 import type React from "react";
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Badge } from "~/components/ui/badge";
@@ -49,13 +49,13 @@ import { errorMessage } from "~/lib/error-message";
 import DeletePrompt from "../../../components/dialogs/delete-prompt";
 import { UserEditsDialog } from "./user-edits-dialog";
 import { UserDB } from "src/lib/db/schema";
-import type { UserRoleFilter } from "src/lib/contracts/users";
+import type { UserRoleFilter, UserSort } from "src/lib/contracts/users";
 
 interface UsersTableProps {
   adminApi: AdminApi;
 }
 const PAGE_SIZE = 20;
-type SortConfig = { key: keyof UserDB; direction: "ascending" | "descending" };
+type SortConfig = { key: UserSort; order: "asc" | "desc" };
 
 export function UsersTable({ adminApi }: UsersTableProps) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -75,6 +75,8 @@ export function UsersTable({ adminApi }: UsersTableProps) {
     offset: currentPage * PAGE_SIZE,
     search: searchTerm || undefined,
     role: roleFilter ?? undefined,
+    sort: sortConfig?.key,
+    order: sortConfig?.order,
   });
 
   // Clicking an active stat card clears the filter; clicking another switches.
@@ -92,34 +94,18 @@ export function UsersTable({ adminApi }: UsersTableProps) {
     setCurrentPage(0);
   };
 
-  const users = useMemo(() => usersData?.users ?? [], [usersData]);
-  const sortedUsers = useMemo(() => {
-    const sortableUsers = [...users];
-    if (sortConfig !== null) {
-      sortableUsers.sort((a, b) => {
-        const aVal = a[sortConfig.key];
-        const bVal = b[sortConfig.key];
-        if (aVal === null || aVal === undefined) return 1;
-        if (bVal === null || bVal === undefined) return -1;
-        if (aVal < bVal) return sortConfig.direction === "ascending" ? -1 : 1;
-        if (aVal > bVal) return sortConfig.direction === "ascending" ? 1 : -1;
-        return 0;
-      });
-    }
-    return sortableUsers;
-  }, [users, sortConfig]);
+  const users = usersData?.users ?? [];
 
-  const requestSort = (key: keyof UserDB) => {
+  // The server sorts, as only it has all the pages.
+  const requestSort = (key: UserSort) => {
     setSortConfig({
       key,
-      direction:
-        sortConfig?.key === key && sortConfig.direction === "ascending"
-          ? "descending"
-          : "ascending",
+      order: sortConfig?.key === key && sortConfig.order === "asc" ? "desc" : "asc",
     });
+    setCurrentPage(0);
   };
 
-  const renderHeader = (label: string, key: keyof UserDB) => (
+  const renderHeader = (label: string, key: UserSort) => (
     <TableHead
       onClick={() => requestSort(key)}
       className="cursor-pointer whitespace-nowrap hover:bg-accent transition-colors"
@@ -128,7 +114,7 @@ export function UsersTable({ adminApi }: UsersTableProps) {
         {label}
         {!sortConfig || sortConfig.key !== key ? (
           <ArrowUpDown className="ml-2 h-4 w-4 opacity-30" />
-        ) : sortConfig.direction === "ascending" ? (
+        ) : sortConfig.order === "asc" ? (
           <ArrowUp className="ml-2 h-4 w-4" />
         ) : (
           <ArrowDown className="ml-2 h-4 w-4" />
@@ -231,7 +217,7 @@ export function UsersTable({ adminApi }: UsersTableProps) {
                     Loading user directory...
                   </TableCell>
                 </TableRow>
-              ) : sortedUsers.length === 0 ? (
+              ) : users.length === 0 ? (
                 <TableRow>
                   <TableCell
                     colSpan={6}
@@ -241,7 +227,7 @@ export function UsersTable({ adminApi }: UsersTableProps) {
                   </TableCell>
                 </TableRow>
               ) : (
-                sortedUsers.map((user) => (
+                users.map((user) => (
                   <TableRow
                     key={user.id}
                     className="hover:bg-accent transition-colors group"

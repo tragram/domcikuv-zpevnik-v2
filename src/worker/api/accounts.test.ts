@@ -47,3 +47,17 @@ it("lets only admins into the administration", async () => {
   expect((await request("trusted-user", "/admin/users")).status).toBe(403);
   expect((await request("deleted-user", "/admin/users")).status).toBe(404);
 });
+
+it("sorts users across all pages", async () => {
+  for (const [index, name] of ["eva", "Adam", "Cyril", "bara"].entries())
+    await addUser(`user-number-${index}`, { name, lastLogin: new Date(index * 1000) });
+  const names = async (query: string) => {
+    const response = await request("administrator", `/admin/users?limit=2&${query}`);
+    const body = await response.json() as { data: { users: { name: string }[] } };
+    return body.data.users.map((user) => user.name);
+  };
+  expect(await names("sort=name&order=asc")).toEqual(["Adam", "bara"]);
+  expect(await names("sort=name&order=asc&offset=2")).toEqual(["Cyril", "eva"]);
+  expect(await names("sort=lastLogin&order=desc")).toEqual(["bara", "Cyril"]);
+  expect((await request("administrator", "/admin/users?sort=password")).status).toBe(400);
+});
