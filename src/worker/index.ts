@@ -2,7 +2,7 @@
 import { and, eq, lt } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { auth } from "./auth";
-import adminApp, { adminOrTrustedMiddleware } from "./api/admin/admin";
+import adminApp from "./api/admin/admin";
 import {
   coreGenerateIllustration,
   trustedGenerateRoute,
@@ -14,7 +14,7 @@ import sessionSyncApp from "./api/sessions";
 import songDBRoutes from "./api/songDB";
 import youtubeApp from "./api/youtube";
 import profileApp from "./api/userProfile";
-import { buildApp } from "./api/utils";
+import { adminOrTrustedMiddleware, buildApp } from "./api/utils";
 import { HTTPException } from "hono/http-exception";
 import { z } from "zod";
 import { errorJSend, failJSend, validationMessage } from "./api/responses";

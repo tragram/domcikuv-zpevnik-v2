@@ -157,10 +157,10 @@ can't express triggers; see §7). After a D1 Time Travel restore, press
 "reset songDB version", since the watermark rolls back with the data.
 
 Authorization is layered as **middleware**, not scattered checks:
-`trustedUserMiddleware` / `adminOrTrustedMiddleware` (`api/utils.ts`,
-`api/admin/admin.ts`) gate whole route groups; individual handlers still
-re-check ownership (e.g. "users can only delete their own pending version")
-where the rule is per-row rather than per-route.
+`adminMiddleware` / `adminOrTrustedMiddleware` (`api/utils.ts`) gate whole
+route groups; individual handlers still re-check ownership (e.g. "users can only
+delete their own pending version") where the rule is per-row rather than
+per-route.
 
 ### Songs & the editing/versioning workflow
 

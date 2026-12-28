@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import { Context, Next } from "hono";
 import { user } from "src/lib/db/schema";
 import type { AppDatabase } from "src/lib/db/database";
+import { failJSend } from "./responses";
 
 export type AppEnv = {
   Bindings: Env;
@@ -16,48 +17,28 @@ export type AppEnv = {
 
 export const buildApp = () => new Hono<AppEnv>();
 
-export const trustedUserMiddleware = async (c: Context<AppEnv>, next: Next) => {
-  const db = c.var.db;
+const requireRole = (allowTrusted: boolean) => async (c: Context<AppEnv>, next: Next) => {
   const userId = c.var.USER?.id;
+  if (!userId) return failJSend(c, "Authentication required", 401, "AUTH_REQUIRED");
 
-  if (!userId) {
-    return c.json(
-      {
-        status: "error",
-        message: "Authentication required",
-        code: "AUTH_REQUIRED",
-      },
-      401,
-    );
-  }
-
-  const userRecord = await db
-    .select({ isTrusted: user.isTrusted, isAdmin: user.isAdmin })
+  // Read from the database, so that a removed role stops working right away.
+  const roles = await c.var.db
+    .select({ isAdmin: user.isAdmin, isTrusted: user.isTrusted })
     .from(user)
     .where(eq(user.id, userId))
     .get();
+  if (!roles) return failJSend(c, "User not found", 404, "USER_NOT_FOUND");
 
-  if (!userRecord) {
-    return c.json(
-      {
-        status: "error",
-        message: "User not found",
-        code: "USER_NOT_FOUND",
-      },
-      404,
-    );
-  }
+  // In dev mode, any account may do everything
+  if (import.meta.env.DEV || roles.isAdmin || (allowTrusted && roles.isTrusted)) return next();
 
-  if (import.meta.env.DEV || userRecord.isTrusted || userRecord.isAdmin) {
-    return await next();
-  }
-
-  return c.json(
-    {
-      status: "error",
-      message: "Admin or trusted user privileges required",
-      code: "INSUFFICIENT_PRIVILEGES",
-    },
+  return failJSend(
+    c,
+    allowTrusted ? "Admin or trusted user privileges required" : "Admin privileges required",
     403,
+    "INSUFFICIENT_PRIVILEGES",
   );
 };
+
+export const adminMiddleware = requireRole(false);
+export const adminOrTrustedMiddleware = requireRole(true);

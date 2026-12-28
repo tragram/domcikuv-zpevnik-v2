@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { approveVersion, changeVersionStatus, setOfficialVersion } from "../helpers/song-versions/writes";
 import { retrieveRevisions, restoreRevision } from "../helpers/song-versions/revisions";
-import { buildApp } from "./utils";
+import { adminOrTrustedMiddleware, buildApp } from "./utils";
 
 import {
   createSong,
@@ -16,7 +16,6 @@ import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import OpenAI from "openai";
 import { autofillProvider } from "src/lib/contracts/autofill";
 import { getAutofillSettings } from "./admin/autofill";
-import { trustedUserMiddleware } from "./utils";
 import { EditorSubmissionResponse } from "src/lib/contracts/api-types";
 import { setSongbookEntry } from "../helpers/favorite-helpers";
 import { aiRequest } from "../helpers/ai-request";
@@ -113,7 +112,7 @@ bonso[F]ir, mademoi[G]selle [Ami]Paris.
 const editorApp = buildApp()
   .post(
     "/autofill",
-    trustedUserMiddleware,
+    adminOrTrustedMiddleware,
     zValidatorJSend("json", autofillChordproSchema),
     async (c) => {
       const { chordpro } = c.req.valid("json");
