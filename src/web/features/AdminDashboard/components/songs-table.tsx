@@ -143,7 +143,6 @@ const DEFAULT_SORT: SortConfig = {
 
 type StatusFilter =
   | "all"
-  | "pending"
   | "official"
   | "archived"
   | "rejected"
@@ -162,13 +161,6 @@ const STATUS_CARDS: {
   className?: string;
 }[] = [
   { value: "all", label: "Songs", stat: "total", icon: Library },
-  {
-    value: "pending",
-    label: "Pending",
-    stat: "pending",
-    icon: Clock,
-    className: "text-warning",
-  },
   {
     value: "official",
     label: "Official",
@@ -207,7 +199,7 @@ const STATUS_CARDS: {
 ];
 
 /** Independent visibility attributes, isolated via their own StatsBar cards. */
-type AttrIsolate = "imported" | "unofficial" | "deleted";
+type AttrIsolate = "pending" | "imported" | "unofficial" | "deleted";
 
 const ATTR_CARDS: {
   value: AttrIsolate;
@@ -216,6 +208,13 @@ const ATTR_CARDS: {
   icon: React.ElementType;
   className?: string;
 }[] = [
+  {
+    value: "pending",
+    label: "Pending",
+    stat: "pending",
+    icon: Clock,
+    className: "text-warning",
+  },
   {
     value: "imported",
     label: "Imported",
@@ -980,6 +979,10 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
   // Visibility cards are show/hide toggles (single click) that also support
   // "show only" via double click (`isolate`). Imports are hidden by default
   // since those songs are rarely the focus.
+  const [showPending, setShowPending] = useLocalStorageState<boolean>(
+    "admin/songs-table/show-pending",
+    { defaultValue: true },
+  );
   const [showImported, setShowImported] = useLocalStorageState<boolean>(
     "admin/songs-table/show-external",
     { defaultValue: false },
@@ -1106,6 +1109,7 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
     const inScope = enrichedSongs.filter(
       (s) =>
         !s.deleted &&
+        (showPending || !s.hasPendingVersions) &&
         (showImported || !s.sourceAttribution) &&
         (showUnofficial || s.status !== "unofficial"),
     );
@@ -1113,7 +1117,8 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
       inScope.filter((s) => s.status === status).length;
     return {
       total: inScope.length,
-      pending: inScope.filter((s) => s.hasPendingVersions).length,
+      pending: enrichedSongs.filter((s) => s.hasPendingVersions && !s.deleted)
+        .length,
       official: byStatus("official"),
       archived: byStatus("archived"),
       rejected: byStatus("rejected"),
@@ -1124,7 +1129,7 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
       unofficial: enrichedSongs.filter((s) => s.status === "unofficial").length,
       deleted: enrichedSongs.filter((s) => s.deleted).length,
     };
-  }, [enrichedSongs, showImported, showUnofficial]);
+  }, [enrichedSongs, showPending, showImported, showUnofficial]);
 
   const filteredSortedSongs = useMemo(() => {
     const term = searchTerm.toLowerCase();
@@ -1138,8 +1143,6 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
       const matchesStatus =
         statusFilter === "all"
           ? true
-          : statusFilter === "pending"
-          ? song.hasPendingVersions
           : statusFilter === "noYoutube"
             ? !song.hasYoutube
           : song.status === statusFilter;
@@ -1148,6 +1151,8 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
       // Double-click "show only" overrides the toggles and isolates a category.
       if (isolate) {
         switch (isolate) {
+          case "pending":
+            return song.hasPendingVersions && !song.deleted;
           case "imported":
             return !!song.sourceAttribution && !song.deleted;
           case "unofficial":
@@ -1158,6 +1163,7 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
       }
 
       // Apply the visibility toggles together.
+      if (!showPending && song.hasPendingVersions && !song.deleted) return false;
       if (!showImported && song.sourceAttribution) return false;
       if (!showUnofficial && song.status === "unofficial") return false;
       if (!showDeleted && song.deleted) return false;
@@ -1186,6 +1192,7 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
     searchTerm,
     statusFilter,
     isolate,
+    showPending,
     showImported,
     showUnofficial,
     showDeleted,
@@ -1280,11 +1287,13 @@ export default function SongsTable({ adminApi }: { adminApi: AdminApi }) {
   };
 
   const showByAttr: Record<AttrIsolate, boolean> = {
+    pending: showPending,
     imported: showImported,
     unofficial: showUnofficial,
     deleted: showDeleted,
   };
   const setShowByAttr: Record<AttrIsolate, (v: boolean) => void> = {
+    pending: setShowPending,
     imported: setShowImported,
     unofficial: setShowUnofficial,
     deleted: setShowDeleted,
