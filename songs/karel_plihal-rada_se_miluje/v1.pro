@@ -6,6 +6,7 @@
 {range: a1-c#2}
 {language: czech}
 {startMelody: h f# f# f# e d}
+{time: 6/8}
 {illustrationId: karel_plihal-rada_se_miluje_gpt-4o-mini_v1_flux.1-dev}
 {promptId: karel_plihal-rada_se_miluje_gpt-4o-mini_v1}
 

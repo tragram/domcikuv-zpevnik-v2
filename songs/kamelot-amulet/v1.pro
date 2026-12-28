@@ -2,7 +2,7 @@
 {artist: Kamelot}
 {key: G}
 {capo: 2}
-{tempo: 147}
+{tempo: 146}
 {range: a1-h2}
 {language: czech}
 {startMelody: h}

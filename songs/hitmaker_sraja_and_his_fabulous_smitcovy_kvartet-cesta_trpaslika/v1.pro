@@ -2,7 +2,9 @@
 {artist: Hitmaker Šrája and his fabulous Šmitcový kvartet}
 {key: E}
 {capo: 0}
+{tempo: 97}
 {language: czech}
+{time: 4/4}
 {illustrationId: hitmaker_sraja_and_his_fabulous_smitcovy_kvartet-cesta_trpaslika_gpt-4o-mini_v2_flux.1-dev}
 {promptId: hitmaker_sraja_and_his_fabulous_smitcovy_kvartet-cesta_trpaslika_gpt-4o-mini_v2}
 

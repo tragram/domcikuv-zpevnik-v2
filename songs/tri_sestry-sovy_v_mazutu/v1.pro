@@ -6,7 +6,7 @@
 {range: d1-e2}
 {language: czech}
 {startMelody: g h h a f#}
-{time: 4/4}
+{time: 2/4}
 {illustrationId: tri_sestry-sovy_v_mazutu_gpt-4o-mini_v1_flux.1-dev}
 {promptId: tri_sestry-sovy_v_mazutu_gpt-4o-mini_v1}
 

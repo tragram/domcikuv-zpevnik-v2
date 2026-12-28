@@ -2,7 +2,7 @@
 {artist: Filmová hudba}
 {key: A}
 {capo: 0}
-{tempo: 188}
+{tempo: 94}
 {range: a1-e2}
 {language: czech}
 {startMelody: c#}

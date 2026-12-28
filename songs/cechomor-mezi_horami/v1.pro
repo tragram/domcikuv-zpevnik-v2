@@ -6,7 +6,7 @@
 {range: a1-g1}
 {language: czech}
 {startMelody: e}
-{time: 4/4}
+{time: 2/4}
 {illustrationId: cechomor-mezi_horami_gpt-4o-mini_v1_flux.1-dev}
 {promptId: cechomor-mezi_horami_gpt-4o-mini_v1}
 

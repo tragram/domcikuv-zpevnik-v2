@@ -6,7 +6,7 @@
 {range: c1-a1}
 {language: czech}
 {startMelody: c}
-{time: 4/4}
+{time: 2/4}
 {illustrationId: kabat-colorado_gpt-4o-mini_v1_flux.1-dev}
 {promptId: kabat-colorado_gpt-4o-mini_v1}
 

@@ -2,7 +2,9 @@
 {artist: Neznámý}
 {key: D}
 {capo: 0}
+{tempo: 115}
 {language: czech}
+{time: 2/4}
 {illustrationId: neznamy-kriznik_obrdzes_reuben_james_gpt-4o-mini_v2_flux.1-dev}
 {promptId: neznamy-kriznik_obrdzes_reuben_james_gpt-4o-mini_v2}
 

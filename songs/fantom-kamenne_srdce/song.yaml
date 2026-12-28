@@ -1,0 +1,27 @@
+songId: fantom-kamenne_srdce
+official: v1
+versions:
+  v1:
+    id: 6de7a87d-1811-4666-a12f-7b30b39fa4db
+    createdAt: '2026-12-22T17:59:06.000Z'
+    updatedAt: '2026-12-26T14:31:02.000Z'
+    revision: 3
+    youtubeId: '-agYqKjS66M'
+prompts:
+  - id: fantom-kamenne_srdce_gemini-3.5-flash-lite_v9
+    songId: fantom-kamenne_srdce
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Melancholic oil painting of a heartbroken man standing alone in a dimly
+      lit, cobbled European street at dusk, holding a decaying bouquet of dark
+      red roses. He looks away as a mysterious woman in a vintage coat walks
+      away into the foggy distance. Dramatic chiaroscuro lighting with deep
+      shadows, muted romantic colors, and a somber, nostalgic atmosphere.
+    createdAt: 2026-12-26T14:31:05.000Z
+    updatedAt: 2026-12-26T14:31:05.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798295474000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

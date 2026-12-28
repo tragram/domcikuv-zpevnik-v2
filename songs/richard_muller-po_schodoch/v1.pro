@@ -3,7 +3,7 @@
 {key: Dm}
 {capo: 0}
 {tempo: 95}
-{language: czech}
+{language: slovak}
 {time: 4/4}
 {illustrationId: richard_muller-po_schodoch_gpt-6.1-terra_v8_gpt-image-2.6-flare}
 {promptId: richard_muller-po_schodoch_gpt-6.1-terra_v8}

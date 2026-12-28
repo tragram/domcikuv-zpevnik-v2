@@ -2,7 +2,7 @@
 {artist: Čechomor}
 {key: Am}
 {capo: 3}
-{tempo: 92}
+{tempo: 184}
 {range: g1-g2}
 {language: czech}
 {startMelody: a}

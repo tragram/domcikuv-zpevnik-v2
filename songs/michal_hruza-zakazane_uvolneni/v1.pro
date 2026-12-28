@@ -6,7 +6,7 @@
 {range: f#1-f#2}
 {language: czech}
 {startMelody: d d d c#}
-{time: 4/4}
+{time: 2/4}
 {illustrationId: michal_hruza-zakazane_uvolneni_gpt-4o-mini_v1_flux.1-dev}
 {promptId: michal_hruza-zakazane_uvolneni_gpt-4o-mini_v1}
 

@@ -2,7 +2,7 @@
 {artist: Janek Ledecký}
 {key: Am}
 {capo: 0}
-{tempo: 121}
+{tempo: 61}
 {range: h1-f2}
 {language: czech}
 {startMelody: e f g}

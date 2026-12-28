@@ -6,7 +6,7 @@
 {range: g1-g#2}
 {language: czech}
 {startMelody: e e e c e}
-{time: 4/4}
+{time: 2/2}
 {illustrationId: michal_tucny-poveste_ho_vejs_gpt-4o-mini_v1_flux.1-dev}
 {promptId: michal_tucny-poveste_ho_vejs_gpt-4o-mini_v1}
 

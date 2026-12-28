@@ -2,7 +2,7 @@
 {artist: Barenaked Ladies/Chase Holfelder}
 {key: Em}
 {capo: 0}
-{tempo: 133}
+{tempo: 67}
 {range: h1-d2}
 {language: english}
 {startMelody: h e f# a}

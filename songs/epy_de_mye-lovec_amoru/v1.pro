@@ -6,7 +6,7 @@
 {range: d1-h1}
 {language: czech}
 {startMelody: h}
-{time: 4/4}
+{time: 2/4}
 {illustrationId: epy_de_mye-lovec_amoru_gpt-4o-mini_v1_flux.1-dev}
 {promptId: epy_de_mye-lovec_amoru_gpt-4o-mini_v1}
 

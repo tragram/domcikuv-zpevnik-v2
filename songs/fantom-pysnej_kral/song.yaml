@@ -1,0 +1,28 @@
+songId: fantom-pysnej_kral
+official: v1
+versions:
+  v1:
+    id: 63871d4b-e134-4a16-a10b-e312da667c0b
+    createdAt: '2026-12-22T12:16:13.000Z'
+    updatedAt: '2026-12-26T14:35:37.000Z'
+    revision: 4
+    youtubeId: kXKqAKfCFtM
+prompts:
+  - id: fantom-pysnej_kral_gemini-3.5-flash-lite_v9
+    songId: fantom-pysnej_kral
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      A heartbroken young man standing in the dark shadows of a crowded 1980s
+      retro disco club, watching his ex-girlfriend dancing closely in the arms
+      of a boastful, arrogant man wearing a crown-like hairstyle under flashing
+      colorful strobe lights and a spinning disco ball. Moody cinematic style
+      with dramatic neon lighting, melancholic atmosphere, rich blues and warm
+      pinks, 3D animated film aesthetic, emotionally expressive characters.
+    createdAt: 2026-12-26T14:35:40.000Z
+    updatedAt: 2026-12-26T14:35:40.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798295749000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

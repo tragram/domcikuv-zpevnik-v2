@@ -2,11 +2,11 @@
 {artist: Svěrák & Uhlíř}
 {key: C}
 {capo: 0}
-{tempo: 144}
+{tempo: 72}
 {range: c1-a1}
 {language: czech}
 {startMelody: e f g}
-{time: 4/4}
+{time: 2/2}
 {illustrationId: sverak_uhlir-ani_k_staru_gpt-4o-mini_v1_flux.1-dev}
 {promptId: sverak_uhlir-ani_k_staru_gpt-4o-mini_v1}
 

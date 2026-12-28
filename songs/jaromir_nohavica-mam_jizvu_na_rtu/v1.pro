@@ -2,11 +2,11 @@
 {artist: Jaromír Nohavica}
 {key: C}
 {capo: 0}
-{tempo: 132}
+{tempo: 66}
 {range: g1-c2}
 {language: czech}
 {startMelody: e}
-{time: 4/4}
+{time: 2/2}
 {illustrationId: jaromir_nohavica-mam_jizvu_na_rtu_gpt-4o-mini_v1_flux.1-dev}
 {promptId: jaromir_nohavica-mam_jizvu_na_rtu_gpt-4o-mini_v1}
 

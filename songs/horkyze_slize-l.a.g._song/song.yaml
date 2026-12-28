@@ -4,8 +4,8 @@ versions:
   v1:
     id: horkyze_slize-l.a.g._song_1774991452327
     createdAt: '2026-03-31T21:10:52.000Z'
-    updatedAt: '2026-12-23T14:12:14.000Z'
-    revision: 6
+    updatedAt: '2026-12-28T12:07:05.000Z'
+    revision: 7
     youtubeId: 7IuiBEL-fv0
 prompts:
   - id: horkyze_slize-l.a.g._song_gpt-5.4-mini_v7

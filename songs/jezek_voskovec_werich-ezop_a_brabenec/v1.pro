@@ -2,11 +2,11 @@
 {artist: Ježek + Voskovec + Werich}
 {key: C}
 {capo: 4}
-{tempo: 148}
+{tempo: 74}
 {range: g1-a2}
 {language: czech}
 {startMelody: e e g g}
-{time: 4/4}
+{time: 2/2}
 {illustrationId: jezek_voskovec_werich-ezop_a_brabenec_gpt-4o-mini_v1_flux.1-schnell}
 {promptId: jezek_voskovec_werich-ezop_a_brabenec_gpt-4o-mini_v1}
 
