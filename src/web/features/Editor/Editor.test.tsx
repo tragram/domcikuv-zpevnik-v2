@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { toast } from "sonner";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ApiException } from "src/lib/contracts/jsend";
+import { SongData } from "src/lib/songData";
 import { withI18n } from "~/lib/test-i18n";
 import { autofillChordpro, reviewSheet } from "~/services/editor-service";
 import Editor from "./Editor";
@@ -13,6 +14,7 @@ type Actions = {
   onTranspose: (steps: 1 | -1) => void;
   features: { id: string; isEnabled: boolean }[];
   onExecuteFeature: (feature: { id: string }) => Promise<void>;
+  canBeSubmitted: boolean;
   onLoadBackup: () => void;
   onBackupAndInitialize: () => void;
   pendingAiEdit: unknown;
@@ -140,6 +142,22 @@ it("offers to convert a pasted English sheet, once", () => {
   expect(toast.info).toHaveBeenCalledOnce();
   expect(toast.dismiss).toHaveBeenCalled();
   expect(isOffered("convert_english_chords")).toBe(false);
+});
+
+it("still knows after a reload whether anything was changed", async () => {
+  viewer.userData = { profile: { isAdmin: false } };
+  const song = new SongData({ id: "song", versionId: "v", title: "Song", artist: "Artist", chordpro: "[C]Text", capo: 2,
+    language: "czech", publishedVersionIds: ["v"], externalSource: null, createdAt: "2026-01-01", updatedAt: "2026-01-01" });
+  const reload = (key: string) => act(async () => root.render(withI18n(<Editor key={key} songData={song} />)));
+  await reload("first");
+  expect(actions.canBeSubmitted).toBe(false);
+  act(() => actions.updateMetadata("title", "Changed"));
+  await reload("second");
+  expect(actions.canBeSubmitted).toBe(true);
+  act(() => actions.updateMetadata("title", "Song"));
+  act(() => actions.updateMetadata("capo", "2"));
+  await reload("third");
+  expect(actions.canBeSubmitted).toBe(false);
 });
 
 it("says that there is no backup to bring back", () => {

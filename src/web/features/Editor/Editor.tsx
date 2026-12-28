@@ -62,20 +62,16 @@ import {
   readMatchingLegacyDraft,
 } from "./editor-storage";
 
-const editorStatesEqual = (a: EditorState, b: EditorState): boolean => {
-  const aKeys = Object.keys(a).sort() as (keyof EditorState)[];
-  const bKeys = Object.keys(b).sort() as (keyof EditorState)[];
+/** What a person can edit; the rest of the state only describes the opened version. */
+const EDITED_FIELDS = [
+  "title", "artist", "language", "chordpro", "label", "description", "key", "capo",
+  "range", "startMelody", "tempo", "timeSignature", "youtubeId",
+] as const satisfies readonly (keyof EditorState)[];
 
-  if (aKeys.length !== bKeys.length) {
-    return false;
-  }
-
-  return aKeys.every((key, index) => {
-    const objValue1 = a[key];
-    const objValue2 = b[bKeys[index]];
-    return objValue1 === objValue2;
-  });
-};
+// Fields are compared as text: a draft loaded after a reload has lost its empty
+// fields, and inputs turn numbers into text.
+const editorStatesEqual = (a: EditorState, b: EditorState): boolean =>
+  EDITED_FIELDS.every((field) => String(a[field] ?? "") === String(b[field] ?? ""));
 
 const isAutofillable = (text: string): boolean => {
   const hasAnyChords = /\[[A-H][^\]]*\]/.test(text);
