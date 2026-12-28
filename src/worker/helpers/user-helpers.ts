@@ -320,37 +320,6 @@ export const getUserProfile = async (db: AppDatabase, userId: string) => {
   return result[0];
 };
 
-export const updateUserProfile = async (
-  db: AppDatabase,
-  userId: string,
-  data: {
-    name: string;
-    nickname?: string | null;
-    isFavoritesPublic: boolean;
-  },
-  imageChanged: boolean,
-  newImageUrl?: string | null,
-) => {
-  const updateData: {
-    name: string;
-    nickname: string | null;
-    isFavoritesPublic: boolean;
-    updatedAt: Date;
-    image?: string | null;
-  } = {
-    name: data.name,
-    nickname: data.nickname || null,
-    isFavoritesPublic: data.isFavoritesPublic,
-    updatedAt: new Date(),
-  };
-
-  if (imageChanged) {
-    updateData.image = newImageUrl;
-  }
-
-  await db.update(user).set(updateData).where(eq(user.id, userId));
-};
-
 export const updateAvatar = async (
   db: AppDatabase,
   R2_BUCKET: R2Bucket,

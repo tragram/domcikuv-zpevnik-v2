@@ -1,6 +1,6 @@
-import { eq, not } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import type { Context } from "hono";
-import { illustrationPrompt, songIllustration } from "src/lib/db/schema";
+import { illustrationPrompt } from "src/lib/db/schema";
 import { z } from "zod";
 import {
   getSongbooks,
@@ -29,27 +29,6 @@ export type SongDBResponseData = {
   lastUpdateAt: string;
   isIncremental: boolean;
 };
-
-export type BasicIllustrationPromptDB = {
-  promptId: string;
-  songId: string;
-  createdAt: number;
-  summaryPromptVersion: string;
-  summaryModel: string;
-  text: string;
-};
-
-export type BasicSongIllustrationDB = {
-  promptId: string;
-  songId: string;
-  createdAt: number;
-  imageModel: string;
-  imageURL: string;
-  thumbnailURL: string;
-};
-
-export type AllIllustrationPromptsResponseData = BasicIllustrationPromptDB[];
-export type BasicSongIllustrationResponseData = BasicSongIllustrationDB[];
 
 const snapshot = (
   c: Context<AppEnv>,
@@ -138,48 +117,6 @@ export const songDBRoutes = buildApp()
     );
     if (!versions) return failJSend(c, "Song not found", 404, "SONG_NOT_FOUND");
     return successJSend(c, versions);
-  })
-  .get("/illustrations", async (c) => {
-    const allIlustrations = await c.var.db
-      .select({
-        songId: songIllustration.songId,
-        promptId: songIllustration.promptId,
-        createdAt: songIllustration.createdAt,
-        imageModel: songIllustration.imageModel,
-        imageURL: songIllustration.imageURL,
-        thumbnailURL: songIllustration.thumbnailURL,
-      })
-      .from(songIllustration)
-      .where(not(songIllustration.deleted));
-
-    return successJSend(
-      c,
-      allIlustrations.map((ai) => ({
-        ...ai,
-        createdAt: ai.createdAt.getTime(),
-      })) as BasicSongIllustrationResponseData,
-    );
-  })
-  .get("/prompts", async (c) => {
-    const allPrompts = await c.var.db
-      .select({
-        promptId: illustrationPrompt.id,
-        songId: illustrationPrompt.songId,
-        createdAt: illustrationPrompt.createdAt,
-        summaryPromptVersion: illustrationPrompt.summaryPromptVersion,
-        summaryModel: illustrationPrompt.summaryModel,
-        text: illustrationPrompt.text,
-      })
-      .from(illustrationPrompt)
-      .where(not(illustrationPrompt.deleted));
-
-    return successJSend(
-      c,
-      allPrompts.map((ap) => ({
-        ...ap,
-        createdAt: ap.createdAt.getTime(),
-      })) as AllIllustrationPromptsResponseData,
-    );
   })
   .get("/prompts/:id", async (c) => {
     const existingPrompt = await c.var.db

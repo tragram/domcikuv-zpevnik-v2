@@ -209,38 +209,6 @@ export async function createManualPrompt(db: AppDatabase, songId: string) {
   return newPrompt[0];
 }
 
-export async function createOrFindManualPrompt(
-  db: AppDatabase,
-  songId: string,
-  providedPromptVersion?: string,
-): Promise<IllustrationPromptDB> {
-  // If a specific prompt ID is provided, try to find it
-  if (providedPromptVersion && providedPromptVersion.trim()) {
-    const existingPrompt = await db
-      .select()
-      .from(illustrationPrompt)
-      .where(
-        and(
-          eq(illustrationPrompt.songId, songId),
-          eq(
-            illustrationPrompt.summaryPromptVersion,
-            providedPromptVersion.trim(),
-          ),
-        ),
-      )
-      .limit(1);
-
-    if (existingPrompt.length > 0) {
-      return existingPrompt[0];
-    }
-
-    // If the provided prompt ID doesn't exist, throw an error
-    throw new Error(`Prompt version "${providedPromptVersion}" not found`);
-  }
-
-  return createManualPrompt(db, songId);
-}
-
 export async function processAndUploadImages(
   imageFile: File | null | undefined | string,
   songId: string,
