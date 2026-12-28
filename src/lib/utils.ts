@@ -1,15 +1,11 @@
 export function guessLanguage(lyrics: string) {
   // extremely basic heuristic to guess which language a song is
   // apart from special characters and words it also takes into account the prior of importing that actual language...
-  if (
-    lyrics.search("ř") !== -1 ||
-    lyrics.search("ž") !== -1 ||
-    lyrics.search("ů") !== -1 ||
-    lyrics.search("ť") !== -1 ||
-    lyrics.search("ď") !== -1 ||
-    lyrics.search("ě") !== -1
-  ) {
-    return "czech";
+  if (/[řěů]/i.test(lyrics)) return "czech";
+  // Czech and Slovak share these letters, so look for what only Slovak has: its
+  // own letters (ô and ä are also in French and German), or common words
+  if (/[žťď]/i.test(lyrics)) {
+    return /[ľĺŕôä]|(?<!\p{L})(som|nie|čo|sa)(?!\p{L})/iu.test(lyrics) ? "slovak" : "czech";
   }
 
   if (
