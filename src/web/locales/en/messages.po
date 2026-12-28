@@ -374,6 +374,10 @@ msgstr "Capo must be a valid whole number"
 msgid "Capo: {capo}"
 msgstr "Capo: {capo}"
 
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "change"
+msgstr "change"
+
 #: src/web/features/SongView/settings/Toolbar.tsx
 msgid "Change sharing nickname"
 msgstr "Change sharing nickname"
@@ -1393,6 +1397,10 @@ msgid "Nickname is too long (max {max} characters)"
 msgstr "Nickname is too long (max {max} characters)"
 
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Nickname saved"
+msgstr "Nickname saved"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Nickname saved — session sharing enabled"
 msgstr "Nickname saved — session sharing enabled"
 
@@ -2085,8 +2093,8 @@ msgid "Sharing as {nickname}"
 msgstr "Sharing as {nickname}"
 
 #: src/web/features/SongList/Toolbar/SessionView.tsx
-msgid "Sharing as <0>{nickname}</0> · <1>change</1>"
-msgstr "Sharing as <0>{nickname}</0> · <1>change</1>"
+msgid "Sharing as <0>{nickname}</0>"
+msgstr "Sharing as <0>{nickname}</0>"
 
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "Sharing session"
@@ -2867,6 +2875,14 @@ msgstr "Your login has expired. The songbook of {expiredName} is still on this d
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Your nickname is the link others use to watch your live session:"
 msgstr "Your nickname is the link others use to watch your live session:"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Your nickname: {nickname}"
+msgstr "Your nickname: {nickname}"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Your nickname: <0>{nickname}</0>"
+msgstr "Your nickname: <0>{nickname}</0>"
 
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "Your saved version could not be loaded."

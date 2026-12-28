@@ -23,8 +23,6 @@ import { ApiException, handleApiResponse } from "src/lib/contracts/jsend";
 interface SetNicknameDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Called with the saved nickname after a successful update. */
-  onSaved?: (nickname: string) => void;
 }
 
 /**
@@ -38,7 +36,6 @@ interface SetNicknameDialogProps {
 export function SetNicknameDialog({
   open,
   onOpenChange,
-  onSaved,
 }: SetNicknameDialogProps) {
   const { t } = useLingui();
   const { userData } = useUserData();
@@ -84,12 +81,15 @@ export function SetNicknameDialog({
       await handleApiResponse(response);
 
       await queryClient.invalidateQueries({ queryKey: ["session"] });
-      // Nickname is the session handle — turn sharing on automatically now that
-      // the user has one (the whole point of opening this dialog).
-      setShareSession(true);
-      toast.success(t`Nickname saved — session sharing enabled`);
+      if (profile.nickname) {
+        toast.success(t`Nickname saved`);
+      } else {
+        // The first nickname is set in order to share, so sharing starts right
+        // away. Changing it later leaves sharing as it is.
+        setShareSession(true);
+        toast.success(t`Nickname saved — session sharing enabled`);
+      }
       onOpenChange(false);
-      onSaved?.(trimmed);
     } catch (err) {
       if (err instanceof ApiException && err.code === "NICKNAME_TAKEN") {
         setError(t`Nickname is already taken`);

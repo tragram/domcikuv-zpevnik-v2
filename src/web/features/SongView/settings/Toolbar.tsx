@@ -75,6 +75,7 @@ export const Toolbar: FC<ToolbarProps> = ({
   const { songDB } = useSongDB(userData);
   const [nicknameDialogOpen, setNicknameDialogOpen] = useState(false);
   const nickname = userData?.profile.nickname ?? null;
+  const shareSession = useViewSettingsStore((state) => state.shareSession);
 
   return (
     <div className="absolute top-0 w-full">
@@ -202,7 +203,13 @@ export const Toolbar: FC<ToolbarProps> = ({
                       ? t`Change sharing nickname`
                       : t`Set a nickname to share`
                   }
-                  subtitle={nickname ? t`Sharing as ${nickname}` : undefined}
+                  subtitle={
+                    !nickname
+                      ? undefined
+                      : shareSession
+                        ? t`Sharing as ${nickname}`
+                        : t`Your nickname: ${nickname}`
+                  }
                 />
               </CompactItem.Shell>
             </DropdownMenuItem>

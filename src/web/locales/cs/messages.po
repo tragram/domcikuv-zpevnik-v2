@@ -374,6 +374,10 @@ msgstr "Kapo musí být celé číslo"
 msgid "Capo: {capo}"
 msgstr "Kapo: {capo}"
 
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "change"
+msgstr "změnit"
+
 #: src/web/features/SongView/settings/Toolbar.tsx
 msgid "Change sharing nickname"
 msgstr "Změnit přezdívku pro sdílení"
@@ -1393,6 +1397,10 @@ msgid "Nickname is too long (max {max} characters)"
 msgstr "Přezdívka je příliš dlouhá (max. {max} znaků)"
 
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
+msgid "Nickname saved"
+msgstr "Přezdívka uložena"
+
+#: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Nickname saved — session sharing enabled"
 msgstr "Přezdívka uložena — živé sdílení je zapnuté"
 
@@ -2085,8 +2093,8 @@ msgid "Sharing as {nickname}"
 msgstr "Sdílíš jako {nickname}"
 
 #: src/web/features/SongList/Toolbar/SessionView.tsx
-msgid "Sharing as <0>{nickname}</0> · <1>change</1>"
-msgstr "Sdílíš jako <0>{nickname}</0> · <1>změnit</1>"
+msgid "Sharing as <0>{nickname}</0>"
+msgstr "Sdílíš jako <0>{nickname}</0>"
 
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "Sharing session"
@@ -2867,6 +2875,14 @@ msgstr "Tvoje přihlášení vypršelo. V tomto zařízení je pořád uložený
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Your nickname is the link others use to watch your live session:"
 msgstr "Tvoje přezdívka je odkaz, přes který ostatní sledují tvoje živé sdílení:"
+
+#: src/web/features/SongView/settings/Toolbar.tsx
+msgid "Your nickname: {nickname}"
+msgstr "Tvoje přezdívka: {nickname}"
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Your nickname: <0>{nickname}</0>"
+msgstr "Tvoje přezdívka: <0>{nickname}</0>"
 
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "Your saved version could not be loaded."

@@ -206,16 +206,19 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
               </span>
               {nickname ? (
                 <div className="text-xs text-muted-foreground">
-                  <Trans>
-                    Sharing as <span className="font-medium">{nickname}</span> ·{" "}
-                    <button
-                      type="button"
-                      className="underline"
-                      onClick={() => setNicknameDialogOpen(true)}
-                    >
-                      change
-                    </button>
-                  </Trans>
+                  {shareSession ? (
+                    <Trans>Sharing as <span className="font-medium">{nickname}</span></Trans>
+                  ) : (
+                    <Trans>Your nickname: <span className="font-medium">{nickname}</span></Trans>
+                  )}{" "}
+                  ·{" "}
+                  <button
+                    type="button"
+                    className="underline"
+                    onClick={() => setNicknameDialogOpen(true)}
+                  >
+                    <Trans>change</Trans>
+                  </button>
                 </div>
               ) : (
                 <div className="text-xs text-muted-foreground">
