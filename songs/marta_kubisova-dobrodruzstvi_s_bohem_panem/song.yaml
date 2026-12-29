@@ -1,0 +1,30 @@
+songId: marta_kubisova-dobrodruzstvi_s_bohem_panem
+official: v1
+versions:
+  v1:
+    id: b0702ea5-908c-489f-be9c-1da8844323b3
+    createdAt: '2026-11-28T23:17:03.000Z'
+    updatedAt: '2026-12-29T11:20:59.000Z'
+    revision: 3
+    youtubeId: YI447VzDbbw
+prompts:
+  - id: marta_kubisova-dobrodruzstvi_s_bohem_panem_gemini-3.5-flash-lite_v9
+    songId: marta_kubisova-dobrodruzstvi_s_bohem_panem
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Art nouveau illustration, poster style with muted earthy tones and dark
+      indigo night sky. A young woman in a modest 1920s nightgown stands
+      bewildered in the deep shadows of an overgrown midnight garden, hugging
+      herself. Before her, a shadowy, roguish mythical figure with subtle goat
+      horns and legs steps out from behind a glowing vintage lantern, lowering a
+      wooden panpipe. Soft, enchanting moonlight filters through ancient trees,
+      catching wisps of magical dust in the air. Eerie yet tender atmosphere,
+      elegant linework, vintage Czech poetry aesthetic.
+    createdAt: 2026-12-29T11:17:41.000Z
+    updatedAt: 2026-12-29T11:17:41.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798543071000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp
