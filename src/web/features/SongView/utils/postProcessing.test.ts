@@ -666,6 +666,31 @@ B|--1--|
     expect(sections[1].forceShown).toEqual([]);
   });
 
+  it("does not treat sections or subsections with a single chord as repeats", () => {
+    const sections = renderSections(`
+{start_of_verse: Echo}
+[Am]Ahoy
+{end_of_verse}
+
+{start_of_verse: Recitative}
+[Am]A long spoken part
+over one chord
+{end_of_verse}
+    `);
+    expect(sections).toHaveLength(2);
+    expect(sections[1].hidden).toBe(false);
+
+    const doc = renderDocument(`
+{start_of_verse}
+[Am]one
+
+[Am]two
+{end_of_verse}
+    `);
+    expect(doc.querySelectorAll(".verse .chord")).not.toHaveLength(0);
+    expect(doc.querySelector(".repeated-chords")).toBeNull();
+  });
+
   it("only hides an interlude when its chord progression is an exact match", () => {
     // lyrics are forbidden in interludes, so warnings precede these
     const sections = renderSections(`

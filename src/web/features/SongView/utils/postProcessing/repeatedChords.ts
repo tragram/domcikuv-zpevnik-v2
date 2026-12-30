@@ -27,6 +27,12 @@ interface ChordGroup {
 const MAX_CHORD_MATCH_DISTANCE = 3;
 
 /**
+ * A lone chord is not a progression: two sections that share it (say, a shouted
+ * echo and a recitative) needn't have anything to do with each other.
+ */
+const MIN_PATTERN_CHORDS = 2;
+
+/**
  * Maximum number of chord edits for a section to still count as a repeat of an
  * earlier one. Scales with section length so that short sections only match
  * (nearly) exactly — with a flat cap, a 2-chord verse would "repeat" any other
@@ -145,6 +151,7 @@ export function detectRepeatedChordPatterns(
     const interludeMismatch =
       elementClass === "interlude" && matchResult.distance !== 0;
     const isWholeSectionRepeat =
+      onlyChords.length >= MIN_PATTERN_CHORDS &&
       !interludeMismatch &&
       matchResult.distance <= maxAllowedDistance(onlyChords.length) &&
       hasLyrics([element]);
@@ -174,6 +181,7 @@ export function detectRepeatedChordPatterns(
       const subsectionInterludeMismatch =
         elementClass === "interlude" && groupMatch.distance !== 0;
       if (
+        groupChords.length < MIN_PATTERN_CHORDS ||
         subsectionInterludeMismatch ||
         groupMatch.distance > maxAllowedDistance(groupChords.length) ||
         !hasLyrics(group.elements)
