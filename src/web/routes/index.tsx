@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { t } from "@lingui/core/macro";
 import { z } from "zod/mini";
+import { useQueryStore } from "~/features/SongList/searchStore";
 import SongList from "~/features/SongList/SongList";
 import { useFilterSettingsStore } from "~/features/SongView/hooks/filterSettingsStore";
 import { publicSongbooksQueryOptions, useSongDB } from "~/hooks/use-songDB";
@@ -16,6 +17,8 @@ import { accountUserId } from "~/lib/account";
 const indexSearchSchema = z.object({
   // Preselect a songbook by its owner's nickname slug, e.g. /?songbook=dominik.
   songbook: z.optional(z.string()),
+  // Search for this text, e.g. an artist clicked in a song. Applied in searchStore.ts.
+  search: z.optional(z.string()),
 });
 
 export const Route = createFileRoute("/")({
@@ -42,7 +45,14 @@ function Index() {
   const { userData, isSyncing: isUserSyncing } = useUserData({ evenIfExpired: true });
   const { songDB, isSyncing, loadError, songbooksFetched, songbooksFailed, songbooksCurrent } = useSongDB(userData);
   const isOnline = useIsOnline();
-  const { songbook: songbookSlug } = Route.useSearch();
+  const { songbook: songbookSlug, search: linkedSearch } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const linkedQuery = useQueryStore((s) => s.linkedQuery);
+  // Once the user searches for something else, the address no longer describes the list.
+  useEffect(() => {
+    if (!linkedSearch || linkedQuery) return;
+    void navigate({ search: ({ search: _search, ...rest }) => rest, replace: true, resetScroll: false });
+  }, [linkedSearch, linkedQuery, navigate]);
   const setSelectedSongbook = useFilterSettingsStore(
     (s) => s.setSelectedSongbook,
   );

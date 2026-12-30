@@ -83,7 +83,12 @@ const SongHeading: React.FC<SongHeadingProps> = ({
     >
       <div className="flex flex-col flex-grow align-middle justify-start song-heading group-data-[wrapped]/heading:leading-tight">
         <h2 className="font-semibold text-wrap uppercase select-text">
-          {songData.artist}
+          {/* Not in the editor preview, where it would leave the editor. */}
+          {transpose ? (
+            <Link to="/" search={{ search: songData.artist }} className="hover:underline">
+              {songData.artist}
+            </Link>
+          ) : songData.artist}
         </h2>
         <h2 className="text-[1.125em] font-bold text-wrap select-text">
           {songData.title}

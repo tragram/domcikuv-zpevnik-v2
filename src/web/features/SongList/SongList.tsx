@@ -30,7 +30,7 @@ import { cn } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
 import { SongDB } from "~/types/types";
 import { useFilterSettingsStore } from "../SongView/hooks/filterSettingsStore";
-import { useQueryStore } from "./searchStore";
+import { SCROLL_OFFSET_KEY, useQueryStore } from "./searchStore";
 import SongRow from "./SongRow";
 import Toolbar from "./Toolbar/Toolbar";
 import { useDisplayedSongs } from "./useDisplayedSongs";
@@ -38,8 +38,6 @@ import { useExternalSearch } from "./useExternalSearch";
 import { usePendingSearch } from "./usePendingSearch";
 import { useYoutubeExport } from "./useYoutubeExport";
 import { YOUTUBE_PLAYLIST_MAX } from "src/lib/youtube";
-
-const SCROLL_OFFSET_KEY = "scrollOffset";
 
 function SongList({
   songDB,

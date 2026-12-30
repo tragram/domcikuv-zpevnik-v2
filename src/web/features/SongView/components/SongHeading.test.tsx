@@ -11,7 +11,9 @@ import SongHeading from "./SongHeading";
 
 vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => vi.fn(), useRouter: () => ({ invalidate: vi.fn() }),
-  Link: () => null,
+  Link: ({ to, search, children }: { to: string; search?: Record<string, string>; children: React.ReactNode }) => (
+    <a href={`${to}?${new URLSearchParams(search)}`}>{children}</a>
+  ),
 }));
 
 const song = new SongData({
@@ -63,4 +65,16 @@ it("lets someone without a login set a capo on a song that has none", async () =
 it("doesn't show a capo of 0 in the editor preview, where it can't be changed", async () => {
   await render(<SongHeading songData={song} layoutSettings={layout} />);
   expect(container.textContent).not.toContain("Capo");
+});
+
+it("links the artist to a search in the song list", async () => {
+  await render(<LoggedOutHeading />);
+  const artist = container.querySelector<HTMLAnchorElement>('a[href="/?search=Artist"]');
+  expect(artist?.textContent).toBe("Artist");
+});
+
+it("doesn't link the artist in the editor preview", async () => {
+  await render(<SongHeading songData={song} layoutSettings={layout} />);
+  expect(container.textContent).toContain("Artist");
+  expect(container.querySelector("a")).toBeNull();
 });

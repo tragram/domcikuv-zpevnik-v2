@@ -9,6 +9,8 @@ declare module "@tanstack/react-router" {
 
 interface QueryState {
   query: string;
+  /** The query, if it came from the address and the user hasn't searched for anything since. */
+  linkedQuery?: string;
   externalSearchTriggered: boolean;
   setQuery: (query: string) => void;
   triggerExternalSearch: () => void;
@@ -20,9 +22,9 @@ export const useQueryStore = create<QueryState>()((set) => ({
   externalSearchTriggered: false,
   setQuery: (query) =>
     set((state) =>
-      state.query === query ? state : { query, externalSearchTriggered: false },
+      state.query === query ? state : { query, linkedQuery: undefined, externalSearchTriggered: false },
     ),
-  triggerExternalSearch: () => set({ externalSearchTriggered: true }),
+  triggerExternalSearch: () => set({ externalSearchTriggered: true, linkedQuery: undefined }),
   endExternalSearch: () =>
     set((state) =>
       state.externalSearchTriggered
@@ -30,6 +32,24 @@ export const useQueryStore = create<QueryState>()((set) => ({
         : state,
     ),
 }));
+
+export const SCROLL_OFFSET_KEY = "scrollOffset";
+
+/**
+ * Follows the address of the song list: `/?search=…` shows that search, and the
+ * plain `/` ends it. A search typed by the user isn't in the address and stays.
+ */
+function applyLinkedSearch(search: unknown) {
+  const linkedQuery = typeof search === "string" && search ? search : undefined;
+  if (useQueryStore.getState().linkedQuery === linkedQuery) return;
+  useQueryStore.setState({ query: linkedQuery ?? "", linkedQuery, externalSearchTriggered: false });
+  // Other songs are listed now, so the list starts from the top.
+  try {
+    localStorage.removeItem(SCROLL_OFFSET_KEY);
+  } catch {
+    // Storage is blocked; the search still works.
+  }
+}
 
 const IMPORT_PREVIEW_DURATION_MS = 60_000;
 
@@ -60,6 +80,8 @@ export function trackExternalSearchNavigation(router: AnyRouter) {
 
     // Check wall time before rendering in case the browser deferred the timer.
     if (preview && Date.now() >= preview.expiresAt) expirePreview();
+
+    if (pathname === "/") applyLinkedSearch((toLocation.search as { search?: unknown }).search);
 
     if (pathname === "/" || pathname === "/import") {
       awaitingImport = pathname === "/import";

@@ -19,7 +19,7 @@ import {
 } from "src/lib/contracts/external-search-schema";
 import type { UserData } from "~/hooks/use-user-data";
 import { fetchExternalSearch } from "~/services/song-service";
-import { trackExternalSearchNavigation, useQueryStore } from "./searchStore";
+import { SCROLL_OFFSET_KEY, trackExternalSearchNavigation, useQueryStore } from "./searchStore";
 import { useExternalSearch } from "./useExternalSearch";
 
 vi.mock("~/hooks/use-is-online", () => ({
@@ -215,4 +215,32 @@ it("requires an explicit online search after editing the restored query", async 
 
   expect(container.querySelector("a")).toBeNull();
   expect(fetchExternalSearch).toHaveBeenCalledTimes(1);
+});
+
+it("ends a search from the address on the way back to the plain list, but not on browser Back", async () => {
+  const { click, container, router } = await setup({ searchOnline: false });
+  const query = () => container.querySelector("input")?.value;
+  const openSong = () => act(async () => { await router.navigate({ to: "/song/$songId", params: { songId: "rain" } }); });
+  localStorage.setItem(SCROLL_OFFSET_KEY, "5000");
+  await openSong();
+  await act(async () => { await router.navigate({ to: "/", search: { search: "Band" } as never }); });
+  expect(query()).toBe("Band");
+  expect(localStorage.getItem(SCROLL_OFFSET_KEY)).toBeNull();
+
+  await openSong();
+  await act(async () => { router.history.back(); });
+  expect(query()).toBe("Band");
+
+  await openSong();
+  await click("Back to songbook");
+  expect(query()).toBe("");
+});
+
+it("keeps what the user typed over a search from the address", async () => {
+  const { click, container, router } = await setup({ searchOnline: false });
+  await act(async () => { await router.navigate({ to: "/", search: { search: "Band" } as never }); });
+  await act(async () => { useQueryStore.getState().setQuery("Band two"); });
+  await act(async () => { await router.navigate({ to: "/song/$songId", params: { songId: "rain" } }); });
+  await click("Back to songbook");
+  expect(container.querySelector("input")?.value).toBe("Band two");
 });
