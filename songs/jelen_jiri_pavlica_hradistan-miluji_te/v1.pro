@@ -50,7 +50,7 @@ než [F]můj zvon dovyzvá[C]ní,
 {end_of_interlude}
 
 {start_of_bridge}
-[F]Každou noc ve spánku
+[Dm]Každou noc ve spánku
 [B]vítr po heřmánku [F]voní krutě,
 já pořád [C]miluju tě,
 ty víš, že pořád [F]miluju tě.

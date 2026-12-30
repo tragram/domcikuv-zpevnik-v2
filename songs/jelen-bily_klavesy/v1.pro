@@ -4,6 +4,7 @@
 {capo: 0}
 {tempo: 59}
 {language: czech}
+{startMelody: d1 c#1 a}
 {time: 6/8}
 {illustrationId: jelen-bily_klavesy_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: jelen-bily_klavesy_gpt-5.4-mini_v7}

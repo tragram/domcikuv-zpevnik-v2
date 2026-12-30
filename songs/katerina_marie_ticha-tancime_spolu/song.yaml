@@ -1,0 +1,30 @@
+songId: katerina_marie_ticha-tancime_spolu
+official: v1
+versions:
+  v1:
+    id: 8a1768a6-af91-4f4a-99d3-94b18e459f8a
+    createdAt: '2026-12-29T15:53:59.000Z'
+    updatedAt: '2026-12-29T17:18:16.000Z'
+    revision: 3
+    youtubeId: 43Lw_QlsfBg
+prompts:
+  - id: katerina_marie_ticha-tancime_spolu_gemini-3.5-flash-lite_v9
+    songId: katerina_marie_ticha-tancime_spolu
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Melancholic digital oil painting. A young woman sitting alone at a wooden
+      table in a dimly lit, cozy Prague apartment just before dawn. In front of
+      her sits a half-empty crystal wine glass, and within the swirling red wine
+      inside the glass, a glowing, dreamlike silhouette of a dancing couple is
+      faintly reflected. Moody cool blue morning light filters through the
+      window, contrasting with the warm amber glow of a single table lamp.
+      Emotional, nostalgic, and poignant atmosphere, with soft brushstrokes and
+      rich textures.
+    createdAt: 2026-12-29T16:40:16.000Z
+    updatedAt: 2026-12-29T16:40:16.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798562426000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp
