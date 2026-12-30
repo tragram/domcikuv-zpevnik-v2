@@ -347,6 +347,10 @@ msgstr "Basic Information"
 msgid "Beats per minute of the note shown in the field, which follows the meter: a quarter in 4/4 or 3/4, a dotted quarter (the felt beat) in 6/8 or 12/8."
 msgstr "Beats per minute of the note shown in the field, which follows the meter: a quarter in 4/4 or 3/4, a dotted quarter (the felt beat) in 6/8 or 12/8."
 
+#: src/web/features/SongList/SongRow.tsx
+msgid "BPM"
+msgstr "BPM"
+
 #: src/web/features/Editor/components/Snippets.tsx
 msgid "Bridge"
 msgstr "Bridge"
@@ -361,7 +365,6 @@ msgid "Cancel"
 msgstr "Cancel"
 
 #: src/web/features/Editor/MetadataEditor.tsx
-#: src/web/features/SongList/SongRow.tsx
 #: src/web/features/SongView/settings/CapoSettings.tsx
 #: src/web/lib/song-content-labels.ts
 msgid "Capo"
@@ -768,6 +771,10 @@ msgstr "Drag and drop or click to upload"
 #: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
 msgid "Drag to move video"
 msgstr "Drag to move video"
+
+#: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
+msgid "Drag to resize video"
+msgstr "Drag to resize video"
 
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "e.g. 2"
@@ -1889,6 +1896,10 @@ msgstr "Reset key and capo to the original song settings"
 #: src/web/features/SongView/settings/CapoSettings.tsx
 msgid "Reset to original ({originalCapo})"
 msgstr "Reset to original ({originalCapo})"
+
+#: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
+msgid "Resize video with arrow keys"
+msgstr "Resize video with arrow keys"
 
 #: src/web/services/app-updates.ts
 msgid "Restart open tabs to update"

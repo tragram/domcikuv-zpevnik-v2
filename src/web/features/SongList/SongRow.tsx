@@ -63,20 +63,26 @@ interface VocalRangeIndicatorProps {
   className?: string;
 }
 
-interface CapoDisplayProps {
-  capo: number;
+interface TempoDisplayProps {
+  tempo?: number;
   className?: string;
 }
 
-const CapoDisplay = memo(({ capo, className = "" }: CapoDisplayProps) => (
+// BPM counts the beat you tap (dotted quarters in 6/8), so the number compares
+// between meters without showing the time signature.
+const TempoDisplay = memo(({ tempo, className = "" }: TempoDisplayProps) => (
   <div
     className={cn(
-      "min-w-12 flex-col content-center justify-center text-center",
+      "min-w-12 flex-col content-center justify-center text-center text-muted-foreground",
       className,
     )}
   >
-    <h2 className="text-xs text-muted-foreground"><Trans>Capo</Trans></h2>
-    <h3 className="text-sm text-muted-foreground">{capo}</h3>
+    {tempo && (
+      <>
+        <div className="text-xs lowercase"><Trans>BPM</Trans></div>
+        <div className="text-sm">{tempo}</div>
+      </>
+    )}
   </div>
 ));
 
@@ -176,14 +182,14 @@ const SongRow = memo(
           />
         )}
 
+        <TempoDisplay
+          tempo={song.tempo}
+          className="hidden shrink-0 basis-1/12 sm:flex"
+        />
+
         <DateDisplay
           month={song.createdAt.getMonth() + 1}
           year={song.createdAt.getFullYear()}
-          className="sm:flex hidden shrink-0 basis-2/12 md:basis-1/12"
-        />
-
-        <CapoDisplay
-          capo={song.capo !== undefined ? song.capo : 0}
           className="hidden shrink-0 basis-1/12 lg:flex"
         />
 

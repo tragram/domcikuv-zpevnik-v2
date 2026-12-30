@@ -347,6 +347,10 @@ msgstr "Základní údaje"
 msgid "Beats per minute of the note shown in the field, which follows the meter: a quarter in 4/4 or 3/4, a dotted quarter (the felt beat) in 6/8 or 12/8."
 msgstr "Počet dob za minutu v notě zobrazené v poli, která se řídí taktem: čtvrťová ve 4/4 nebo 3/4, čtvrťová s tečkou (vnímaná doba) v 6/8 nebo 12/8."
 
+#: src/web/features/SongList/SongRow.tsx
+msgid "BPM"
+msgstr "BPM"
+
 #: src/web/features/Editor/components/Snippets.tsx
 msgid "Bridge"
 msgstr "Bridge"
@@ -361,7 +365,6 @@ msgid "Cancel"
 msgstr "Zrušit"
 
 #: src/web/features/Editor/MetadataEditor.tsx
-#: src/web/features/SongList/SongRow.tsx
 #: src/web/features/SongView/settings/CapoSettings.tsx
 #: src/web/lib/song-content-labels.ts
 msgid "Capo"
@@ -768,6 +771,10 @@ msgstr "Přetáhni sem soubor nebo klikni pro nahrání"
 #: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
 msgid "Drag to move video"
 msgstr "Přetažením přesuneš video"
+
+#: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
+msgid "Drag to resize video"
+msgstr "Tažením změníš velikost videa"
 
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "e.g. 2"
@@ -1889,6 +1896,10 @@ msgstr "Vrátit tóninu a kapo na původní nastavení písně"
 #: src/web/features/SongView/settings/CapoSettings.tsx
 msgid "Reset to original ({originalCapo})"
 msgstr "Vrátit na původní ({originalCapo})"
+
+#: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
+msgid "Resize video with arrow keys"
+msgstr "Velikost videa změníš šipkami"
 
 #: src/web/services/app-updates.ts
 msgid "Restart open tabs to update"
