@@ -39,6 +39,10 @@ msgstr "{count, plural, one {# song} other {# songs}}"
 msgid "{descriptionRemaining, plural, one {# character remaining} other {# characters remaining}}"
 msgstr "{descriptionRemaining, plural, one {# character remaining} other {# characters remaining}}"
 
+#: src/web/features/SongList/SongList.tsx
+msgid "{hiddenCount, plural, =0 {Filters are on, but they don’t hide any songs here.} one {Your filters hide # more song.} other {Your filters hide # more songs.}}"
+msgstr "{hiddenCount, plural, =0 {Filters are on, but they don’t hide any songs here.} one {Your filters hide # more song.} other {Your filters hide # more songs.}}"
+
 #: src/web/features/Editor/components/VersionDetailsFields.tsx
 msgid "{labelRemaining, plural, one {# character remaining} other {# characters remaining}}"
 msgstr "{labelRemaining, plural, one {# character remaining} other {# characters remaining}}"
@@ -451,8 +455,8 @@ msgid "Clear"
 msgstr "Clear"
 
 #: src/web/features/SongList/SongList.tsx
-msgid "Clear search"
-msgstr "Clear search"
+msgid "Clear search?"
+msgstr "Clear search?"
 
 #: src/web/routes/(auth)/profile.tsx
 msgid "Click “Save Changes” to confirm"
@@ -1850,10 +1854,13 @@ msgstr "Repetition"
 msgid "Reset"
 msgstr "Reset"
 
-#: src/web/features/SongList/SongList.tsx
 #: src/web/features/SongList/Toolbar/filters/Filters.tsx
 msgid "Reset all filters"
 msgstr "Reset all filters"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Reset all filters?"
+msgstr "Reset all filters?"
 
 #: src/web/components/RandomSong.tsx
 msgid "Reset ban list"
@@ -1866,10 +1873,6 @@ msgstr "Reset bans"
 #: src/web/components/RandomSong.tsx
 msgid "Reset filters"
 msgstr "Reset filters"
-
-#: src/web/features/SongList/SongList.tsx
-msgid "Reset filters and search all songs"
-msgstr "Reset filters and search all songs"
 
 #: src/web/features/SongView/settings/TransposeSettings.tsx
 msgid "Reset key & capo"

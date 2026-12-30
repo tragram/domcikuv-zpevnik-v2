@@ -137,6 +137,26 @@ it.each(["bile klavesy vypsana fixa", "Vypsaná fixa Bílé klávesy"])("finds a
   expect((await displayed(catalog, query)).titles).toEqual(["Bílé klávesy"]);
 });
 
+it("counts the songs that would be listed without the filters", async () => {
+  const catalog = [
+    sheet("a", "Wonderwall", "Žlutý pes", { language: "english" }),
+    sheet("b", "Sametová", "Žlutý pes", { language: "czech" }),
+    sheet("c", "Halo", "Oasis", { language: "english" }),
+  ];
+  try {
+    expect((await displayed(catalog, "Žlutý pes")).hiddenCount).toBeUndefined();
+    expect((await displayed(catalog, "")).hiddenCount).toBeUndefined();
+    state.language = "czech";
+    expect(await displayed(catalog, "Žlutý pes")).toMatchObject({ titles: ["Sametová"], hiddenCount: 1 });
+    // The search forgives typos, so the count must too.
+    expect(await displayed(catalog, "Žlutý pess")).toMatchObject({ titles: ["Sametová"], hiddenCount: 1 });
+    expect((await displayed(catalog, "Sametová")).hiddenCount).toBe(0);
+    expect((await displayed(catalog, "")).hiddenCount).toBe(2);
+  } finally {
+    state.language = "all";
+  }
+});
+
 it("searches only the filtered songs, and says when the filters hide a better match", async () => {
   const catalog = [
     sheet("a", "Wonderwall", "Oasis", { language: "english" }),

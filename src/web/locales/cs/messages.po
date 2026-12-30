@@ -39,6 +39,10 @@ msgstr "{count, plural, one {# píseň} few {# písně} many {# písně} other {
 msgid "{descriptionRemaining, plural, one {# character remaining} other {# characters remaining}}"
 msgstr "{descriptionRemaining, plural, one {Zbývá # znak} few {Zbývají # znaky} many {Zbývá # znaku} other {Zbývá # znaků}}"
 
+#: src/web/features/SongList/SongList.tsx
+msgid "{hiddenCount, plural, =0 {Filters are on, but they don’t hide any songs here.} one {Your filters hide # more song.} other {Your filters hide # more songs.}}"
+msgstr "{hiddenCount, plural, =0 {Filtry jsou zapnuté, ale žádné písně tu neskrývají.} one {Filtry skrývají ještě # píseň.} few {Filtry skrývají ještě # písně.} many {Filtry skrývají ještě # písně.} other {Filtry skrývají ještě # písní.}}"
+
 #: src/web/features/Editor/components/VersionDetailsFields.tsx
 msgid "{labelRemaining, plural, one {# character remaining} other {# characters remaining}}"
 msgstr "{labelRemaining, plural, one {Zbývá # znak} few {Zbývají # znaky} many {Zbývá # znaku} other {Zbývá # znaků}}"
@@ -451,8 +455,8 @@ msgid "Clear"
 msgstr "Zahodit"
 
 #: src/web/features/SongList/SongList.tsx
-msgid "Clear search"
-msgstr "Zrušit hledání"
+msgid "Clear search?"
+msgstr "Zrušit hledání?"
 
 #: src/web/routes/(auth)/profile.tsx
 msgid "Click “Save Changes” to confirm"
@@ -1850,10 +1854,13 @@ msgstr "Repetice"
 msgid "Reset"
 msgstr "Obnovit"
 
-#: src/web/features/SongList/SongList.tsx
 #: src/web/features/SongList/Toolbar/filters/Filters.tsx
 msgid "Reset all filters"
 msgstr "Zrušit všechny filtry"
+
+#: src/web/features/SongList/SongList.tsx
+msgid "Reset all filters?"
+msgstr "Zrušit všechny filtry?"
 
 #: src/web/components/RandomSong.tsx
 msgid "Reset ban list"
@@ -1866,10 +1873,6 @@ msgstr "Vynulovat zobrazené"
 #: src/web/components/RandomSong.tsx
 msgid "Reset filters"
 msgstr "Zrušit filtry"
-
-#: src/web/features/SongList/SongList.tsx
-msgid "Reset filters and search all songs"
-msgstr "Zrušit filtry a hledat ve všech písních"
 
 #: src/web/features/SongView/settings/TransposeSettings.tsx
 msgid "Reset key & capo"

@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import {
   CheckCheck,
@@ -18,6 +18,7 @@ import useLocalStorageState from "use-local-storage-state";
 import { OfflineIndicator } from "~/components/OfflineIndicator";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
+import { TextInLine } from "~/components/ui/text-in-line";
 import "~/features/SongList/SongList.css";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { usePullToRefresh } from "~/hooks/use-pull-to-refresh";
@@ -31,6 +32,8 @@ import { SongData } from "src/lib/songData";
 import { SongDB } from "~/types/types";
 import { useFilterSettingsStore } from "../SongView/hooks/filterSettingsStore";
 import { SCROLL_OFFSET_KEY, useQueryStore } from "./searchStore";
+import { ActionRow } from "./ActionRow";
+import { ListMessage } from "./ListMessage";
 import SongRow from "./SongRow";
 import Toolbar from "./Toolbar/Toolbar";
 import { useDisplayedSongs } from "./useDisplayedSongs";
@@ -55,7 +58,7 @@ function SongList({
     { defaultValue: 0, storageSync: false },
   );
 
-  const { songs, bestLocalScore, betterMatchHidden, foreignSongbookOwner, songbookFailed } = useDisplayedSongs(
+  const { songs, bestLocalScore, betterMatchHidden, hiddenCount, foreignSongbookOwner, songbookFailed } = useDisplayedSongs(
     songDB,
     userData,
   );
@@ -262,6 +265,28 @@ function SongList({
     </div>
   );
 
+  const filterNotice = hiddenCount !== undefined && (
+    <ListMessage
+      // The songs have no padding of their own.
+      className={cn(hasInternalResults && (betterMatchHidden ? "pb-10" : "pt-10"))}
+      action={<Trans>Reset all filters?</Trans>}
+      onAction={resetFilters}
+    >
+      {!betterMatchHidden ? (
+        <Plural
+          value={hiddenCount}
+          _0="Filters are on, but they don’t hide any songs here."
+          one="Your filters hide # more song."
+          other="Your filters hide # more songs."
+        />
+      ) : hasInternalResults ? (
+        <Trans>Your filters hide a better match.</Trans>
+      ) : (
+        <Trans>Your filters hide the songs that match your search.</Trans>
+      )}
+    </ListMessage>
+  );
+
   return (
     <div className="no-scrollbar w-full relative">
       <OfflineIndicator />
@@ -359,37 +384,30 @@ function SongList({
 
       <div
         ref={refreshTarget}
-        className={cn("pt-[72px] sm:pt-20 pb-2", playlistMode && "pb-24")}
-      >
-        {/* The filters also apply to the search, so say when they are in the way. */}
-        {betterMatchHidden && (
-          <div className="container mx-auto flex max-w-3xl flex-col items-center gap-3 px-4 py-6 text-center">
-            <p className="text-sm text-muted-foreground">
-              {hasInternalResults
-                ? <Trans>Your filters hide a better match.</Trans>
-                : <Trans>Your filters hide the songs that match your search.</Trans>}
-            </p>
-            <Button variant="outline" className="gap-2" onClick={resetFilters}>
-              <Search className="h-4 w-4" />
-              <Trans>Reset filters and search all songs</Trans>
-            </Button>
-          </div>
+        className={cn(
+          "pt-[72px] sm:pt-20 pb-2",
+          // A message comes first: keep it as far from the toolbar as from what follows.
+          (!hasInternalResults || betterMatchHidden) && "pt-[84px] sm:pt-[92px]",
+          playlistMode && "pb-24",
         )}
+      >
+        {/* Above the list if the right song is probably hidden, otherwise at its end. */}
+        {betterMatchHidden && filterNotice}
 
         {/* SECTION 1: Internal Songs */}
         {hasInternalResults && renderInternalSongs()}
 
+        {hasInternalResults && !betterMatchHidden && filterNotice}
+
         {/* SECTION 2: Songs awaiting approval, when nothing local matches well */}
         {hasPendingResults && (
           <div className="container mx-auto max-w-3xl flex flex-col gap-2 pb-2">
-            <div className="my-6 flex items-center gap-4">
-              <div className="h-px bg-border flex-1" />
-              <div className="flex items-center gap-2 px-4 text-xs font-medium text-primary uppercase tracking-wider whitespace-nowrap">
+            <TextInLine className="my-6">
+              <div className="flex items-center gap-2 text-xs uppercase tracking-wider whitespace-nowrap">
                 <Clock className="w-3 h-3" />
                 <Trans>Awaiting approval</Trans>
               </div>
-              <div className="h-px bg-border flex-1" />
-            </div>
+            </TextInLine>
             {pendingSongs.map((song) => (
               <SongRow
                 key={song.id}
@@ -406,40 +424,38 @@ function SongList({
         <div
           className={cn(
             "container mx-auto max-w-3xl flex flex-col gap-2 pb-2",
-            !isOnline && "pb-11",
+            // Nothing here must not add to the space between the messages.
+            isOnline ? "empty:hidden" : "pb-11",
+            // Right after the songs, which have no padding of their own.
+            hasInternalResults && !hasPendingResults && !hasExternalResults &&
+              (hiddenCount === undefined || betterMatchHidden) && "pt-5",
           )}
         >
           {showExternalSeparator && (
-            <div className="my-6 flex items-center gap-4">
-              <div className="h-px bg-border flex-1" />
-              <div className="flex items-center gap-2 px-4 text-xs font-medium text-primary uppercase tracking-wider whitespace-nowrap">
+            <TextInLine className="my-6">
+              <div className="flex items-center gap-2 text-xs uppercase tracking-wider whitespace-nowrap">
                 <Globe className="w-3 h-3" />
                 <Trans>External sources</Trans>
               </div>
-              <div className="h-px bg-border flex-1" />
-            </div>
+            </TextInLine>
           )}
 
           {showSearchTrigger && (
-            <div className="flex flex-col items-center justify-center py-6 gap-3">
+            <div>
               {!hasInternalResults && !hasPendingResults && !betterMatchHidden && (
-                <p className="text-muted-foreground text-sm">
-                  <Trans>No local songs found.</Trans>
-                </p>
+                <ListMessage><Trans>No local songs found.</Trans></ListMessage>
               )}
-              <Button
-                variant="outline"
+              <ActionRow
+                icon={Globe}
+                title={<Trans>Search external sources</Trans>}
+                subtitle={query}
                 onClick={triggerExternalSearch}
-                className="gap-2"
-              >
-                <Globe className="w-4 h-4" />
-                <Trans>Search external sources</Trans>
-              </Button>
+              />
             </div>
           )}
 
           {isLoadingExternal && (
-            <div className="flex justify-center w-full py-8">
+            <div className="flex justify-center w-full py-5">
               <div className="flex flex-col items-center gap-2 animate-pulse text-muted-foreground">
                 <Search className="w-6 h-6 animate-bounce" />
                 <span className="text-sm"><Trans>Searching external sources…</Trans></span>
@@ -448,18 +464,21 @@ function SongList({
           )}
 
           {externalSearchError && (
-            <div role="alert" className="flex flex-col items-center gap-3 py-6 text-center text-sm">
-              <p><Trans>Searching external sources failed.</Trans> {errorMessage(externalSearchError)}</p>
-              <Button variant="outline" onClick={() => void retryExternalSearch()}>
-                <Trans>Try again</Trans>
-              </Button>
+            <div>
+              <ListMessage role="alert">
+                <Trans>Searching external sources failed.</Trans> {errorMessage(externalSearchError)}
+              </ListMessage>
+              <ActionRow
+                icon={RefreshCw}
+                title={<Trans>Try again</Trans>}
+                subtitle={query}
+                onClick={() => void retryExternalSearch()}
+              />
             </div>
           )}
 
           {showNoExternalResults && !showUnifiedEmptyState && (
-            <p className="py-6 text-center text-sm text-muted-foreground">
-              <Trans>No results found in external libraries.</Trans>
-            </p>
+            <ListMessage><Trans>No results found in external libraries.</Trans></ListMessage>
           )}
 
           {hasTriggeredExternalSearch &&
@@ -477,29 +496,26 @@ function SongList({
 
         {/* SECTION 4: Unified Empty State */}
         {loadError && !hasInternalResults && !songDBSyncing ? (
-          <div role="alert" className="flex flex-col items-center gap-4 p-6 text-center">
-            <p className="text-xl font-bold text-primary"><Trans>Couldn’t load the songs</Trans></p>
-            <p className="text-sm text-muted-foreground">{errorMessage(loadError)}</p>
-            <Button onClick={() => void refreshAll(queryClient, userId)}><Trans>Try again</Trans></Button>
-          </div>
-        ) : showUnifiedEmptyState && (
-          <div className="flex flex-col h-full w-full items-center justify-center">
-            <div className="text-primary text-center text-xl font-bold sm:text-2xl border border-dashed p-8 rounded-lg m-6 w-[80%] max-w-[800px] items-center justify-center leading-[1.7] lg:p-16">
-              <p>
-                {query
-                  ? <Trans>No songs match your search.</Trans>
-                  : <Trans>No songs fulfill all the filters set!</Trans>}
-              </p>
-              {showNoExternalResults && (
-                <p className="text-sm font-normal text-muted-foreground">
-                  <Trans>No results found in external libraries either.</Trans>
-                </p>
-              )}
-              <Button variant="outline" className="mt-6" onClick={query ? () => setQuery("") : resetFilters}>
-                {query ? <Trans>Clear search</Trans> : <Trans>Reset all filters</Trans>}
-              </Button>
-            </div>
-          </div>
+          <>
+            <ListMessage role="alert">
+              <Trans>Couldn’t load the songs</Trans>. {errorMessage(loadError)}
+            </ListMessage>
+            <ActionRow
+              icon={RefreshCw}
+              title={<Trans>Try again</Trans>}
+              onClick={() => void refreshAll(queryClient, userId)}
+            />
+          </>
+        ) : showUnifiedEmptyState && !externalSearchError && (
+          <ListMessage
+            action={query ? <Trans>Clear search?</Trans> : <Trans>Reset all filters?</Trans>}
+            onAction={query ? () => setQuery("") : resetFilters}
+          >
+            {query
+              ? <Trans>No songs match your search.</Trans>
+              : <Trans>No songs fulfill all the filters set!</Trans>}
+            {showNoExternalResults && <>{" "}<Trans>No results found in external libraries either.</Trans></>}
+          </ListMessage>
         )}
       </div>
     </div>

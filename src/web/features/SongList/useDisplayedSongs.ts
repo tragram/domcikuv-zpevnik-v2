@@ -10,7 +10,7 @@ import type { UserData } from "~/hooks/use-user-data";
 import { useQueryStore } from "./searchStore";
 import { CLOSE_MATCH_SCORE, songSearchKeys } from "./songSearch";
 import { useSortSettingsStore } from "./Toolbar/SortMenu";
-import { applyFilters, sortSongs, type AppliedFilters } from "./Toolbar/filters/songFilters";
+import { applyFilters, filterBrowseSongs, sortSongs, type AppliedFilters } from "./Toolbar/filters/songFilters";
 import { useBaseSongs } from "./useBaseSongs";
 
 export interface DisplayedSongs {
@@ -24,6 +24,8 @@ export interface DisplayedSongs {
   bestLocalScore: number;
   /** No listed song is a close match, and the filters hide a better one. */
   betterMatchHidden: boolean;
+  /** How many more songs would be listed without the filters; undefined when none are on. */
+  hiddenCount?: number;
   /**
    * The other user whose songbook the list is scoped to (single-select of a
    * foreign songbook), else undefined. Drives both the base list here and the
@@ -88,19 +90,27 @@ export function useDisplayedSongs(
     if (!query) return null;
     const text = to_ascii(query).toLowerCase();
     const matches = fuse.search(text);
+    const allMatches = allFuse?.search(text) ?? matches;
     const bestListed = matches[0]?.score ?? Infinity;
-    const bestLocalScore = Math.min(bestListed, allFuse?.search(text, { limit: 1 })[0]?.score ?? Infinity);
+    const bestLocalScore = Math.min(bestListed, allMatches[0]?.score ?? Infinity);
     return {
       songs: matches.map((match) => match.item),
+      unfilteredCount: allMatches.length,
       bestLocalScore,
       betterMatchHidden: bestListed > CLOSE_MATCH_SCORE && bestLocalScore < bestListed,
     };
   }, [fuse, allFuse, query]);
 
+  const songs = results?.songs ?? browseSongs(baseSongs, songDB, userData, filters, sort, scopedToSongbook);
+  const filtersActive = searchedSongs !== songDB.songs;
+  const unfilteredCount = results?.unfilteredCount ?? filterBrowseSongs(songDB.songs, userData).length;
+
   return {
-    songs: results?.songs ?? browseSongs(baseSongs, songDB, userData, filters, sort, scopedToSongbook),
+    songs,
     bestLocalScore: results?.bestLocalScore ?? Infinity,
     betterMatchHidden: results?.betterMatchHidden ?? false,
+    // Someone else's songbook can also contain songs that aren't in `songDB`.
+    hiddenCount: filtersActive ? Math.max(0, unfilteredCount - songs.length) : undefined,
     foreignSongbookOwner: foreignOwner,
     songbookFailed,
   };
