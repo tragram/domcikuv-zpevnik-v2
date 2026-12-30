@@ -202,7 +202,8 @@ const SongRow = memo(
     );
 
     return (
-      <div className="song-row-wrapper container mx-auto flex h-[70px] max-w-3xl items-center px-2 sm:px-4 !pl-4 !sm:pl-6">
+      // 8px more on the left, where the picture sticks out of the row.
+      <div className="song-row-wrapper container mx-auto flex h-[70px] max-w-3xl items-center pr-2 pl-4 sm:pr-4 sm:pl-6">
         <div className="relative flex h-14 w-full min-w-72 rounded-full hc:border-foreground hc:border-4">
           {/* The blurred thumbnail is its own layer with a plain `filter`,
               which the browser rasterizes once; a backdrop-filter would be
