@@ -11,8 +11,6 @@ interface ControlPanelProps {
   toolbarChildren?: React.ReactNode;
   /** The body of the panel (toggles, filters, a table, etc.). */
   children?: React.ReactNode;
-  /** Overrides the default (primary) border, e.g. for a subtler card. */
-  className?: string;
   /** Where the search toolbar sits relative to the body. Defaults to "top". */
   searchPosition?: "top" | "bottom";
 }
@@ -28,7 +26,6 @@ export function ControlPanel({
   header,
   toolbarChildren,
   children,
-  className,
   searchPosition = "top",
 }: ControlPanelProps) {
   const atBottom = searchPosition === "bottom";
@@ -40,12 +37,7 @@ export function ControlPanel({
     </div>
   );
   return (
-    <div
-      className={cn(
-        "bg-card rounded-xl shadow-sm overflow-hidden flex flex-col",
-        className ?? "border-3 border-primary",
-      )}
-    >
+    <div className="flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm">
       {header && <div className="p-4 border-b bg-muted">{header}</div>}
       {!atBottom && toolbar}
       {children}

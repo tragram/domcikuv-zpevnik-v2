@@ -4,7 +4,7 @@ import { Guitar, MoveDiagonal, MoveHorizontal, PencilRuler, Settings2, Undo2, He
 import { useMemo, useState } from "react";
 import { SongData } from "src/lib/songData";
 import FancySwitch from "~/components/FancySwitch";
-import { Button } from "~/components/ui/button";
+import { Button, controlFrame } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
 import { songPanelClassName } from "~/features/SongView/components/songPanel";
 import { renderSong } from "~/features/SongView/utils/songRendering";
@@ -51,7 +51,7 @@ export default function SongViewSample() {
         {illustration && (
           <div className="absolute inset-0 -z-10 overflow-clip">
             <div className="absolute -inset-[5%] blur-lg" style={{ background: ILLUSTRATION }}>
-              <div className="h-full w-full bg-illustration-tint" />
+              <div className="h-full w-full bg-card/88 dark:bg-background/70" />
             </div>
           </div>
         )}
@@ -60,7 +60,7 @@ export default function SongViewSample() {
         <div className="p-3">
           <div
             id="toolbar"
-            className="flex w-full flex-wrap items-center gap-2 rounded-[1.75rem] bg-toolbar p-2 shadow-md outline-2 outline-border backdrop-blur-md"
+            className={cn("flex w-full flex-wrap items-center gap-2 rounded-[1.75rem] bg-toolbar p-2 shadow-lg backdrop-blur-md", controlFrame)}
           >
             <Button size="icon" variant="circular"><Undo2 /></Button>
             <Button size="icon" variant="circular" isActive><Guitar /></Button>
@@ -72,13 +72,11 @@ export default function SongViewSample() {
               ]}
               selectedOption={layout}
               setSelectedOption={setLayout}
-              roundedClass="rounded-full"
             />
             <FancySwitch
               options={KEYS.map((k) => ({ value: k, label: k }))}
               selectedOption={key}
               setSelectedOption={setKey}
-              roundedClass="rounded-full"
             />
             <Button size="icon" variant="circular" className="ml-auto"><Settings2 /></Button>
           </div>
@@ -110,7 +108,7 @@ export default function SongViewSample() {
                   <p>Your version</p>
                   <p className="text-tiny text-muted-foreground">Key A · Capo 2</p>
                 </div>
-                <span className="inline-flex size-8 items-center justify-center rounded-full bg-control text-control-foreground">
+                <span className="inline-flex size-8 items-center justify-center rounded-full bg-card text-primary">
                   <Heart className="size-4" />
                 </span>
               </li>

@@ -413,7 +413,6 @@ function ProfilePictureSection({
                 <Button
                   variant="destructive-outline"
                   size="sm"
-                  className="text-foreground"
                   onClick={onRemoveAvatar}
                 >
                   <Trans>Remove</Trans>
@@ -652,9 +651,9 @@ function ActionButtons({
   return (
     <div className="flex flex-row flex-wrap-reverse gap-3 justify-between">
       <Button
-        variant="destructive-outline"
+        variant="outline"
         onClick={onLogout}
-        className="text-foreground sm:w-auto"
+        className="sm:w-auto"
         disabled={!isOnline}
       >
         <LogOut className="mr-2 h-4 w-4" /> <Trans>Log out</Trans>

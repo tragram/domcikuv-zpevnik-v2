@@ -31,7 +31,7 @@ export const YoutubeButton = ({
     title={t`Watch on YouTube`}
     aria-label={t`Watch on YouTube`}
   >
-    <Play className="h-5 w-5 text-muted-foreground hover:text-primary" />
+    <Play className="h-5 w-5 stroke-1.5 text-muted-foreground hover:text-primary dark:stroke-2 hc:stroke-2" />
   </button>
   );
 };

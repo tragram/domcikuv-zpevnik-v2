@@ -18,6 +18,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
 const songbookActionClassName = "h-auto min-h-8 min-w-0 rounded-full px-2 py-1 text-center text-xs leading-tight whitespace-normal focus-visible:outline-2 focus-visible:outline-ring";
 
+// A thin outline in light mode; it is dark there, and in dark mode the same color as the fill.
+const heartClassName = cn("stroke-[1.5] dark:stroke-2 hc:stroke-2");
+
 type KeyCapoVersion = Pick<SongbookEntryApi, "keyIndex" | "capo" | "pinnedVersionId">;
 
 /**
@@ -111,7 +114,7 @@ export const FavoriteButton = ({
         <PopoverTrigger asChild>
           <button type="button" className={cn(controlClassName, "group/favorite")} title={label} aria-label={label}>
             <span aria-hidden="true" className="pointer-events-none relative flex motion-safe:transition-transform motion-safe:group-hover/favorite:scale-110">
-              <Heart className={cn(iconClassName, "text-primary")} />
+              <Heart className={cn(heartClassName, iconClassName, "text-primary")} />
               <Asterisk className="absolute right-0 top-0 size-[0.85em] rounded-full bg-background p-px text-primary" />
             </span>
           </button>
@@ -160,10 +163,11 @@ export const FavoriteButton = ({
         aria-hidden="true"
         className={cn(
           "transition-colors",
+          heartClassName,
           iconClassName,
           isFavorite
-            ? "fill-current text-primary"
-            : "text-muted-foreground hover:text-primary",
+            ? "fill-brand text-primary hc:fill-current"
+            : "text-primary dark:text-muted-foreground dark:hover:text-primary hc:text-muted-foreground hc:hover:text-primary",
         )}
       />
     </button>

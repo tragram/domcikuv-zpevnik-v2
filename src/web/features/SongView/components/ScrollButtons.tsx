@@ -83,7 +83,7 @@ const ScrollButtons = memo(({ fitScreenMode }: ScrollButtonsProps) => {
           size="icon"
           variant="circular"
           onClick={scrollDown}
-          className="absolute bottom-0 right-0"
+          className="absolute bottom-0 right-0 backdrop-blur-md"
         >
           <ArrowBigDown />
         </Button>
@@ -93,7 +93,7 @@ const ScrollButtons = memo(({ fitScreenMode }: ScrollButtonsProps) => {
           size="icon"
           variant="circular"
           onClick={scrollUp}
-          className="absolute top-0 right-0"
+          className="absolute top-0 right-0 backdrop-blur-md"
         >
           <ArrowBigUpDash />
         </Button>

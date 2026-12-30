@@ -1,171 +1,45 @@
 /**
- * Colour tuning, the Colors tab of /dev.
+ * Colour tuning, the Colors tab of /dev: every variable with its value. The
+ * Theme tab changes the same ones by clicking on the app.
  *
  * Reads the theme blocks of main.css straight from the loaded stylesheet, so
  * every token shows its raw value exactly as written (var() references
  * included) and the page never drifts from the file. Edits are applied as
  * inline custom properties on <body>, which is where main.css re-derives the
  * palette, so the whole page (and every derived colour) updates live.
- * "Copy main.css" patches the edits into the real main.css source (comments
- * and all), ready to paste over the file.
+ * "Save to main.css" writes only the edited declarations into the file, so
+ * whatever else changed in it meanwhile is kept. "Copy" puts the whole patched
+ * file on the clipboard instead. Changes to the file show up here by themselves.
  *
  * "Limit to sRGB" stops the sliders at the edge of sRGB. Colours that are
  * already outside it are shown with less chroma on the whole page, but that is
  * a preview only: it is neither an edit nor part of the copied file.
  */
 import Color from "colorjs.io";
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { patchCss, THEME_BLOCK } from "src/lib/contracts/theme-css";
 import { SOURCE_COLORS } from "src/lib/songData";
 import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
 import mainCss from "~/main.css?raw";
-import { describePair, pairContrast, PAIRS, surfaceCss } from "./contrast";
-import { formatOklch, maxChroma, parseOklch, resolveHue, type Oklch } from "./oklch";
+import { errorText } from "../api";
+import { describeRgba, isSameRgba, readHue, resolveColors, rgbaCss, toHex, toUnit, type Rgba } from "../theme/rgba";
+import { useThemeStore } from "../theme/store";
+import { colorNames as colorsIn, MODES, PARAMS, rawTokens, toCssEdits, type Mode } from "../theme/tokens";
+import { describePair, pairContrast, pairsIn, surfaceCss, type ContrastPair } from "./contrast";
+import { baseOf, formatOklch, maxChroma, parseOklch, resolveHue, splitOpacity, withOpacity, type Oklch } from "./oklch";
+import { OklchSliders, RgbToOklch } from "./OklchSliders";
+import { OpacitySlider } from "./OpacitySlider";
 import SongViewSample from "./SongViewSample";
 
-type Mode = "light" | "dark" | "high-contrast" | "dark high-contrast";
-const MODES: Mode[] = ["light", "dark", "high-contrast", "dark high-contrast"];
-
-// Theme blocks in main.css, in cascade order, per mode. Selectors are compared
-// with whitespace around commas removed (the descendant space is kept).
-const BLOCK = {
-  root: ":root",
-  light: ":root,body",
-  hc: ".high-contrast,.high-contrast body",
-  hcLight: ".high-contrast:not(.dark),.high-contrast:not(.dark) body",
-  dark: ".dark,.dark body",
-  hcDark: ".dark.high-contrast,.dark.high-contrast body",
-} as const;
-const MODE_BLOCKS: Record<Mode, string[]> = {
-  light: [BLOCK.root, BLOCK.light],
-  dark: [BLOCK.root, BLOCK.light, BLOCK.dark],
-  "high-contrast": [BLOCK.root, BLOCK.light, BLOCK.hc, BLOCK.hcLight],
-  "dark high-contrast": [BLOCK.root, BLOCK.light, BLOCK.hc, BLOCK.dark, BLOCK.hcDark],
+/** The contrast of a pair, in colors read by readVariables. */
+const contrastIn = (pair: ContrastPair, colors: Record<string, Rgba>) =>
+  pairContrast(pair, (name) => toUnit(colors[name]));
+/** Each variable as seen inside <body>. */
+const readVariables = (names: string[]): Record<string, Rgba> => {
+  const colors = resolveColors(document, names.map((name) => `var(${name})`));
+  return Object.fromEntries(names.map((name) => [name, colors[`var(${name})`]]));
 };
-// The block an edit made in a mode is written into: the one only that mode
-// uses, so the edit never leaks into another mode.
-const OWN_BLOCK: Record<Mode, string> = {
-  light: BLOCK.light,
-  dark: BLOCK.dark,
-  "high-contrast": BLOCK.hcLight,
-  "dark high-contrast": BLOCK.hcDark,
-};
-
-const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-/**
- * The main.css source with edits applied: a declaration already in the target
- * block gets its value replaced in place, otherwise it is appended there.
- */
-function patchCss(source: string, edits: [block: string, name: string, value: string][]) {
-  let css = source;
-  for (const [block, name, value] of edits) {
-    const selector = block
-      .split(",")
-      .map((part) => escapeRe(part.trim()).replace(/ /g, "\\s+"))
-      .join("\\s*,\\s*");
-    const open = new RegExp(`(^|\\n)[ \\t]*${selector}\\s*\\{`).exec(css);
-    if (!open) continue;
-    const start = open.index + open[0].length;
-    const end = css.indexOf("}", start);
-    let body = css.slice(start, end);
-    const declaration = new RegExp(`(\\n[ \\t]*${escapeRe(name)}[ \\t]*:[ \\t]*)[^;]*;`);
-    body = declaration.test(body)
-      ? body.replace(declaration, (_, head: string) => `${head}${value};`)
-      : body.replace(/\s*$/, `\n  ${name}: ${value};\n`);
-    css = css.slice(0, start) + body + css.slice(end);
-  }
-  return css;
-}
-
-// Non-colour variables: shown as plain numeric parameters.
-const PARAMS = ["--status-l", "--status-c"];
-const IGNORED = ["--radius"];
-
-const norm = (selector: string) => selector.replace(/\s*,\s*/g, ",").replace(/\s+/g, " ").trim();
-
-/** Raw custom-property declarations of every theme block, by selector. */
-function readThemeBlocks(): Map<string, Map<string, string>> {
-  const blocks = new Map<string, Map<string, string>>();
-  const wanted = new Set<string>(Object.values(BLOCK));
-  const collect = (block: Map<string, string>, style: CSSStyleDeclaration) => {
-    for (const name of Array.from(style)) {
-      if (name.startsWith("--")) block.set(name, style.getPropertyValue(name).trim());
-    }
-  };
-  // In dev, Tailwind keeps color-mix() fallbacks as @supports blocks nested
-  // inside the rule; the browser then moves every declaration after the first
-  // nested block into child "nested declarations" rules. Walk them in order.
-  const collectNested = (block: Map<string, string>, rules: CSSRuleList) => {
-    for (const child of Array.from(rules)) {
-      if (child instanceof CSSStyleRule) continue;
-      if ("style" in child) collect(block, (child as CSSRule & { style: CSSStyleDeclaration }).style);
-      else if ("cssRules" in child) collectNested(block, (child as CSSGroupingRule).cssRules);
-    }
-  };
-  const visit = (rules: CSSRuleList) => {
-    for (const rule of Array.from(rules)) {
-      if (rule instanceof CSSStyleRule && wanted.has(norm(rule.selectorText))) {
-        const key = norm(rule.selectorText);
-        const block = blocks.get(key) ?? new Map<string, string>();
-        collect(block, rule.style);
-        collectNested(block, rule.cssRules);
-        blocks.set(key, block);
-      } else if ("cssRules" in rule) {
-        // @layer / @supports / @media: later rules win, as in the cascade.
-        visit((rule as CSSGroupingRule).cssRules);
-      }
-    }
-  };
-  for (const sheet of Array.from(document.styleSheets)) {
-    try {
-      visit(sheet.cssRules);
-    } catch {
-      // Cross-origin stylesheet: not ours.
-    }
-  }
-  return blocks;
-}
-
-/** Effective raw value of every variable in a mode (later blocks win). */
-function rawTokens(blocks: Map<string, Map<string, string>>, mode: Mode) {
-  const merged = new Map<string, string>();
-  for (const selector of MODE_BLOCKS[mode]) {
-    for (const [name, value] of blocks.get(selector) ?? []) merged.set(name, value);
-  }
-  return merged;
-}
-
-// --- colour maths ---------------------------------------------------------
-type Rgba = [number, number, number, number];
-/** The contrast of a pair, in colors read by resolveColors. */
-const contrastIn = (pair: (typeof PAIRS)[number], colors: Record<string, Rgba>) =>
-  pairContrast(pair, (name) => {
-    const [r, g, b, a] = colors[name];
-    return { rgb: [r / 255, g / 255, b / 255], alpha: a / 255 };
-  });
-const hex = ([r, g, b]: Rgba) => "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
-const rgbaCss = ([r, g, b, a]: Rgba) => `rgb(${r} ${g} ${b} / ${(a / 255).toFixed(3)})`;
-const describe = (c: Rgba) => `${hex(c)}${c[3] < 255 ? ` α${(c[3] / 255).toFixed(2)}` : ""}`;
-const same = (a?: Rgba, b?: Rgba) => !!a && !!b && a.every((v, i) => v === b[i]);
-
-/** Resolves each variable, as seen inside <body>, to 8-bit RGBA via a canvas. */
-function resolveColors(names: string[]): Record<string, Rgba> {
-  const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
-  const probe = document.createElement("div");
-  document.body.appendChild(probe);
-  const out: Record<string, Rgba> = {};
-  for (const name of names) {
-    probe.style.color = `var(${name})`;
-    ctx.clearRect(0, 0, 1, 1);
-    ctx.fillStyle = getComputedStyle(probe).color;
-    ctx.fillRect(0, 0, 1, 1);
-    out[name] = Array.from(ctx.getImageData(0, 0, 1, 1).data) as Rgba;
-  }
-  probe.remove();
-  return out;
-}
-
 // Half a step of 8-bit colour: less is invisible, and color-mix() rounds that
 // much even for plain white.
 const HALF_STEP = 0.5 / 255;
@@ -197,18 +71,6 @@ function findOutsideSrgb(names: string[], limit: boolean): Record<string, number
   return outside;
 }
 
-function readBrandHue(): number {
-  const probe = document.createElement("div");
-  document.body.appendChild(probe);
-  const hue = readColor(probe, "--brand").to("oklch").coords[2] ?? 0;
-  probe.remove();
-  return hue;
-}
-
-type Overrides = Record<Mode, Record<string, string>>;
-const noOverrides = (): Overrides => ({ light: {}, dark: {}, "high-contrast": {}, "dark high-contrast": {} });
-type Snapshot = { brand: string | null; overrides: Overrides };
-
 /** Original | current colour, side by side. */
 function DuoSwatch({ original, variable, className }: { original?: Rgba; variable: string; className?: string }) {
   return (
@@ -229,23 +91,23 @@ function currentMode(): Mode {
 
 export function SwatchPage() {
   const [mode, setMode] = useState<Mode>(currentMode);
-  const [brand, setBrand] = useState<string | null>(null);
-  const [overrides, setOverrides] = useState<Overrides>(noOverrides);
-  const [blocks] = useState(readThemeBlocks);
+  // The edits are shared with the Theme tab.
+  const { blocks, brand, overrides, past, checkpoint, undo, resetAll, setBrand, setValue: setValueIn } = useThemeStore();
   const [resolved, setResolved] = useState<Record<string, Rgba>>({});
   // The same colours with no edits (default brand), for the duo swatches.
   const [baseline, setBaseline] = useState<Record<string, Rgba>>({});
-  const [history, setHistory] = useState<Snapshot[]>([]);
   const [copied, setCopied] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const [limitSrgb, setLimitSrgb] = useState(true);
   // Variables outside sRGB, with the highest chroma that would fit.
   const [outside, setOutside] = useState<Record<string, number>>({});
-  const [brandHue, setBrandHue] = useState(0);
+  const [hues, setHues] = useState<Record<string, number>>({});
 
-  const defaultBrand = blocks.get(BLOCK.root)?.get("--brand") ?? "";
+  const defaultBrand = blocks[THEME_BLOCK.root]?.["--brand"] ?? "";
   const raw = useMemo(() => rawTokens(blocks, mode), [blocks, mode]);
   const colorNames = useMemo(
-    () => [...raw.keys()].filter((n) => n !== "--brand" && !PARAMS.includes(n) && !IGNORED.includes(n)),
+    () => colorsIn(raw).filter((n) => n !== "--brand"),
     [raw],
   );
 
@@ -267,17 +129,17 @@ export function SwatchPage() {
     // The brand first: the others derive from it.
     const names = ["--brand", ...colorNames];
     // The previous run's cleanup removed its overrides, so this is the original.
-    const original = resolveColors(names);
+    const original = readVariables(names);
     const applied = { ...overrides[mode], ...(brand ? { "--brand": brand } : {}) };
     for (const [name, value] of Object.entries(applied)) body.style.setProperty(name, value);
-    const hue = readBrandHue();
+    const baseHues = Object.fromEntries(names.map((name) => [name, readHue(document, `var(${name})`)]));
     const outsideSrgb = findOutsideSrgb(names, limitSrgb);
     // Read the resulting colours back from the DOM once the styles apply.
     const frame = requestAnimationFrame(() => {
       setBaseline(original);
-      setResolved(resolveColors(names));
+      setResolved(readVariables(names));
       setOutside(outsideSrgb);
-      setBrandHue(hue);
+      setHues(baseHues);
     });
     return () => {
       cancelAnimationFrame(frame);
@@ -285,65 +147,47 @@ export function SwatchPage() {
     };
   }, [mode, brand, overrides, colorNames, limitSrgb]);
 
-  const valueOf = (name: string) => overrides[mode][name] ?? raw.get(name) ?? "";
-  const setValue = useCallback(
-    (name: string, value: string) =>
-      setOverrides((prev) => {
-        const forMode = { ...prev[mode] };
-        if (value === raw.get(name)) delete forMode[name];
-        else forMode[name] = value;
-        return { ...prev, [mode]: forMode };
-      }),
-    [mode, raw],
-  );
+  const valueOf = (name: string) => overrides[mode][name] ?? raw[name] ?? "";
+  const setValue = (name: string, value: string) => setValueIn(mode, name, value);
 
-  // Undo covers the coarse actions (resets and brand presets); a snapshot is
-  // taken right before each of them.
-  const checkpoint = () => setHistory((h) => [...h, { brand, overrides }]);
-  const undo = () => {
-    const last = history.at(-1);
-    if (!last) return;
-    setBrand(last.brand);
-    setOverrides(last.overrides);
-    setHistory(history.slice(0, -1));
-  };
-  const resetAll = () => {
-    checkpoint();
-    setOverrides(noOverrides());
-    setBrand(null);
-  };
+  // Undo covers the coarse actions (resets and picked colors), not every move of a slider.
   const pickBrand = (value: string | null) => {
     checkpoint();
     setBrand(value);
   };
   // Turns the previewed sRGB version of a colour into an edit.
-  const fitToken = (name: string, value: Oklch) => {
+  const fitToken = (name: string, value: Oklch, opacity = 100) => {
     checkpoint();
-    const fitted = formatOklch({ ...value, c: maxChroma(value.l, resolveHue(value.h, brandHue)) });
+    const fitted = withOpacity(formatOklch({ ...value, c: maxChroma(value.l, resolveHue(value.h, hues[baseOf(value)] ?? 0)) }), opacity);
     if (name === "--brand") setBrand(fitted);
     else setValue(name, fitted);
   };
   const resetToken = (name: string) => {
     checkpoint();
-    setValue(name, raw.get(name) ?? "");
+    setValue(name, raw[name] ?? "");
   };
 
+  const edits = useMemo(() => toCssEdits(blocks, { brand, overrides }), [blocks, brand, overrides]);
   // The whole main.css with the edits applied, ready to paste over the file.
-  const css = useMemo(() => {
-    const edits: [string, string, string][] = [];
-    if (brand && brand !== defaultBrand) edits.push([BLOCK.root, "--brand", brand]);
-    for (const m of MODES) {
-      for (const [name, value] of Object.entries(overrides[m])) edits.push([OWN_BLOCK[m], name, value]);
+  const css = useMemo(() => (defaultBrand ? patchCss(mainCss, edits) : ""), [defaultBrand, edits]);
+  const save = async () => {
+    setSaving(true);
+    setSaveError("");
+    try {
+      await useThemeStore.getState().save();
+    } catch (error) {
+      setSaveError(errorText(error));
+    } finally {
+      setSaving(false);
     }
-    return patchCss(mainCss, edits);
-  }, [brand, defaultBrand, overrides]);
+  };
 
   if (!defaultBrand) {
     return <p className="p-8">Could not find the theme blocks of main.css in the loaded stylesheets.</p>;
   }
 
   const brandParsed = parseOklch(brand ?? defaultBrand);
-  const editCount = Object.values(overrides).reduce((n, o) => n + Object.keys(o).length, 0) + (brand && brand !== defaultBrand ? 1 : 0);
+  const editCount = edits.length;
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-16 sm:px-8">
@@ -365,23 +209,27 @@ export function SwatchPage() {
         >
           limit to sRGB
         </Button>
-        <Button size="sm" variant="outline" disabled={!history.length} onClick={undo}>
-          undo{history.length ? ` (${history.length})` : ""}
+        <Button size="sm" variant="outline" disabled={!past.length} onClick={undo}>
+          undo
         </Button>
         <Button size="sm" variant="outline" disabled={!editCount} onClick={resetAll}>
           reset all
         </Button>
         <Button
           size="sm"
-          variant="default"
+          variant="outline"
           onClick={() => {
             void navigator.clipboard.writeText(css);
             setCopied(true);
             setTimeout(() => setCopied(false), 1500);
           }}
         >
-          {copied ? "copied" : `copy main.css${editCount ? ` (${editCount} edits)` : ""}`}
+          {copied ? "copied" : "copy main.css"}
         </Button>
+        <Button size="sm" disabled={!editCount || saving} onClick={() => void save()}>
+          save to main.css{editCount ? ` (${editCount})` : ""}
+        </Button>
+        {saveError && <p role="alert" className="w-full text-sm text-destructive">{saveError}</p>}
       </header>
 
       {/* Brand */}
@@ -403,9 +251,10 @@ export function SwatchPage() {
             onChange={(e) => setBrand(e.target.value)}
           />
         </div>
+        <RgbToOklch text={brand ?? defaultBrand} onConvert={(v) => setBrand(formatOklch(v))} />
         <SrgbNote max={outside["--brand"]} limited={limitSrgb} onFit={brandParsed && !brandParsed.from ? () => fitToken("--brand", brandParsed) : undefined} />
         {brandParsed && !brandParsed.from && (
-          <OklchSliders value={brandParsed} hue={+brandParsed.h} hueEditable limitSrgb={limitSrgb} onChange={(v) => setBrand(formatOklch(v))} />
+          <OklchSliders value={brandParsed} limitSrgb={limitSrgb} onChange={(v) => setBrand(formatOklch(v))} />
         )}
       </section>
 
@@ -435,7 +284,6 @@ export function SwatchPage() {
           <span className="rounded bg-control-hover px-1 text-control-foreground">control-hover</span>
           <span className="rounded bg-panel px-1">panel</span>
           <span className="rounded bg-overlay px-1 text-overlay-foreground">overlay</span>
-          <span className="rounded bg-illustration-tint px-1">illustration-tint</span>
         </div>
         <div className="rounded-md border bg-card p-3 font-semibold">
           <span className="text-primary">Am</span>Chci ve vzduchu <span className="text-primary">C</span>zas cítit
@@ -445,10 +293,9 @@ export function SwatchPage() {
 
       <SongViewSample />
 
-
       {/* Parameters */}
       <section className="flex flex-wrap gap-4 rounded-lg border bg-card p-4">
-        {PARAMS.filter((p) => raw.has(p)).map((name) => (
+        {PARAMS.filter((p) => p in raw).map((name) => (
           <label key={name} className="flex items-center gap-2 font-mono text-sm">
             {name}
             <input
@@ -465,10 +312,12 @@ export function SwatchPage() {
         {colorNames.map((name) => {
           const value = valueOf(name);
           const alias = value.match(/^var\((--[\w-]+)\)$/)?.[1];
-          const parsed = parseOklch(value);
+          const { color, opacity } = splitOpacity(value);
+          const parsed = parseOklch(color);
+          const setColor = (v: Oklch) => setValue(name, withOpacity(formatOklch(v), opacity));
           const rgba = resolved[name];
           const original = baseline[name];
-          const changed = rgba && original && !same(rgba, original);
+          const changed = rgba && original && !isSameRgba(rgba, original);
           const edited = name in overrides[mode];
           return (
             <div key={name} className={cn("flex flex-col gap-2 rounded-lg border bg-card p-3", edited && "border-primary")}>
@@ -478,7 +327,7 @@ export function SwatchPage() {
                   <div className="truncate font-mono text-sm font-semibold">{name}</div>
                   <div className="truncate font-mono text-xs text-muted-foreground">
                     {alias && `→ ${alias} `}
-                    {rgba && (changed ? `${describe(original)} → ${describe(rgba)}` : describe(rgba))}
+                    {rgba && (changed ? `${describeRgba(original)} → ${describeRgba(rgba)}` : describeRgba(rgba))}
                   </div>
                 </div>
                 {edited && (
@@ -492,16 +341,17 @@ export function SwatchPage() {
                 value={value}
                 onChange={(e) => setValue(name, e.target.value)}
               />
-              <SrgbNote max={outside[name]} limited={limitSrgb} onFit={parsed && (() => fitToken(name, parsed))} />
+              <RgbToOklch text={color} onConvert={setColor} />
+              <SrgbNote max={outside[name]} limited={limitSrgb} onFit={parsed && (() => fitToken(name, parsed, opacity))} />
               {parsed && (
                 <OklchSliders
                   value={parsed}
-                  hue={resolveHue(parsed.h, brandHue)}
-                  hueEditable={/^[\d.]+$/.test(parsed.h)}
+                  brandHue={hues[baseOf(parsed)] ?? 0}
                   limitSrgb={limitSrgb}
-                  onChange={(v) => setValue(name, formatOklch(v))}
+                  onChange={setColor}
                 />
               )}
+              <OpacitySlider opacity={opacity} color={rgba ? toHex(rgba) : "gray"} onChange={(o) => setValue(name, withOpacity(color, o))} />
             </div>
           );
         })}
@@ -514,7 +364,7 @@ export function SwatchPage() {
           WCAG: 4.5 for text, 3 for large text and icons; the main text aims for 7. Transparent colors are measured on what is below them, listed from the top.
         </p>
         <div className="grid gap-x-6 gap-y-1 lg:grid-cols-2">
-          {Object.keys(resolved).length > 0 && PAIRS.map((pair) => {
+          {Object.keys(resolved).length > 0 && pairsIn(mode).map((pair) => {
             const name = describePair(pair);
             const ratio = contrastIn(pair, resolved);
             const before = contrastIn(pair, baseline);
@@ -560,50 +410,6 @@ function SrgbNote({ max, limited, onFit }: { max?: number; limited: boolean; onF
           apply
         </Button>
       )}
-    </div>
-  );
-}
-
-type OklchSlidersProps = {
-  value: Oklch;
-  /** The hue in degrees, also when `value.h` is relative to the brand. */
-  hue: number;
-  hueEditable: boolean;
-  limitSrgb: boolean;
-  onChange: (v: Oklch) => void;
-};
-
-function OklchSliders({ value, hue, hueEditable, limitSrgb, onChange }: OklchSlidersProps) {
-  // The chroma from before L or H lowered it, so that it comes back when they
-  // move back. Valid only while the value is still the one set here.
-  const [lowered, setLowered] = useState<{ chroma: number; result: string } | null>(null);
-  const max = maxChroma(value.l, hue);
-  const change = (next: Oklch, nextHue: number) => {
-    if (!limitSrgb || next.c === "c") return onChange(next);
-    const chroma = lowered?.result === formatOklch(value) ? lowered.chroma : next.c;
-    const result = { ...next, c: Math.min(chroma, maxChroma(next.l, nextHue)) };
-    setLowered({ chroma, result: formatOklch(result) });
-    onChange(result);
-  };
-  const changeChroma = (c: number) => {
-    setLowered(null);
-    onChange({ ...value, c: limitSrgb ? Math.min(c, max) : c });
-  };
-  const slider = (label: string, v: number, sliderMax: number, step: number, set: (n: number) => void, note = "") => (
-    <label className="flex items-center gap-2 font-mono text-xs">
-      <span className="w-3">{label}</span>
-      <input type="range" min={0} max={sliderMax} step={step} value={v} onChange={(e) => set(+e.target.value)} className="min-w-0 flex-1 accent-(--primary)" />
-      <span className="w-24 text-right">
-        {+v.toFixed(4)}
-        <span className="text-muted-foreground">{note}</span>
-      </span>
-    </label>
-  );
-  return (
-    <div className="flex flex-col gap-1">
-      {slider("L", value.l, 1, 0.005, (l) => change({ ...value, l }, hue))}
-      {value.c !== "c" && slider("C", value.c, 0.37, 0.001, changeChroma, ` / ${max}`)}
-      {hueEditable && slider("H", +value.h, 360, 1, (h) => change({ ...value, h: String(h) }, h))}
     </div>
   );
 }

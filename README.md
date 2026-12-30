@@ -171,7 +171,7 @@ Both scripts have been retired: the in-app external-source import (`/import`, `s
 Because most viewing is done using the `fitXY` feature, it is important to keep in balance the maximum line length and number of lines in the song to ensure proper fit. The songs table in the admin dashboard shows how wide each song is and which lines are worth shortening. (This used to be a Selenium script, `find_font_sizes.py`; it's in git history.)
 
 ## Dev tools
-Run `pnpm dev` and open [localhost:5173/dev](http://localhost:5173/dev) (also in the settings menu). It has color tuning, the review of tempo, meter, key, capo and video for each song, and an explanation of every `pnpm` command, most of which can be run right there. None of it is part of the production build.
+Run `pnpm dev` and open [localhost:5173/dev](http://localhost:5173/dev) (also in the settings menu). It has a theme editor (click anything in the app and choose another color for it), color tuning, the review of tempo, meter, key, capo and video for each song, and an explanation of every `pnpm` command, most of which can be run right there. None of it is part of the production build.
 
 ## Tech
 Website built on React+Vite, styled by [TailwindCSS](https://tailwindcss.com) and (heavily modified) [shadcn](https://ui.shadcn.com/) and uses (mainly) the following libraries:

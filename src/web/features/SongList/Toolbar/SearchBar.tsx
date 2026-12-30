@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Button } from "~/components/ui/button";
+import { Button, controlFrame } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { cn } from "~/lib/utils";
 import { Search as SearchIcon, XIcon } from "lucide-react";
@@ -18,7 +18,7 @@ const ClearButton = ({
     variant="ghost"
     size="icon"
     className={cn(
-      "absolute right-1 top-1/2 transition-all duration-300 ease-in-out -translate-y-1/2 h-7 w-7 bg-transparent hover:bg-transparent hover:scale-125",
+      "absolute right-1 top-1/2 transition-all duration-300 ease-in-out -translate-y-1/2 h-7 w-7 bg-transparent text-control-foreground hover:bg-transparent hover:scale-125",
       query ? "scale-100" : "scale-0",
     )}
     onClick={onClear}
@@ -91,10 +91,10 @@ function SearchBar() {
           </Button>
           <div
             className={cn(
-              "absolute left-0 top-0 flex h-full items-center overflow-hidden transition-[width,opacity,box-shadow] duration-300 ease-in-out bg-control rounded-full",
-              isExpanded
-                ? "opacity-100 outline-border outline-2 shadow-[0_0_12px_8px_var(--control)]"
-                : "opacity-0",
+              // Opaque, because it covers the other buttons and, with the shadow, their frames.
+              "absolute left-0 top-0 flex h-full items-center overflow-hidden transition-[width,opacity] duration-300 ease-in-out bg-primary dark:bg-card hc:bg-card dark:shadow-[0_0_0_2px_var(--card)] rounded-full",
+              controlFrame,
+              isExpanded ? "opacity-100" : "opacity-0",
             )}
             style={{ width: isExpanded ? `calc(100vw - 32px)` : "0" }}
           >
@@ -105,7 +105,7 @@ function SearchBar() {
               onChange={search}
               value={query}
               placeholder={t`Search...`}
-              className="pl-3 pr-7 text-base md:text-sm font-medium placeholder:font-normal border-none rounded-full rounded-l-none dark:bg-transparent text-control-foreground dark:placeholder:text-control-foreground/30 dark:hc:placeholder:text-muted-foreground h-full focus-visible:ring-0"
+              className="pl-3 pr-7 text-base md:text-sm font-medium placeholder:font-normal border-none rounded-full rounded-l-none dark:bg-transparent text-control-foreground placeholder:text-control-foreground/80 dark:placeholder:text-control-foreground/30 dark:hc:placeholder:text-muted-foreground h-full focus-visible:ring-0"
             />
             <ClearButton query={query} onClear={handleClear} />
           </div>
@@ -115,7 +115,8 @@ function SearchBar() {
       {/* Desktop Search */}
       <div
         className={cn(
-          "relative hidden min-[400px]:flex h-full items-center text-muted-foreground dark:text-control-foreground/30 dark:hc:text-muted-foreground transition-all duration-300 ease-in-out shadow-md rounded-full flex-1 outline-border outline-2",
+          "relative hidden min-[400px]:flex h-full items-center text-control-foreground/80 dark:text-control-foreground/30 dark:hc:text-muted-foreground transition-all duration-300 ease-in-out rounded-full flex-1",
+          controlFrame,
         )}
       >
         <Input
@@ -123,7 +124,7 @@ function SearchBar() {
           value={query}
           placeholder={t`Search...`}
           id="search-desktop"
-          className="pl-10 pr-7 text-sm h-[40px] font-medium placeholder:font-normal border-none rounded-full peer bg-control dark:bg-control text-control-foreground dark:placeholder:text-control-foreground/30 dark:hc:placeholder:text-muted-foreground"
+          className="pl-10 pr-7 text-sm h-[40px] font-medium placeholder:font-normal border-none rounded-full peer bg-control dark:bg-control text-control-foreground placeholder:text-control-foreground/80 dark:placeholder:text-control-foreground/30 dark:hc:placeholder:text-muted-foreground"
         />
         <ClearButton query={query} onClear={handleClear} />
         <div

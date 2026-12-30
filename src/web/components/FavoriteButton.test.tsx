@@ -49,7 +49,7 @@ it.each([
       await router.load();
       root.render(withI18n(<QueryClientProvider client={cache}><RouterProvider router={router} /></QueryClientProvider>));
     });
-    expect(!!container.querySelector("svg.lucide-heart.fill-current")).toBe(filled);
+    expect(!!container.querySelector("svg.lucide-heart.fill-brand")).toBe(filled);
     expect(!!container.querySelector("button svg.lucide-asterisk")).toBe(!!action);
     if (action) {
       const trigger = container.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')!;
@@ -72,7 +72,7 @@ it.each([
           await vi.waitFor(() => expect(router.state.location.href).toBe("/song/song"));
         });
         expect(waiting(cache)).toEqual([{ songId: "song", kind: "edit", pinnedVersionId: "displayed" }]);
-        expect(container.querySelector("svg.lucide-heart.fill-current")).not.toBeNull();
+        expect(container.querySelector("svg.lucide-heart.fill-brand")).not.toBeNull();
       }
       expect(document.querySelector('[aria-label="Saved songbook version"]')).toBeNull();
     }
@@ -102,7 +102,7 @@ it("brings back the saved key, capo and version when a removal is undone", async
     expect(message).toBe("Removed from your songbook");
     await act(async () => { (options!.action as unknown as { onClick: () => void }).onClick(); await pause(); });
     expect(waiting(cache)).toEqual([{ kind: "add", ...saved }]);
-    expect(container.querySelector("svg.fill-current")).not.toBeNull();
+    expect(container.querySelector("svg.fill-brand")).not.toBeNull();
   } finally {
     await act(async () => root.unmount());
     cache.clear();

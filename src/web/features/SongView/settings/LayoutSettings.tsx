@@ -129,7 +129,7 @@ export const LayoutSettingsToolbar: React.FC<{
       </Button>
 
       <div
-        className="flex flex-grow h-full align-center justify-center max-xsm:hidden max-md:[&_.fancy-switch-label]:hidden"
+        className="flex flex-grow h-full align-center justify-center max-xsm:hidden"
         id="preset-selector-large"
       >
         <FancySwitch
@@ -144,11 +144,11 @@ export const LayoutSettingsToolbar: React.FC<{
             }
           }}
           selectedOption={layoutPreset}
-          roundedClass={"rounded-full"}
+          labelClassName="max-md:hidden"
         />
       </div>
       <div
-        className="flex flex-grow h-full align-center justify-center [&_.fancy-switch-label]:hidden xsm:hidden"
+        className="flex flex-grow h-full align-center justify-center xsm:hidden"
         id="preset-selector-small"
       >
         <FancySwitch
@@ -160,8 +160,7 @@ export const LayoutSettingsToolbar: React.FC<{
             }
           }}
           selectedOption={layoutPreset}
-          hiddenHighlightOnOther={true}
-          roundedClass={"rounded-full"}
+          labelClassName="hidden"
         />
       </div>
     </>

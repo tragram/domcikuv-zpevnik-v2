@@ -105,7 +105,7 @@ export function SongVersionHistory({
                       title={t`Save this version to your songbook`}
                       onClick={onUse}
                       aria-label={t`Save ${lowerTitle} from ${createdAt} to your songbook`}
-                      className="inline-flex size-8 items-center justify-center rounded-full bg-control text-control-foreground hover:bg-control-hover focus-visible:outline-2 focus-visible:outline-ring"
+                      className="inline-flex size-8 items-center justify-center rounded-full bg-card text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
                     >
                       <Heart aria-hidden="true" className="size-4" />
                     </button>
@@ -117,7 +117,7 @@ export function SongVersionHistory({
                       params={{ songId }}
                       search={{ version: version.id }}
                       aria-label={t`View ${lowerTitle} from ${createdAt}`}
-                      className="inline-flex rounded-full bg-control px-2 py-1 text-xs text-control-foreground hover:bg-control-hover focus-visible:outline-2 focus-visible:outline-ring"
+                      className="inline-flex rounded-full bg-card px-2 py-1 text-xs text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
                     ><Trans>View</Trans></Link>
                   ) : canPreview && !isOnline ? <span className="text-[0.65rem] text-muted-foreground"><Trans>Not downloaded</Trans></span> : null}
                   </div>

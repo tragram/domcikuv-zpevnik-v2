@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Filter, Heart, X } from "lucide-react";
 import { JSX } from "react";
-import { Button } from "~/components/ui/button";
+import { Button, controlFrame } from "~/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -198,7 +198,7 @@ const Filtering = ({
   return (
     <>
       {/* Desktop View */}
-      <div className="hidden lg:flex outline-border rounded-full outline-2 shadow-md">
+      <div className={`hidden lg:flex rounded-full ${controlFrame}`}>
         {controls}
       </div>
 

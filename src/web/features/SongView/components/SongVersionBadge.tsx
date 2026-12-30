@@ -109,7 +109,7 @@ export function SongVersionBadge({
         <Badge
           asChild
           variant="outline"
-          className="max-w-full gap-[0.4em] rounded-full border-transparent bg-control/50 px-[0.65em] py-[0.3em] text-[0.55em] leading-normal text-control-foreground [&>svg]:size-[1em] cursor-pointer hover:bg-control-hover data-[state=open]:bg-control-hover focus-visible:outline-2 focus-visible:outline-ring"
+          className="max-w-full gap-[0.4em] rounded-full border-transparent bg-card/50 px-[0.65em] py-[0.3em] text-[0.55em] leading-normal text-primary [&>svg]:size-[1em] cursor-pointer hover:bg-accent data-[state=open]:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
         >
           <button type="button" aria-label={t`Version details: ${displayLabel}`}>
             <span className="min-w-0 whitespace-normal break-words text-left" title={displayLabel}>{displayLabel}</span>

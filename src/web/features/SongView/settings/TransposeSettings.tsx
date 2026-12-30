@@ -4,7 +4,7 @@ import { songPanelClassName, toolbarPanelPlacement } from "../components/songPan
 import { Button } from "~/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover";
 import TransposeIcon from "./transpose_icon";
-import FancySwitch from "~/components/FancySwitch";
+import FancySwitch, { SwitchAction } from "~/components/FancySwitch";
 import { useViewSettingsStore } from "../hooks/viewSettingsStore";
 
 // Chromatic keys from C; the array index is the semitone offset from C and is
@@ -59,7 +59,6 @@ interface TransposeButtonsProps {
   onChange: (index: number) => void;
   canResetKeyAndCapo: boolean;
   onReset: () => void;
-  vertical?: boolean;
 }
 
 const TransposeButtons: React.FC<TransposeButtonsProps> = ({
@@ -67,7 +66,6 @@ const TransposeButtons: React.FC<TransposeButtonsProps> = ({
   onChange,
   canResetKeyAndCapo,
   onReset,
-  vertical = false,
 }) => {
   const { t } = useLingui();
   const keyNames = useKeyNames();
@@ -79,15 +77,10 @@ const TransposeButtons: React.FC<TransposeButtonsProps> = ({
       }))}
       selectedOption={selected}
       setSelectedOption={onChange}
-      vertical={vertical}
-      roundedClass={"rounded-full"}
-      full={true}
     >
-      <button
-        type="button"
+      <SwitchAction
         onClick={onReset}
         disabled={!canResetKeyAndCapo}
-        className="relative z-10 flex size-10 shrink-0 items-center justify-center border-l border-border transition-colors hover:bg-control-hover disabled:cursor-not-allowed disabled:opacity-35"
         title={
           canResetKeyAndCapo
             ? t`Reset key and capo to the original song settings`
@@ -96,7 +89,7 @@ const TransposeButtons: React.FC<TransposeButtonsProps> = ({
         aria-label={t`Reset key and capo to original values`}
       >
         <RotateCcw className="size-4" />
-      </button>
+      </SwitchAction>
     </FancySwitch>
   );
 };
@@ -141,7 +134,7 @@ const TransposeDropdown: React.FC<TransposeDropdownProps> = ({
                   "min-h-11 rounded-full border text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring " +
                   (selected === index
                     ? "border-border bg-primary text-primary-foreground hover:bg-primary/90"
-                    : "border-border bg-control text-control-foreground hover:bg-control-hover")
+                    : "border-border bg-card text-primary hover:bg-accent")
                 }
               >{key}</button>
             ))}
@@ -151,7 +144,7 @@ const TransposeDropdown: React.FC<TransposeDropdownProps> = ({
               type="button"
               disabled={!canResetKeyAndCapo}
               onClick={() => onReset()}
-              className="flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-border bg-control text-xs text-control-foreground hover:bg-control-hover disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-ring"
+              className="flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-border bg-card text-xs text-primary hover:bg-accent disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-ring"
             >
               <RotateCcw className="size-3.5" />
               <Trans>Reset key & capo</Trans>

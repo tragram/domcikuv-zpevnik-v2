@@ -120,7 +120,7 @@
     --section-bar-width: 1.6em;
     --section-bar-radius: calc(var(--section-bar-width) / 2);
     --section-bar-color: var(--brand);
-    --section-bar-opacity: 30%;
+    --section-bar-opacity: 55%;
     --section-letter-size: 0.85em;
     --section-letter-color: var(--primary);
     --section-sideways-letter-spacing: 0.05em;
@@ -144,9 +144,13 @@
     margin-top: var(--paragraph-gap);
 }
 
+.dark .chord-sheet {
+    --section-bar-opacity: 30%;
+}
+
 .high-contrast .chord-sheet {
     /* A solid bar and its letter, colored like an active button. */
-    --section-bar-color: var(--primary-fill);
+    --section-bar-color: var(--primary);
     --section-bar-opacity: 100%;
     --section-letter-color: var(--primary-foreground);
 }

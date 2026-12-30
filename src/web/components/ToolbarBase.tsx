@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "~/lib/utils";
+import { controlFrame } from "./ui/button";
 
 interface ToolbarBaseProps {
   children: React.ReactNode;
@@ -25,7 +26,9 @@ const ToolbarBase: React.FC<ToolbarBaseProps> = ({
     >
       <div
         className={cn(
-          "w-full xl:w-fit bg-toolbar backdrop-blur-md rounded-full shadow-md flex gap-2 p-2 items-center outline-border outline-2 justify-center h-full",
+          // Glass; in light mode, the shadow alone sets it apart from the page.
+          "w-full xl:w-fit bg-toolbar backdrop-blur-md backdrop-saturate-150 rounded-full shadow-[0_1px_3px_rgb(0_0_0/0.4),0_8px_24px_rgb(0_0_0/0.28)] flex gap-2 p-2 items-center justify-center h-full",
+          controlFrame,
         )}
         id="toolbar"
       >

@@ -181,7 +181,7 @@ export const SnippetButton: React.FC<SnippetButtonProps> = ({
             {snippet.letter}
           </button>
         </TooltipTrigger>
-        <TooltipContent className="border border-background shadow-md">
+        <TooltipContent>
           <p>{i18n._(snippet.name)}</p>
         </TooltipContent>
       </Tooltip>

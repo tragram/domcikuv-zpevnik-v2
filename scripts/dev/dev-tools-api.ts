@@ -5,13 +5,16 @@
  *
  *   GET  /__dev/song-review         all songs with what the audio analysis found
  *   POST /__dev/song-review         { songId, ...ReviewEdit }
+ *   POST /__dev/main-css            { edits: CssEdit[] }, only those declarations change
  *   GET  /__dev/commands            CommandsState
  *   POST /__dev/commands/run        { id, options }
  *   POST /__dev/commands/stop       {}
  */
+import fs from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { z } from "zod";
 import { BACKFILL_FIELDS, type BackfillItem, type ReviewItem } from "../../src/lib/contracts/song-review";
+import { patchCss, THEME_BLOCK } from "../../src/lib/contracts/theme-css";
 import { audioInfo, loadAudioContext } from "../youtube-backfill/audio-info";
 import { loadData, saveData } from "../youtube-backfill/common";
 import { applyEdit, InvalidEdit } from "../youtube-backfill/review";
@@ -26,6 +29,14 @@ const editSchema = z.union([
   z.object({ songId: z.string(), field, saved: z.literal(false) }),
   z.object({ songId: z.string(), field: z.literal("keyChecked"), saved: z.boolean() }),
 ]);
+const cssSchema = z.object({
+  edits: z.array(z.object({
+    block: z.enum(Object.values(THEME_BLOCK) as [string, ...string[]]),
+    name: z.string().regex(/^--[\w-]+$/),
+    // One value: nothing that could end the declaration or open a comment.
+    value: z.string().trim().min(1).regex(/^(?!.*\/\*)[^;{}\r\n]+$/),
+  })).min(1),
+});
 const runSchema = z.object({
   id: z.string(),
   options: z.record(z.string(), z.union([z.literal(true), z.number()])).default({}),
@@ -82,9 +93,10 @@ export type DevToolsApiOptions = {
   runner?: CommandRunner;
   /** Another review file, for trying things out without touching the real one. */
   reviewFile?: string;
+  cssFile?: string;
 };
 
-export function createDevToolsApi({ runner = sharedRunner(), reviewFile }: DevToolsApiOptions = {}) {
+export function createDevToolsApi({ runner = sharedRunner(), reviewFile, cssFile = "src/web/main.css" }: DevToolsApiOptions = {}) {
   const load = () => {
     const data = loadData(reviewFile);
     if (!data) throw new HttpError(404, "There is no review file yet. Run yt:fetch first.");
@@ -113,6 +125,11 @@ export function createDevToolsApi({ runner = sharedRunner(), reviewFile }: DevTo
         applyEdit(item, edit as Parameters<typeof applyEdit>[1]);
         saveData(data, reviewFile);
         return { item: withAudio(item, loadAudioContext()) };
+      }
+      case "POST /main-css": {
+        const { edits } = cssSchema.parse(await readJson(req));
+        fs.writeFileSync(cssFile, patchCss(fs.readFileSync(cssFile, "utf8"), edits));
+        return {};
       }
       case "GET /commands":
         return runner.state();

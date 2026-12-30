@@ -149,7 +149,7 @@ const SongRow = memo(
     // No backdrop-filter here: the row behind is already blurred, so blurring
     // it again looked identical but cost a second blur pass on every frame.
     const linkClassName =
-      "song-row bg-panel hover:bg-background dark:hover:bg-black/90 relative flex h-12 w-full rounded-full";
+      "song-row bg-panel hover:bg-background relative flex h-12 w-full rounded-full";
 
     const linkInnerContent = (
       <>
@@ -212,7 +212,7 @@ const SongRow = memo(
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-full hc:hidden"
           >
             <div
-              className="song-row-bg-image absolute -inset-3 blur-md"
+              className="song-row-bg-image absolute -inset-6 blur-xl dark:-inset-3 dark:blur-md"
               style={{ backgroundImage: `url("${song.thumbnailURL()}")` }}
             />
           </div>

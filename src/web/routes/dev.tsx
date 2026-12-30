@@ -9,7 +9,7 @@ const DevTools = import.meta.env.DEV ? lazy(() => import("~/features/DevTools/De
 
 export const Route = createFileRoute("/dev")({
   validateSearch: z.object({
-    tool: z.catch(z.optional(z.enum(["colors", "tempo", "keys", "commands"])), undefined),
+    tool: z.catch(z.optional(z.enum(["theme", "samples", "colors", "tempo", "keys", "commands"])), undefined),
   }),
   beforeLoad: () => {
     if (!import.meta.env.DEV) throw notFound();

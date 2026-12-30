@@ -17,7 +17,7 @@ import {
 import type { JSX, ReactElement } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import FancySwitch from "~/components/FancySwitch";
+import FancySwitch, { SwitchAction } from "~/components/FancySwitch";
 import { RichItem } from "~/components/RichDropdown";
 import { Button } from "~/components/ui/button";
 import {
@@ -257,17 +257,15 @@ const SortMenu = (): JSX.Element => {
           options={switchOptions}
           setSelectedOption={handleFieldChange}
           selectedOption={sortByField}
-          roundedClass="rounded-l-full"
         >
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                className="rounded-r-full"
+              <SwitchAction
+                className="[&_svg]:size-5"
                 onClick={() => setSortOrder(toggleSortOrder(sortOrder))}
               >
                 {activeCategory.sorting_icons[sortOrder]}
-              </Button>
+              </SwitchAction>
             </TooltipTrigger>
             <TooltipContent>
               <p><Trans>Toggle direction</Trans></p>

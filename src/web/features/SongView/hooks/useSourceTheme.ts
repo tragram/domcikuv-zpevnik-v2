@@ -3,7 +3,7 @@ import { useEffect } from "react";
 /**
  * Re-themes the page around an external source's brand color while the
  * calling component is mounted, by overriding `--brand` (see main.css: the
- * whole palette, light/dark/high contrast, is derived from it). The color is
+ * palette of every mode is derived from it). The color is
  * used as the primary as-is, so it must be pre-normalized to the default
  * brand's lightness and chroma (see SOURCE_COLORS in songData.ts).
  *

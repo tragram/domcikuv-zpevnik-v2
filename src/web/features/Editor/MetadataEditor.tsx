@@ -278,7 +278,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
               placeholderSearch={t`Find or add language`}
               noOptionsFoundText={t`No language found.`}
               addNewText={t`Add new language`}
-              className="h-10 rounded-lg border-input/50 bg-card px-3 text-foreground shadow-none"
+              className="h-10 rounded-lg bg-card px-3 text-foreground shadow-none"
             />
           )}
         />

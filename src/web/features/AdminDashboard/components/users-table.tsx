@@ -153,7 +153,6 @@ export function UsersTable({ adminApi }: UsersTableProps) {
       <ControlPanel
         searchTerm={searchTerm}
         onSearchChange={handleSearchChange}
-        className="border"
         header={
           <StatsBar
             items={[

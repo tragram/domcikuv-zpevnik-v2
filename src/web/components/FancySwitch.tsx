@@ -1,5 +1,6 @@
+import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { cn } from "~/lib/utils";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { controlFrame } from "./ui/button";
 
 export interface Option<T extends string | number = string> {
   value: T;
@@ -7,157 +8,126 @@ export interface Option<T extends string | number = string> {
   icon?: ReactNode;
 }
 
-export interface FancySwitchProps<T extends string | number> {
-  options: Array<Option<T>>;
+interface FancySwitchProps<T extends string | number> {
+  options: Option<T>[];
+  /** Nothing is highlighted while it is not one of the options. */
   selectedOption: T;
   setSelectedOption: (value: T) => void;
-  roundedClass?: string;
+  /** For options with an icon: hides the labels where there is no room for them. */
+  labelClassName?: string;
+  /** Buttons after the options (SwitchAction). */
   children?: ReactNode;
-  vertical?: boolean;
-  full?: boolean;
-  hiddenHighlightOnOther?: boolean;
 }
 
+const EASING = "cubic-bezier(0.23, 1, 0.32, 1)";
+const afterSlide = cn("before:transition-[left,right,border-radius] before:duration-0 before:delay-500");
+
+/** Slides the pill to its place from `left`, where it had `width`. */
+function slidePill(pill: HTMLElement, left: number, width: number) {
+  const to = pill.getBoundingClientRect();
+  const slide = pill.animate(
+    [
+      { transform: `translateX(${left - to.left}px)`, width: `${width}px` },
+      { transform: "none", width: "100%" },
+    ],
+    { duration: 300, easing: EASING },
+  );
+  // The click may be slow to show, such as when it sorts all songs. The slide
+  // waits for that, or most of it would be over by the first picture.
+  slide.pause();
+  requestAnimationFrame(() => requestAnimationFrame(() => slide.play()));
+}
+
+// The hover color is a smaller pill, clear of the edges and of the selected option.
+const buttonClassName = cn(
+  "relative flex shrink-0 cursor-pointer items-center justify-center rounded-full whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current",
+  "before:absolute before:inset-1 before:rounded-full before:transition-colors before:duration-200 not-aria-pressed:enabled:hover:before:bg-control-foreground/15",
+);
+
+/** A button at the end of a switch that does something, such as resetting it. */
+export const SwitchAction = ({ className, ...props }: ComponentProps<"button">) => (
+  <button type="button" className={cn(buttonClassName, "w-10 disabled:cursor-not-allowed disabled:opacity-35", className)} {...props} />
+);
+
+/**
+ * Options of which one is on, for the toolbars. The pill is inside the selected
+ * option, so its place needs no measuring: it stays right when fonts load or the
+ * window changes. It slides in from the start when the switch appears, and after a click.
+ */
 export default function FancySwitch<T extends string | number>({
   options,
   selectedOption,
   setSelectedOption,
-  roundedClass = "",
+  labelClassName,
   children,
-  vertical = false,
-  full = false,
-  hiddenHighlightOnOther = false,
 }: FancySwitchProps<T>) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [highlight, setHighlight] = useState({
-    left: 0,
-    top: 0,
-    width: 0,
-    height: 0,
-    opacity: 0, // Starts invisible so the initial state isn't an ugly box
-  });
+  const pill = useRef<HTMLSpanElement>(null);
+  // Where the pill was at the last click, also if it was still sliding.
+  const clicked = useRef<{ from: DOMRect; time: number } | null>(null);
 
-  const showHighlight = hiddenHighlightOnOther
-    ? options.some((o) => o.value === selectedOption)
-    : true;
+  useLayoutEffect(() => {
+    const last = clicked.current;
+    clicked.current = null;
+    // Saving to the songbook may delay the change a little. Later ones have another cause.
+    if (!pill.current || !last || performance.now() - last.time > 500) return;
+    slidePill(pill.current, last.from.left, last.from.width);
+  }, [selectedOption]);
 
-  const activeIndex = options.findIndex((o) => o.value === selectedOption);
-  const isLeftRounded = roundedClass.includes("-l-");
-  const isRightRounded = roundedClass.includes("-r-");
-  const roundedClassForOption = (index: number) =>
-    (isLeftRounded && index !== 0) ||
-    (isRightRounded && index !== options.length - 1)
-      ? ""
-      : roundedClass;
-
-  // Callers usually build `options` inline, so depend on their content rather
-  // than the array's identity: otherwise every parent render (e.g. the song
-  // view toolbar while scrolling) forces a layout read and a second render.
-  const optionsKey = options.map((o) => `${o.value}:${o.label}`).join("|");
-
-  useEffect(() => {
-    const updateHighlight = () => {
-      if (!containerRef.current) return;
-
-      const activeEl = containerRef.current.querySelector(
-        '[data-active="true"]',
-      ) as HTMLElement;
-
-      if (activeEl) {
-        const next = {
-          left: activeEl.offsetLeft,
-          top: activeEl.offsetTop,
-          width: activeEl.offsetWidth,
-          height: activeEl.offsetHeight,
-          opacity: showHighlight ? 1 : 0,
-        };
-        setHighlight((prev) =>
-          prev.left === next.left &&
-          prev.top === next.top &&
-          prev.width === next.width &&
-          prev.height === next.height &&
-          prev.opacity === next.opacity
-            ? prev
-            : next,
-        );
-      } else {
-        // Explicitly hide the highlight when the programmatic state
-        // doesn't match any available options.
-        setHighlight((prev) =>
-          prev.opacity === 0 ? prev : { ...prev, opacity: 0 },
-        );
-      }
+  // On load: from outside the switch, which clips it. Only a transform, which the browser can
+  // animate while the page is busy loading; with the width, it would stutter.
+  useLayoutEffect(() => {
+    const button = pill.current?.parentElement;
+    const box = button?.parentElement;
+    if (!pill.current || !button || !box) return;
+    const slide = pill.current.animate(
+      [{ transform: `translateX(${-button.offsetLeft - button.offsetWidth}px)` }, { transform: "none" }],
+      { duration: 500, easing: EASING },
+    );
+    // Not for longer: the clipped edge would show as a thin line around the pill.
+    const clip = box.animate({ overflow: ["clip", "clip"] }, 500);
+    return () => {
+      slide.cancel();
+      clip.cancel();
     };
+  }, []);
 
-    updateHighlight();
-
-    window.addEventListener("resize", updateHighlight);
-    document.fonts.ready.then(updateHighlight);
-
-    return () => window.removeEventListener("resize", updateHighlight);
-  }, [selectedOption, showHighlight, optionsKey, vertical]);
-  
   return (
     <div
       className={cn(
-        "flex select-none rounded-full bg-control text-control-foreground font-bold shadow-md outline-2 outline-border transition-all",
-        "overflow-hidden",
-        vertical ? "min-h-[40px] flex-col w-fit" : "h-[40px] flex-row",
-        full && !vertical ? "w-full justify-center" : "w-fit",
+        "relative isolate flex h-10 w-fit select-none rounded-full text-sm font-bold text-control-foreground",
+        // The background. Not under a pill at the end, where it would show as a thin line
+        // along the curve; the delay keeps it there until the pill has arrived.
+        "before:absolute before:inset-0 before:-z-10 before:rounded-full before:bg-control",
+        selectedOption === options[0]?.value && cn("before:left-5 before:rounded-l-none starting:before:left-0 starting:before:rounded-full", afterSlide),
+        !children && selectedOption === options[options.length - 1]?.value && cn("before:right-5 before:rounded-r-none starting:before:right-0 starting:before:rounded-full", afterSlide),
+        controlFrame,
       )}
+      onClickCapture={() => {
+        const from = pill.current?.getBoundingClientRect();
+        clicked.current = from ? { from, time: performance.now() } : null;
+      }}
     >
-      <div
-        ref={containerRef}
-        className={cn(
-          "relative flex h-full w-full text-sm",
-          vertical ? "flex-col" : "flex-row",
-          children && "pr-1",
-        )}
-      >
-        <div
-          className={cn(
-            "absolute z-0 bg-primary h-full will-change-transform",
-            // Clean, permanent transition. No hacky timeouts.
-            "transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]",
-            roundedClassForOption(activeIndex),
-          )}
-          style={{
-            transform: `translate(${highlight.left}px, ${highlight.top}px)`,
-            width: `${highlight.width}px`,
-            opacity: highlight.opacity,
-          }}
-        />
-
-        {options.map((option, index) => {
-          const isSelected = option.value === selectedOption;
-
-          return (
-            <button
-              key={option.value}
-              type="button"
-              data-active={isSelected}
-              onClick={() => setSelectedOption(option.value)}
-              className={cn(
-                "relative z-10 flex h-full shrink-0 transform-gpu items-center justify-center whitespace-nowrap outline-hidden transition-colors duration-200",
-                vertical ? "px-3" : "px-4",
-                roundedClassForOption(index),
-                isSelected && showHighlight
-                  ? "text-primary-foreground hover:bg-primary/90"
-                  : "hover:bg-control-hover",
-              )}
-            >
-              <div className="flex items-center justify-center gap-2">
-                {option.icon && (
-                  <span className="fancy-switch-icon flex items-center justify-center">
-                    {option.icon}
-                  </span>
-                )}
-                <span className="fancy-switch-label">{option.label}</span>
-              </div>
-            </button>
-          );
-        })}
-      </div>
+      {options.map(({ value, label, icon }) => {
+        const isSelected = value === selectedOption;
+        return (
+          <button
+            key={value}
+            type="button"
+            aria-label={label}
+            aria-pressed={isSelected}
+            title={icon ? label : undefined}
+            onClick={() => setSelectedOption(value)}
+            className={cn(buttonClassName, "px-4", isSelected && "text-foreground dark:text-background hc:text-primary-foreground")}
+          >
+            {/* The colors of a button that is on (button.tsx). In light high contrast it joins the frame, which has the same color. */}
+            {isSelected && <span ref={pill} aria-hidden="true" className="absolute inset-0 rounded-full bg-brand hc:-inset-px hc:bg-primary dark:hc:inset-0" />}
+            <span className="relative z-10 flex items-center gap-2">
+              {icon}
+              <span className={labelClassName}>{label}</span>
+            </span>
+          </button>
+        );
+      })}
       {children}
     </div>
   );

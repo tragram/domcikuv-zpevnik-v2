@@ -509,8 +509,9 @@ meter), `audio-analysis/*` (detects tempo, meter and key from the videos),
 
 ### Dev tools (`/dev`)
 
-One page (`src/web/features/DevTools`) with color tuning, the song review and
-the `package.json` commands. The route imports it only when
+One page (`src/web/features/DevTools`) with a theme editor, color tuning, the
+song review and the `package.json` commands. The theme editor (`theme/`) shows
+the app itself in frames and finds the variable of `main.css` behind a click. The route imports it only when
 `import.meta.env.DEV`, so a build contains none of it; `ci.yml` checks that.
 Its backend can't be the Worker, which has no access to files or processes:
 the Vite plugin `scripts/dev/dev-tools.ts` answers `/__dev/*` in the dev server,
