@@ -1,0 +1,28 @@
+songId: zluty_pes-naruziva
+official: v1
+versions:
+  v1:
+    id: b6e1680c-9ea7-4dcb-9a60-95b7a76d4bb5
+    createdAt: '2026-12-21T10:29:22.000Z'
+    updatedAt: '2026-12-30T15:03:13.000Z'
+    revision: 3
+    youtubeId: igMTzxTM7Jc
+prompts:
+  - id: zluty_pes-naruziva_gemini-3.5-flash-lite_v9
+    songId: zluty_pes-naruziva
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Cinematic 3D render illustration of a quirky, stylish man personified as a
+      loyal "yellow dog" in a sharp suit, walking hand-in-hand with a vibrant,
+      confident woman through a whimsical, pastel-toned city street at twilight.
+      Neon streetlights cast a warm glow, capturing a romantic yet playful 1990s
+      retro-pop mood. Clean composition, legible at small sizes, with a touch of
+      surrealism.
+    createdAt: 2026-12-30T15:03:16.000Z
+    updatedAt: 2026-12-30T15:03:16.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798643006000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

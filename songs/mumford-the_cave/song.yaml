@@ -1,0 +1,29 @@
+songId: mumford-the_cave
+official: v1
+versions:
+  v1:
+    id: 1a36a596-c905-4936-aecc-6a01ff53f466
+    createdAt: '2026-12-13T23:52:58.000Z'
+    updatedAt: '2026-12-30T15:24:51.000Z'
+    revision: 2
+    youtubeId: fNy8llTLvuA
+prompts:
+  - id: mumford-the_cave_gemini-3.5-flash-lite_v9
+    songId: mumford-the_cave
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      A surreal cinematic shot of a person walking on their hands out of a dark,
+      rocky cave into a vast, empty sunlit valley where the horizon is inverted,
+      showing the sky and clouds below and the earth above, symbolizing a world
+      hanging upside down. Dramatic golden hour backlighting piercing through
+      the cave entrance, casting long shadows. Introspective and melancholic
+      mood, textured indie-folk album art aesthetic, oil painting with rich
+      earthy tones and expressive brushstrokes.
+    createdAt: 2026-12-30T15:24:54.000Z
+    updatedAt: 2026-12-30T15:24:54.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798644303000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp
