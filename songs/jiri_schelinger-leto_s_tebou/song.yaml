@@ -1,0 +1,29 @@
+songId: jiri_schelinger-leto_s_tebou
+official: v1
+versions:
+  v1:
+    id: e3dc309b-aa74-46b5-b4bc-942d98db3616
+    createdAt: '2026-12-21T13:49:37.000Z'
+    updatedAt: '2026-12-30T14:17:04.000Z'
+    revision: 3
+    youtubeId: VojA1AkD-Qk
+prompts:
+  - id: jiri_schelinger-leto_s_tebou_gemini-3.5-flash-lite_v9
+    songId: jiri_schelinger-leto_s_tebou
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Cinematic warm watercolor illustration capturing a peaceful summer
+      morning. A young man tiptoes quietly across a sun-drenched wooden cabin
+      floor, holding a steaming mug of coffee, while his lover sleeps peacefully
+      in bed under the morning light. Through the window, lush green meadows and
+      golden wildflowers stretch toward a bright sun. Nostalgic, tender, and
+      idyllic mood, soft golden hour lighting, gentle brushstrokes, highly
+      legible at small sizes.
+    createdAt: 2026-12-30T14:17:08.000Z
+    updatedAt: 2026-12-30T14:17:08.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798640238000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

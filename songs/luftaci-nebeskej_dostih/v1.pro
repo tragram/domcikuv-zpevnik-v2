@@ -3,7 +3,7 @@
 {key: G}
 {capo: 3}
 {tempo: 63}
-{range: g1-d1}
+{range: g1-d2}
 {language: czech}
 {startMelody: d d d e e d}
 {time: 6/8}
@@ -39,7 +39,7 @@
 {chorus}
 
 {start_of_variant: replace_last_line}
-[Ami]Jednou ho [C]poběží každej z [G]nás
+[Ami]A jednou ho [C]poběží každej z [G]nás
 {end_of_variant}
 
 {chorus}

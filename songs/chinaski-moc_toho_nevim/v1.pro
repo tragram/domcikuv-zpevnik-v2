@@ -2,11 +2,11 @@
 {artist: Chinaski}
 {key: A}
 {capo: 0}
-{tempo: 167}
+{tempo: 83}
 {range: e1-c#1}
 {language: czech}
 {startMelody: a}
-{time: 4/4}
+{time: 2/4}
 {illustrationId: chinaski-moc_toho_nevim_gpt-4o-mini_v1_flux.1-pro}
 {promptId: chinaski-moc_toho_nevim_gpt-4o-mini_v1}
 
