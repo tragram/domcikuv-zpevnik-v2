@@ -8,6 +8,7 @@ import { SECTION_TYPES } from "./sections";
 
 interface ChordElement {
   element: Element;
+  /** The name to compare (see comparableName), not the one shown. */
   chord: string;
 }
 
@@ -42,12 +43,18 @@ function maxAllowedDistance(chordCount: number): number {
   return Math.min(MAX_CHORD_MATCH_DISTANCE, Math.floor(chordCount / 3));
 }
 
+/** One name for the ways to write the same chord, such as Cma7 and Cmaj7. */
+const comparableName = (chord: string) =>
+  chord
+    .replace(/maj?(?=\d)/, "maj")
+    .replace(/sus(?!\d)/, "sus4");
+
 function getChords(elements: Element[]): ChordElement[] {
   const chords: ChordElement[] = [];
   for (const element of elements) {
     for (const chordElement of Array.from(element.querySelectorAll(".chord"))) {
       const chord = chordElement.textContent?.trim();
-      if (chord) chords.push({ element: chordElement, chord });
+      if (chord) chords.push({ element: chordElement, chord: comparableName(chord) });
     }
   }
   return chords;

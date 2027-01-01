@@ -63,14 +63,14 @@ export function renderSong(
   fallbackKey?: Key,
   { showEditorWarnings = false }: PreparseOptions = {},
 ): string {
-  // Parse and process the chord pro content. ChordSheetJS shortens the chord
-  // qualities, but without a key it leaves the roots as they are written.
+  // Without a key and normalization, ChordSheetJS leaves the chords as written
+  // (otherwise Cadd9 becomes C(9), Asus2 A2 and Em/C# Em/Db).
   const song = parseChordPro(formatChordpro(songData.chordpro), {
     showEditorWarnings,
   }).setKey(null);
 
   // Format the song to HTML using Div Formatter
-  let songText = new HtmlDivFormatter().format(song);
+  let songText = new HtmlDivFormatter({ normalizeChords: false }).format(song);
 
   // Transpose, spell and name the chords ourselves: ChordSheetJS turns A# in a
   // song in B into Bb, but also F# in a song in C into Gb.

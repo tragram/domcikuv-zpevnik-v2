@@ -27,7 +27,7 @@ function renderSections(chordpro: string) {
 
 function renderDocument(chordpro: string) {
   const song = new ChordProParser().parse(preparseDirectives(chordpro.trim()));
-  const html = new HtmlDivFormatter().format(song);
+  const html = new HtmlDivFormatter({ normalizeChords: false }).format(song);
   const processed = postProcessChordPro(convertHTMLChordNotation(html));
   return new DOMParser().parseFromString(processed, "text/html");
 }

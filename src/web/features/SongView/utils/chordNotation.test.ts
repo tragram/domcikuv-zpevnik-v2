@@ -6,14 +6,21 @@ describe("formatChord", () => {
     expect(formatChord("")).toBe("");
   });
 
-  it("restores sus to sus4, but leaves sus2 alone (each superscripted separately)", () => {
-    expect(formatChord("Asus")).toBe("A<sup>sus</sup><sup>4</sup>");
+  it("keeps the qualities as written (each superscripted separately)", () => {
+    expect(formatChord("Asus")).toBe("A<sup>sus</sup>");
     expect(formatChord("Asus2")).toBe("A<sup>sus</sup><sup>2</sup>");
+    expect(formatChord("Cma7")).toBe("C<sup>ma</sup><sup>7</sup>");
+    expect(formatChord("Cadd9")).toBe("C<sup>add</sup><sup>9</sup>");
   });
 
-  it("restores shortened major chord qualities (each superscripted separately)", () => {
-    expect(formatChord("Cma7")).toBe("C<sup>maj</sup><sup>7</sup>");
-    expect(formatChord("Dma9")).toBe("D<sup>maj</sup><sup>9</sup>");
+  it("writes every minor chord with m", () => {
+    expect(formatChord("Ami")).toBe("Am");
+    expect(formatChord("F#min7")).toBe("F<sup>♯</sup>m<sup>7</sup>");
+    expect(formatChord("Comit3")).toBe("Comit3");
+  });
+
+  it("superscripts an altered extension as a whole", () => {
+    expect(formatChord("Dm7b5")).toBe("Dm<sup>7♭5</sup>");
   });
 
   it("converts flat/sharp ASCII symbols to typographic ones", () => {

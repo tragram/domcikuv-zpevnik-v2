@@ -6,24 +6,20 @@ const CHORD_NOTATION_MAP = {
   "#": "♯",
 };
 
-const CHORD_MODIFIER_REGEX = /(♯|♭|2|4|6|7|9|maj|sus|dim|\+|\([^()]*\))/g;
+// An altered extension goes up as a whole, so that the 5 of Dm7♭5 does too
+const CHORD_MODIFIER_REGEX = /(\d[♯♭]\d+|♯|♭|2|4|6|7|9|maj?|sus|add|dim|\+|\([^()]*\))/g;
 
 /**
- * Formats a chord with proper notation and superscripts
+ * Adds typographic accidentals and superscripts. The name stays as written,
+ * except that minor chords are always "m", as many sheets mix Ami and Am.
  * @param chordText - The chord text to format
  * @returns Formatted chord HTML
  */
 export function formatChord(chordText: string): string {
   if (!chordText) return "";
 
-  let formatted = chordText;
-
-  // --- Opinionated naming fixes ---
-  // Restore sus4 (only if it's just 'sus' and not 'sus2')
-  formatted = formatted.replace(/sus(?![24])/g, "sus4");
-  // ChordSheetJS shortens major qualities (e.g. maj9 -> ma9). Restore the
-  // conventional spelling before applying superscript formatting.
-  formatted = formatted.replace(/ma(?=[24679])/g, "maj");
+  // Only right after the root, to leave e.g. "omit3" alone
+  let formatted = chordText.replace(/([A-H][#b♯♭]?)mi(?:n(?:or)?)?/g, "$1m");
 
   // Replace flat and sharp signs
   for (const [symbol, replacement] of Object.entries(CHORD_NOTATION_MAP)) {

@@ -19,6 +19,22 @@ it("shows a song in a flat key with flats", () => {
   expect(chords("[C]a [F]b [G]c", "C", 3)).toBe("E♭ A♭ B");
 });
 
+it("shows the chords as they are written, except for mi", () => {
+  const written = "Cadd9 Asus2 D4 Dsus4 Ami7 Gmaj7 Gma7 G7sus Em/Cis";
+  const sheet = written.replace(/\S+/g, "[$&]a");
+  expect(chords(sheet, "G", 0)).toBe(written.replace("Cis", "C♯").replace("Ami7", "Am7"));
+});
+
+it("hides repeated chords also when their minors are written differently", () => {
+  const verse = (minor: string) =>
+    `{start_of_verse}\n[C]a [${minor}]b [G]c\n{end_of_verse}\n`;
+  const song = Object.assign(SongData.empty(), { chordpro: verse("Ami7") + verse("Am7") });
+  const view = document.createElement("div");
+  view.innerHTML = renderSong(song, 0, true);
+  expect(view.querySelectorAll(".repeated-chords")).toHaveLength(1);
+  expect(view.querySelector(".force-shown")).toBeNull();
+});
+
 it("transposes Es and As, also without a stored key", () => {
   expect(chords("[As]a [Es7]b", undefined, 2)).toBe("B F7");
 });
