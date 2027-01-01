@@ -3,6 +3,7 @@ import { convertToChordPro } from "src/lib/chords2chordpro";
 import type { EditorSubmitSchema } from "src/lib/contracts/editor-schema";
 import { externalSearchResultSchema } from "src/lib/contracts/external-search-schema";
 import { songBaseId } from "src/lib/song-ids";
+import { tidySheet } from "src/lib/tidySheet";
 import { guessLanguage } from "src/lib/utils";
 import { searchAllExternalServices } from "../helpers/external-search";
 import {
@@ -129,13 +130,16 @@ export const externalRoutes = buildApp()
         return errorJSend(c, "No lyrics found on the source page", 502, "IMPORT_ERROR");
       }
 
-      const chordPro = finishChordPro
+      const converted = finishChordPro
         ? unparsedLyrics // already ChordPro
         : convertToChordPro(
             unparsedLyrics,
             // non-czech sources need to have chords converted
             ["cifraclub"].includes(sourceId),
           );
+      const language = guessLanguage(converted);
+      // The source's own text stays in the import, for "Show Original Content".
+      const chordPro = tidySheet(converted, language);
       const importedSong = await createImportSong(
         db,
         title,
@@ -150,7 +154,7 @@ export const externalRoutes = buildApp()
       const submission: EditorSubmitSchema = {
         title,
         artist,
-        language: guessLanguage(chordPro) ?? null,
+        language: language ?? null,
         chordpro: chordPro,
         key: new ChordProParser().parse(chordPro).metadata?.key ?? null,
         capo: capoMatch ? parseInt(capoMatch[1]) : null,

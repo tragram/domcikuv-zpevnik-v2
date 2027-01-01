@@ -22,10 +22,8 @@ import React, {
   useState,
 } from "react";
 import {
-  normalizeWhitespace,
   parseChordPro,
   parseMetadata,
-  replaceRepetitions,
 } from "src/lib/chordpro";
 import { UserData, useUserData } from "src/web/hooks/use-user-data";
 import { useIsOnline } from "src/web/hooks/use-is-online";
@@ -42,6 +40,7 @@ import { cn } from "~/lib/utils";
 import { holdAppReload } from "~/services/app-updates";
 import { autofillChordpro, reviewSheet } from "~/services/editor-service";
 import { SongData } from "src/lib/songData";
+import { tidySheet } from "src/lib/tidySheet";
 import { EditorState } from "~/types/types";
 import "../SongView/SongView.css";
 import { transposeDraft } from "./transpose-draft";
@@ -53,7 +52,6 @@ import { DEFAULT_EDITOR_SETTINGS, EditorSettings } from "./EditorSettings";
 import EditorToolbar, { type SavedSubmission } from "./EditorToolbar";
 import { editorStateFromSong, withContent } from "./editor-state";
 import MetadataEditor from "./MetadataEditor";
-import { tidySheet } from "./sheet-review";
 import type { AiEdit } from "./components/AiReviewPanel";
 import Preview from "./Preview";
 import {
@@ -514,9 +512,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
           contentEditorRef.current?.replaceContentWithUndo(newContent);
         }
       } else if (featureId === "convert_to_chordpro") {
-        newContent = normalizeWhitespace(
-          replaceRepetitions(convertToChordPro(editorState.chordpro)),
-        );
+        newContent = tidySheet(convertToChordPro(previousContent), editorState.language);
         if (newContent !== editorState.chordpro) {
           contentEditorRef.current?.replaceContentWithUndo(newContent);
         }

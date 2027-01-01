@@ -1,79 +1,9 @@
-import { normalizeWhitespace, replaceRepetitions } from "src/lib/chordpro";
 import { parseChord } from "src/lib/chords";
 import { moveChordsToSyllables } from "src/lib/chordSyllables";
 import { formatChordpro } from "src/lib/formatChordpro";
+import { SECTION_RECALL, SECTION_START } from "src/lib/tidySheet";
 import { preparseDirectives } from "../SongView/utils/preparseChordpro";
 import { applyVariant, isEffectiveVariant } from "../SongView/utils/variantHandlers";
-
-const NUMBERED_VERSE = /\{start_of_verse:\s*[1-9]\d*\.*\s*\}/g;
-
-/**
- * The numbers of verses are only noise, unless a recall refers to them. Then
- * all of them stay, so that the readers can count.
- */
-export function removeUnusedVerseNumbers(chordpro: string): string {
-  const recallsNumber = /\{verse:\s*\d/.test(chordpro);
-  // Here {verse} means the last unnumbered verse; it would become another one.
-  const recallsUnnumbered = /\{verse\}/.test(chordpro) && /\{start_of_verse\}/.test(chordpro);
-  if (recallsNumber || recallsUnnumbered) return chordpro;
-  return chordpro.replace(NUMBERED_VERSE, "{start_of_verse}");
-}
-
-/** Labels that only say the type of the section again, unlike "Intro" or "Rec.". */
-const PLAIN_LABELS = {
-  verse: /^(?:V|S|Verse|Sloka)\.?\s*\d*\.?$/i,
-  chorus: /^(?:(?:R|C|Ref|Refr[eé]n|Chorus)\.?\s*\d*|\d+)\.?$/i,
-  bridge: /^(?:(?:B|Bridge)\.?\s*\d*|\d+)\.?$/i,
-  interlude: /^(?:(?:I|Interlude)\.?\s*\d*|\d+)\.?$/i,
-};
-
-/** For every recall of this type the line where the section it repeats starts. */
-function findRecalled(lines: string[], type: string): (number | undefined)[] {
-  const starts = new Map<string, number>();
-  let last: number | undefined;
-  return lines.flatMap((line, index) => {
-    const start = START.exec(line.trim());
-    if (start?.[1] === type) starts.set(start[2] ?? "", last = index);
-    const recall = RECALL.exec(line.trim());
-    return recall?.[1] === type ? [starts.get(recall[2] ?? "") ?? last] : [];
-  });
-}
-
-/**
- * Labels are only needed to tell apart sections that come back. If the recalls
- * of a type repeat the same sections without its labels, all of them go.
- */
-export function removeUnneededLabels(chordpro: string): string {
-  let lines = removeUnusedVerseNumbers(chordpro).split("\n");
-  for (const [type, plainLabel] of Object.entries(PLAIN_LABELS)) {
-    const unlabelled = lines.map((line) => {
-      const directive = START.exec(line.trim()) ?? RECALL.exec(line.trim());
-      return directive?.[1] === type && directive[2] && plainLabel.test(directive[2])
-        ? line.replace(/\s*:[^}]*\}/, "}")
-        : line;
-    });
-    const before = findRecalled(lines, type);
-    const after = findRecalled(unlabelled, type);
-    if (before.every((start, index) => start === after[index])) lines = unlabelled;
-  }
-  return lines.join("\n");
-}
-
-/** "pes,přes" and "pes,[C]přes", but not in tabs and directives. */
-export function addMissingSpaces(chordpro: string): string {
-  let inTab = false;
-  return chordpro.split("\n").map((line) => {
-    if (/^\s*\{start_of_tab\b/.test(line)) inTab = true;
-    if (/^\s*\{end_of_tab\b/.test(line)) inTab = false;
-    return inTab || /^\s*\{/.test(line)
-      ? line
-      : line.replace(/(?<=\p{L}[,;!?])(?=(?:\[[^\]]*\])*\p{L})/gu, " ");
-  }).join("\n");
-}
-
-/** Everything with exact rules, so that the AI only gets what needs judgment. */
-export const tidySheet = (chordpro: string, language?: string) =>
-  normalizeWhitespace(moveChordsToSyllables(addMissingSpaces(replaceRepetitions(removeUnneededLabels(chordpro))), language));
 
 export interface SheetReviewChecks {
   /** Original lines with words that are no longer sung in their place. */
@@ -90,8 +20,6 @@ export interface SheetReviewChecks {
   warnings: string[];
 }
 
-const START = /^\{start_of_(verse|chorus|bridge|interlude)(?:\s+[^:}]*)?(?::\s*([^}]*?))?\s*\}$/;
-const RECALL = /^\{(verse|chorus|bridge|interlude)(?::\s*([^}]*?))?\s*\}$/;
 const VARIANT = /^\{start_of_variant:\s*([\w-]+)(?::\s*(\d+))?\s*\}$/;
 const TAB = /\{start_of_tab[^}]*\}[\s\S]*?\{end_of_tab\}/g;
 const REPEAT = /𝄆([^𝄆𝄇]*)𝄇(?:\s*\(?(\d+)\s*[x×]\)?)?/gu;
@@ -105,8 +33,8 @@ function writeOut(chordpro: string): string[] {
   let variant: { type: string; args: string[]; lines: string[]; open: boolean } | undefined;
 
   for (const line of chordpro.replace(TAB, "").split("\n").map((text) => text.trim())) {
-    const start = START.exec(line);
-    const recall = RECALL.exec(line);
+    const start = SECTION_START.exec(line);
+    const recall = SECTION_RECALL.exec(line);
     const variantStart = VARIANT.exec(line);
     if (variantStart) {
       variant = { type: variantStart[1], args: variantStart[2] ? [variantStart[2]] : [], lines: [], open: true };

@@ -11,11 +11,12 @@ const PICTURE = "https://source.example.test/picture.png";
 let sqlite: DatabaseSync;
 let db: AppDatabase;
 let fetched: string[];
+let sourceText: string;
 const env = {
   ILLUSTRATION_QUEUE: { send: vi.fn() },
   KV: {
     get: async (key: string) => key === "illustration-default-models" ? null
-      : { songs: [{ id: "1", data: { text: "[C]Some [G]text" } }] },
+      : { songs: [{ id: "1", data: { text: sourceText } }] },
   },
 };
 
@@ -23,6 +24,7 @@ beforeEach(() => {
   vi.stubEnv("DEV", false);
   vi.clearAllMocks();
   fetched = [];
+  sourceText = "[C]Some [G]text";
   vi.stubGlobal("fetch", async (url: string) => {
     fetched.push(url);
     return new Response("<html></html>");
@@ -89,6 +91,25 @@ it.each([
   expect(response.status).toBe(400);
   expect(fetched).toEqual([]);
   expect(sqlite.prepare("SELECT count(*) AS n FROM song").get()?.n).toBe(0);
+});
+
+it("tidies up the imported sheet and keeps the source's own text", async () => {
+  sourceText = "1. Přišel d[C]omů,sedl [G]si\n\nR: |: [F]La la :|\n\nR: [F]Jiná\n\nR: [F]Jiná";
+  const response = await request("ordinary", "/external/import", {
+    id: "zpevnik-skorepova/1", title: "Song", artist: "Artist",
+    url: "https://zpevnik.skorepova.info/song/song", sourceId: "zpevnik-skorepova",
+  });
+  expect(response.status).toBe(200);
+  expect(sqlite.prepare("SELECT chordpro, language FROM song_version").get()).toEqual({
+    chordpro: [
+      "{start_of_verse}\nPřišel [C]domů, sedl [G]si\n{end_of_verse}",
+      "{start_of_chorus}\n𝄆 [F]La la 𝄇\n{end_of_chorus}",
+      "{start_of_chorus}\n[F]Jiná\n{end_of_chorus}",
+      "{chorus}",
+    ].join("\n\n"),
+    language: "czech",
+  });
+  expect(sqlite.prepare("SELECT originalContent FROM song_import").get()?.originalContent).toBe(sourceText);
 });
 
 it.each([["ordinary", 403], ["trusted", 202], ["admin", 202]] as const)(

@@ -11,6 +11,7 @@ import Editor from "./Editor";
 import { transposeDraft } from "./transpose-draft";
 
 type Actions = {
+  ref: { current: unknown };
   onTranspose: (steps: 1 | -1) => void;
   features: { id: string; isEnabled: boolean }[];
   onExecuteFeature: (feature: { id: string }) => Promise<void>;
@@ -91,6 +92,17 @@ it("can convert a Czech sheet with chords above the text", () => {
   expect(isOffered("convert_to_chordpro")).toBe(true);
   type("Jen text\nbez akordů");
   expect(isOffered("convert_to_chordpro")).toBe(false);
+});
+
+it("tidies up the converted sheet like an import", async () => {
+  const replaceContentWithUndo = vi.fn();
+  actions.ref.current = { replaceContentWithUndo };
+  const chorus = "R: Ami     Emi\nPrvní,druhý řádek";
+  type(`${chorus}\n\n${chorus}`);
+  await act(() => actions.onExecuteFeature({ id: "convert_to_chordpro" }));
+  const [converted] = replaceContentWithUndo.mock.calls[0];
+  expect(converted).toContain(", ");
+  expect(converted).toMatch(/^\{start_of_chorus\}\n[^{]*\{end_of_chorus\}\n\n\{chorus\}$/);
 });
 
 it("recognises missing chords in a sheet that only has chords on H", async () => {

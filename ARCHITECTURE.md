@@ -183,7 +183,10 @@ pending ──(approve)──► published ──(new published version)──�
   into other users' feeds until approved.
 - `songImport` records external-source lineage (scraped from `cifraclub`,
   `pisnicky-akordy`, `zpevnik-skorepova` — see `worker/helpers/external-search/`)
-  so an imported song can be traced back to its source.
+  so an imported song can be traced back to its source. Every import is tidied
+  up by exact rules, without AI (`lib/tidySheet.ts`: chord positions, repeat
+  signs, unneeded labels, missing spaces, sections written out again); `songImport.originalContent` keeps
+  the source's own text.
 - Illustrations follow the same "immutable record + current pointer" shape:
   `illustrationPrompt` (AI-generated summary text) → `songIllustration`
   (generated image + thumbnail), with `song.currentIllustrationId` selecting

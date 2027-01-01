@@ -81,3 +81,10 @@ it("finds a section that only repeats an earlier one of the same type", () => {
   expect(found(`${verse(line)}\n\n${verse(line)}`)).toEqual([["recalls", [4]]]);
   expect(found(`${verse(line)}\n\n${verse(line).replaceAll("verse", "chorus")}`)).toEqual([]);
 });
+
+it("offers to replace it only if the recall would repeat the right section", () => {
+  const fixOf = (...lines: string[]) =>
+    findSuggestions(lines.map((text) => verse(text)).join("\n\n")).find(({ id }) => id === "recalls")?.fix;
+  expect(fixOf("Pes", "Pes")?.(`${verse("Pes")}\n\n${verse("Pes")}`)).toBe(`${verse("Pes")}\n\n{verse}`);
+  expect(fixOf("Pes", "Kos", "Pes")).toBeUndefined();
+});

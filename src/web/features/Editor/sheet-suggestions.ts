@@ -1,11 +1,9 @@
 import { findBareStrumming, wrapBareStrumming } from "src/lib/bareStrumming";
-import { replaceRepetitions } from "src/lib/chordpro";
 import { parseChord } from "src/lib/chords";
 import { isConvertibleFormat } from "src/lib/chords2chordpro";
-import { moveChordsToSyllables } from "src/lib/chordSyllables";
 import { findLongLines } from "src/lib/longLines";
 import { parseStrumLine } from "src/lib/strumPattern";
-import { addMissingSpaces, removeUnneededLabels } from "./sheet-review";
+import { sheetFixes } from "src/lib/tidySheet";
 
 const SECTION = /^\{start_of_(verse|chorus|bridge)\b[^}]*\}$/;
 /** From here on, a section is easier to read in two halves. */
@@ -13,7 +11,7 @@ const LONG_SECTION = 8;
 const STRUMMING = /\{start_of_strumming[^}]*\}[\s\S]*?\{end_of_strumming\}\n*/g;
 
 export type SuggestionId =
-  | "chords" | "repeats" | "labels" | "unknownChords" | "commas" | "longLines" | "halves" | "recalls" | "interludes" | "strumming";
+  | keyof typeof sheetFixes | "unknownChords" | "longLines" | "halves" | "interludes" | "strumming";
 
 export interface SheetSuggestion {
   id: SuggestionId;
@@ -22,13 +20,6 @@ export interface SheetSuggestion {
   /** Only if it is clear what to do: the whole sheet with this one thing fixed. */
   fix?: (chordpro: string) => string;
 }
-
-const fixes = (language?: string) => ({
-  chords: (chordpro: string) => moveChordsToSyllables(chordpro, language),
-  repeats: replaceRepetitions,
-  labels: removeUnneededLabels,
-  commas: addMissingSpaces,
-}) satisfies Partial<Record<SuggestionId, (chordpro: string) => string>>;
 
 function changedLines(before: string[], fixed: string): number[] {
   const after = fixed.split("\n");
@@ -95,13 +86,17 @@ export function findSuggestions(chordpro: string, language?: string): SheetSugge
   });
 
   const { halves, recalls } = findSectionLines(lines);
-  const fixable = (Object.entries(fixes(language)) as [SuggestionId, (text: string) => string][])
-    .map(([id, fix]): SheetSuggestion => ({ id, lines: changedLines(source, fix(chordpro)), fix }));
+  const fixable = (["chords", "repeats", "labels", "commas", "recalls"] as const).map((id): SheetSuggestion => {
+    const fix = (text: string) => sheetFixes[id](text, language);
+    const fixed = fix(chordpro);
+    // Also shows repeated sections that only a label could recall: A B A.
+    const found = id === "recalls" ? recalls : changedLines(source, fixed);
+    return { id, lines: found, ...(fixed !== chordpro && { fix }) };
+  });
   return [
     { id: "unknownChords" as const, lines: unknownChords },
     ...fixable,
     { id: "strumming" as const, lines: findBareStrumming(chordpro), fix: wrapBareStrumming },
-    { id: "recalls" as const, lines: recalls },
     { id: "interludes" as const, lines: findInterludeLyrics(lines) },
     { id: "longLines" as const, lines: findLongLines(chordpro).map(({ index }) => index) },
     { id: "halves" as const, lines: halves },
