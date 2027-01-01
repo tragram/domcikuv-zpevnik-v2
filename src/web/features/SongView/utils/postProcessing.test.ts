@@ -89,8 +89,8 @@ d du
 [C]Lyrics
 {interlude: I1}`);
     expect(strumRows(doc)).toEqual([
-      "[Am]↓(1) ↓(2) ↑(&) ↓(3) ↑(&) |",
-      "[Am]↓(1) ↓(2) ↑(&) ↓(3) ↑(&) |",
+      "[Am]↓(1) ↓(2) ↑(&) ↓(3) ↑(&)",
+      "[Am]↓(1) ↓(2) ↑(&) ↓(3) ↑(&)",
     ]);
   });
 
@@ -100,11 +100,11 @@ d du
 𝄆 [C]du -u d d 𝄇 (3x) [G]d d d d
 [Am]d udu
 {comment: Slower}
-[F]d d
+[F]d d |
 {end_of_interlude}`);
     expect(strumRows(doc)).toEqual([
-      "3× 𝄆 [C]↓(1) ↑(&) ·(2) ↑(&) ↓(3) ↓(4) 𝄇 [G]↓(1) ↓(2) ↓(3) ↓(4) |",
-      "[Am]↓(1) ↑(2) ↓(&) ↑(a) |",
+      "3× 𝄆 [C]↓(1) ↑(&) ·(2) ↑(&) ↓(3) ↓(4) 𝄇 [G]↓(1) ↓(2) ↓(3) ↓(4)",
+      "[Am]↓(1) ↑(2) ↓(&) ↑(a)",
       "[F]↓(1) ↓(2) |",
     ]);
     // the comment splits the strumming into two grids
@@ -130,9 +130,9 @@ d du
 | d d | [Am]d d [F]
 {end_of_interlude}`);
     expect(strumRows(doc)).toEqual([
-      "𝄆 [C]↓(1) ↓(2) |",
+      "𝄆 [C]↓(1) ↓(2)",
       "[G]↓(1) ↓(2) 𝄇 2×",
-      "↓(1) ↓(2) | [Am]↓(1) ↓(2) | [F] |",
+      "↓(1) ↓(2) | [Am]↓(1) ↓(2) | [F]",
     ]);
   });
 

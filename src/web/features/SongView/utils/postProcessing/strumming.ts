@@ -118,8 +118,8 @@ function toMeasures(doc: Document, items: StrumItem[]): Measure[] {
       }
     }
   }
-  closeMeasure();
-  // signs with no measure after them
+  // The last measure gets no bar line, unless one is written after it.
+  // Signs with no measure after them go behind the last one.
   for (const sign of Array.from(nextLead.children)) {
     measures[measures.length - 1]?.tail.appendChild(sign);
   }
