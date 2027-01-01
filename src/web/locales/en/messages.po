@@ -1165,10 +1165,6 @@ msgstr "Invalid song"
 msgid "Invalid YouTube URL or video id"
 msgstr "Invalid YouTube URL or video id"
 
-#: src/web/components/FavoriteButton.tsx
-msgid "Its key and capo will no longer be synced between your devices."
-msgstr "Its key and capo will no longer be synced between your devices."
-
 #. Placeholder for a person's full name
 #: src/web/routes/(auth)/signup.tsx
 msgid "John Doe"
@@ -2485,6 +2481,10 @@ msgstr "The host is looking for a song to play..."
 #: src/web/routes/gallery.tsx
 msgid "The illustration gallery needs an internet connection. Your songs and their cover art are still available offline from the song list."
 msgstr "The illustration gallery needs an internet connection. Your songs and their cover art are still available offline from the song list."
+
+#: src/web/components/FavoriteButton.tsx
+msgid "The key and capo of “{title}” will no longer sync between devices."
+msgstr "The key and capo of “{title}” will no longer sync between devices."
 
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "The opening notes in order, e.g. c# d e. This optional field has no fixed notation."

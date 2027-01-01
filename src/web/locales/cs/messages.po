@@ -1165,10 +1165,6 @@ msgstr "Neplatná píseň"
 msgid "Invalid YouTube URL or video id"
 msgstr "Neplatný odkaz na YouTube nebo ID videa"
 
-#: src/web/components/FavoriteButton.tsx
-msgid "Its key and capo will no longer be synced between your devices."
-msgstr "Tónina a kapo se už nebudou synchronizovat mezi tvými zařízeními."
-
 #. Placeholder for a person's full name
 #: src/web/routes/(auth)/signup.tsx
 msgid "John Doe"
@@ -2485,6 +2481,10 @@ msgstr "Správce vybírá píseň..."
 #: src/web/routes/gallery.tsx
 msgid "The illustration gallery needs an internet connection. Your songs and their cover art are still available offline from the song list."
 msgstr "Galerie ilustrací potřebuje internet. Písně a jejich obrázky máš v seznamu písní dostupné i offline."
+
+#: src/web/components/FavoriteButton.tsx
+msgid "The key and capo of “{title}” will no longer sync between devices."
+msgstr "Tónina a kapo písně „{title}“ se už nebudou synchronizovat mezi zařízeními."
 
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "The opening notes in order, e.g. c# d e. This optional field has no fixed notation."

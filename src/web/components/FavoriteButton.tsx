@@ -54,14 +54,10 @@ export function useToggleFavorite(
       ? { pinnedVersionId: entry.pinnedVersionId, keyIndex: entry.keyIndex, capo: entry.capo }
       : displayed();
     void changeSongbook(queryClient, userId, { songId: song.id, kind: "remove" });
+    const { title } = song;
     toast(t`Removed from your songbook`, {
       id: toastId,
-      description: (
-        <>
-          <p>{song.title}</p>
-          <p>{t`Its key and capo will no longer be synced between your devices.`}</p>
-        </>
-      ),
+      description: t`The key and capo of “${title}” will no longer sync between devices.`,
       action: { label: t`Undo`, onClick: () => add(saved) },
     });
   };

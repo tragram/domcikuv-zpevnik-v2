@@ -100,6 +100,7 @@ it("brings back the saved key, capo and version when a removal is undone", async
     expect(waiting(cache)).toEqual([{ songId: "song", kind: "remove" }]);
     const [message, options] = vi.mocked(toast).mock.lastCall!;
     expect(message).toBe("Removed from your songbook");
+    expect(options!.description).toContain("“Song”");
     await act(async () => { (options!.action as unknown as { onClick: () => void }).onClick(); await pause(); });
     expect(waiting(cache)).toEqual([{ kind: "add", ...saved }]);
     expect(container.querySelector("svg.fill-brand")).not.toBeNull();

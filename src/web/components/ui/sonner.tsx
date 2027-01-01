@@ -20,7 +20,8 @@ const Toaster = (props: ToasterProps) => {
       }
       toastOptions={{
         classNames: {
-          description: cn("text-muted-foreground!"),
+          title: cn("text-balance"),
+          description: cn("text-balance text-muted-foreground!"),
           actionButton: cn("bg-primary! text-primary-foreground! hover:bg-primary/90! focus-visible:ring-2! focus-visible:ring-ring!"),
           cancelButton: cn("bg-secondary! text-secondary-foreground!"),
         },
