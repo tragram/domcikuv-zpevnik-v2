@@ -391,7 +391,8 @@ splitting by technical layer:
   (`react-codemirror-merge` for diffing), metadata form, AI autofill trigger,
   YouTube field. For admins, "Tidy Up with AI": exact rules run in code
   (`sheet-review.ts`), then Gemini gets the rest
-  (`worker/helpers/sheet-review-instructions.ts`), and `checkSheetReview`
+  (`worker/helpers/sheet-review-instructions.ts`) with a list of the lines that
+  are too long for a phone (`lib/longLines.ts`), and `checkSheetReview`
   compares the song as it is sung before and after, because the AI can't be
   trusted to report its own mistakes. Nothing is saved until the admin approves.
 - **Gallery** — illustration browsing grid.

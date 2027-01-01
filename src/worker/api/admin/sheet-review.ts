@@ -3,6 +3,7 @@ import { autofillChordproSchema } from "src/lib/contracts/editor-schema";
 import { sheetReviewSchema, type SheetReviewModel } from "src/lib/contracts/autofill";
 import { z } from "zod";
 import { aiRequest } from "../../helpers/ai-request";
+import { withLongLines, withoutLongLines } from "../../helpers/long-lines";
 import { SHEET_REVIEW_INSTRUCTIONS } from "../../helpers/sheet-review-instructions";
 import { failJSend, successJSend, zValidatorJSend } from "../responses";
 import { buildApp } from "../utils";
@@ -37,7 +38,7 @@ export const sheetReviewRoutes = buildApp().post(
     const response = await aiRequest("Google", () =>
       ai.models.generateContent({
         model: reviewModel,
-        contents: c.req.valid("json").chordpro,
+        contents: withLongLines(c.req.valid("json").chordpro),
         config: {
           systemInstruction: SHEET_REVIEW_INSTRUCTIONS,
           thinkingConfig: { thinkingLevel: THINKING[reviewModel] },
@@ -50,6 +51,6 @@ export const sheetReviewRoutes = buildApp().post(
     if (!review) {
       return failJSend(c, "The AI returned an unreadable response", 502, "AI_INVALID_RESPONSE");
     }
-    return successJSend(c, review);
+    return successJSend(c, { ...review, chordpro: withoutLongLines(review.chordpro) });
   },
 );

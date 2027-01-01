@@ -18,12 +18,12 @@ const review = (env: object = {}) =>
 
 beforeEach(() => vi.clearAllMocks());
 
-it("sends only the sheet and returns the result with notes", async () => {
+it("sends the sheet with its long lines and returns the result with notes", async () => {
   const result = { chordpro: "[C]La la", notes: [{ quote: "La", message: "Zkontroluj" }] };
   generateContent.mockResolvedValue({ text: JSON.stringify(result) });
   const response = await review();
   expect(await response.json()).toMatchObject({ status: "success", data: result });
-  expect(generateContent).toHaveBeenCalledWith(expect.objectContaining({ model: "gemini-4-neon", contents: "[C]La" }));
+  expect(generateContent).toHaveBeenCalledWith(expect.objectContaining({ model: "gemini-4-neon", contents: "[C]La\n\n--- LINES OVER 48 CHARACTERS ---\nnone" }));
 });
 
 it.each([undefined, "not JSON", "{}", '{"chordpro":" ","notes":[]}'])("refuses an unusable answer: %s", async (text) => {
