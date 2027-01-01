@@ -23,6 +23,11 @@ const restoreTabSections = (content: string, tabs: string[]): string =>
     (match, index) => tabs[Number(index)] ?? match,
   );
 
+// Chords right after a word, with a space somewhere before the next one:
+// "my[Dm] dear"
+const CHORDS_BETWEEN_WORDS =
+  /(?<=[^\s[\]{}|𝄆])(?:\[[^[\]]*\] ?)+(?=[^\s[𝄇])/gu;
+
 const removeWhitespaces = (content: string): string =>
   content
     .split("\n")
@@ -30,6 +35,10 @@ const removeWhitespaces = (content: string): string =>
       line
         .trim()
         .replace(/ +/g, " ")
+        // the chord belongs to the next word, but the words must stay apart
+        .replace(CHORDS_BETWEEN_WORDS, (chords) =>
+          chords.includes("] ") ? ` ${chords.replace(/\] /g, "]")}` : chords,
+        )
         // chords hug the following syllable, except before a repeat-end mark
         .replace(/\] (?!𝄇)/g, "]")
         .replace(/\]𝄇/g, "] 𝄇"),

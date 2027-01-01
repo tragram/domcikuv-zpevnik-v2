@@ -15,6 +15,14 @@ describe("formatChordpro", () => {
       expect(formatChordpro(input)).toBe(expected);
     });
 
+    it("should keep words apart when the space stands only after the chord", () => {
+      expect(formatChordpro("my[Dm] dear, oh[C] [G] my")).toBe(
+        "My [Dm]dear, oh [C][G]my",
+      );
+      expect(formatChordpro("čer[Dm]ná")).toBe("Čer[Dm]ná");
+      expect(formatChordpro("𝄆 na [C] na[G] 𝄇")).toBe("𝄆 Na [C]na[G] 𝄇");
+    });
+
     it("should add a space between a closing bracket and the repetition end marker (𝄇)", () => {
       const input = "[C]𝄇";
       const expected = "[C] 𝄇";
