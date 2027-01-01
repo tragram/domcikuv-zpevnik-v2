@@ -67,7 +67,9 @@ const directiveMatcher = new MatchDecorator({
   // Uses negative lookahead to match any {...} that is NOT a metadata key
   regexp: new RegExp(`\\{(?!(?:${metadataNames})\\s*:)(.*?)\\}`, "gi"),
   decoration: Decoration.mark({
-    class: "text-primary bg-accent font-semibold",
+    // The background has to be translucent: CodeMirror draws the selection behind
+    // the text, so an opaque one (like bg-accent in dark mode) would hide it
+    class: "text-primary bg-brand/10 hc:bg-foreground/10 font-semibold",
   }),
 });
 
