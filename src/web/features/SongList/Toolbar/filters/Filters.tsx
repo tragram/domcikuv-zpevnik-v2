@@ -15,6 +15,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { cn } from "~/lib/utils";
 import { useMediaQuery } from "usehooks-ts";
 import type {
   LanguageCount,
@@ -198,7 +199,15 @@ const Filtering = ({
   return (
     <>
       {/* Desktop View */}
-      <div className={`hidden lg:flex rounded-full ${controlFrame}`}>
+      <div
+        className={cn(
+          "hidden lg:flex rounded-full",
+          controlFrame,
+          // Like the focus ring of the search field. 1px of it covers the edge:
+          // next to a button that is on, a light line would show between the two.
+          !isFilterInactive && "not-dark:not-hc:outline-4 not-dark:not-hc:-outline-offset-1 not-dark:not-hc:outline-brand",
+        )}
+      >
         {controls}
       </div>
 

@@ -86,7 +86,7 @@ function SearchBar() {
             aria-expanded={isExpanded}
           >
             <SearchIcon
-              className={cn("h-4 w-4", isExpanded ? "scale-110" : "")}
+              className={cn("h-4 w-4", isExpanded && "scale-110 not-dark:not-hc:text-brand")}
             />
           </Button>
           <div
@@ -94,6 +94,7 @@ function SearchBar() {
               // Opaque, because it covers the other buttons and, with the shadow, their frames.
               "absolute left-0 top-0 flex h-full items-center overflow-hidden transition-[width,opacity] duration-300 ease-in-out bg-primary dark:bg-card hc:bg-card dark:shadow-[0_0_0_2px_var(--card)] rounded-full",
               controlFrame,
+              "not-dark:not-hc:focus-within:outline-brand",
               isExpanded ? "opacity-100" : "opacity-0",
             )}
             style={{ width: isExpanded ? `calc(100vw - 32px)` : "0" }}
@@ -117,6 +118,7 @@ function SearchBar() {
         className={cn(
           "relative hidden min-[400px]:flex h-full items-center text-control-foreground/80 dark:text-control-foreground/30 dark:hc:text-muted-foreground transition-all duration-300 ease-in-out rounded-full flex-1",
           controlFrame,
+          "not-dark:not-hc:has-[input:focus-visible]:outline-4 not-dark:not-hc:has-[input:focus-visible]:-outline-offset-1 not-dark:not-hc:has-[input:focus-visible]:outline-brand",
         )}
       >
         <Input
@@ -124,13 +126,13 @@ function SearchBar() {
           value={query}
           placeholder={t`Search...`}
           id="search-desktop"
-          className="pl-10 pr-7 text-sm h-[40px] font-medium placeholder:font-normal border-none rounded-full peer bg-control dark:bg-control text-control-foreground placeholder:text-control-foreground/80 dark:placeholder:text-control-foreground/30 dark:hc:placeholder:text-muted-foreground"
+          className="pl-10 pr-7 text-sm h-[40px] font-medium placeholder:font-normal border-none rounded-full peer bg-control dark:bg-control text-control-foreground placeholder:text-control-foreground/80 dark:placeholder:text-control-foreground/30 dark:hc:placeholder:text-muted-foreground not-dark:not-hc:focus-visible:ring-0"
         />
         <ClearButton query={query} onClear={handleClear} />
         <div
           className={cn(
-            "absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none peer-focus:scale-110 peer-focus:text-control-foreground duration-300 ease-in-out transform",
-            query ? "scale-110 text-control-foreground" : "",
+            "absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none peer-focus:scale-110 peer-focus:text-control-foreground not-dark:not-hc:peer-focus:text-brand duration-300 ease-in-out transform",
+            query ? "scale-110 text-control-foreground not-dark:not-hc:text-brand" : "",
           )}
         >
           <SearchIcon className="w-5 h-5" />

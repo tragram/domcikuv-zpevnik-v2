@@ -28,8 +28,8 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         toolbar:
           "text-primary hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2",
-        // On the toolbars and over a song.
-        circular: `bg-control text-control-foreground hover:bg-control-hover rounded-full ${controlFrame}`,
+        // On the toolbars and over a song. In light mode it looks active while its menu is open.
+        circular: `bg-control text-control-foreground hover:bg-control-hover rounded-full ${controlFrame} not-dark:not-hc:[&[aria-haspopup]]:aria-expanded:bg-brand not-dark:not-hc:[&[aria-haspopup]]:aria-expanded:text-foreground`,
       },
       size: {
         default: "h-10 px-4 py-2 has-[>svg]:px-3",
