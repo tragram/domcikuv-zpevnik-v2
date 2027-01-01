@@ -528,8 +528,8 @@
     margin-right: 0;
 }
 
-/* pretend there's stuff below empty chords */
-#content-wrapper:not(.chords-inline) .column:has(.lyrics:empty) {
+/* pretend there's stuff below empty chords, unless nothing on the line is sung */
+#content-wrapper:not(.chords-inline) .row:not(.chord-row) .column:has(.lyrics:empty) {
     margin-bottom: 1.1em;
 }
 
@@ -610,7 +610,8 @@
 
 /* --- INLINE CHORDS MODE --- */
 /* Restoring the Flexbox approach that makes line spacing dynamically expand ONLY when chords are present */
-.chords-inline .column {
+.chords-inline .column,
+.chord-row .column {
     flex-direction: row;
     align-items: flex-end;
     /* Keep text baselines perfectly aligned at the bottom */
@@ -623,6 +624,11 @@
     margin-left: 0.03em;
     margin-right: 0.03em;
     /* Tiny buffer so it doesn't collide with the letter */
+}
+
+/* Without letters beside them, the chords stand on the line like text. */
+.chord-row .chord {
+    margin-block: 0;
 }
 
 /* --- INTERLUDES --- */

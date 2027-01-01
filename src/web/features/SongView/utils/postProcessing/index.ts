@@ -1,3 +1,4 @@
+import { markChordRows } from "./chordRows";
 import { markWarningComments } from "./comments";
 import { formatExplicitRepeatCounts } from "./repeatCounts";
 import { detectRepeatedChordPatterns } from "./repeatedChords";
@@ -24,6 +25,7 @@ export { compareChordLists } from "./repeatedChords";
  * - comments, tabs: warnings, nested tabs put back
  * - repeatedChords: marks chords that repeat an earlier section
  * - repeatCounts: "(2x)" next to lyric repeat signs becomes a badge
+ * - chordRows: marks lines of only chords, with or without such a badge
  * - words: must run last, it wraps columns that earlier steps expect in rows
  *
  * @param songTimeSignature - the song's own meter (e.g. "4/4"), shown in the
@@ -46,6 +48,7 @@ export function postProcessChordPro(
   layOutSectionNames(doc);
   placeTimeSignatures(doc);
   formatExplicitRepeatCounts(doc);
+  markChordRows(doc);
   splitMultiWordColumns(doc);
   groupSplitWords(doc);
   return doc.body.innerHTML;
