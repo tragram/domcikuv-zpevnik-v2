@@ -12,47 +12,50 @@
 
 {start_of_verse}
 I [Em]remembered black skies
-The [G]lightning all ar[D]ound [A]me
+The [G]lightning all a[D]round [A]me
 I re[Em]membered each flash
 As [G]time began to [D]blu[A]r
+
 Like a [Em]startling sign
 That [G]fate had finally [D]found [A]me
 And your [C]voice was all I heard
 That I [A]get what I deserve
 {end_of_verse}
 
-{start_of_chorus}
+{start_of_chorus: R1}
 So give me [Em]reason
 To [G]prove me wrong
 To [D]wash this memory [A]clean
 Let the [Em]floods cross
 The [G]distance in your [D]eye[Dsus4]s [D]
+
 Give me [Em]reason
 To [G]fill this hole
-Con[D]nect the space betw[A]een
+Con[D]nect the space be[A]tween
 Let it [C]be enough
 to reach the truth that [D]lies
-A[D]cross this new div[Em]ide [G][D][A]
+A[D]cross this new di[Em]vide [G][D][A]
 {end_of_chorus}
 
 {start_of_verse}
 There was [Em]nothing in sight
-But [G]memories left [D]abandon[A]ed
+But [G]memories left [D]aban[A]doned
 There was [Em]nowhere to hide
 The [G]ashes fell like [D]sn[A]ow
+
 And the [Em]ground caved in
 Be[G]tween where we were [D]stand[A]ing
 And your [C]voice was all I heard
 That I [A]get what I deserve
 {end_of_verse}
 
-{start_of_chorus}
+{start_of_chorus: R2}
 So give me [Em]reason
 To [G]prove me wrong
 To [D]wash this memory [A]clean
 Let the [Em]floods cross
 The [G]distance in your [D]eyes
-A[Dsus4]cross this [D]new div[Em]ide
+A[Dsus4]cross this [D]new di[Em]vide
 {end_of_chorus}
 
 {start_of_bridge}
@@ -64,8 +67,8 @@ And your [C]voice was all I heard
 But I [A]get what I deserve
 {end_of_bridge}
 
-{chorus}
-{start_of_chorus}
-A[A]cross this new div[Em]ide [G][D]
-A[A]cross this new div[Em]ide [G][D][A][Em]
-{end_of_chorus}
+{start_of_variant: append_content}
+A[A]cross this new di[Em]vide [G][D]
+A[A]cross this new di[Em]vide [G][D][A][Em]
+{end_of_variant}
+{chorus: R1}

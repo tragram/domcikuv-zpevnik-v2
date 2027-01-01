@@ -4,7 +4,7 @@
 {capo: 0}
 {tempo: 64}
 {range: f#1-d1}
-{language: other}
+{language: czech}
 {time: 4/4}
 {illustrationId: fantom-kamenne_srdce_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: fantom-kamenne_srdce_gemini-3.5-flash-lite_v9}

@@ -21,12 +21,12 @@ díky, [C]dí[G]ky, [Am]ver[Emi]bí[Ami]ři.
 [Ami]Dříve než se rozední,
 kapitán [C]k osedlání [G]rozkaz [Ami]dá[Emi]vá,
 [Ami]ostruhami do slabin
-ko[G]ně [Ami]po [Emi]há [Ami]ní.
+ko[G]ně [Ami]po[Emi]há[Ami]ní.
 
 [Ami]Tam na straně polední,
 čekají [C]ženy, zlaťá[G]ky a [Ami]slá[Emi]va,
 [Ami]do výstřelů z karabin
-zvon [G]už [Ami]vy [Emi]zvá[Ami]ní.
+zvon [G]už [Ami]vy[Emi]zvá[Ami]ní.
 {end_of_verse}
 
 {start_of_chorus}

@@ -15,12 +15,12 @@
 Ma-ia-[G]hoo Ma-ia-[Am]haha 𝄇 (3x)
 {end_of_bridge}
 
-{start_of_verse: Verse 1}
-Al[F]o, Sal[C]ut,
-sunt [G]eu, un haid[Am]uc,
+{start_of_verse}
+A[F]lo, Sa[C]lut,
+sunt [G]eu, un hai[Am]duc,
 Și te [F]rog, iu[C]birea mea,
-prim[G]ește feri[Am]cirea.
-Al[F]o, al[C]o, sunt [G]eu Picas[Am]so,
+pri[G]mește feri[Am]cirea.
+A[F]lo, a[C]lo, sunt [G]eu Picas[Am]so,
 Ți-am dat [F]beep, și sunt [C]voinic,
 Dar sa [G]știi, nu-ți cer ni[Am]mic.
 {end_of_verse}
@@ -33,14 +33,14 @@ Chipul [F]tău și dragostea din [C]tei,
 Mi-amin[G]tesc de ochii [Am]tăi.
 {end_of_chorus}
 
-{start_of_verse: Verse 2}
+{start_of_verse}
 Te [F]sun, să-ți [C]spun,
 ce [G]simt a[Am]cum,
 [F]Alo, iu[C]birea mea,
 sunt [G]eu, feri[Am]cirea.
-Al[F]o, al[C]o, sunt [G]iarăși eu, Picas[Am]so,
+A[F]lo, a[C]lo, sunt [G]iarăși eu, Picas[Am]so,
 Ți-am dat [F]beep, și sunt [C]voinic,
-Dar sa ș[G]tii, nu-ți cer n[Am]imic
+Dar sa [G]știi, nu-ți cer ni[Am]mic
 {end_of_verse}
 
 {chorus}

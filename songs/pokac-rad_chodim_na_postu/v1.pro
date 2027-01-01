@@ -21,7 +21,7 @@
 Vždy když se cítím sám,
 rád na poštu zavítám
 tam je tolik lidí, že
-[Emi]pohnout se [A]mám potíž[D]e
+[Emi]pohnout se [A]mám potí[D]že
 {end_of_chorus}
 
 {start_of_verse}
@@ -37,6 +37,7 @@ ať uklidní se hazardem
 {end_of_verse}
 
 {chorus: R1}
+
 {chorus: R2}
 
 {start_of_verse}

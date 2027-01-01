@@ -8,7 +8,7 @@
 {illustrationId: mig_21-kalhotky_si_sundej_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: mig_21-kalhotky_si_sundej_gpt-5.4-mini_v7}
 
-{start_of_verse}
+{start_of_verse: V1}
 [Am]Déšť proťal blesk,
 ozářil [F]tvář, osvítil [G]líc
 [Am]bůh Zeus oslovil ženu,
@@ -29,12 +29,7 @@ ozářil [F]tvář, osvítil [G]líc
 touha je [Eb]silněj[B]ší než [F]já" [G][Am]
 {end_of_chorus}
 
-{start_of_verse}
-[Am]Déšť proťal blesk,
-ozářil [F]tvář, osvítil [G]líc
-[Am]bůh Zeus oslovil ženu,
-[F]stačilo jen [G]říct:
-{end_of_verse}
+{verse: V1}
 
 {start_of_verse}
 [Am]"jsi ladná, jsi mladá,
@@ -45,12 +40,7 @@ ozářil [F]tvář, osvítil [G]líc
 
 {chorus}
 
-{start_of_verse}
-[Am]Déšť proťal blesk,
-ozářil [F]tvář, osvítil [G]líc
-[Am]bůh Zeus oslovil ženu,
-[F]stačilo jen [G]říct:
-{end_of_verse}
+{verse: V1}
 
 {start_of_verse}
 [Am]"tvý kroky, svůdný boky,

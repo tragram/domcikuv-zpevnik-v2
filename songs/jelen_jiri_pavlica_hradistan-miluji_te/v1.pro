@@ -33,8 +33,9 @@ ty víš, že pořád [F]miluju tě.
 {start_of_chorus}
 Chybíš mi čím dál [C]tím víc
 a tak [Dm]na křídlech holu[B]bic
-[F]posílám k nebi př[C]ání,
+[F]posílám k nebi [C]přání,
 co ti [Dm]sám nemůžu [B]říct,
+
 než [F]můj zvon dovyzvá[C]ní,
 [Dm]ať tě tam [B]svatí,
 [Dm]ať tě tam [C]svatí
@@ -65,8 +66,9 @@ ty víš, že pořád [F]miluju tě.
 {start_of_chorus}
 𝄆 Chybíš mi čím dál [C]tím víc
 a tak [Dm]na křídlech holu[B]bic
-[F]posílám k nebi př[C]ání,
+[F]posílám k nebi [C]přání,
 co ti [Dm]sám nemůžu [B]říct, 𝄇
+
 než [F]můj zvon dovyzvá[C]ní,
 [Dm]ať tě tam [B]svatí,
 [Dm]ať tě tam [C]svatí

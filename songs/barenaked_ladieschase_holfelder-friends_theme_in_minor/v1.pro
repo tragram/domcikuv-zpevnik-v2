@@ -16,7 +16,8 @@
 [Em]Your job's a [C]joke, you're broke
 Your [Am]love life's D.O.[H]A
 
-[C]It's like you're always stuck in se[H]cond gear
+[C]It's like you're always
+stuck in se[H]cond gear
 [C]When it hasn't been your day,
 your week, your [Hm]month
 Or even your [H]year,

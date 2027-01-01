@@ -106,7 +106,7 @@ The winner takes it [G]all
 {start_of_verse}
 I don't wanna [C]talk
 If it makes you [G/B]feel sad
-And I unders[Dm/A]tand
+And I under[Dm/A]stand
 You've come to shake my [G]hand
 {end_of_verse}
 
@@ -119,7 +119,7 @@ No self-confi[G]dence, but you see
 
 {start_of_chorus}
 The winner takes it [C]all [C][E7][Am][Am][A7/C#]
-The [ A7/C# ]winner takes it all...[Dm][G]
+The [A7/C#]winner takes it all...[Dm][G]
 {end_of_chorus}
 
 {start_of_verse}

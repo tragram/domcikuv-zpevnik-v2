@@ -21,7 +21,7 @@ A|-5-|-5-|-4-|-2-| A|-0-|-5-|-4-|-2-|
 D|-0-|-5-|-4-|-2-| D|-0-|-5-|-4-|-2-|
 {end_of_tab}
 
-{start_of_verse:Intro}
+{start_of_verse: Intro}
 [D]//[D][G][D]//[G][D]//[G]
 [F#m7]//[Em][G][D][G][D]
 {end_of_verse}
@@ -45,11 +45,11 @@ z hor [D]divokej [G]tymián. [D][D7]
 {start_of_chorus}
 [D7]Podí[G]vej, jak málo [D]stačí,
 když do [G]vázy natr[F#m]hám
-bílou [Em]nocí k milov[G]ání
+bílou [Em]nocí k milo[G]vání
 z hor di[D]vokej [G]tymián. [D]
 {end_of_chorus}
 
-{start_of_verse:Sólo}
+{start_of_verse: Sólo}
 [D][G][D]//[G][D]//[G]
 [F#m7]//[Em][G][D][G][D]
 {end_of_verse}

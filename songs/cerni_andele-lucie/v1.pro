@@ -20,9 +20,9 @@
 [A]Jsme černí andělé a [D]ty jsi byla [G]prvá
 {end_of_verse}
 
-{start_of_verse}
+{start_of_interlude}
 𝄆 [A][A][G][D] 𝄇
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 [Asus2]Sex je náš padaj [G]kapky z konců [D]křídel
@@ -38,10 +38,12 @@
 {start_of_verse}
 Sex [Asus2]je náš dělá [G]dobře mně i [D]tobě
 [Asus2]Otčenáš bejby [G]odříkej až v [D]hrobě
+
 [Asus2]Tu svou víru neobrátíš,
 [G]má krev proudí v tobě - [D]nevíš
 [Asus2]O kříž se teď neopírej,
 [G]shoříš v týhle době - [D]no no
+
 [Asus2]Středověk neskončil, [D]středověk [G]trvá
 [Asus2]Jsme černí andělé a [D]ty jsi byla [G]prvá, holka
 {end_of_verse}
@@ -60,9 +62,9 @@ Sex [Asus2]je náš padaj [D]kapky z konců [G]křídel
 {end_of_verse}
 
 {start_of_chorus}
-3x 𝄆 [Asus2]Středověk neskončil,
+𝄆 [Asus2]Středověk neskončil,
 [G]středověk [D]trvá (sex je náš)
 [Asus2]Jsme černí andělé a
-[G]ty jsi byla prvá [D]holka (sex je náš) 𝄇
+[G]ty jsi byla prvá [D]holka (sex je náš) 𝄇 (3x)
 ...kluk
 {end_of_chorus}

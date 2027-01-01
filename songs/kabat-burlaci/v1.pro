@@ -11,9 +11,9 @@
 {promptId: kabat-burlaci_gpt-4o-mini_v1}
 
 {start_of_verse}
-[Emi]Konopný lana, tak ty už něco vyd[Hmi]rží,
+[Emi]Konopný lana, tak ty už něco vy[Hmi]drží,
 zkaženej dech a čtyry deci pod [Emi]kůží,
-nebe rudý, břízy brzo pokv[Hmi]etou
+nebe rudý, břízy brzo po[Hmi]kvetou
 a chlapi z nudy, baví se ruskou rule[C]tou,
 když svoje lodě proti proudu [Emi]táhnou,
 navzdory všem kame[C]nům,
@@ -35,6 +35,7 @@ proč jenom touhy po čase [H]vadnou?
 Nebe je [D]temný a mnohem [Emi]níž,
 jen vlků [C]dávnej chorál z [G]hor,
 a já tu [D]marně hledám [Emi]skrýš,
+
 když cesta [C]rovná se nám [G]ztrácí,
 lidi jsou [D]andělé a nebo [Emi]draci
 a každej [C]dobrej skutek sílu [G]vrací,
@@ -55,6 +56,7 @@ jednou si každej až na dno [H]sáhnem.
 {start_of_variant: append_content}
 Tak se mi [H]zdá…
 {end_of_variant}
+
 {chorus}
 
 {chorus}

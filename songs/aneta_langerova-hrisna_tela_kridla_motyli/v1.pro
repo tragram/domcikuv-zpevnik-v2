@@ -10,12 +10,12 @@
 {illustrationId: aneta_langerova-hrisna_tela_kridla_motyli_gpt-5-mini_v4_nano-banana-2}
 {promptId: aneta_langerova-hrisna_tela_kridla_motyli_gpt-5-mini_v4}
 
-{start_of_verse:Intro}
-[A][A sus2][A][A sus2]
-{end_of_verse}
+{start_of_interlude: Intro}
+[A][Asus2][A][Asus2]
+{end_of_interlude}
 
 {start_of_verse}
-[A]Jednou uz tě málem měla
+[A]Jednou už tě málem měla
 [E]a už zase by tě chtěla
 [F#m]Hříšná těla, křídla motý[D]lí
 Krev stéká [A]po růži cos na zeď věšel
@@ -32,9 +32,9 @@ džípem si [E]pádí
 {end_of_verse}
 
 {start_of_verse}
-[A]Jednou uz tě málem měla,
+[A]Jednou už tě málem měla,
 [E]za duši tě podržela
-[F#m]Hříšna těla křídla [D]motýlí
+[F#m]Hříšná těla křídla [D]motýlí
 Navrať se [A]skálou kterou's z cesty sešel
 [E]otoč kamenem kde's vešel
 [F#m]napni slunci křídla motý[D]lí
@@ -58,14 +58,17 @@ džípem si [E]pádí
 [E]Narovná, rozdělí, podělí,
 poskládáš úterý ke kusům nedělí
 a půjdeš [A]dál... [E][F#m][D]
-Vzpomeň si [A]na svět kdy pro kousek těla
-[E]zázraky si neviděla,
+Vzpomeň si [A]na svět
+kdy pro kousek těla
+[E]zázraky jsi neviděla,
 [F#m]neměla jsi křídla motý[D]lí
 {end_of_bridge}
 
 {start_of_verse: Outro}
 [A]V roklině pod skálou zjevení,
-[E]údolí rozšklebené napětím, otevřené spojením,
+[E]údolí rozšklebené napětím,
+otevřené spojením,
 [F#m]jeleni obtěžkáni vábením,
-[D]vrhají se bezhlavě do hloubi [A]země...
+[D]vrhají se bezhlavě
+do hloubi [A]země...
 {end_of_verse}

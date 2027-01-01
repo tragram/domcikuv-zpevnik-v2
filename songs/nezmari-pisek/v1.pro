@@ -11,10 +11,8 @@
 {promptId: nezmari-pisek_gpt-4o-mini_v1}
 
 {start_of_verse}
-Jako [Ami]pí[D]sek
-[G]přesíváš mě [E7]mezi prsty,
-[Dmi]stejně ti [E7]dlaně prázdný
-[Ami]zů[G]sta[C]nou,
+Jako [Ami]pí[D]sek [G]přesíváš mě [E7]mezi prsty,
+[Dmi]stejně ti [E7]dlaně prázdný [Ami]zů[G]sta[C]nou,
 {end_of_verse}
 
 {start_of_chorus}

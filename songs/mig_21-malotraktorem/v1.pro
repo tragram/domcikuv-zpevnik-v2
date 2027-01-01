@@ -14,7 +14,7 @@
 [F]jedu za tebou [Fm]velkým malotraktorem.
 [C]Cestou necestou, polem nepolem
 [F]jedu za tebou [Fm]velkým
-malotrakto[C]rem - kabrioletem... [C Dm Ab]
+malotrakto[C]rem - kabrioletem... [C][Dm][Ab]
 {end_of_verse}
 
 {start_of_verse}
@@ -22,16 +22,16 @@ malotrakto[C]rem - kabrioletem... [C Dm Ab]
 [F]pojď si mě vyfotit, [Fm]jak tam na traktoru jsem.
 [C]Pojď mi naproti, lesem nelesem,
 [F]pojď si mě vyfotit, [Fm]jak tam na traktoru
-[C]jsem - jak jsem roztřesen. [C Dm Ab]
+[C]jsem - jak jsem roztřesen. [C][Dm][Ab]
 {end_of_verse}
 
-{start_of_interlude}
-𝄆 [C]Vrnvrn vrn drdrn drndrn 𝄇,
+{start_of_bridge}
+𝄆 [C]Vrnvrn vrn drdrn drndrn, 𝄇
 [F]vrnvrn vrndrdrn drndrn,
 [Fm]vrn vrn vrn vrn vrn vrn vrn vrn
-{end_of_interlude}
+{end_of_bridge}
 
-{start_of_chorus:R}
+{start_of_chorus: R}
 𝄆 [C]Jen kola zdolaj výmoly,
 pálím to lesem po poli,
 [F]lán pole mizí pod koly,
@@ -43,14 +43,14 @@ pálím to lesem po poli,
 [F]jedu za tebou [Fm]létem kabrioletem
 [C]Cestou necestou, polem nepolem,
 [F]jedu za tebou [Fm]létem
-kabriole[C]tem - malotraktorem... [C Dm Ab]
+kabriole[C]tem - malotraktorem... [C][Dm][Ab]
 {end_of_verse}
 
-{interlude}
+{bridge}
 
 {chorus:R}
 
-{start_of_chorus:R2}
+{start_of_chorus: R2}
 [C]Doufám, že mě pochopíš, že mě uslyšíš
 [F]že mě potěšíš, [Fm]mít budeš ráda.
 [C]Doufám, že mě pochopíš

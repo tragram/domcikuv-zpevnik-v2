@@ -34,20 +34,17 @@ ale v [G]tvým ranním útěku střízlivím bolestně.
 čemu se [Dm]divíš?
 [G]Chybíš mi, chybíš mi,
 už zase mizíš.[C][E]
-Příliš [Am]krásná na to,
+
+𝄆 Příliš [Am]krásná na to,
 aby znala opravdový [Dm]milování.
 Příliš [G]krásná na to,
-aby uschla na mých vlhkých [C]dlaních.[E]
-Příliš [Am]krásná na to,
-aby znala opravdový [Dm]milování.
-Příliš [G]krásná na to,
-aby uschla na mých vlhkých [C]dlaních[E].
+aby uschla na mých vlhkých [C]dlaních.[E] 𝄇
 {end_of_chorus}
 
 {start_of_verse}
 [Am]Poprvé společně, poslední dobou,
 [Dm]mlčíme zbytečně, když je to v obou
-[G]tak silný, jak říkáš,tak silný, jak si přeju,
+[G]tak silný, jak říkáš, tak silný, jak si přeju,
 [C]když se k ránu oblíkáš a [E]já se tomu směju,
 {end_of_verse}
 
@@ -71,7 +68,9 @@ Mám tě [Am]ve všech svých písních, v modlitbách před spaním,
 [Am]Zase se sejdem skrytí v opilosti kyslých [Dm]vín,
 [G]bezmocní z toho, jak nevíme, co s [C]tím. [E]
 {end_of_verse}
-{start_of_verse}[Am]Spleteni projdem půlnočním městem,
+
+{start_of_verse}
+[Am]Spleteni projdem půlnočním městem,
 [Dm]zmateným duším se nabídnem s gestem
 [G]života znalých, ale v skutečnosti malých [C]lží. [E]
 {end_of_verse}
@@ -80,9 +79,9 @@ Mám tě [Am]ve všech svých písních, v modlitbách před spaním,
 [Am]Našla jsi místo mezi duší a srdcem
 a [Dm]já slepě s bílou holí, nesmělý k čemukoli
 dotý[G]kám se tě společně s [C]tmou,
-když usín[E]áš pode [Am]mnou. [Dm][G][C][E]
+když usí[E]náš pode [Am]mnou. [Dm][G][C][E]
 {end_of_verse}
 
 {start_of_chorus}
-Příliš [Am]krásná na to, aby znala opravd[Dm]ový milování…
+Příliš [Am]krásná na to, aby znala oprav[Dm]dový milování…
 {end_of_chorus}

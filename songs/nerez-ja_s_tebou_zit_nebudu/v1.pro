@@ -19,10 +19,11 @@
 
 {start_of_chorus}
 [G]Co my dva z lásky vlastně [H7]máme,
-[Ami]hlubokou [Gdim]šachtou padá
-[H7]zdviž, já říkám "kiš-kiš",
+[Ami]hlubokou [Gdim]šachtou padá [H7]zdviž,
+já říkám "kiš-kiš",
 [Emi]navrch má vždycky těžký [F#7]kámen
-[H7]a my jsme v koncích čím dál [Emi]blíž, [Gdim][H7]
+[H7]a my jsme v koncích
+čím dál [Emi]blíž, [Gdim][H7]
 {end_of_chorus}
 
 {start_of_bridge}
@@ -51,11 +52,13 @@
 {start_of_variant: replace_first_line}
 [G]Co my tři z lásky vlastně [H7]máme,
 {end_of_variant}
+
 {chorus}
 
 {bridge}
 
 {start_of_chorus}
 𝄆 [Emi]Navrch má vždycky těžký [F#7]kámen
-[H7]a my jsme v koncích čím dál [Emi]blíž. [Gdim][H7] 𝄇
+[H7]a my jsme v koncích
+čím dál [Emi]blíž. [Gdim][H7] 𝄇
 {end_of_chorus}

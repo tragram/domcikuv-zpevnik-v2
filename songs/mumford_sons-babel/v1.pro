@@ -3,7 +3,7 @@
 {key: Am}
 {capo: 2}
 {tempo: 81}
-{language: other}
+{language: english}
 {time: 4/4}
 {illustrationId: mumford_sons-babel_gpt-4o-mini_v2_flux.1-dev}
 {promptId: mumford_sons-babel_gpt-4o-mini_v2}
@@ -17,7 +17,8 @@
 {end_of_interlude}
 
 {start_of_verse}
-(Well) [Am]I know the time has numbered my days,
+(Well) [Am]I know the time
+has numbered my days,
 And I'll go along with [F]everything you [C]say
 {end_of_verse}
 
@@ -25,13 +26,15 @@ And I'll go along with [F]everything you [C]say
 
 {start_of_verse}
 But I'll [Am]ride home laughing, look at me now,
-For the walls of my tower they come [F]crumbnling [C]down
+For the walls of my tower
+they come [F]crumbling [C]down
 {end_of_verse}
 
 {interlude}
 
 {start_of_verse}
-And my [Am]ears hear the call of my unborn sons,
+And my [Am]ears hear the call
+of my unborn sons,
 And I know the choices [F]color all I've [C]done
 {end_of_verse}
 
@@ -45,7 +48,8 @@ I ain't ever lived a year [F]better spent in [C]love
 {interlude}
 
 {start_of_chorus}
-'Cause I [Am]know my [G]weakness, [F]know my [C]voice
+'Cause I [Am]know my [G]weakness,
+[F]know my [C]voice
 And [Am]I'll be[G]lieve in [F]grace and [C]choice [G]
 And I [Am]know per[G]haps my [F]heart is [C]fast
 But [Am]I'll be [G]born [F]without a [C]mask [G]
@@ -54,7 +58,8 @@ But [Am]I'll be [G]born [F]without a [C]mask [G]
 {interlude}
 
 {start_of_verse}
-Like the [Am]city that nurtured my greed and my pride,
+Like the [Am]city that nurtured
+my greed and my pride,
 I stretched my arms [F]into the [C]sky
 {end_of_verse}
 
@@ -62,14 +67,16 @@ I stretched my arms [F]into the [C]sky
 
 {start_of_verse}
 I cry [Am]Babel, Babel, look at me now
-For the walls of my tower they come [F]crumbling [C]down
+For the walls of my tower
+they come [F]crumbling [C]down
 {end_of_verse}
 
 {interlude}
 
 {start_of_verse}
-You ask [Am]where will we stand in the winds that will howl
-Is all we see we'll [F]slipping to the [C]cloud?
+You ask [Am]where will we stand
+in the winds that will howl
+As all we see will [F]slip into the [C]cloud?
 {end_of_verse}
 
 {interlude}
@@ -77,7 +84,8 @@ Is all we see we'll [F]slipping to the [C]cloud?
 {start_of_verse}
 So come [Am]down from your mountain
 and stand where we've been
-You know our breath is [F]weak and our body [C]thin
+You know our breath is [F]weak
+and our body [C]thin
 {end_of_verse}
 
 {interlude}
@@ -94,9 +102,4 @@ and I will [C]play my bloody [G]part
 [Am]Well I'm gonna [C]tear, [F]tear them [C]down
 {end_of_bridge}
 
-{start_of_chorus}
-'Cause I [Am]know my [G]weakness, [F]know my [C]voice
-And [Am]I'll be[G]lieve in [F]grace and [C]choice [G]
-And I [Am]know per[G]haps my [F]heart is [C]fast
-But [Am]I'll be [G]born [F]without a [C]mask [G]
-{end_of_chorus}
+{chorus}

@@ -12,8 +12,8 @@
 
 {start_of_verse}
 [Emi]V Bělském lese [Ami]toulají se [H7]mamu[Emi]ti
-[G]když je ne o[D]solíš, tak jsou [Ami]bez [Ami/C]chu[H7]ti
-[G]nevěřil bys, [D]kolik to dá [Ami]ro[Ami/C]bo [H7]ty
+[G]když je neo[D]solíš, tak jsou [Ami]bez [Ami/C]chu[H7]ti
+[G]nevěřil bys, [D]kolik to dá [Ami]ro[Ami/C]bo[H7]ty
 [Emi]zavařovat [Ami]na kyselo [H7]chobo[Emi]ty
 {end_of_verse}
 
@@ -33,19 +33,18 @@ Na ná ná ná na[Ami][Emi][H7][Emi][H7][Emi]
 
 {start_of_verse}
 [Emi]Všude kolem ve [Ami]světě jsou [H7]mobi[Emi]ly
-[G]u nás nev[D]yroste [Ami]ani o[Ami/C]bi[H7]lí
+[G]u nás ne[D]vyroste [Ami]ani o[Ami/C]bi[H7]lí
 [G]psi se živí [D]výhonkama [Ami]pře[Ami/C]sli[H7]ček
 [Emi]každá rodi[Ami]na má deset dě[H7]ti[Emi]ček
-
 {end_of_verse}
 
 {chorus}
 
 {start_of_verse}
 [Emi]V centru vedle [Ami]sochy T.G. [H7]Masary[Emi]ka
-[G]ze země j[D]ak na I[Ami]slandu [Ami/C]voda stří[H7]ká
-[G]malí velcí tl[D]ustí tencí r[Ami]ůzné [Ami/C]ra[H7]sy
-[Emi]zadarmo si[Ami]tady všich[H7]ni my[Emi]jou vlasy
+[G]ze země [D]jak na I[Ami]slandu [Ami/C]voda stří[H7]ká
+[G]malí velcí [D]tlustí tencí [Ami]různé [Ami/C]ra[H7]sy
+[Emi]zadarmo si [Ami]tady všich[H7]ni my[Emi]jou vlasy
 {end_of_verse}
 
 {chorus}
@@ -53,7 +52,7 @@ Na ná ná ná na[Ami][Emi][H7][Emi][H7][Emi]
 {start_of_verse}
 [Emi]Z Karolíny je [Ami]vidět do [H7]Evro[Emi]py
 [G]pod Radho[D]štěm po[Ami]tkáš aj [Ami/C]lido[H7]opy
-[G]po výplatě je[D]tu velmi di[Ami]vo[Ami/C]ko[H7]
+[G]po výplatě je [D]tu velmi di[Ami]vo[Ami/C]ko[H7]
 [Emi]Praha dale[Ami]ko a Pánbůh vy[H7]so[Emi]ko
 {end_of_verse}
 

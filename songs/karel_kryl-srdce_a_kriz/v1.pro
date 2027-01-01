@@ -45,7 +45,7 @@ nežli já [Ami]víc [E7]bude [Ami]chtít. [Dmi][Ami][E7]
 {chorus}
 
 {start_of_verse}
-[Ami]Zvedl jsem zraky a [E7]tiše se [ami]smál,
+[Ami]Zvedl jsem zraky a [E7]tiše se [Ami]smál,
 [G7]záblesk vtom zasvítil, v [Dmi]prsou mě [E7]píchlo,
 [Ami]tam, kde jsou [G7]mraky, můj [Dmi]anděl mě [E7]zval,
 [Ami]bolest [G7]jsem necítil, [Dmi]pak všechno [E7]ztichlo ...

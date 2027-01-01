@@ -11,7 +11,7 @@
 {start_of_verse}
 [F]Někdo má hadry [B]na tě[F]le,
 někdo je nosí [C]v hlavě
-[F]Berme ten rozdíl [B]vesel[F]e,
+[F]Berme ten rozdíl [B]vese[F]le,
 berme ten [C]rozdíl [F]hravě
 {end_of_verse}
 
@@ -32,14 +32,14 @@ Ať jedeš v kočáře a nebo [C]na káře
 {start_of_verse}
 [F]Sotva byl váš svět [B]stvoře[F]ný,
 sotva byl váš svět [C]stvořen
-[F]Pustila hloupost [B]kořen[F]y,
-pustila hlo[C]upost [F]kořen
+[F]Pustila hloupost [B]koře[F]ny,
+pustila [C]hloupost [F]kořen
 {end_of_verse}
 
 {start_of_verse}
-[F]Rodina zdravých [B]mamlas[F]ů
-valí se jako pr[C]oud
-[F]Jde s námi z časů [B]do čas[F]ů,
+[F]Rodina zdravých [B]mamla[F]sů
+valí se jako [C]proud
+[F]Jde s námi z časů [B]do ča[F]sů,
 dá se s tím [C]vůbec [F]hnout.
 {end_of_verse}
 

@@ -11,23 +11,23 @@
 {promptId: la_vela_puerca-zafar_gpt-4o-mini_v1}
 
 {start_of_verse}
-[Am]Soy de la ciudad con t[Dm]odo lo que [G]ves
+[Am]Soy de la ciudad con [Dm]todo lo que [G]ves
 [Am]Con su ruido, con su gente, [Dm]consume ve[G]jez
-Y [Am]no puedo evitar, el[Dm]humo que entra [G]hoy
-[Am]Pero igual sigo creciendo, [Dm]soy otro carb[G]ón
+Y [Am]no puedo evitar, el [Dm]humo que entra [G]hoy
+[Am]Pero igual sigo creciendo, [Dm]soy otro car[G]bón
 {end_of_verse}
 
 {start_of_verse}
-No [Am]voy a imaginar, la [Dm]pena en los dem[G]ás
+No [Am]voy a imaginar, la [Dm]pena en los de[G]más
 [Am]Compro aire y si es puro, [Dm]pago mucho [G]más
-No [Am]voy a tolerar, que[Dm]ya no tengan [G]fe
+No [Am]voy a tolerar, que [Dm]ya no tengan [G]fe
 Que [Am]se bajen los brazos, que no [Dm]haya luci[G]dez
 {end_of_verse}
 
 {start_of_chorus}
 Me [Am]voy, vo[Dm]lando por [G]ahí
 Y es[Am]toy, con[Dm]vencido de [G]ir
-Me [Am]voy, si[Dm]lbando y sin ren[G]cor
+Me [Am]voy, sil[Dm]bando y sin ren[G]cor
 Y es[Am]toy, za[Dm]fando del [G]olor
 {end_of_chorus}
 

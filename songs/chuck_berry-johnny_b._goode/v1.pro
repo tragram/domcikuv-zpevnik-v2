@@ -13,43 +13,64 @@
 {end_of_interlude}
 
 {start_of_verse}
-Deep [A#]down in Louisiana, close to New Orleans,
-[A#]Way back up in the woods among the evergreens,
-There [D#]stood a log cabin made of earth and wood
-Where [A#]lived a country boy named Johnny B. Goode
-Who [F]never ever learned to read or write so well,
-But he could [A#]play the guitar just like a ringin' a bell.
+Deep [A#]down in Louisiana,
+close to New Orleans,
+[A#]Way back up in the woods
+among the evergreens,
+
+There [D#]stood a log cabin
+made of earth and wood
+Where [A#]lived a country boy
+named Johnny B. Goode
+
+Who [F]never ever learned
+to read or write so well,
+But he could [A#]play the guitar
+just like a ringin' a bell.
 {end_of_verse}
 
 {start_of_chorus}
 [A#]Go! Go! Go, Johnny, go! Go!
 Go, Johnny, go! Go[D#]!
 [A#]Go, Johnny, go! Go!
-[A#]Go, Johnny, go! Go! [F]Johnny B. Goode
+[A#]Go, Johnny, go! Go!
+[F]Johnny B. Goode
 {end_of_chorus}
 
 {start_of_verse}
-He used to carry his guitar in a gunny sack,
-Go sit beneath the tree by the railroad track.
-Old engineers would see him sittin' in the shade,
-Strummin' with the rhythm that the drivers made.
-When people passed him by they would stop and say,
-'oh, my but that little country boy could play'
+He [A#]used to carry his guitar
+in a gunny sack,
+[A#]Go sit beneath the tree
+by the railroad track.
+
+Old [D#]engineers would see him
+sittin' in the shade,
+[A#]Strummin' with the rhythm
+that the drivers made.
+
+When [F]people passed him by
+they would stop and say,
+'oh, my but that
+[A#]little country boy could play'
 {end_of_verse}
 
-{start_of_chorus}
-Go! Go! Go...
-{end_of_chorus}
+{chorus}
 
 {start_of_verse}
-His mother told him, 'someday you will be a man,
-You will be the leader of a big ol' band.
-Many people comin' from miles around
-Will hear you play your music when the sun go down.
-Maybe someday your name'll be in lights,
-Sayin' 'Johnny B. Goode tonight''
+His [A#]mother told him,
+'someday you will be a man,
+[A#]You will be the leader
+of a big ol' band.
+
+[D#]Many people comin'
+from miles around
+Will [A#]hear you play your music
+when the sun go down.
+
+[F]Maybe someday
+your name'll be in lights,
+Sayin'
+[A#]'Johnny B. Goode tonight''
 {end_of_verse}
 
-{start_of_chorus}
-Go! Go! Go...
-{end_of_chorus}
+{chorus}

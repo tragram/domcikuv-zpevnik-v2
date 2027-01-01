@@ -19,7 +19,7 @@ všude [C]barvy [G]jsou, [D]splývaj naše těla.
 
 {start_of_verse}
 [D]Přilítnou broučci s [G]podkovou,
-[C]svítí luce[G]rnou, [D]moucha pracky zvedá,
+[C]svítí lucer[G]nou, [D]moucha pracky zvedá,
 P.B.CH. s rybou [G]kouzelnou
 [C]hlídá pod [G]tebou, [D]vědí, co je třeba.
 {end_of_verse}
@@ -36,14 +36,14 @@ P.B.CH. s rybou [G]kouzelnou
 [C]světlo proudí [G]tmou,
 [D]dní je třistatřiatřicet,
 cesty jdou, [G]ústí v jedinou,
-[C]končí nirváno[G]u, [D]láska břehy zvedá.
+[C]končí nirvá[G]nou, [D]láska břehy zvedá.
 {end_of_verse}
 
 {start_of_verse}
 [D]Znamení dogy s [G]kočičkou
-[C]v kýbli s bublino[G]u, [D]díra v sýru touží,
-do peří [G]bílou ponork[C]ou
-letíš spirál[G]ou, [D]prstem v louži kroužíš.
+[C]v kýbli s bubli[G]nou, [D]díra v sýru touží,
+do peří [G]bílou ponor[C]kou
+letíš spirá[G]lou, [D]prstem v louži kroužíš.
 {end_of_verse}
 
 {start_of_chorus: R2}
@@ -57,7 +57,7 @@ letíš spirál[G]ou, [D]prstem v louži kroužíš.
 [A]S hlemýžděm [D]založ
 [C]novej stát [G]a buď nahá[C],
 [A]tvůj had a [D]skřítek
-[C]tě má rád, [G]když jsi nah[C]á.
+[C]tě má rád, [G]když jsi na[C]há.
 {end_of_chorus}
 
 {comment: Mezihra na sloku}
@@ -72,8 +72,8 @@ a [C]prachy lžou[G], když jsi [C]nahá,
 {end_of_chorus}
 
 {start_of_verse}
-[D]Přilítnou broučci [G]s podkovo[C]u,
-svítí lucerno[G]u, [D]moucha pracky zvedá,
+[D]Přilítnou broučci [G]s podko[C]vou,
+svítí lucer[G]nou, [D]moucha pracky zvedá,
 P.B.CH. s [G]rybou kouzelnou,
 [C]hlídá pod [G]tebou, [D]vědí co je třeba.
 {end_of_verse}

@@ -57,11 +57,11 @@ kdy jsem Tě pomilo[C]val.
 [G]Někdy se to prostě povede,
 stačí vteřina a je jasný co bude [Em]dál.
 Zabiješ mě jedním pohledem a [D]já,
-nikdy nezapom[G]ínám.
+nikdy nezapo[G]mínám.
 {end_of_chorus}
 
 {start_of_variant: replace_last_line}
-Nikdy nezapom[C]ínám. [G][D]
+Nikdy nezapo[C]mínám. [G][D]
 {end_of_variant}
 
 {chorus: R2}

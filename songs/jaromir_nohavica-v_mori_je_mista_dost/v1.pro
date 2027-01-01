@@ -21,7 +21,7 @@ v [Dmi7]moři je [G7]místa [C]dost
 [C]Podmořský koník kluše s nákladem mořské pěny,
 [F]cesta je velmi mokrá, a [G7]on je unavený,
 [C]za první vlnou vlevo okolo mořských patní[F]ků,
-na pravo v Golfském proudu [G7]už vidí Afriku.
+napravo v Golfském proudu [G7]už vidí Afriku.
 {end_of_verse}
 
 {chorus}

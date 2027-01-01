@@ -15,10 +15,11 @@
 {end_of_interlude}
 
 {start_of_verse}
-Mezi zemí a neb[A]em
+Mezi zemí a ne[A]bem
 A širým [E]světem
 Je jeden [Hm]náš
 Tak dobře ho [D]znáš [E]
+
 Mezi nebem a [A]zemí
 Jsou věci [E]který
 Moje milá[Hm]
@@ -30,6 +31,7 @@ Tahat tě [A]za vlasy,
 dýchat ti [E]do tváře,
 Dělat si [Hm]nároky
 na tvoje [D]polštáře
+
 Sahat ti [A]pod sukni,
 kousat tě [E]na ruce
 Dělat ti [Hm]snídani,
@@ -41,6 +43,7 @@ Mezi světlem a [A]nocí
 Houpu tě v [E]bocích
 Na tisíc[Hm]krát
 Dělám to [D]rád [E]
+
 Mezi nocí a [A]světlem
 Zimou i [E]létem
 Je spousta [Hm]rán,
@@ -51,9 +54,10 @@ kdy můžu jen [D]sám [E]
 
 {start_of_chorus: R2}
 Platit ti [A]výdaje,
-prdět si vě [E]vaně
+prdět si ve [E]vaně
 Kvůli tvé [Hm]pověsti
 porvat [D]se v hospodě
+
 nosit ti [A]lekníny,
 vrtat ti [E]police.
 Jsme časem [Hm]kalený

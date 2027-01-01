@@ -91,4 +91,5 @@ a [Ami]whisky [E]ani [Ami]lok. [A]
 {start_of_variant: replace_last_line}
 Jen blbec zpívá dál!
 {end_of_variant}
+
 {chorus}

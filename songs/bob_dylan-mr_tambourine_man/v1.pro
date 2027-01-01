@@ -68,6 +68,7 @@ it's just es[D]caping on the [G]run
 And but [D]for the sky
 there [G]are no fences [A]facing.
 {end_of_verse}
+
 {start_of_verse}
 And [G]if you hear vague [A]traces
 of [D]skipping reels of [G]rhyme
@@ -80,26 +81,28 @@ it's just a [D]shadow you're
 
 {chorus}
 
-{start_of_bridge}
+{start_of_verse}
 Then [G]take me disap[A]pearing
 through the [D]smoke rings of my [G]mind,
 Down the [D]foggy ruins of [G]time,
 far [D]past the frozen [G]leaves,
+
 The [D]haunted, frightened [G]trees,
 out [D]to the windy [G]beach,
 Far [D]from the twisted
 [G]reach of crazy [A]sorrow.
-{end_of_bridge}
+{end_of_verse}
 
-{start_of_bridge}
+{start_of_verse}
 Yes, to [G]dance beneath the [A]diamond sky
 with [D]one hand waving [G]free,
-Silh[D]ouetted by the [G]sea,
+Sil[D]houetted by the [G]sea,
 circled [D]by the circus [G]sands,
+
 With all [D]memory and [G]fate
 driven [D]deep beneath the [G]waves,
 Let me for[D]get about
 [G]today until to[A]morrow.
-{end_of_bridge}
+{end_of_verse}
 
 {chorus}

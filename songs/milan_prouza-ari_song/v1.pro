@@ -42,6 +42,7 @@ No jen si mě zkuste vyhodit!
 [G]To by se vám [D]mohlo nevyplatit,
 páč [Am]nejhorší nepřítel je [C]ten,
 kterej nemá už co [G]ztratit.
+
 [G]Úúú, vyrobím si v Matlabu
 [D]ňákou pěknou
 [C]ko[C/H]so[C/A]čtver[C]co[C/D]vou

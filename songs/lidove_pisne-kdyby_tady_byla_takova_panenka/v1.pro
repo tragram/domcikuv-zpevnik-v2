@@ -18,27 +18,27 @@
 {start_of_verse}
 𝄆 [D]Kdybych já ti měla syna vychovati,
 [A7]přitom pannou bý[D]ti, 𝄇
-𝄆 [G]ty by si mě musel [D]kolíbku dělati,
-[A7]do dřeva netít[D]i. 𝄇
+𝄆 [G]ty by si mně musel [D]kolíbku dělati,
+[A7]do dřeva netí[D]ti. 𝄇
 {end_of_verse}
 
 {start_of_verse}
-𝄆 Kdybych já ti musel kolíbku dělati,
-do dřeva netíti, 𝄇
-𝄆 ty bys mně musela košiličku šíti,
-bez jehel a nití. 𝄇
+𝄆 [D]Kdybych já ti musel kolíbku dělati,
+[A7]do dřeva ne[D]títi, 𝄇
+𝄆 [G]ty by si mně musela [D]košiličku šíti,
+[A7]bez jehel a [D]nití. 𝄇
 {end_of_verse}
 
 {start_of_verse}
-𝄆 Kdybych já ti měla košiličku šíti,
-bez jehel a nití, 𝄇
-𝄆 ty by si mě musel žebřík udělati,
-až k nebeské výši. 𝄇
+𝄆 [D]Kdybych já ti měla košiličku šíti,
+[A7]bez jehel a [D]nití, 𝄇
+𝄆 [G]ty by si mně musel [D]žebřík udělati,
+[A7]až k nebeské [D]výši. 𝄇
 {end_of_verse}
 
 {start_of_verse}
-𝄆 Kdybych já ti musel žebřík udělati,
-až k nebeské výši, 𝄇
-𝄆 lezli bysme spolu, spadli bysme dolů,
-byl by konec všemu. 𝄇
+𝄆 [D]Kdybych já ti musel žebřík udělati,
+[A7]až k nebeské [D]výši, 𝄇
+𝄆 [G]lezli bysme spolu, [D]spadli bysme dolů,
+[A7]byl by konec [D]všemu. 𝄇
 {end_of_verse}

@@ -32,6 +32,7 @@
 {end_of_verse}
 
 {chorus}
+
 {start_of_verse}
 [G]Rozhoď vlasy [C]na polštář
 [Ami]a sni o mně [D]krásnej sen,
@@ -40,8 +41,6 @@
 {end_of_verse}
 
 {start_of_chorus: Outro}
-[Ami]Já budu chodit [D]po špičkách
-[Ami]Já budu chodit [D]po špičkách
-[Ami]Já budu chodit [D]po špičkách
+𝄆 [Ami]Já budu chodit [D]po špičkách 𝄇 (3x)
 [Ami]á ááááá
 {end_of_chorus}

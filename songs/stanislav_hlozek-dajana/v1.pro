@@ -40,8 +40,8 @@ pře[C]dstírá-li [Ami]ve dne smích,
 {start_of_verse}
 [C]Ospalá jde [Ami]ulicí,
 [F]nezbaví se [G]lásky pout,
-[C]sny, jež von[Ami]í skořicí,
-[F]sny, jež nelz[G]e obejmout,
+[C]sny, jež vo[Ami]ní skořicí,
+[F]sny, jež ne[G]lze obejmout,
 
 [C]Navždy bude [Ami]sama snít,
 [F]nenalezne [G]nikdy klid,

@@ -12,9 +12,10 @@
 
 {start_of_verse}
 Pro vlasy [Emi]rozcuchaný z naivních snů,
-svobodu [A]větru na tvář[C]ích,
+svobodu [A]větru na tvá[C]řích,
 možná jsem [Ami]zapomněla něco ti [Hmi]říct,
 a najednou je [Emi]pozdě,
+
 pro lásku koní, krásu všedních dnů
 na kontě [A]mám zase jeden [C]hřích,
 pozdě se [G]omlouvat, že ublížit
@@ -25,30 +26,36 @@ pozdě se [G]omlouvat, že ublížit
 A jak ty [Emi]bláznivý koně
 chci [D]dohonit slunce, když [C]zapadá,
 písničku [Ami]kolejí, který se tam
-[D/F#]někde v dálce snad setkaj[G]í, [H7]
+[D/F#]někde v dálce snad setka[G]jí, [H7]
+
 chci tiše [Emi]zpívat a hrát
-jenom [D]pro ně, než prach na ni [C]napadá
-a [Hmi]zapomenout, že se ještě někdy rozedn[H7]í,
+jenom [D]pro ně,
+než prach na ni [C]napadá
+a [Hmi]zapomenout,
+že se ještě někdy rozed[H7]ní,
 {end_of_chorus}
 
 {start_of_chorus: R2}
-Kolem hlavy [Emi]mám svatozář [C]holky od koní,
-když zavír[Ami]ám oči a [H7]doufám,
+Kolem hlavy [Emi]mám svatozář
+[C]holky od koní,
+když zaví[Ami]rám oči a [H7]doufám,
 že předhoním aspoň o kousek [Emi]čas.
 {end_of_chorus}
 
 {start_of_verse}
 Ztracená [Emi]v rozpacích, když o tobě sním
-a do těch [A]snů se mi připlét[C]á
+a do těch [A]snů se mi připlé[C]tá
 i vůně [Ami]potu a zkosenejch [Hmi]trav,
 a pak se tiše vytrá[Emi]cíš,
+
 stejně po dnech krátkejch vteřin štěstí,
-po nocích [A]hlídám telef[C]on,
+po nocích [A]hlídám tele[C]fon,
 a krabice na [G]sny pro hloupý
-[C]holky nezv[Hmi]oní. [H7]
+[C]holky ne[Hmi]zvoní. [H7]
 {end_of_verse}
 
 {chorus: R1}
+
 {chorus: R2}
 
 {start_of_chorus: R3}

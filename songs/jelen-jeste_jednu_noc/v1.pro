@@ -19,7 +19,7 @@ A [D]bosý nohy [Em]studí
 o [Hm]rozpálenou [A]zem
 {end_of_verse}
 
-{start_of_bridge: Pre}
+{start_of_bridge: Pre-chorus}
 Snídáš [D]se mnou
 a [Em7]víš, [Hm][A]
 Že tohle [D]neopra[Em7]víš [Hm]
@@ -44,15 +44,17 @@ dokud [Em7]nezapomeneš
 a [Hm]rána jsou tu [A]chladný.
 {end_of_verse}
 
-{bridge: Pre}
+{bridge: Pre-chorus}
 
 {chorus}
 
 {start_of_bridge}
 [Em][D]A pořád [Hm]křídla
-[A]lámem si [Em]dál [D]Jak slepí [A]ptáci.
+[A]lámem si [Em]dál
+[D]Jak slepí [A]ptáci.
 [Em][D]A vítr [Hm]dávnej
-[A]strach neod[Em]vál, [D]A tak tě [A]ztrácím.
+[A]strach neod[Em]vál,
+[D]A tak tě [A]ztrácím.
 {end_of_bridge}
 
 {chorus}

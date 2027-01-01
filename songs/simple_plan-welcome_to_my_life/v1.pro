@@ -13,7 +13,7 @@
 {start_of_verse}
 Do you [C]ever feel like breaking down?
 Do you [Ami]ever feel out of place,
-Like som[F]ehow you just don't belong
+Like some[F]how you just don't belong
 And [G]no one understands you?
 {end_of_verse}
 
@@ -32,10 +32,11 @@ To be like [G]me
 {end_of_bridge}
 
 {start_of_chorus}
-To be [Ami]hurt, To feel [F]lost
+To be [Ami]hurt, to feel [F]lost
 To be [C]left out in the [G]dark
 To be [Ami]kicked when you're [F]down
 To [C]feel like you've been pushed a[G]round
+
 To be [Ami]on the edge of [F]breaking down
 And [C]no one's there to [G]save you
 No, you [Dm]don't know what it's like
@@ -59,6 +60,7 @@ While deep in[G]side you're bleeding
 {bridge}
 
 {chorus}
+
 {start_of_bridge}
 [F]No one ever lied straight to your face
 And [Ami]no one ever stabbed you in the back

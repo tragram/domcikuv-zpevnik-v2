@@ -94,6 +94,7 @@ Oh, [D]Special [G]Ed (and me)
 [Emi]Now we're not so (not so) [D]bright instead[G]
 [Emi]We're a [A]little bit [D]special
 [Emi]Just a [A]little bit [D]special [G]
+
 [Emi]That bastard [A]Ed made me [D]special [G]
 [Emi]Just [A]a little bit [G]
 Just a little bit ... spe[D]cial

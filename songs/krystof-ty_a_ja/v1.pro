@@ -14,7 +14,7 @@
 Znám [G]milion blyštivých měst v nich milion [C]dveří
 [D]za nimi labyrinty cest, co mě lákají [G]dál
 a [G]nad tím vším ještě víc hvězd, chceš ať mě [C]střeží
-[D]abych se neztratil, abych se nenachyt[G]al [Hmi/F#]
+[D]abych se neztratil, abych se nenachy[G]tal [Hmi/F#]
 {end_of_verse}
 
 {start_of_bridge}

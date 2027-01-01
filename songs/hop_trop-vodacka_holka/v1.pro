@@ -11,7 +11,7 @@
 {promptId: hop_trop-vodacka_holka_gpt-4o-mini_v2}
 
 {start_of_verse}
-[D]Když vlny [Emi]se valí [G]a peřej[A]e řvou
+[D]Když vlny [Emi]se valí [G]a peře[A]je řvou
 a [D]šutry z nich [Emi]civí jak [G]sů[A]vy,
 loď [D]praská a [Emi]umrlčí [G]zvon bije [A]tmou,
 tak [D]řekni, kdo [Emi]pomoct ti [A]umí. [D]

@@ -41,7 +41,7 @@ He can't be [D]bleat[H7]
 {start_of_chorus}
 [Em]Toss a [H]coin to your [G]Witcher
 O'[A]Valley of Plen[Em]ty
-O'[Em]Valley of Plent[Em]y, Oh-oh-oh
+O'[Em]Valley of Plen[Em]ty, Oh-oh-oh
 [Em]Toss a [H]coin to Your [G]Witcher,
 O'[A]Valley of [Hsus4]Plenty[H]
 {end_of_chorus}
@@ -77,4 +77,5 @@ Now pour him some [D]ale[H7]
 {start_of_variant: replace_last_line}
 A [A]friend of [Hsus4]humanity[H]
 {end_of_variant}
+
 {chorus}

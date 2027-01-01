@@ -17,7 +17,7 @@
 Si en una [Hm]isla abandonado
 quedo [E]con tres retardados
 y entre el[F#]los un líder votan,
-yo no [F#7/E]voy adar pelota.
+yo no [F#7/E]voy a dar pelota.
 {end_of_verse}
 
 {start_of_bridge}
@@ -49,7 +49,8 @@ no [F#7/E]me gusta la gente.
 {start_of_bridge}
 Ay, [D]no, no quiero ser i[E]gual
 a los del comer[G]cial
-y sólo sé que [Hm]lo que es moda me [A]incomoda.
+y sólo sé que
+[Hm]lo que es moda me [A]incomoda.
 Ay, [D]no, no puedo imi[E]tar,
 y por ser como todos no ser na[G]die.
 {end_of_bridge}
@@ -59,7 +60,8 @@ y por ser como todos no ser na[G]die.
 {start_of_bridge}
 Y [D]no sé por qué se[E]rá
 si algo me en[G]tra a gustar
-nunca está en el [Hm]ranking, rating ni el [A]top twenty.
+nunca está en el [Hm]ranking,
+rating ni el [A]top twenty.
 Y [D]si se vuelve popu[E]lar
 a mí me a[G]burre y ya no me interesa.
 {end_of_bridge}
@@ -67,4 +69,5 @@ a mí me a[G]burre y ya no me interesa.
 {start_of_variant: replace_first_line}
 Porque no [D]quiero [A]ir donde [Hm]todos [G]van
 {end_of_variant}
+
 {chorus}

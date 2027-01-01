@@ -52,7 +52,8 @@ a [Am]márne sa [G]snažím zachovať [Fmaj7]kľud.
 [F]Óu óuu...
 {end_of_verse}
 
-{start_of_variant: replace_last_line}
+{start_of_variant: replace_last_n_lines: 2}
+[G]nemožeš ma [F]vymeniť ako [G]rúž.
 {end_of_variant}
 
 {chorus}
@@ -67,11 +68,13 @@ a [Am]márne sa [G]snažím zachovať [Fmaj7]kľud.
 [G]mier, [F]mier. Óu óuu...
 {end_of_bridge}
 
-{start_of_variant: replace_last_line}
+{start_of_variant: replace_last_n_lines: 2}
+[G]nemožeš ma [F]vymeniť ako [G]rúž.
 {end_of_variant}
 
 {chorus}
 
 {start_of_verse}
-[Am]Vraj zmenila si [G]číslo [Am]a do zámku ne[G]pasuje viac môj...
+[Am]Vraj zmenila si [G]číslo
+[Am]a do zámku ne[G]pasuje viac môj...
 {end_of_verse}

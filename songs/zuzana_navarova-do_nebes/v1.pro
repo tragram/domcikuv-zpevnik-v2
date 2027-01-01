@@ -10,14 +10,16 @@
 
 {start_of_verse}
 [Emi]Neste mě neste ptáci [Ami]do nebes,
-[D♯dim7]k divokým kachnám volám [Em]přes vrátka[H7].
+[D♯dim7]k divokým kachnám
+volám [Em]přes vrátka[H7].
 [Emi]Skřivan ať zanechá mě [Ami]blízko hvězd
 [D♯dim7]a straky odnesou má [Em]zrcátka[H7].
 {end_of_verse}
 
 {start_of_verse}
 [Emi]Neste mě neste ptáci [Ami]do nebes,
-[D♯dim7]divokým kachnám čechrám [Em]peřinky[H7]
+[D♯dim7]divokým kachnám
+čechrám [Em]peřinky[H7]
 [Emi]Přes moře žluté přejdu [Ami]lila vřes
 [D♯dim7]a straky odnesou mé [C]hodinky,
 [H7]ještě dnes.
@@ -58,8 +60,8 @@ Tá tada [Emi]da ta tada da ta
 
 {start_of_verse}
 [Emi]Neste mě neste ptáci [Ami]do nebes,
-
-[D♯dim7]Divokým kachnám hážu [Em]přes vrátka[H7].
+[D♯dim7]Divokým kachnám
+hážu [Em]přes vrátka[H7].
 [Emi]Skřivan ať zanechá mě [Ami]blízko hvězd,
 [D♯dim7]až straky odnesou má [C]zrcátka,
 až [H7]štěkne pes.

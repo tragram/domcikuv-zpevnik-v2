@@ -10,16 +10,16 @@
 
 {start_of_verse}
 Byl jeden [G]pán, ten kozla [C]měl,
-velice [D]si s ním rozum[G]ěl,
+velice [D]si s ním rozu[G]měl,
 měl ho moc [G]rád, opravdu [C]moc,
 hladil mu [D]fous na dobrou [G]noc.
 {end_of_verse}
 
 {start_of_verse}
-Jednoho [G]dne se kozel sp[C]let',
+Jednoho [G]dne se kozel [C]splet',
 rudé tri[D]čko pánovi [G]sněd',
-jak to pán [G]zřel, zařval "j[C]éjé",
-svázal [D]kozla na kolej[G]e.
+jak to pán [G]zřel, zařval "[C]jéjé",
+svázal [D]kozla na kole[G]je.
 {end_of_verse}
 
 {start_of_verse}

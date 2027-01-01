@@ -28,7 +28,8 @@ Tak jsem řek
 {end_of_verse}
 
 {start_of_bridge}
-𝄆 [D]Dno je dobrý[A]na to aby [Emi]sis ho prohlíd [G] 𝄇
+𝄆 [D]Dno je dobrý [A]na to
+aby [Emi]sis ho prohlíd [G] 𝄇
 {end_of_bridge}
 
 {start_of_chorus: R1}
@@ -39,15 +40,15 @@ a já jsem řek [D]fajn, tak na dvě [A]kávy
 z [Emi]automatu on nám je [G]dá
 
 A pak jsem šli [D]ven a tam jsme [A]stáli
-tři [Emi]hodiny a dvacet min[G]ut
+tři [Emi]hodiny a dvacet mi[G]nut
 a kolem byl [D]svět, který byl [A]správný
-i s[ Emi]kelímkama z automa[G]tu
+i [Emi]skelímkama z automa[G]tu
 {end_of_chorus}
 
 {interlude}
 
 {start_of_verse}
-[D]V bodu kdy ti zmizí [A]uplně všechno
+[D]V bodu kdy ti zmizí [A]úplně všechno
 jsem [Emi]byl, tam to znám [G]velmi
 [D]v podstatě to tam má [A]svojí poetiku
 a [Emi]originální genius [G]loci
@@ -68,15 +69,18 @@ a [Emi]ona řekla, že jsem to [G]já
 a já sem řek [D]fajn tak je to [A]správný
 [Emi]dr. Jekyll zvítězí [G]rád
 
-A pak jsem řek [D]hey, chtěl bych tě [A]darling
+A pak jsem řek [D]hey,
+chtěl bych tě [A]darling
 a [Emi]ona řekla co bude [G]dál
-hráli jsem [D]squash a taky [A]carling
+hráli jsme [D]squash a taky [A]carling
 [Emi]uklízet a zaparko[G]vat
 {end_of_chorus}
 
 {start_of_verse}
-𝄆 A tak jsem řek [D]hej[A]- to bude [Emi]dál [G]
-a pak jsem řek [D]hej[A]- ale je tu i [Emi]Hyde [G] 𝄇
+𝄆 A tak jsem řek [D]hej[A]-
+to bude [Emi]dál [G]
+a pak jsem řek [D]hej[A]-
+ale je tu i [Emi]Hyde [G] 𝄇
 {end_of_verse}
 
 {start_of_interlude}

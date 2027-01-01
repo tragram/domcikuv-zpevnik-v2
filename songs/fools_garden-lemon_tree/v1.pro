@@ -34,6 +34,7 @@ I [G]wonder how I [D]wonder why
 'bout the [Hm]blue blue sky
 and [C]all that I can [D]see
 is just a yellow [G]lemon-tree. [D7]
+
 I'm [G]turning my head [D]up and down
 I'm [Em]turning turning turning
 turning [Hm]turning around
@@ -65,7 +66,7 @@ and I [Em]wonder [Hm][Em]
 I'm [Em]steppin' around in a [Hm]desert of joy,
 [Em]baby anyhow I'll get [Hm]another toy
 and [Am]everything will [Hm]happen
-and [Em]I will wond[Hm]er [Em]
+and [Em]I will won[Hm]der [Em]
 {end_of_verse}
 
 {start_of_variant: replace_last_line}

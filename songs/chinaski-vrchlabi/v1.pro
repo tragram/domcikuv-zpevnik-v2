@@ -19,9 +19,9 @@ Hustě [F]sněží, [C]cestu
 [Dm]klikatou dlouhou [F]krájíme krok za krokem.
 {end_of_verse}
 
-{start_of_verse}
+{start_of_interlude}
 𝄆 [C][G][Am][F] 𝄇
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 Mobilní [C]noční babí sněm, [C7]
@@ -37,6 +37,7 @@ Pořád [C]jsem to [G]já,
 pořád [Am]jsme to [F]my
 pár přátel [C]na ces[G]tách,
 od jara [Am]do zimy[F].
+
 Přes [C]všechen [G]čas,
 všech[Am]ny ty dny,[F]
 přes všechno [C]trápe[G]ní,

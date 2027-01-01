@@ -19,13 +19,13 @@
 [G]padá mi [Am]do vlasů, chce [C]mi je [Hm]splést.
 [G]Neví, že [Am]láskou chci [C]hlavu si [Hm]plést,
 tak mu to [Am]š-š-[D7]š, [Am]š-š-[D7]š,
-[Am]š-š-š-š-[D7]š-š, [G]šepotá[Am]m. [C][Hm]
+[Am]š-š-š-š-[D7]š-š, [G]šepo[Am]tám. [C][Hm]
 {end_of_verse}
 
 {start_of_verse}
-[G]Do méh[Am]o ticha tiš[C]e vkročil [Hm]on,
-[G]lásku r[Am]ozhoupal jak v[C]elkej [Hm]zvon.
-[G]Před chrá[Am]mem lásky b[C]yl bláznivej [Hm]shon,
+[G]Do mé[Am]ho ticha ti[C]še vkročil [Hm]on,
+[G]lásku [Am]rozhoupal jak [C]velkej [Hm]zvon.
+[G]Před chrá[Am]mem lásky [C]byl bláznivej [Hm]shon,
 každej si [Am]š-š-[D7]š, [Am]š-š-[D7]š,
 [Am]š-š-š-š-[D7]š-š, [G]šepotá[Am]. [C][Hm]
 {end_of_verse}

@@ -14,7 +14,7 @@
 Já, [Hmi]ač mám spánek [F#mi]bezesný,
 mně [E]včera [F#7]sen se [Hmi]zdál.
 [Hmi]I když dávno [F#mi]nejsem s ním,
-mně [E]navšt[F#]ívil sám [G]král.
+mně [E]na[F#]vštívil sám [G]král.
 {end_of_verse}
 
 {start_of_chorus}

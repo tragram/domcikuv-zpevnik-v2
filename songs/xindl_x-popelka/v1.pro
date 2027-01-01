@@ -39,7 +39,7 @@ Holubi [G]odlítli, přeber si to sama, [Ami][F][C]
 {end_of_chorus}
 
 {start_of_verse}
-Žiješ na kol[C]ejích,
+Žiješ na ko[C]lejích,
 všichni tě [Ami]milují,
 krom toho, kdo [F]chybí ti teď [C]nejvíc. [G]
 Ten, co mu [Dmi]utíkáš,
@@ -48,11 +48,11 @@ neboť mu zaz[F]líváš
 {end_of_verse}
 
 {start_of_verse}
-Jsi místní Pope[C]lkou,
+Jsi místní Popel[C]kou,
 hraješ si na [Ami]velkou,
-každou noc vyzk[F]oušíš novej stř[C]evíc. [G]
+každou noc vy[F]zkoušíš novej [C]střevíc. [G]
 Než ze sna pro[Dmi]citáš,
-půlnoc je odb[F]itá,
+půlnoc je od[F]bitá,
 kočár [C]dávno ztratil se v [G]tmách.
 {end_of_verse}
 

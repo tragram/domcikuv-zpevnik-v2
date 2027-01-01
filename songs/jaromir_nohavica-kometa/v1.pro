@@ -47,7 +47,8 @@ a [C]krev našich nadějí [E7]vesmírem putuje.
 {end_of_verse}
 
 {start_of_chorus}
-Na na na ...[Ami][Dmi][G7][C][E7][Ami][Dmi][E][E7][Ami][Dmi][E7]
+Na na na ...[Ami][Dmi][G7][C][E7][Ami]
+[Dmi][E][E7][Ami][Dmi][E7]
 {end_of_chorus}
 
 {start_of_verse}

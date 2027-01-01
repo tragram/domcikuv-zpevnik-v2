@@ -53,7 +53,7 @@ má jednu malinkatou [Em]chybu,
 
 {chorus}
 
-{start_of_verse: Outro}
+{start_of_interlude: Outro}
 [D][Em][G][D]
 [Hm][G][F][D][Hm][G][F][D][Hm][G][F][D]
-{end_of_verse}
+{end_of_interlude}

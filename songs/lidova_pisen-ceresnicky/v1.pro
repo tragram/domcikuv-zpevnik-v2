@@ -20,20 +20,20 @@ vy ste sa ně [E]rozsypaly [Ami]na [G]ces[D]tě.
 {start_of_verse}
 [G]Bol to frajír malovaný ak [C]růža, [G]
 toho bych si [E]vyvolila [Ami]za [G]muža. [D]
-𝄆 [A]Ani bych mu [A7]robit nedal[D]a,
-[D7]jenom ako [G]růžu [D7]bych ho choval[G]a. 𝄇
+𝄆 [A]Ani bych mu [A7]robit neda[D]la,
+[D7]jenom ako [G]růžu [D7]bych ho chova[G]la. 𝄇
 {end_of_verse}
 
 {start_of_verse}
-[G]Ako růžu, ako růžu červ[C]enů, [G]
+[G]Ako růžu, ako růžu čer[C]venů, [G]
 ja bych bola [E]jeho ženů [Ami]milenu. [G][D]
 𝄆 [A]Ja bych bola [A7]jeho lili[D]ja
-[D7]a on moja [G]růža, [D7]růža červen[G]á 𝄇
+[D7]a on moja [G]růža, [D7]růža červe[G]ná 𝄇
 {end_of_verse}
 
 {start_of_verse}
 [G]A keď bych ho a keď bych ho dos[C]tala, [G]
 pak bych se mu, [E]pak bych se mu [Ami]vysmála. [G][D]
-𝄆 [A]Robiť bude a [A7]já tancov[D]ať,
-[D7]preca já si [G]umím [D7]chlapca vychova[G]t. 𝄇
+𝄆 [A]Robiť bude a [A7]já tanco[D]vať,
+[D7]preca já si [G]umím [D7]chlapca vycho[G]vat. 𝄇
 {end_of_verse}

@@ -15,6 +15,7 @@
 [F]přes písek [C]pouště [G]Gobi,
 [C]oblétni zem, [Ami]vyleť až sem,
 [F]jen ať se [C]císař zlo[G]bí.
+
 [Emi]Dnes v noci zdál se mi [Ami]sen,
 [F]že ti zrní nasypal [G]Ludwig van Beethoven,
 [C]vlaštovko, leť, [Ami]nás, chudé, veď. [F][G][C]
@@ -24,7 +25,8 @@
 [C]Zeptej se ryb, [Ami]kde je jim líp,
 [F]zeptej se [C]plame[G]ňáků,
 [C]kdo závidí, [Ami]nic nevidí
-[F]z té krásy [C]z pod ob[G]laků.
+[F]z té krásy [C]zpod ob[G]laků.
+
 [Emi]Až spatříš nad sebou [Ami]stín,
 [F]věz, že ti mává sám [G]pan Jurij Gagarin,
 [C]vlaštovko, leť, [Ami]nás, chudé veď. [F][G][C]
@@ -35,6 +37,7 @@
 [F]nesu tři [C]zlaté [G]groše,
 [C]první je můj, [Ami]druhý je tvůj,
 [F]třetí pro [C]světlo[G]noše.
+
 [Emi]Až budeš una[Ami]vená,
 [F]pírka ti pofouká [G]Máří Magdaléna,
 𝄆 [C]vlaštovko, leť, [Ami]nás, chudé, veď, [F][G][C] 𝄇

@@ -29,7 +29,7 @@
 {start_of_chorus}
 [C]Já, povídá [G7]brabenec,
 se taky [C]rád [B]hlasitě [A7]chechtám
-chech[D7]tám, když pup[As7]enec
+chech[D7]tám, když pu[As7]penec
 kyse[G7]linou lep[C]tám [D7][Dmi7][G7]
 {end_of_chorus}
 
@@ -42,7 +42,7 @@ chech[G7]tám, nechech[C]tám [Dmi][G7][C]
 
 {start_of_bridge}
 [As]Kampak by to [Es7]došlo
-třesa [As]s pouhou ponr[Es7]avou
+třesa [As]s pouhou pon[Es7]ravou
 [G]kdyby měla [D7]plakat,
 že je [Dmi]ptačí potra[G7]vou
 {end_of_bridge}

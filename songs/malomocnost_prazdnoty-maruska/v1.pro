@@ -24,10 +24,12 @@
 [G]Maruška brečí
 [Ami]dostala kamenem
 [E]při naší zteči
+
 [C]Co jste to za vojsko
 [G]když místo střílení
 [Ami]do svých nepřátel
 [E]házíte kamení
+
 [C]Na to my nehrajem
 [G]vy nám to kazíte
 [Ami]nedbáte pravidel
@@ -35,7 +37,7 @@
 {end_of_chorus}
 
 {start_of_verse}
-[C]Na velkém plácků [G]hrají si dospělí
+[C]Na velkém plácku [G]hrají si dospělí
 [Ami]jen místo dřevěných [E]hračky maj z oceli
 [C]ocel se zarývá [G]do kůry stromů
 [Ami]desítky jizviček [E]a blesky hromů

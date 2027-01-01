@@ -9,12 +9,12 @@
 {promptId: jana_kirschner-modra_gpt-6.1-terra_v7}
 
 {start_of_interlude: Intro}
-[G][C add9][D][G]
+[G][Cadd9][D][G]
 {end_of_interlude}
 
 {start_of_verse: 1}
 [G]Mesiac sedí na strome
-niekt klope v mojom sne
+niekto klope v mojom sne
 [C]chcem takého ako ty si
 zo mňa celkom opitý,
 [D]mám, stále ťa [G]mám.
@@ -23,14 +23,14 @@ zo mňa celkom opitý,
 {start_of_verse: 2}
 [G]Môžme behať bosí a
 nahí ako vtedy
-[C]ked si bol malý chlapec
-Čo sa časom mení
-[D]mám, stále ta [G]mám. [G][G/F#]
+[C]keď si bol malý chlapec
+čo sa časom mení
+[D]mám, stále ťa [G]mám. [G][G/F#]
 {end_of_verse}
 
 {start_of_chorus}
 [Emi]Ležíš so mnou na perách
-[D]do mňa padáš ako dážd
+[D]do mňa padáš ako dážď
 [G]si tu so mnou kým ja [A]spím
 [Emi]mám, [D]
 stále ťa [G]mám,
@@ -59,5 +59,5 @@ zo mňa celkom opitý,
 
 {start_of_verse: Dohra}
 Stále ťa [G]mám,
-[C]stále ta [G]mám [C]...
+[C]stále ťa [G]mám [C]...
 {end_of_verse}

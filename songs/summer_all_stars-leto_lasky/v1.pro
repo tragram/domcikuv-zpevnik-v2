@@ -18,14 +18,17 @@
 
 Zima byla [B]dlouhá a svět jen spal, [F]
 spala tvoje [C]touha i srdeční [Dm]sval.
-[C]Teď zas v tobě [B]bouchá a tepe dál, [F]
+[C]Teď zas v tobě
+[B]bouchá a tepe dál, [F]
 a velí tak se [C]sbal.
 {end_of_verse}
 
 {start_of_chorus}
-[B]Vzpínej [Dm]dál k letu [C]svý křídla [F/A]promrzlý,
+[B]Vzpínej [Dm]dál k letu
+[C]svý křídla [F/A]promrzlý,
 [B]pláchnout [Dm]zkus z opratí.[C]
-[B]Chvátej [Dm]vstříc létu [C]lásky, kde [F/A]všechno zlý
+[B]Chvátej [Dm]vstříc létu [C]lásky,
+kde [F/A]všechno zlý
 [B]v krásný [Dm]se obrátí. [C]
 
 [B]Óó [Dm]óóó [C]óóó [F/A]óóó
@@ -42,7 +45,8 @@ a velí tak se [C]sbal.
 
 Zima byla [B]dlouhá a život stál,[F]
 ale uvnitř [C]touha ta žila v nás [Dm]dál.
-Vždyť v [C]srdci máme [B]doutnák a ten teď vzplál, [F]
+Vždyť v [C]srdci máme [B]doutnák
+a ten teď vzplál, [F]
 tak připravit a [C]pal.
 {end_of_verse}
 
@@ -54,7 +58,8 @@ vždyť žijem právě [F]teď,
 nesyp sol [Dm]do rán včeraj[C]ších,
 Vždyť žijem právě [B]dnes,
 tak nech se rytmem [F]vést,
-kterej k nám [Dm]létem lásky, [C]létem lásky zní.
+kterej k nám [Dm]létem lásky,
+[C]létem lásky zní.
 {end_of_bridge}
 
 {chorus}

@@ -51,7 +51,8 @@ všechny [Ami]pány [G]ať vezme [D]ďas! [H7]
 [Emi]Já prošel každou [D]z nejdelších [Emi]cest,
 [G]všude se ptal, co [D]značí ta [G]zvěst,
 [Ami]až řekl moudrý: [G]"Pochopíš [D]sám
-[Emi]omnia [D]vincit [Emi]Amor - všechno přemáhá láska.
+[Emi]omnia [D]vincit [Emi]Amor -
+všechno přemáhá láska.
 {end_of_verse}
 
 {chorus}
@@ -60,5 +61,6 @@ všechny [Ami]pány [G]ať vezme [D]ďas! [H7]
 [Emi]Teď s novou vírou [D]obcházím [Emi]svět,
 [G]má hlava zšedla [D]pod tíhou [G]let,
 [Ami]každého zdravím [G]větou všech [D]vět:
-[Emi]omnia [D]vincit [Emi]Amor, omnia vincit Amor ...
+[Emi]omnia [D]vincit [Emi]Amor,
+omnia vincit Amor ...
 {end_of_verse}

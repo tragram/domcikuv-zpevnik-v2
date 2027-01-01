@@ -30,7 +30,7 @@ a [Hmi]Pámbu si ve svým [A]note[D]su
 [G]Psáno je v nebeské [D]režii,
 [G]a to hned na první [D]stránce, [F#]
 že [Hmi]naše duše nás [A]přeži[D]jí
-v [G]jinačí [F#mi]tělesný sch[Hmi]ránce.
+v [G]jinačí [F#mi]tělesný [Hmi]schránce.
 {end_of_verse}
 
 {chorus}

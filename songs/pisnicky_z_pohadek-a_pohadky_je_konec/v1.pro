@@ -16,12 +16,12 @@
 
 [D]Tam, kde láska [E]vládne,
 závist [A]je ztrace[D]ná,
-shání srdce pr[E]ázdné,
-z lásky [Hmi]bývá zm[E]aten[A]á.
+shání srdce [E]prázdné,
+z lásky [Hmi]bývá [E]zmate[A]ná.
 {end_of_verse}
 
 {start_of_chorus}
-[D]Bim [E]bam [A]zvon [D]vyzv[E]án[A]í,
+[D]Bim [E]bam [A]zvon [D]vy[E]zvá[A]ní,
 [D]blí[E]ží [A]se [D]sví[E]tá[A]ní.
 {end_of_chorus}
 
@@ -33,25 +33,22 @@ z lásky [Hmi]bývá zm[E]aten[A]á.
 
 [D]Tam, kde láska [E]vládne,
 závist [A]je ztrace[D]ná,
-shání srdce pr[E]ázdné,
+shání srdce [E]prázdné,
 z lásky [Hmi]bývá [E]zniče[A]ná.
 {end_of_verse}
 
-{start_of_chorus}
-[D]Bim [E]bam [A]zvon [D]vyzv[E]án[A]í,
-[D]blí[E]ží [A]se [D]sví[E]tá[A]ní.
-{end_of_chorus}
+{chorus}
 
 {start_of_verse}
 [D]Tam, kde láska [E]vládne,
 závist [A]je ztrace[D]ná,
-shání srdce pr[E]ázdne
+shání srdce [E]prázdné
 z pravdy [Hmi]šílí.
 {end_of_verse}
 
-{start_of_chorus}
-[D]Bim [E]bam [A]zvon [D]vyzv[E]án[A]í,
-[D]blí[E]ží [A]se [D]sví[E]tá[A]ní.
+{start_of_variant: append_content}
 [D]Ná [E]ná [A]ná [D]ná [E]ná [A]ná,
-[D]lás[E]ka [A]nás [D]ochr[E]án[A]í.
-{end_of_chorus}
+[D]lás[E]ka [A]nás [D]o[E]chrá[A]ní.
+{end_of_variant}
+
+{chorus}

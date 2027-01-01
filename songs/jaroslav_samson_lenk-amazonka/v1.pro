@@ -10,9 +10,9 @@
 {illustrationId: jaroslav_samson_lenk-amazonka_gpt-6-luna_v7_gpt-image-2.6-flare}
 {promptId: jaroslav_samson_lenk-amazonka_gpt-6-luna_v7}
 
-{start_of_verse:Intro}
+{start_of_interlude: Intro}
 [G][G6sus4][G]
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 Byly krásný naše [G]plány[G6sus4][G]

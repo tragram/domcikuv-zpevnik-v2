@@ -48,6 +48,7 @@ na jednom [G]místě [Ami]stát.
 {end_of_verse}
 
 {chorus: R2}
+
 {chorus: R1}
 
 {start_of_verse}
@@ -66,4 +67,5 @@ a pak se [E7]usadil a [Ami]žil
 {end_of_verse}
 
 {chorus: R2}
+
 {chorus: R1}

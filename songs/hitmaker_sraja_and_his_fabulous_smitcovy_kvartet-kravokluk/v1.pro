@@ -49,12 +49,13 @@ Jak [D]kauboj, kau[E]boj nananana
 {end_of_verse}
 
 {start_of_verse}
-Ale po[E]krátký slovní přestřelce
-Zas[G]jdu pomáhat manželce
+Ale po [E]krátký slovní přestřelce
+Zas [G]jdu pomáhat manželce
 Loupat [D]brambor...kau[E]boj nananana
 {end_of_verse}
 
 {start_of_variant: replace_last_line}
 [D]Béééééééééjt kau[E]boj
 {end_of_variant}
+
 {chorus}

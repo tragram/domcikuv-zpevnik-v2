@@ -19,7 +19,7 @@ jak [Dm]zpívá pan [C]Tučný a [G]snad to [E]není
 
 {start_of_verse}
 [Am]Tak si to [C]hasim po [E]václavá[Am]ku
-[Am]nahoře u [C]pod koněm [E]jdu z hlav[C]áku
+[Am]nahoře u [C]pod koněm [E]jdu z hla[C]váku
 když [Dm]na rameni [C]ucítím [G]ruku ně[E]čí
 [Am]a neznámý [C]muž spustí [E]cizí ře[Am]čí
 {end_of_verse}
@@ -32,8 +32,8 @@ i've [Dm]never been [C]here and my [G]phone is [E]dead
 {end_of_verse}
 
 {start_of_verse}
-[Am]Chvíli jen [C]je zírám - [E]nevěříc[Am]ně
-[Am]co-se-to ten [C]podivín [E]snazší říct [C]mně
+[Am]Chvíli jen [C]zírám - [E]nevěříc[Am]ně
+[Am]co-se-to ten [C]podivín [E]snaží říct [C]mně
 pak [Dm]povídám [C]hele já [G]nerozu[E]mim
 [Am]já tou tvojí [C]hatmatilkou [E]nemlu[Am]vim
 {end_of_verse}
@@ -67,7 +67,7 @@ you [Dm]know today it's the [C]birthday of my [G]lovely [E]wife
 
 {start_of_verse}
 [Am]V tu chvíli [C]na mě ten [E]cizí [Am]muž
-[Am]bez oka [C]mrknutí [E]vytasil [C]nuž
+[Am]bez oka [C]mrknutí [E]vytasil [C]nůž
 já [Dm]však zachoval [C]klid a o [G]zem švih s [E]nim
 [Am]a tak zatočil s [C]cizákem [E]násilnic[Am]kým
 {end_of_verse}

@@ -11,10 +11,15 @@
 {promptId: poletime-lokomotiva_gpt-5-mini_v3}
 
 {start_of_verse}
-[G]Pokaždé když tě vidím, [D]vím, že by to šlo
-[Emi]a když jsem přemejšlel, co cítím, [C]tak mě napadlo
-jestli [G]nechceš svýho osla vedle [D]mýho osla hnát,
-jestli [Emi]nechceš se mnou tahat ze ze[C]mě rezavej drát.
+[G]Pokaždé když tě vidím,
+[D]vím, že by to šlo
+[Emi]a když jsem přemejšlel, co cítím,
+[C]tak mě napadlo
+
+jestli [G]nechceš svýho osla
+vedle [D]mýho osla hnát,
+jestli [Emi]nechceš se mnou tahat
+ze ze[C]mě rezavej drát.
 {end_of_verse}
 
 {start_of_chorus}
@@ -25,31 +30,47 @@ jestli [Emi]nechceš se mnou tahat ze ze[C]mě rezavej drát.
 {end_of_chorus}
 
 {start_of_verse}
-[G]Přines jsem ti kytku, no co [D]koukáš, to se má
-[Emi]je to koruna žvejkačkou ke [C]špejli přilepená,
-a dva [G]kelímky vod jogurtu, co je [D]mezi nima niť,
-[Emi]můžeme si takhle vždycky volat, [C]když budeme chtít.
+[G]Přines jsem ti kytku,
+no co [D]koukáš, to se má
+[Emi]je to koruna žvejkačkou
+ke [C]špejli přilepená,
+
+a dva [G]kelímky vod jogurtu,
+co je [D]mezi nima niť,
+[Emi]můžeme si takhle vždycky volat,
+[C]když budeme chtít.
 {end_of_verse}
 
 {chorus}
 
 {start_of_verse}
-[G]Každej příběh má svůj konec, [D]ale né ten náš,
-[Emi]nám to bude navždy dojit [C]všude, kam se podíváš,
-naše [G]kachny budou zlato nosit a [D]krmit se popcornem,
-já to [Emi]každej večer spláchnu půl[C]nočním expresem.
+[G]Každej příběh má svůj konec,
+[D]ale né ten náš,
+[Emi]nám to bude navždy dojit
+[C]všude, kam se podíváš,
+
+naše [G]kachny budou zlato nosit
+a [D]krmit se popcornem,
+já to [Emi]každej večer spláchnu
+půl[C]nočním expresem.
 {end_of_verse}
 
 {chorus}
 
 {start_of_verse}
-[G]Dětem dáme jména Jessie, [D]Jared, Jack a John,
-ve [Emi]stopadesáti letech ho budu [C]mít stále jako slon,
-a ty [G]neztratíš svoji krásu, stále [D]štíhlá kolem pasu,
-stále [Emi]dokážeš mě chytit lasem [C]a přitáhnout na terasu.
+[G]Dětem dáme jména Jessie,
+[D]Jared, Jack a John,
+ve [Emi]stopadesáti letech
+ho budu [C]mít stále jako slon,
+
+a ty [G]neztratíš svoji krásu,
+stále [D]štíhlá kolem pasu,
+stále [Emi]dokážeš mě chytit lasem
+[C]a přitáhnout na terasu.
 {end_of_verse}
 
 {start_of_variant: append_content}
 Já a [G]ty.
 {end_of_variant}
+
 {chorus}

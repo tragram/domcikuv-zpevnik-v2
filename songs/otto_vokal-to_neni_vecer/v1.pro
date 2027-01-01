@@ -17,8 +17,8 @@ My [Dmi]umíme už [C]plachty zalá[Dmi]tat
 i [F]díru v trupu [C]ucpat vlastním [Dmi]tělem.
 
 [Ami]Eskadra celá v patách [G]pluje nám,
-tak [Dmi]máme umřít nebo dožít Amivkleče?
-AmiŠklebí se na nás ale [G]kapitán:
+tak [Dmi]máme umřít nebo dožít [Ami]vkleče?
+[Ami]Šklebí se na nás ale [G]kapitán:
 „To [F]ještě není, to [C]není [Dmi]večer!"
 {end_of_verse}
 

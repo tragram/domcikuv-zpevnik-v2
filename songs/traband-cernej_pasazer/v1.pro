@@ -10,16 +10,16 @@
 {illustrationId: traband-cernej_pasazer_gpt-4o-mini_v1_flux.1-dev}
 {promptId: traband-cernej_pasazer_gpt-4o-mini_v1}
 
-{start_of_verse}
+{start_of_verse: V1}
 Mám [Dm]kufr plnej přebytečnejch [A]krámů
 a mapu zabalenou do plát[Dm]na.
 Můj [Dm]vlak však jede na opačnou [A]stranu
 a moje jízdenka je dávno nepla[Dm]tná.
 {end_of_verse}
 
-{start_of_bridge}
+{start_of_interlude}
 [F][Dm][F][Dm]
-{end_of_bridge}
+{end_of_interlude}
 
 {start_of_verse}
 Někde [Dm]ve vzpomínkách stojí můj [A]dům,
@@ -40,10 +40,15 @@ tu leží vyvrácený z koře[Dm]nů.
 {end_of_bridge}
 
 {start_of_chorus}
-Jsem černej [B]pasažér, [C]nemám [F]cíl ani směr,
-vezu se [B]načerno [C]životem a [F]nevím.
-Jsem černej [B]pasažér, [C]nemám [F]cíl ani směr,
-vezu se [B]odnikud [C]nikam a [A]nevím, kde skončím.
+Jsem černej [B]pasažér,
+[C]nemám [F]cíl ani směr,
+vezu se [B]načerno
+[C]životem a [F]nevím.
+
+Jsem černej [B]pasažér,
+[C]nemám [F]cíl ani směr,
+vezu se [B]odnikud [C]nikam
+a [A]nevím, kde skončím.
 {end_of_chorus}
 
 {start_of_verse}
@@ -57,12 +62,7 @@ si nesu s sebou jako prokle[Dm]tí.
 
 {chorus}
 
-{start_of_verse}
-Mám [Dm]kufr plnej přebytečnejch [A]krámů
-a mapu zabalenou do plát[Dm]na.
-Můj [Dm]vlak však jede na opačnou [A]stranu
-a moje jízdenka je dávno nepla[Dm]tná.
-{end_of_verse}
+{verse: V1}
 
 {bridge}
 

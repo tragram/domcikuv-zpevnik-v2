@@ -16,10 +16,12 @@ teď v srdci chovám [D7]jen Lady [G7]Carne[C]val.
 {end_of_verse}
 
 {start_of_chorus}
-A s ní [Dmi7]vchází do mě [G7]hřích nepoz[Cmaj]nán, [Ami7]
-tančí v [Dmi7]bílých kama[G7]ších, je můj [Cmaj]pán,
+A s ní [Dmi7]vchází do mě
+[G7]hřích nepoz[Cmaj]nán, [Ami7]
+tančí v [Dmi7]bílých kama[G7]ších,
+je můj [Cmaj]pán,
 život [Fmi7]já bych za něj [B7]dal,
-ó má [Fbs]Lady Carn[Cmi]eval,
+ó má [Eb]Lady Car[Cmi]neval,
 mám tě [Fmi]rád, mám tě [G]rád.
 {end_of_chorus}
 

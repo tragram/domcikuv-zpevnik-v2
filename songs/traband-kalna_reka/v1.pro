@@ -37,14 +37,13 @@ Pro svý [Ami]srdce [D]bola[G]vý
 {end_of_chorus}
 
 {start_of_verse}
-Ale[Hmi]žít se musí a čas rány [D]zajizví
+Ale [Hmi]žít se musí a čas rány [D]zajizví
 A taky [Hmi]kořalka, práce a [D]kamarádi
 Jo a taky [G]jsem se [Emi]ože[D]nil
 A Magdě [G]ze sousední [Emi]vsi odpu[D]stil
 {end_of_verse}
 
 {start_of_verse}
-
 [Hmi]Takovej už je zvyk v tomhle [D]kraji:
 [Hmi]Zařaď se, postav dům, zaopatři [D]rodinu
 I když [G]jsem se [Emi]snažil [D]dost
@@ -52,7 +51,6 @@ Nikdy [G]nebylo to [Emi]víc než lhostej[D]nost
 {end_of_verse}
 
 {start_of_verse}
-
 [Hmi]Po letech jsme se s Magdou zase [D]potkali
 A [Hmi]co mělo bejt mrtvý, rázem [D]ožilo
 Jako [G]dřív za [Emi]mladých [D]let
@@ -95,4 +93,5 @@ A za [G]sebou nechali svý [Emi]rodiny a [D]minulost
 Kdo je [G]vinen [Emi]za zlo[D]čin:
 [G]Láska, nebo [Emi]věrnost přede[D]vším?
 {end_of_verse}
+
 {chorus}

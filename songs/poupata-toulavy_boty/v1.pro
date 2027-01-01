@@ -12,13 +12,13 @@
 
 {start_of_verse}
 Každý [A]den dál a [E]dál,
-vprostřed [F#mi]cesty jako krá[C#mi]l
-chodil [D]tulák, boty [Hmi]starý na noh[E]ou,
+vprostřed [F#mi]cesty jako [C#mi]král
+chodil [D]tulák, boty [Hmi]starý na no[E]hou,
 
-Ať byl [F#mi]déšť, nebo mrá[D]z,
+Ať byl [F#mi]déšť, nebo [D]mráz,
 chodil po [E]těch cestách [C#mi]zas,
 cílem [Hmi]byl mu obzor
-stř[C#mi]etlý s obloho[E]u.
+[C#mi]střetlý s oblo[E]hou.
 {end_of_verse}
 
 {start_of_chorus}
@@ -27,16 +27,16 @@ byl prý pří[E]tel mojí [A]mámy,
 a když [Hmi]hrál a zpíval,
 [C#mi]hlas byl slyšet na [D]několik [E]mil,
 
-Když byl s [F#mi]námi, jen se smá[D]l,
-se mnou si na [E]tuláka hrá[A]l,
+Když byl s [F#mi]námi, jen se [D]smál,
+se mnou si na [E]tuláka [A]hrál,
 já bych [Hmi]dal, co mám,
-za [C#mi]vrácení těch chvi[E]l.
+za [C#mi]vrácení těch [E]chvil.
 {end_of_chorus}
 
 {start_of_verse}
-V jed[A]en krásný letní [E]čas
+V je[A]den krásný letní [E]čas
 přijít [F#mi]domů měl k nám [C#mi]zas,
-avšak [D]celé léto [Hmi]nikdo nepřiš[E]el,
+avšak [D]celé léto [Hmi]nikdo nepři[E]šel,
 
 A pak [F#mi]pošťák přijel k [D]nám,
 černý [E]dopis předal [C#mi]nám,
@@ -52,7 +52,7 @@ už [F#mi]nepřijde za [C#mi]námi,
 byl to [D]otec tvůj a [Hmi]hodně rád tě [E]měl
 
 Od tý [F#mi]doby touhu [D]mám
-po horá[E]ch se toulat sám[C#mi],
+po ho[E]rách se toulat sám[C#mi],
 boty [Hmi]toulavý
 jak [C#mi]táta mít bych chtěl[E].
 {end_of_verse}

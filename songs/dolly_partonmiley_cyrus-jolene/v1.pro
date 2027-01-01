@@ -14,64 +14,54 @@
 Jo[Dm]lene, Jo[F]lene,
 Jo[C]lene, Jo[Dm]lene
 I'm [C]begging of you,
-please don't take my[Dm]man
+please don't take my [Dm]man
 
 Jo[Dm]lene, Jo[F]lene,
-Jo[C]lene, J[Dm]olene
-Ple[C]ase don't take him
-[Am]just because you[Dm]can
+Jo[C]lene, Jo[Dm]lene
+[C]Please don't take him
+[Am]just because you [Dm]can
 {end_of_chorus}
 
 {start_of_verse}
-Your be[Dm]auty is be[F]yond compare
-With fl[C]aming locks of au[Dm]burn hair
-With iv[C]ory skin and e[Am]yes of emerald g[Dm]reen
+Your [Dm]beauty is be[F]yond compare
+With [C]flaming locks of au[Dm]burn hair
+With i[C]vory skin
+and [Am]eyes of emerald [Dm]green
 
-Your sm[Dm]ile is like a [F]breath of spring
-Your vo[C]ice is soft like su[Dm]mmer rain
-And I [C]cannot comp[Am]ete with you, J[Dm]olene
+Your [Dm]smile is like a [F]breath of spring
+Your [C]voice is soft like sum[Dm]mer rain
+And I [C]cannot com[Am]pete with you,
+Jo[Dm]lene
 {end_of_verse}
 
 {start_of_verse}
-He t[Dm]alks about you [F]in his sleep
-There[C]'s nothing I can [Dm]do to keep
-From cr[C]ying when he c[Am]alls your name, J[Dm]olene
+He [Dm]talks about you [F]in his sleep
+[C]There's nothing I can [Dm]do to keep
+From [C]crying when he [Am]calls your name,
+Jo[Dm]lene
 
-And [Dm]I can easily[F]understand
-How [C]you could easily t[Dm]ake my man
-But you[C]don't know what he m[Am]eans to me, J[Dm]olene
+And [Dm]I can easily [F]understand
+How [C]you could easily [Dm]take my man
+But you [C]don't know what he [Am]means to me,
+Jo[Dm]lene
 {end_of_verse}
 
-{start_of_chorus}
-Jo[Dm]lene, Jo[F]lene,
-Jo[C]lene, Jo[Dm]lene
-I'm be[C]gging of you,
-please don't take my[Dm]man
-
-Jo[Dm]lene, Jo[F]lene,
-Jo[C]lene, Jo[Dm]lene
-Pl[C]ease don't take him
-[Am]just because you[Dm]can
-{end_of_chorus}
+{chorus}
 
 {start_of_verse}
-[Dm]You could have your ch[F]oice of men
-But [C]I could never l[Dm]ove again
-He'[C]s the only o[Am]ne for me, Jo[Dm]lene
+[Dm]You could have your [F]choice of men
+But [C]I could never [Dm]love again
+[C]He's the only [Am]one for me,
+Jo[Dm]lene
 
-I h[Dm]ad to have this[F]talk with you
-My[C]happiness dep[Dm]ends on you
-And what[C]ever you de[Am]cide to do, Jo[Dm]lene
+I [Dm]had to have this [F]talk with you
+My [C]happiness de[Dm]pends on you
+And what[C]ever you de[Am]cide to do,
+Jo[Dm]lene
 {end_of_verse}
 
-{start_of_chorus}
-Jo[Dm]lene, Jo[F]lene,
-Jo[C]lene, Jo[Dm]lene
-I'm be[C]gging of you,
-please don't take my[Dm]man
+{start_of_variant: replace_last_line}
+[Am]even though you [Dm]can
+{end_of_variant}
 
-Jo[Dm]lene, Jo[F]lene,
-Jo[C]lene, Jo[Dm]lene
-Pl[C]ease don't take him
-[Am]even though you[Dm]can
-{end_of_chorus}
+{chorus}

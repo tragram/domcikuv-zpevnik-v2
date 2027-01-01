@@ -33,7 +33,8 @@ I will be [A]there, I will be [D]there.
 [B]all the way from the [F]start.
 [Gmi]I would [Eb]try to change
 [B]the things that killed our [F]love.
-[Gmi]Your pride has [Cmi]build a wall,
+
+[Gmi]Your pride has [Cmi]built a wall,
 so [D]strong that I can't get [Gmi]through.
 Is there [Eb]really no chance
 to [F]start once again? I'm loving [Gmi]you.
@@ -49,6 +50,7 @@ I will be [A]there, I will be [D]there.
 {end_of_verse}
 
 {chorus}
+
 {start_of_bridge}
 [Gmi]Yes [F]I've [Gmi]hurt [Cmi]your pride,
 [D]and [C]I [D]know
@@ -56,4 +58,5 @@ What you've been [Gmi]through.
 You should [Eb]give me a chance
 This [F]can't be the end.
 {end_of_bridge}
+
 {chorus}

@@ -27,7 +27,7 @@ kterej si rád hraje, který je s tebou
 {start_of_verse}
 [E]Zdá se [F#m]mi [G#m]je to [F#m]moc let
 [E]já byl [F#m]kluk, [G#m]kterej [F#m]chtěl
-[E]Zná[F#m]ti svět [G#m]s tebou [F#m]jsem si hr[E]ál ...
+[E]Zná[F#m]ti svět [G#m]s tebou [F#m]jsem si [E]hrál ...
 {end_of_verse}
 
 {start_of_tab}
@@ -45,14 +45,16 @@ D-4/5-----5/4-----4/3-----
 
 {start_of_chorus}
 [C#m]Su[D#m]chá [A]hlína [G#m]ta[F#m]dy
-[C#m]Bez [D#m]kvítí [A], bez [G#m]vo[F#m]dy
-[G#m]Já na ni [F#m]poklekám, [G#m]vzpomínkou poc[H7]ta se vzdává
+[C#m]Bez [D#m]kvítí[A], bez [G#m]vo[F#m]dy
+[G#m]Já na ni [F#m]poklekám,
+[G#m]vzpomínkou poc[H7]ta se vzdává
 {end_of_chorus}
 
 {start_of_verse}
-[E]Loučím [F#m]se [G#m]a něco [F#m]však tam zů[E]stalo[F#m]
+[E]Loučím [F#m]se
+[G#m]a něco [F#m]však tam zů[E]stalo[F#m]
 [G#m]z těch na[F#m]šich dnů
-[E]já teď [F#m]vím[G#m], věrn[F#m]ý zůsta[E]nu
+[E]já teď [F#m]vím[G#m], věr[F#m]ný zůsta[E]nu
 {end_of_verse}
 
 {start_of_tab}
@@ -62,14 +64,15 @@ G-3/4-----4/3-----3/2-----
 D-4/5-----5/4-----4/3-----
 {end_of_tab}
 
-{start_of_verse:Sólo}
+{start_of_interlude: Sólo}
 𝄆 [E][F#m][G#m][F#m] 𝄇 (3x) [E][E7]
-{end_of_verse}
+{end_of_interlude}
 
 {chorus}
 
 {start_of_verse}
-[E]Loučím [F#m]se a ně[G#m]co však tam [E]zůstalo
+[E]Loučím [F#m]se
+a ně[G#m]co však tam [E]zůstalo
 [F#m]z těch [G#m]našich [F#m]dnů
 [E]já teď [F#m]vím, [G#m]věrný [F#m]zůstanu[E]
 {end_of_verse}
@@ -78,5 +81,6 @@ D-4/5-----5/4-----4/3-----
 Nemohu spát a probouzím se
 a zase se nemohu ubránit myšlence
 vrátit se o nějakej ten rok zpátky
-bejt zase malým klukem, který si rád hraje, který je s tebou.
+bejt zase malým klukem,
+který si rád hraje, který je s tebou.
 {end_of_verse}

@@ -8,25 +8,29 @@
 {illustrationId: karel_kryl-bratricku_zavirej_vratka_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: karel_kryl-bratricku_zavirej_vratka_gpt-5.4-mini_v7}
 
-{start_of_verse}
+{start_of_interlude}
 [Am]
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 [Am]Bratříčku, nevzlykej, to nejsou [C]bubáci,
 [G]vždyť už jsi velikej, to jsou jen [E]vojáci,
-[F]přijeli v hranatých, železných maringot[E]kách.
+[F]přijeli v hranatých,
+železných maringot[E]kách.
 {end_of_verse}
 
 {start_of_verse}
 [Am]Se slzou na víčku, hledíme [C]na sebe,
 [G]buď se mnou, bratříčku, bojím se [E]o tebe
-[F]na cestách klikatých, bratříčku, v polobot[E]kááách.
+[F]na cestách klikatých,
+bratříčku, v polobot[E]kááách.
 {end_of_verse}
 
 {start_of_chorus}
-[Am]Prší [Em]a [Am]venku [Em]se [Am]setmě[Em]lo, [Am][Em]
-[Am]tato [Em]noc [Am]nebu[Em]de [Am]krátká, [Em][Am][Em]
+[Am]Prší [Em]a [Am]venku [Em]se [Am]setmě[Em]lo,
+[Am][Em]
+[Am]tato [Em]noc [Am]nebu[Em]de [Am]krátká,
+[Em][Am][Em]
 [Am]beránka [F]vlku se [Am]zachtělo,
 [F]bratříč[Am]ku, zavřel jsi [E]vrátka?
 {end_of_chorus}
@@ -44,8 +48,10 @@
 {end_of_verse}
 
 {start_of_chorus}
-[Am]Prší [Em]a [Am]venku [Em]se [Am]setmě[Em]lo, [Am][Em]
-[Am]tato [Em]noc [Am]nebu[Em]de [Am]krátká, [Em][Am][Em]
+[Am]Prší [Em]a [Am]venku [Em]se [Am]setmě[Em]lo,
+[Am][Em]
+[Am]tato [Em]noc [Am]nebu[Em]de [Am]krátká,
+[Em][Am][Em]
 [Am]beránka [F]vlku se [Am]zachtělo,
 [F]bratříč[Am]ku, [F]zavírej [Am]vrátka! [F][Am]
 [F]Zavírej [Am]vrátka! [F][Am]

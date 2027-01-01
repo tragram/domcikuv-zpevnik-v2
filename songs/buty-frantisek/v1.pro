@@ -25,10 +25,9 @@
 {end_of_verse}
 
 {start_of_chorus}
-[C]Balabambam, balabambam. [C][C],[D],[C]
-[C]balabambam, balabambam. [C][C],[D],[C]
-[C]balabambam, balabambam. [C][C],[D],[C]
-[Ami7]a kolem rybníka nahusto nasázet [D]topoly.
+𝄆 [C]Balabambam, balabambam. [C][C][D][C] 𝄇 (3x)
+[Ami7]a kolem rybníka
+nahusto nasázet [D]topoly.
 {end_of_chorus}
 
 {start_of_verse}

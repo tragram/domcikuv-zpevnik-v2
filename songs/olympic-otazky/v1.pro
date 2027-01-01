@@ -8,13 +8,12 @@
 {illustrationId: olympic-otazky_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: olympic-otazky_gpt-5.4-mini_v7}
 
+{start_of_interlude}
 [C]
+{end_of_interlude}
 
 {start_of_interlude}
 𝄆 [C][Fmaj7][G][C] 𝄇 [C]
-
-
-
 {comment: flétna}
 {end_of_interlude}
 
@@ -28,7 +27,7 @@
 {end_of_verse}
 
 {start_of_chorus}
-[C]Posečkej, lásko [C7]má, oka[Fmaj7]mžik,
+[C]Posečkej, lásko [C7]má, okam[Fmaj7]žik,
 [D7]vždyť svět je veliký otaz[G]ník,
 [C]pořád se jenom ptáš
 a [Fmaj7]odpovědi, [G]tý se nedoč[C]káš.
@@ -36,8 +35,10 @@ a [Fmaj7]odpovědi, [G]tý se nedoč[C]káš.
 
 {start_of_bridge}
 [E]Já jen vím v zimě strom [Ami]nekvete,
-[Am/G]v létě sníh [Fmaj7]nepadá, [E]v noci je tma,
-[Ami]rád Tě [Am/G]mám, jen nep[Fmaj7]tej se [C]proč
+[Am/G]v létě sníh [Fmaj7]nepadá,
+[E]v noci je tma,
+[Ami]rád Tě [Am/G]mám,
+jen nep[Fmaj7]tej se [C]proč
 nevím [G]sám.
 {end_of_bridge}
 
@@ -48,16 +49,19 @@ nevím [G]sám.
 [Fmaj7]a proč je láska hřích,
 [G]kolik jen váží [G7]bolest člově[C]čí,
 [C]proč je zlato drahý [C7]kov
-a[Fmaj7]proč je tolik prázdných slov,
+a [Fmaj7]proč je tolik prázdných slov,
 [G]proč chce každý [G7]být největ[C]ší?
 {end_of_verse}
 
 {chorus}
 
 {start_of_bridge}
-[E]Já jen vím: řeky proud [Ami]hučí dál[Am/G],
-v žilách [Fmaj7]krev pěni[E]vá, kdo jí tam [Ami]dal,
-rád tě [Am/G]mám, jen nep[Fmaj7]tej se [C]proč,
+[E]Já jen vím:
+řeky proud [Ami]hučí dál[Am/G],
+v žilách [Fmaj7]krev pěni[E]vá,
+kdo jí tam [Ami]dal,
+rád tě [Am/G]mám,
+jen nep[Fmaj7]tej se [C]proč,
 nevím [G]sám
 {end_of_bridge}
 

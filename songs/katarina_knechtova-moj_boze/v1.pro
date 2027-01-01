@@ -15,7 +15,7 @@
 {start_of_verse}
 [Am]Muoj Paně [G]Bože, spa[F]si [G]me
 [Am]nářkom sem [G]žalúval ti [F]za dne[G].
-[Am]Teď v noci [G]spěnam ruky [F]prázdn[G]é,
+[Am]Teď v noci [G]spěnam ruky [F]prázd[G]né,
 [Am]své ruky [G]spěnam k modlit[F]bě.[G]
 {end_of_verse}
 
@@ -27,7 +27,7 @@
 {start_of_chorus}
 [Am]Muoj Bože z [D]hlubin ťa [C]volám[D],
 [C]úzkostnú [D]modlitbu moju [Am]slyš.
-[Am]Ve smrti [D]spěnam ruky [C]prázdn[D]e,
+[Am]Ve smrti [D]spěnam ruky [C]prázd[D]ne,
 [C]ať moju [D]prosbu vysly[E]šíš.
 {end_of_chorus}
 

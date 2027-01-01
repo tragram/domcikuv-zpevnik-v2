@@ -51,5 +51,5 @@ night [C]clerk, [G7]OH!
 [C]Jingle bombs, jingle bombs
 I think I got screwed
 Don't [F]laugh at me be[C]cause I'm dead
-or[G7]I [G]kill y[C]ou!
+or [G7]I [G]kill [C]you!
 {end_of_chorus}

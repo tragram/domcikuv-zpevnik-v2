@@ -13,7 +13,7 @@
 {start_of_verse}
 [C]Demokracie [F]rozkvé[C]tá,
 byť s kosme[G7]tickou [C]vadou:
-ti, kteří kradli [F]po lét[C]a,
+ti, kteří kradli [F]po lé[C]ta,
 dnes dvojná[G7]sobně [C]kradou,
 {end_of_verse}
 
@@ -77,4 +77,5 @@ a hlavně [G7]bez oh[C]ledů,
 𝄆 [F]A je to mýlka [C]soukromá,
 [D7]snad z optického [G7]klamu,
 že [C]místo srdce [F]břicho [C]má
-{end_of_chorus}a místo [G7]duše [C]tlamu. 𝄇
+a místo [G7]duše [C]tlamu. 𝄇
+{end_of_chorus}

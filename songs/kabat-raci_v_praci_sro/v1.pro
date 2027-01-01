@@ -13,7 +13,7 @@
 {start_of_verse}
 [A]Na našem [Amaj7]rybníku,
 tam v [A7]ráji řas a vodníků,
-já [D]sleduju to [E]tiše z povzd[A]álí.
+já [D]sleduju to [E]tiše z po[A]vzdálí.
 {end_of_verse}
 
 {start_of_verse}
@@ -25,20 +25,20 @@ od ucha [A7]k uchu s úsměvěm,
 {start_of_verse}
 [A]Už jsou zas [Amaj7]v zámoří,
 [A7]sakra slizký úhoři,
-[D]ostatním se to [E]zjevně nel[A]íbí.
+[D]ostatním se to [E]zjevně ne[A]líbí.
 {end_of_verse}
 
 {start_of_verse}
 [A]Připlujou, [Amaj7]machrujou,
 kde[A7]jakou řečí hovoří,
-[D]sebevědomí [E]jim nec[A]hybí.
+[D]sebevědomí [E]jim ne[A]chybí.
 {end_of_verse}
 
 {start_of_chorus}
 Jó větši[A]na těch malejch ryb,
 [D]čeká až bude [A]líp,
-[D]Nechtěj se pláca[E]t v bahně,
-živ[A]ořit a na dně [E]žít.
+[D]Nechtěj se plá[E]cat v bahně,
+ži[A]vořit a na dně [E]žít.
 
 Hledaj svý [A]místo na slunci,
 [D]jak štiky a [A]sumci.
@@ -48,7 +48,7 @@ No [D]prostě si chtěj
 
 {start_of_verse}
 [A]Raci v práci [Amaj7]rokujou
-na hřb[A7]etech plotic vyplujou,
+na [A7]hřbetech plotic vyplujou,
 [D]prej obklíčit a [E]dobít Rako[A]vník.
 {end_of_verse}
 
@@ -63,7 +63,7 @@ neb [D]kolem jde krab [E]starý milo[A]vník.
 {start_of_bridge}
 [A]Červ se kroutí na háku,
 ty [A7]chytrý to maj na háku
-jen [D]jedna malá [E]ze dna vysk[A]očí.
+jen [D]jedna malá [E]ze dna vy[A]skočí.
 {end_of_bridge}
 
 {start_of_bridge}

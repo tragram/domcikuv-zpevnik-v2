@@ -12,7 +12,7 @@
 
 {start_of_verse: V1}
 Nado mnou [Emi]nebo,
-ktoré v [C]duchu preklí [G]nam [D]
+ktoré v [C]duchu preklí[G]nam [D]
 V odraze [Emi]hviezd vidím,
 [C]jak sme [G]každý [D]sám
 
@@ -23,12 +23,12 @@ oboch [D]do iných [Emi]strán [C][G][D]
 
 {start_of_verse}
 V očiach mám [Emi]piesok,
-[C]ten mi slzy [G]ukrý [D]va
+[C]ten mi slzy [G]ukrý[D]va
 Hľadám ťa [Emi]tam,
-kde [C]dávno neb[G]ý [D]vaš
+kde [C]dávno ne[G]bý[D]vaš
 
 Prúd rieky nás [Emi]zmietol,
-[C]odpla [G]vil
+[C]odpla[G]vil
 oboch [D]do iných [Emi]strán [C][G][D]
 {end_of_verse}
 
@@ -40,9 +40,9 @@ V [C]búrkach, ktoré
 {end_of_bridge}
 
 {start_of_chorus}
-Za te [G]bou, za te [D]bou,
+𝄆 Za te[G]bou, za te[D]bou,
 tú [C]správu pošlem
-v krídlach anje [D]lov (2x)
+v krídlach anje[D]lov 𝄇
 {end_of_chorus}
 
 {bridge}

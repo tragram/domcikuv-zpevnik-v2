@@ -10,7 +10,7 @@
 {promptId: lucie-medvidek_gpt-4o-mini_v1}
 
 {start_of_verse}
-[D]Dlouhá noc a mě se stýská moc,
+[D]Dlouhá noc a mně se stýská moc,
 pro tebe malý dárek mám.
 Přes hory [Em]přes ploty, medvídek z [A]Bogoty
 už [D]letí.
@@ -43,7 +43,7 @@ chce [D]pít.
 [D]Kalichem sladkosti, medvídka napustí
 do bříška, jak to má rád.
 Koruna [Em]plyšová, vánoční [A]cukroví,
-nikdo se [G]nedoví o svatoz[A]áři trnový.
+nikdo se [G]nedoví o svato[A]záři trnový.
 {end_of_verse}
 
 {chorus}

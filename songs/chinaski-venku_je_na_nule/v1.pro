@@ -43,17 +43,21 @@
 {start_of_bridge: B2}
 [Em]Je šedivé [C]sychravo,
 [D]Údolí tiše [A]zalehl chlad.
-[Em]Po zemi táhne se [C]lezavá zima.
-[D]No kdo by to tu neměl, kdo by to tu neměl rád?
+[Em]Po zemi táhne se
+[C]lezavá zima.
+[D]No kdo by to tu neměl,
+kdo by to tu neměl rád?
 {end_of_bridge}
 
 {chorus}
 
 {bridge: B1}
 
-{start_of_variant: replace_last_line}
-[D]No kdo by to tu neměl, kdo by to tu neměl?
+{start_of_variant: replace_last_n_lines: 2}
+[D]No kdo by to tu neměl,
+kdo by to tu neměl?
 {end_of_variant}
+
 {bridge: B2}
 
 {chorus}

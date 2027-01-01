@@ -17,7 +17,7 @@
 {start_of_verse}
 [Dmi]Schoulené holky [C]spí nahé
 [Dmi]u hrobu Tycha [C]de Brahe
-[Gmi/B]z kamene oživlá svět[C]ice
+[Gmi/B]z kamene oživlá svě[C]tice
 [Dmi]pozvedá monstranci [C]měsíce
 {end_of_verse}
 

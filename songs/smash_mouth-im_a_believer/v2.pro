@@ -3,9 +3,7 @@
 {capo: 0}
 {language: english}
 
-{start_of_verse}
-Intro Guitar
-{end_of_verse}
+{comment: Intro Guitar}
 
 {start_of_tab}
 C#
@@ -18,23 +16,23 @@ E|--------------------------------------------------|
 {end_of_tab}
 
 {start_of_verse}
-I [F#]thought love was [C#]only true in fa[F#]iry tales [F#]
+I [F#]thought love was [C#]only true in [F#]fairy tales [F#]
 [F#]Meant for someone [C#]else but not for [F#]me [F#]
 {end_of_verse}
 
 {start_of_verse}
-[H]Love was out to [F#]get me, [H]that's the way it seeme[F#]d
-[H]Disappointment ha[F#]unted all my dr[C#]eams
+[H]Love was out to [F#]get me, [H]that's the way it [F#]seemed
+[H]Disappointment [F#]haunted all my [C#]dreams
 {end_of_verse}
 
-{start_of_verse}
+{start_of_chorus}
 And then I saw her face [F#][H][F#]
 Now [H]I'm a be[F#]liever [H][F#]
-[H]Not a tr[F#]ace [H][F#]of do[H]ubt in my [F#]mind [H][F#]
+[H]Not a [F#]trace [H][F#]of [H]doubt in my [F#]mind [H][F#]
 [H]I'm in [F#]love [H]
 I'm a be[F#]liever
 I couldn't [E]leave her if I tried
-{end_of_verse}
+{end_of_chorus}
 
 {start_of_tab}
 C#
@@ -47,20 +45,13 @@ E|--------------------------------------------------|
 {end_of_tab}
 
 {start_of_verse}
-[F#]I thought love was mo[C#]re or less a [F#]giving thing [F#]
-Mo[F#]re I gave the les[C#]s I've got, oh yea[F#]h [F#]
-[H]What's the use in tr[F#]ying, [H]all you get is pain [F#]
+[F#]I thought love was [C#]more or less a [F#]giving thing [F#]
+[F#]More I gave the [C#]less I've got, oh [F#]yeah [F#]
+[H]What's the use in [F#]trying, [H]all you get is pain [F#]
 [H]When I wanted [F#]sunshine I got [C#]rain
 {end_of_verse}
 
-{start_of_verse}
-And then I saw her face [F#][H][F#]
-Now [H]I'm a be[F#]liever [H][F#]
-[H]Not a tr[F#]ace [H][F#]of do[H]ubt in my [F#]mind [H][F#]
-[H]I'm in [F#]love [H]
-I'm a be[F#]liever
-I couldn't [E]leave her if I tried
-{end_of_verse}
+{chorus}
 
 {start_of_tab}
 C#
@@ -72,9 +63,9 @@ A|---2h4----2h4----2h4----2h4----2h4p2p0------------|
 E|--------------------------------------------------|
 {end_of_tab}
 
-{start_of_verse}
-Solo: F# C# F# F# (2x)
-{end_of_verse}
+{start_of_interlude: Solo}
+𝄆 [F#][C#][F#][F#] 𝄇
+{end_of_interlude}
 
 {start_of_tab}
 E|----------------------------------------------|
@@ -95,18 +86,11 @@ E|----------------------------------------------|
 {end_of_tab}
 
 {start_of_verse}
-[H]What's the use in tr[F#]ying, [H]all you get is pain [F#]
+[H]What's the use in [F#]trying, [H]all you get is pain [F#]
 [H]When I wanted [F#]sunshine I got [C#]rain
 {end_of_verse}
 
-{start_of_verse}
-And then I saw her face [F#][H][F#]
-Now [H]I'm a be[F#]liever [H][F#]
-[H]Not a tr[F#]ace [H][F#]of do[H]ubt in my [F#]mind [H][F#]
-[H]I'm in [F#]love [H]
-I'm a be[F#]liever
-I couldn't [E]leave her if I tried
-{end_of_verse}
+{chorus}
 
 {start_of_tab}
 C#
@@ -138,15 +122,17 @@ A|---2h4----2h4----2h4----2h4----2h4p2p0------------|
 E|--------------------------------------------------|
 {end_of_tab}
 
-{start_of_verse}
+{start_of_chorus}
 And then I saw her face [F#][H][F#]
 Now [H]I'm a be[F#]liever [H][F#]
-[H]Not a tr[F#]ace [H][F#]of do[H]ubt in my [F#]mind [H][F#][H]
-Now, I'm a bel[F#]iever, yeah yeah yeah
+[H]Not a [F#]trace [H][F#]of [H]doubt in my [F#]mind [H][F#][H]
+Now, I'm a be[F#]liever, yeah yeah yeah
 [H]Yeah, yeah, yeah [F#][H][F#]
 Now [H]I'm a be[F#]liever [H][F#]
-And then I [H]saw her fac[F#]e [H][F#][H][F#][H][F#]
+
+And then I [H]saw her [F#]face [H][F#][H][F#][H][F#]
 Now [H]I'm a be[F#]liever [H][F#][H][F#][H][F#]
-[H]Not a tr[F#]ace [H][F#][H][F#][H][F#]of [H]doubt in my [F#]mind [H][F#]
+[H]Not a [F#]trace [H][F#][H][F#][H][F#]
+of [H]doubt in my [F#]mind [H][F#]
 Now [H]I'm a be[F#]liever [H][F#]
-{end_of_verse}
+{end_of_chorus}

@@ -62,7 +62,7 @@ Kdo má [Ami]roztrhaný boty,
 kdo má [C]pořád jenom hlad
 jako [G]já, jó jako [Ami]já,
 kdo chce [Ami]celý noci čuchat
-pekeln[G]ýho vohně smrad,
+pekel[G]nýho vohně smrad,
 ať se [Ami]na Hudsonský [G]šífy
 najmout [Ami]dá, [G]jo-[G#]ho-[Ami]ho.
 {end_of_verse}
@@ -80,4 +80,5 @@ najmout [Ami]dá, [G]jo-[G#]ho-[Ami]ho.
 {start_of_variant: append_content}
 [G]Jo[G#]ho[A]ho.
 {end_of_variant}
+
 {chorus}

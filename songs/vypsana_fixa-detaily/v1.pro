@@ -9,7 +9,7 @@
 {promptId: vypsana_fixa-detaily_gpt-5.4-mini_v7}
 
 {start_of_interlude: Intro}
-𝄆[Hm][G][D][A] 𝄇
+𝄆 [Hm][G][D][A] 𝄇
 {end_of_interlude}
 
 {start_of_verse}
@@ -33,14 +33,16 @@ Hážu kříž na zem – hlavu mám [A]nízko.
 {start_of_chorus: R1}
 [Hmi]Mezi ním mezi ní byly detaily
 a kusy [G]rodiny, který se rozpadly.
-Byl to [D]šílenej horor – řev a taky [A]vřískot.
+Byl to [D]šílenej horor –
+řev a taky [A]vřískot.
 
 [Hmi]Mezi ním mezi ní byly detaily
 a kusy [G]koláče, který dopadly
-na [D]ubrus a na zem, ale na stole bylo [A]čisto.
+na [D]ubrus a na zem,
+ale na stole bylo [A]čisto.
 {end_of_chorus}
 
-{interlude}
+{interlude: Intro}
 
 {start_of_verse}
 [Hmi]Noci jsou vlahý a tako[G]vý,
@@ -63,13 +65,14 @@ Prostě to najdu – už jsem [A]blízko.
 {start_of_chorus: R2}
 𝄆 [Hmi]Mezi ním mezi ní byly detaily
 a kusy [G]líčidel, který dopadly
-na [D]ubrus a na zem, ale po pláči bylo [A]čisto. 𝄇
+na [D]ubrus a na zem,
+ale po pláči bylo [A]čisto. 𝄇
 {end_of_chorus}
 
 {start_of_bridge}
-[Hmi]Bolí[G]to [D]dlouho[A],
+[Hmi]Bolí [G]to [D]dlouho[A],
 [Hmi]bo[G]lí to [D]dál. [A]
-[Hmi]Bolí[G]to [D]dlouho[A].
+[Hmi]Bolí [G]to [D]dlouho[A].
 [Hmi]Vzal [G]za tu [D]zata[A]ženou
 [Hm]role[G]tu a [D]vstal.
 {end_of_bridge}
@@ -77,7 +80,8 @@ na [D]ubrus a na zem, ale po pláči bylo [A]čisto. 𝄇
 {chorus: R2}
 
 {start_of_verse}
-[Hmi]𝄆 Hrdinové nekecaj [G]a jdou do tmy.
+[Hmi]𝄆 Hrdinové nekecaj
+[G]a jdou do tmy.
 [D]Hrdinové nekecaj a [A]jdou tam,
 kam nechce nikdo. 𝄇 (4x)
 {end_of_verse}

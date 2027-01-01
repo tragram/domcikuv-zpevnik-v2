@@ -28,8 +28,8 @@ z [G]téhlete [A]říše
 {end_of_chorus}
 
 {start_of_bridge}
-[Em7]Kačeři přijdou [A/F#]když si v nouzi
-[C]Když tě úzkost [D]ze sna splouží
+[Em7]Kačeři přijdou [A/F#]když jsi v nouzi
+[C]Když tě úzkost [D]ze sna vzbouzí
 [A]Zavolat jen stačí heslo:
 {end_of_bridge}
 
@@ -39,6 +39,6 @@ z [G]téhlete [A]říše
 [E]Kačer, úú,
 [C]přináší sem [D]kouzelnou zem
 [E]Kačer, úú,
-[C]Na tváře smívky [D]právě příst pan
-[E]Kačer, uú.
+[C]Na tváře smích ti [D]právě vpích 
+pan [E]Kačer, uú.
 {end_of_chorus}

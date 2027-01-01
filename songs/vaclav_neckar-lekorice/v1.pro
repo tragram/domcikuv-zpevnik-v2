@@ -42,7 +42,7 @@ Lala[F]lala, lalalala, [B]lááááála[F]lala
 lala[C7]lala, lalalala, lala[F]lááá. [F7]
 {end_of_verse}
 
-{start_of_chorus: R.}
+{start_of_chorus}
 [B]Lékořicí, cesta ke mně Ti zaroste
 [F]jednou pro vždyc[F7]ky,
 [B]lékořicí, jsi mé prokletí naprosté,

@@ -44,6 +44,7 @@ když na [Dm]Slovensku přestane se [G]blýskat nad [B]Tatrou
 {end_of_verse}
 
 {chorus: R1}
+
 {chorus: R1}
 
 {start_of_verse}
@@ -61,6 +62,7 @@ tak to [Dm]se smutné zdá, ale [G]nejvíc trpím [B]já
 {end_of_verse}
 
 {chorus: R1}
+
 {chorus: R1}
 
 {start_of_chorus: R2}
@@ -72,4 +74,5 @@ Ať se [Dm]nikdo nezlo[C]bí, smůla [B]má se náso[Dm]bí
 {end_of_chorus}
 
 {chorus: R1}
+
 {chorus: R1}

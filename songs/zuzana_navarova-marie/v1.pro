@@ -19,7 +19,7 @@ ty si tu [H7]dáváš dvacet, tak abys [E7]vstal.
 Marie [Ami]má se vracet, [E7]co by ses [Ami]divil.
 Marie má se vracet, [A7]ta cos ji myd[Dmi]lil.
 Marie modrý ptáček, Marie [Ami]moudivláček,
-s kufříkem [H7]od natáček, ta, cos ji št[E7]val.
+s kufříkem [H7]od natáček, ta, cos ji [E7]štval.
 {end_of_verse}
 
 {start_of_chorus}
@@ -29,7 +29,7 @@ má se vracet, trá ratata!
 
 {start_of_verse: 3}
 Marie [Ami]má se vracet, [E7]píšou, že [Ami]lehce.
-Marie má se vrace[A7]t, že už tě [Dmi]nechce.
+Marie má se vra[A7]cet, že už tě [Dmi]nechce.
 Ta co jí není dvacet, Marie má [Ami]se vracet,
 ta cos jí [H7]dal pár facek a pak s ní [E7]spal.
 {end_of_verse}

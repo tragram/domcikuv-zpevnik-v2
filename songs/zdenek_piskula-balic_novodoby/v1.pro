@@ -83,11 +83,12 @@ No tak..[F]. ať se na mě klidně zlobí,
 {end_of_verse}
 
 {start_of_bridge}
-[F]Že tě rád mám,[Ami]snad už víš,
+[F]Že tě rád mám, [Ami]snad už víš,
 to se [B]dneska neno[Bmi]sí,
 a [Bmi]v tramvaji je pouštím sednout,
 [C]když můžem dál jen, chatovat
 {end_of_bridge}
 
 {chorus: R1}
+
 {chorus: R2}

@@ -11,10 +11,15 @@
 {promptId: epy_de_mye-nad_ranem_gpt-4o-mini_v1}
 
 {start_of_verse}
-Zaplatil jsem [Emi]papír abych mohl [G]makat
-vydělávat [A]prachy splácet dluhy nad [Emi]ránem.
-Zaplatil jsem daně za nejistej důchod
-za přidaný hodnoty a za ty stavy nad [Esus2]ránem.
+Zaplatil jsem [Emi]papír
+abych mohl [G]makat
+vydělávat [A]prachy
+splácet dluhy nad [Emi]ránem.
+
+Zaplatil jsem daně
+za nejistej důchod
+za přidaný hodnoty
+a za ty stavy nad [Esus2]ránem.
 {end_of_verse}
 
 {start_of_chorus}
@@ -25,22 +30,33 @@ takový [C]temno nad [Emi]ránem.
 {end_of_chorus}
 
 {start_of_verse}
-Zaplatil jsem [Emi]holku za nevěrný [G]služby
-za vybitý [A]touhy za to že hned zmizí nad [Emi]ránem.
-Zaplatil jsem pistol na poslední chvíli
-to mě probudily divný zvuky nad [Esus2]ránem.
+Zaplatil jsem [Emi]holku
+za nevěrný [G]služby
+za vybitý [A]touhy
+za to že hned zmizí nad [Emi]ránem.
+
+Zaplatil jsem pistol
+na poslední chvíli
+to mě probudily
+divný zvuky nad [Esus2]ránem.
 {end_of_verse}
 
 {chorus}
 
 {start_of_verse}
-Zaplatil jsem [Emi]lidi za pochybnou [G]přízeň
-za kus živýho [A]těla proti střelám nad [Emi]ránem.
-Zaplatil jsem život a nebylo to drahý
-vidět svoje vrahy klesat dolů nad [Esus2]ránem.
+Zaplatil jsem [Emi]lidi
+za pochybnou [G]přízeň
+za kus živýho [A]těla
+proti střelám nad [Emi]ránem.
+
+Zaplatil jsem život
+a nebylo to drahý
+vidět svoje vrahy
+klesat dolů nad [Esus2]ránem.
 {end_of_verse}
 
 {start_of_variant: replace_last_line}
 Takový [C]temno nad [Esus2]ránem.
 {end_of_variant}
+
 {chorus}

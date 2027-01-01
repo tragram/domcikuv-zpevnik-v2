@@ -33,7 +33,7 @@ s [G]nakloněnou [Ami]hlavou
 [Ami]Posekej celou zahradu
 a všechno luční [G]kvítí
 to se potom černej krtek
-mnohem, lépe [Ami]chytí
+mnohem lépe [Ami]chytí
 
 Najdi správnou díru,
 do který se voda [G]leje
@@ -41,9 +41,8 @@ jestli to nezabere,
 vim, co se ti tam [Ami]děje
 {end_of_verse}
 
-{start_of_chorus}
+{start_of_variant: replace_first_line}
 [F]Oni ti tam [C]plavou
-s [G]nakloněnou [Ami]hlavou
-[F]prsa nebo [C]znak,
-[G]ano je to [Ami]tak!
-{end_of_chorus}
+{end_of_variant}
+
+{chorus}

@@ -70,4 +70,5 @@ odstřihuje z něj mechanicky
 {start_of_variant: append_content}
 [Dmi]Vánoční [A]noc.
 {end_of_variant}
+
 {chorus}

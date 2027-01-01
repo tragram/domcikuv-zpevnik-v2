@@ -32,17 +32,17 @@ Vím že to [F]ujdu,
 {end_of_bridge}
 
 {start_of_chorus: R1}
-Vyrážím [F]vpřed do dalších eskap[G]ád
-a [Em]čeká-li mě dn[Am]eska pád
+Vyrážím [F]vpřed do dalších eska[G]pád
+a [Em]čeká-li mě [Am]dneska pád
 [F]pocit letu budu při tom [G]mít
 Běžím [F]od mozku k [G]srdci
 a při [Em]tom si říkám kru[Am]ci
-snad to [F]není rozhod [G]nutí pito[C]mý
+snad to [F]není rozhod[G]nutí pito[C]mý
 {end_of_chorus}
 
 {start_of_chorus: R2}
-Vyrážím [F]vpřed do dalších eskap[G]ád
-a [Em]čeká-li mě dn[Am]eska pád
+Vyrážím [F]vpřed do dalších eska[G]pád
+a [Em]čeká-li mě [Am]dneska pád
 [F]pocit letu budu při tom [G]mít
 A když to [F]přijde fakt [G]dneska
 snad i [Em]smrtka bude [Am]tleskat mi,
@@ -71,13 +71,14 @@ na poplach [Em]metrů [Am]
 {end_of_bridge}
 
 {chorus: R1}
+
 {chorus: R2}
 
 {start_of_verse: Outro}
-[F]Pá pá [G]p pa pá pá[Em]pa pá p[Am]á
+[F]Pá pá [G]p pa pá pá[Em]pa pá [Am]pá
 [F]vpřed do dalších es[Gsus4]kapád [G]
-[F]pá pá [G]pá pa pá pá[Em]pa pá p[Am]á
+[F]pá pá [G]pá pa pá pá[Em]pa pá [Am]pá
 [F]s předsevzetím [G]nezkapat
-[F]pá pá [G]pá pa pá pá[Em]pa pá p[Am]á
+[F]pá pá [G]pá pa pá pá[Em]pa pá [Am]pá
 [F]s předsevzetím [C]nezkapat
 {end_of_verse}

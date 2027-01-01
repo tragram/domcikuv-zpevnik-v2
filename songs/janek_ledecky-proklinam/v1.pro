@@ -14,7 +14,7 @@
 Prázdej [Am]byt je jako [F]past,
 kde [Dm]růže uva[C]dnou, [G]
 [Am]potisící čtu [F]tvůj dopis
-[Dm]na rozloučeno[G]u,
+[Dm]na rozlouče[G]nou,
 
 [C]Píšeš, že [Am]odcházíš,
 když [F]den se s nocí [C]střídá, [G]
@@ -24,8 +24,8 @@ kdo [Dm]dobře nehlí[G]dá. [Gsus4][G]
 
 {start_of_chorus}
 Píšeš: [C]Proklínám,
-[G]ty [Am]tvoje [F]ústa proklíná[C]m,
-tvoje [G]oči ledov[Am]ý,
+[G]ty [Am]tvoje [F]ústa proklí[C]nám,
+tvoje [G]oči ledo[Am]vý,
 v [F]srdci jen sníh, [C]sám a [G]sám,
 [Am]ať nikdy [F]úsvit nespa[C]tříš,
 na ústa [G]mříž, oči oslep[Am]nou,
@@ -36,18 +36,17 @@ ať [F]do smrti seš [C]sám.
 [Am]Tvoje oči jsou [F]jak stín
 a [Dm]tvář den, když se [C]stmívá, [G]
 [Am]stromy rostou [F]čím dál výš
-[Dm]a pak je ček[G]á pád,
+[Dm]a pak je če[G]ká pád,
 
 [C]Sám s hlavou [Am]skloněnou,
 všechny [F]lásky budou [C]zdání, [G]
 [Am]potisící [F]čtu tvůj dopis
-[Dm]na rozlouč[G]enou. [Gsus][G]
+[Dm]na rozlou[G]čenou. [Gsus][G]
 {end_of_verse}
 
 {chorus}
 
 {start_of_interlude}
-
 {comment: sólo harmonika, akordy jako sloka}
 {end_of_interlude}
 

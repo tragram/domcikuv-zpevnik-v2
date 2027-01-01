@@ -14,14 +14,16 @@
 [C]Právě mi odbilo 26,
 [E]to zbejvá ještě let žádnej stres.
 [Am]Pořád se cejtim jako v [G]pubertě
-a to jsem [F]víc jak čtvrstoletí [G#]na svět[G]ě.
+a to jsem [F]víc jak
+čtvrtstoletí [G#]na svě[G]tě.
 {end_of_verse}
 
 {start_of_verse}
 [C]Je fakt že nechápu generaci youtuberů,
 [E]už taky myslim že svět se řítí do průseru.
 [Am]Než party radši si chci [G]přečíst knihu
-a holkam [F]koukám do kočáru víc než [G#]do výstři[G]hu jó.
+a holkam [F]koukám do kočáru
+víc než [G#]do výstři[G]hu jó.
 {end_of_verse}
 
 {start_of_bridge}
@@ -34,7 +36,8 @@ a teď [G7]ujíždí mi vlak.
 [C]Ať dělám [E]co dělám,
 [Am]tak roky [F]nezastavím.
 [C]Dnes je mi [E]26
-a [Am]víc truchlím [F]něž slavím.
+a [Am]víc truchlím [F]než slavím.
+
 [C]Na hlavě [E]sotva vlas,
 [Am]ztrácím i [A]sluch a hlas.
 [Dm]Dřív jsem lítal ke hvězdám
@@ -45,14 +48,16 @@ a [G]teď jsem rád že trefím domů sám.
 [C]Na pivo jen tam kde se nekouří
 [E]a už po prvním loku oči se mhouří.
 [Am]Než slečna barmanka mi [G]naleje,
-tak s ní [F]laškuju až mě i jí [G#]trapně [G]je.
+tak s ní [F]laškuju
+až mě i jí [G#]trapně [G]je.
 {end_of_verse}
 
 {start_of_verse}
 [C]Když jdu spát po půlnoci tak nesvůj sem,
 spánek [E]pravidelně prokládám záchodem.
 [Am]Nesnášim děcka když [G]venku řvou,
-[F]to bude tou dnešní [G#]výchovo[G]u.
+[F]to bude tou
+dnešní [G#]výcho[G]vou.
 {end_of_verse}
 
 {start_of_bridge}
@@ -69,12 +74,14 @@ a teď [G7]ujíždí mi vlak.
 [C]Za chvíli budu chodit do Billy,
 se [E]vztekat že už zase šunku zdražili.
 [Am]A že už stojí dvanáct [G]padesát
-cože čtrnáct? No to si dělaj prdel snad.
+cože čtrnáct?
+No to si dělaj prdel snad.
 {end_of_verse}
 
-
-{start_of_variant: replace_last_line}
+{start_of_variant: replace_last_n_lines: 2}
 [Dm]Dřív jsem lítal ke hvězdám
-a [G]teď jsem rád, že trefím domů (aspoň za světla) sám
+a [G]teď jsem rád, že trefím domů
+(aspoň za světla) sám
 {end_of_variant}
+
 {chorus}

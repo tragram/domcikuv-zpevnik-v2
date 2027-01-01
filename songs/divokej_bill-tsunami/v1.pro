@@ -58,10 +58,12 @@ slunce pálí a někde v dáli
 a zřejmý věci, ty se ztrácí
 nebudu ti vyprávět jak to chodí
 je to totiž pořád stejný
+
 musíme teď prostě vstát
 o všechno se postarat
 všechno kolem nás letí dál
 už dávno nejseš času král
+
 no tak, brácho, jako za mlada
 naber sílu, jako za mlada
 víš moc dobře že to ještě může jít
@@ -72,7 +74,7 @@ brácho už musíme jít
 {end_of_verse}
 
 {start_of_verse}
-Notak [Ami]Brácho, [F]co tě trápí?
+No tak [Ami]brácho, [F]co tě trápí?
 [C]Byli jsme kluci, ale [E]teď jsme chlapi,
 [Ami]tak se rychle zvedej ty [Dmi]líná kůže,
 [C]brácho, [E]ještě můžem.
@@ -98,7 +100,8 @@ Notak [Ami]Brácho, [F]co tě trápí?
 [F]Letí za námi, nikoho nešet[Ami]ří
 [F]jako vlna tsunami se žene povět[Ami]řím
 (Říkat pravdu se nevyplácí
-a zžejmý věci ty se ztrácí)
+a zřejmý věci ty se ztrácí)
+
 [F]Letí za námi, nikoho nešet[Ami]ří
 (všechno kolem nás letí dál
 už dávno nejseš času král)

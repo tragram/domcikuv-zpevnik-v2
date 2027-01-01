@@ -10,9 +10,9 @@
 
 {comment: B2: x 1 3 3 1 1}
 
-{start_of_verse: Intro}
+{start_of_interlude: Intro}
 [Dm][Bsus2][F][C]
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 [Dm]I tried to be [Bsus2]perfect
@@ -31,9 +31,9 @@ That I'm [C]trying to let you [Bsus2]know
 That I'm better off on my own
 {end_of_chorus}
 
-{start_of_verse: Instrumental}
+{start_of_interlude: Instrumental}
 [Dm][Bsus2][F][C]
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 [Dm]This place is so [Bsus2]empty
@@ -52,9 +52,9 @@ That I'm [C]trying to let you [Bsus2]know
 That I'm better off on my [F]own [Bsus2][F][Bsus2]
 {end_of_chorus}
 
-{start_of_bridge}
+{start_of_interlude}
 [Dm][C][Bsus2][F][Dm][C][Bsus2][F][A][A][A][A]
-{end_of_bridge}
+{end_of_interlude}
 
 {start_of_verse}
 [Dm]I tried to be [Bsus2]perfect

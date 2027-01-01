@@ -12,9 +12,9 @@
 
 {start_of_verse}
 Chci [C]vyprávět vám příběh
-o jedné dívce s vlasem medov[F]ým,
+o jedné dívce s vlasem medo[F]vým,
 ale [G7]jak to bylo tenkrát v noci,
-to se přesně nikdy nedov[C]ím.
+to se přesně nikdy nedo[C]vím.
 {end_of_verse}
 
 {start_of_verse}
@@ -33,7 +33,7 @@ je to v jejím obličeji [C]znát.
 
 {start_of_verse}
 Už [C]dlouho tady čekám
-a [F]ještě nikdo mi nazastavil,
+a [F]ještě nikdo mi nezastavil,
 [G7]odvezte mě, prosím, domů,
 je to odtud necelých pět [C]mil.
 {end_of_verse}
@@ -89,7 +89,7 @@ kde cestu kříží železniční [C]trať!
 
 {start_of_verse}
 Já [D]dodnes tudy jezdím
-a hledám dívku s vlasem medov[G]ým,
+a hledám dívku s vlasem medo[G]vým,
 𝄆 ale [A7]jak to bylo oné noci,
-to se snad už nikdy nedoví[D]m 𝄇
+to se snad už nikdy nedo[D]vím 𝄇
 {end_of_verse}

@@ -49,7 +49,7 @@ když [Dmi]si to [G7]bude [C]přát.
 {chorus}
 
 {start_of_verse}
-Hned [C]si dala se mno[C7]u rande
+Hned [C]si dala se [C7]mnou rande
 a [F]přišla přesně v [C]půl
 a dole teklo [Ami]Rio Grande,
 [D7]po něm měsíc [G7]plul.
@@ -66,10 +66,10 @@ ona byla milá, [A7]štíhlá, rovná,
 Od [C]těch dob svý stá[C7]do koní
 sem [F]vodím vždycky [C]pít
 a žiju jenom [Ami]pro ní
-a chtě[D7]l bych si ji [G7]vzít
+a [D7]chtěl bych si ji [G7]vzít
 
 Když [C]večer banjo [C7]ladím
-a zpí[F]vám si tu svo[C]u,
+a zpí[F]vám si tu [C]svou,
 tak pořád v duchu [A7]hladím
 tu [Dmi]růži [G7]voňavou. [C]
 {end_of_verse}

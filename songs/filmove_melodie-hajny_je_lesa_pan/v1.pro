@@ -10,12 +10,12 @@
 
 {start_of_verse}
 [D]Hajný je [F#]lesa [G]pán
-[Em]zvěří je milov[A7]án
+[Em]zvěří je milo[A7]ván
 [F#]hajný je lesa [Hm]král
 a [G]každý pytlák [A7]se ho vždycky [D]bál
 {end_of_verse}
 
-{start_of_verse: Rec}
+{start_of_verse: Rec.}
 [B]Co se děje? Les mi hoří?
 Nebo řádí kuny, tchoři?
 [D]Že by pytlák, lesní pych?
@@ -23,7 +23,8 @@ Já tu meškám v pantoflích!
 {end_of_verse}
 
 {start_of_verse}
-[B]Klidně si zůstaňte v domácí obuvi
+[B]Klidně si zůstaňte
+v domácí obuvi
 [G]klukům to nevadí,
 [A]dívky vás omluví
 {end_of_verse}
@@ -35,7 +36,7 @@ Já tu meškám v pantoflích!
 a [G]dejte nám [A7]je třeba jako [D]dar
 {end_of_verse}
 
-{start_of_verse: Rec}
+{start_of_verse: Rec.}
 [B]Sekerečku vem a zatni,
 copak to jde? Strom je státní!
 [D]Zadarmo se nezíská
@@ -43,7 +44,8 @@ z toho koukaj želízka
 {end_of_verse}
 
 {start_of_verse}
-[B]Slibuju za kluky, slibuju za holky
+[B]Slibuju za kluky,
+slibuju za holky
 [G]za každý strom dáme
 [A]sto malých do školky.
 {end_of_verse}

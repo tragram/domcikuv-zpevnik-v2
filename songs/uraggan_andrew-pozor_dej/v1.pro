@@ -13,10 +13,12 @@
 {end_of_interlude}
 
 {start_of_verse}
-[Em]Můžeš bejt every[Am]day[Hm]zhulenej A
-můžeš bejt každej den vykalenej Ale
-hlavně si velkej ten pozor dej abys nebyl nikdy
-takovej jak ten frajer libovej, kterej chodí plešatej
+[Em]Můžeš bejt every[Am]day [Hm]zhulenej
+A můžeš bejt každej den vykalenej
+Ale hlavně si velkej ten pozor dej
+abys nebyl nikdy takovej
+jak ten frajer libovej,
+kterej chodí plešatej
 {end_of_verse}
 
 {start_of_verse}
@@ -25,7 +27,8 @@ Věčně se naváží do lidí, no a
 Nenávidí a závidí, no a
 Za blbý kecy se nestydí, no tak
 Nácku plešatej, každej už ví to že
-Seš fakt ubohej, je-je-je-je je mi tě líto, no tak
+Seš fakt ubohej,
+je-je-je-je je mi tě líto, no tak
 {end_of_verse}
 
 {start_of_chorus}
@@ -45,7 +48,7 @@ Volej rastafarhai, rastafarhai
 Nevim kdo seš ale můžu ti slíbit
 Že to co ti řeknu se ti nebude líbit
 Každej se mejlí i já můžu chybit
-Ale nikdy ze to nesměj pykat cizí lidi
+Ale nikdy za to nesměj pykat cizí lidi
 {end_of_verse}
 
 {chorus}

@@ -13,7 +13,7 @@
 {start_of_verse}
 Zhluboka [C]dýchat, zhluboka [Ami]dýchat
 [G7]vypnout prsa [C]břicho zastrčit,
-zhluboka [C]dýchat, z hluboka [Ami]dýchat
+zhluboka [C]dýchat, zhluboka [Ami]dýchat
 [D7]raz, dva, [G7]tři.
 {end_of_verse}
 
@@ -53,7 +53,7 @@ zpěv je přeci [Cmi/G]ušlechtilý [G7]zjev.
 {start_of_chorus}
 A proto [C]nejlé[C#dim]pe se [Dmi]roza[G]ří
 [C]kdo na [Ami]jaře [Dmi]vesla[G]ří,
-[C]ryba [C7]ří [F]la,la[F#dim]la,
+[C]ryba [C7]ří [F]la, la[F#dim]la,
 [C]a v zá[G7]ři brusla[Gdim]ří
 [C]v prosin[G7]ci lyža[C]ří.
 {end_of_chorus}

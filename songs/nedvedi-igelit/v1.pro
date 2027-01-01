@@ -14,7 +14,7 @@
 [C]Ukrytý v stínu lesa, [G]igelit,
 to kdyby přišel k [F]ránu [C]déšť,
 pod hlavou boty, nůž,
-tát[G]ovu bundu šitou z maskáč[C]ů,
+tá[G]tovu bundu šitou z maská[C]čů,
 {end_of_verse}
 
 {start_of_verse}
@@ -32,7 +32,7 @@ hledaj' [F]normální [C]svět.
 {end_of_chorus}
 
 {start_of_verse}
-Ukr[C]ytý v stínu lesa, k [G]večeru
+[C]Ukrytý v stínu lesa, k [G]večeru
 znavený nohy [F]skládaj', [C]
 kytara zpívá o tom,
 [G]jak dřív bylo [C]líp,

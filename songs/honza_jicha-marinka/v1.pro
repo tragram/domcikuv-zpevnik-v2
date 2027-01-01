@@ -33,7 +33,6 @@ a [C#7]chce se mnou [G#]obeplout
 i [Hmi]Svatojánský [E]proud.
 {end_of_chorus}
 
-
 {start_of_verse}
 [Ami]Kolik jí tak [D]může být?
 [C]Prý má krásný [F]nový byt
@@ -45,7 +44,6 @@ na svoji kamarádku
 Světlou Karolinu,
 co prý už odpadla.
 {end_of_verse}
-
 
 {start_of_chorus}
 [G#]Ptala se mě [Cm]taky kdysi,
@@ -59,7 +57,6 @@ a proč po[C#7]řád vyklá[G#]dá
 o [Hmi]Karlu Má[E]chovi?
 {end_of_chorus}
 
-
 {start_of_verse}
 [Ami]Má dívka [D]je spanilá,
 jen [C]kdyby tak [F]prozradila,
@@ -71,7 +68,6 @@ byl nějaký Jáchym Ondřej Šlik,
 jenže před svatbou musel dát
 hlavu na špalek.
 {end_of_verse}
-
 
 {start_of_chorus}
 [G#]Děvče je to [Cm]půvabné
@@ -85,7 +81,6 @@ a [C#7]ve všech krizích [G#]zatím ho
 [Hmi]uhájil proti [E]všem.
 {end_of_chorus}
 
-
 {start_of_verse}
 [Ami]Je krasavice [D]po mámě,
 leč [C]informaci [F]nedá mně,
@@ -98,7 +93,6 @@ radši zdrhla do Prahy
 už před tím masakrem.
 {end_of_verse}
 
-
 {start_of_chorus}
 [G#]Mám dívku [Cm]jako obrázek
 a [D#7]neznám sice [G#]její věk,
@@ -110,7 +104,6 @@ tak [D#7]nechce zůstat [G#]samotná
 a [C#7]prosí mě, [G#]abych prý
 zkusil [Hmi]jí ochočit [E]psa.
 {end_of_chorus}
-
 
 {start_of_verse}
 [Ami]Umí navléct [D]korálky

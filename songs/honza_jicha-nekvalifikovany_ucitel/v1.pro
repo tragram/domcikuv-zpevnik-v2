@@ -13,8 +13,10 @@
 {start_of_chorus: R1}
 [C]Jsem kantor, mám na to talent
 těžko byste ke mně našli ekvivalent
-[F]ale začal jsem vadit, chtějí mě vystrnadit
-[C]mám kvůli nim svoje žáky i svou školu zradit?
+[F]ale začal jsem vadit,
+chtějí mě vystrnadit
+[C]mám kvůli nim svoje žáky
+i svou školu zradit?
 {end_of_chorus}
 
 {start_of_verse}
@@ -30,18 +32,20 @@ mám [F]milion hodin [G]bez nehody
 aby dívky neřekly: „ten má zas ránu“
 a [F]chlapcům co jsou nezvladatelní,
 [C]věnuji péči individuelní
+
 [G]mám rád žáky i žákyně a vždy po hodině
 [F]se ještě dobrovolně ptají
 [C]vyháním je kolem [Ami]desáté,
-co ještě čekát[F]e? [G]
+co ještě čeká[F]te? [G]
 Už jenom zuby, pusu, [C]hají.
 {end_of_verse}
 
 {start_of_chorus: R2}
 [G]Mám srdce na dlani
-a k učitelství přirozené nad[F]ání,
-tak ať mi [C]nebrání v té kuk[Ami]ani,
-[F]ten co pořád [G]novým zákonem se ohá[C]ní
+a k učitelství přirozené na[F]dání,
+tak ať mi [C]nebrání v té ku[Ami]kani,
+[F]ten co pořád
+[G]novým zákonem se ohá[C]ní
 {end_of_chorus}
 
 {start_of_verse}
@@ -49,10 +53,11 @@ tak ať mi [C]nebrání v té kuk[Ami]ani,
 a děti bez výjimky pozorné
 [F]Střídám postupy, držím si odstup i
 [C]blízkost, když je to důvěrné.
+
 [G]Mám rád žáky i žákyně
 a [F]mezi ně chodím i kvůli tobě
 [C]Škoda jen že Ámos v [Ami]zemi hnije
-[F]a obrací se v hro [G]bě, Marie [C]Terezie
+[F]a obrací se v hro[G]bě, Marie [C]Terezie
 {end_of_verse}
 
 {start_of_chorus: R2}

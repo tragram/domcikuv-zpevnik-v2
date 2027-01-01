@@ -51,7 +51,9 @@ Be[Ami]lieve [G]the [D]very [C]best[G]
 {end_of_verse}
 
 {chorus: R1}
+
 {chorus: R2}
+
 {start_of_chorus: Outro}
 [C]It's e[G]nough
 to [Emi]make kings [Emi/G]and [C]vagabonds[C/H]

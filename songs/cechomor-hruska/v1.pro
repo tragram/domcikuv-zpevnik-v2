@@ -12,12 +12,12 @@
 
 {start_of_verse}
 Sto[D]jí hruška v [A]širém poli
-vrš[D]ek se jí [G]zelená [A]
+vr[D]šek se jí [G]zelená [A]
 {end_of_verse}
 
 {start_of_chorus}
 𝄆 Pod [D]ní se [G]pase [A]kůň vra[Hmi]ný
-pa[D]se ho [A]má mil[D]á 𝄇
+pa[D]se ho [A]má mi[D]lá 𝄇
 {end_of_chorus}
 
 {start_of_verse}
@@ -27,7 +27,7 @@ z [D]večera [G]do [A]rána
 
 {start_of_chorus}
 𝄆 [D]Kam můj [G]milý [A]pojedete [Hmi]
-[D]já pojed[A]u s [D]váma 𝄇
+[D]já poje[A]du s [D]váma 𝄇
 {end_of_chorus}
 
 {start_of_verse}

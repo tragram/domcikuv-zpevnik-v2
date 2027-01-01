@@ -13,14 +13,17 @@
 {start_of_verse}
 [C]Bez tebe mám [G]jenom chvíli [C]dlouhou,
 naplněnou [G]spoustou divnejch [C]snů,
-v nich [F]starý [C]kostel [G]modlí [Ami]se mou [G]touhou
+v nich [F]starý [C]kostel
+[G]modlí [Ami]se mou [G]touhou
 [C]a já prosím: [F]nechte zvony [G]znít.
 {end_of_verse}
 
 {start_of_verse}
-[C]Chtěla bych znát [G]píseň hrozně dlo[C]uhou,
+[C]Chtěla bych znát
+[G]píseň hrozně [C]dlouhou,
 vyzpívat v ní [G]samotu mých [C]dnů,
-tys [F]naučil [C]mě [G]polovinu [Ami]pouhou [G]
+tys [F]naučil [C]mě
+[G]polovinu [Ami]pouhou [G]
 [C]a já prosím: [F]nechte zvony [G]znít.
 {end_of_verse}
 
@@ -30,9 +33,10 @@ tys [F]naučil [C]mě [G]polovinu [Ami]pouhou [G]
 {end_of_chorus}
 
 {start_of_verse}
-[C]Přijde jednou skl[G]adatel a [C]básník,
+[C]Přijde jednou [G]skladatel a [C]básník,
 kterej umí [G]sto divnejch snů [C]žít,
-má [F]píseň [C]bude [G]růst jak [Ami]křehkej [G]krápník
+má [F]píseň [C]bude [G]růst
+jak [Ami]křehkej [G]krápník
 [C]a já prosím: [F]nechte zvony [G]znít,
 𝄆 [C]a já prosím: [F]nechte zvony [G]znít. 𝄇
 {end_of_verse}

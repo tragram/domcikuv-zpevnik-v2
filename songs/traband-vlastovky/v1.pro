@@ -80,7 +80,9 @@ kdo čeká na [C]nás, na ná[Ami]vrat.
 {start_of_variant: replace_first_line}
 [Dmi]Tam v dalekých [Ami]krajích,
 {end_of_variant}
+
 {chorus: R1}
+
 {chorus: R1}
 
 {verse: Intro}

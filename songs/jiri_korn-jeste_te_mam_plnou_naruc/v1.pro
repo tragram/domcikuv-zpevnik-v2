@@ -10,7 +10,7 @@
 {illustrationId: jiri_korn-jeste_te_mam_plnou_naruc_gpt-4o-mini_v2_flux.1-dev}
 {promptId: jiri_korn-jeste_te_mam_plnou_naruc_gpt-4o-mini_v2}
 
-{start_of_interlude:Intro}
+{start_of_interlude: Intro}
 𝄆 [Em][Hm][C] 𝄇 (3x)
 {end_of_interlude}
 
@@ -39,7 +39,7 @@ slito[Emi]vání, přijď [Hmaj7]zítra [Emi]dřív [Hm][C]
 
 {start_of_verse}
 [Emi]Nemám [G]bez tebe [Hmi]stání,
-[D]nespím, [A]bdít mě nebav[C]ví,
+[D]nespím, [A]bdít mě neba[C]ví,
 {end_of_verse}
 
 {start_of_verse}
@@ -50,7 +50,7 @@ slito[Emi]vání, přijď [Hmaj7]zítra [Emi]dřív [Hm][C]
 {start_of_bridge}
 [C#dim7]A možná [C#msus4]jednou
 budeš si [A#dim7]přát,
-[Ami]abych [G]říkal [C]dál tisíc [H]krát
+[Ami]abych [G]říkal [C]dál tisíc[H]krát
 {end_of_bridge}
 
 {chorus}

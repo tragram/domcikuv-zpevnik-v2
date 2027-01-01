@@ -27,7 +27,7 @@ Hallelujah .....
 Your faith [G]was strong but you needed [Emi]proof
 You [G]saw her bathing on [Emi]the roof
 Her [C]beauty and the [D]moonlight [G]overthrew you
-She [G]tied you To a [C]kitchen cha[D]ir
+She [G]tied you to a [C]kitchen [D]chair
 She [Emi]broke your throne, and she [C]cut your hair
 And [D]from your lips she [H7]drew the [Emi]Hallelujah
 {end_of_verse}
@@ -38,7 +38,7 @@ And [D]from your lips she [H7]drew the [Emi]Hallelujah
 You say I took the name in vain
 I don't even know the name
 [C]But if I did, [D]well really, [G]what's it [D]to you?
-There's a blaze of light In every word
+There's a blaze of light in every word
 It doesn't matter which you heard
 The holy or the broken Hallelujah
 {end_of_verse}
@@ -49,7 +49,7 @@ The holy or the broken Hallelujah
 I [G]did my best, it [Emi]wasn't much
 I couldn't feel, so I tried to touch
 I've told the truth, I didn't come to fool you
-And even though It all went wrong
+And even though it all went wrong
 I'll stand before the Lord of Song
 With nothing on my tongue but Hallelujah
 {end_of_verse}

@@ -16,6 +16,7 @@ Nebojte vtipkuju, jen klidně pojďte sem.
 Já doufám jen, že máte [Gmi]všechno [B]připraveno,
 [Dmi]ó pé i dé pé pé, jak [Gmi]že bylo to [A7]jméno?
 {end_of_verse}
+
 {start_of_verse}
 [Dmi]Čé, čé, čé, nemám vás tu, nemám, člověče.
 Tik tak čas běží, tak mi život uteče.
@@ -28,6 +29,7 @@ Je to [Dmi]tak,
 mám v ruce štempl
 a ty jsi [F]tady ten, co platí,
 slovo [Gmi]jen a život ti převrátím
+
 [Dmi]vejpůl a celkem v tempu.
 Má máma [F]byla ke mně němá,
 otec [Gmi]přes koleno bral a teď mám
@@ -70,6 +72,7 @@ Od lidí seshora se [Gmi]všechno [B]na mě valí.
 Jó já mám [Dmi]štempl
 a ty si [F]odnes prázdný papír,
 ty to [Gmi]zvládneš, však jsme chlapi.
+
 [Dmi]Nejsem lempl,
 já nejsem lempl.
 Dobroděj, [F]spása lidských duší,

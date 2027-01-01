@@ -30,13 +30,14 @@ zatoulaný pes nevzal si ani kůrku
 {end_of_chorus}
 
 {start_of_interlude}
-
 {comment: Mezihra akordově jako sloka + refren}
 {end_of_interlude}
 
 {start_of_verse}
-[Am]Nad obzorem letí ptáci slepí [F]v záři [E]červán[Am]ků,
-moje duše, široširá stepi, [F]máš na [E]kahán[Am]ku.
+[Am]Nad obzorem letí ptáci slepí
+[F]v záři [E]červán[Am]ků,
+moje duše, široširá stepi,
+[F]máš na [E]kahán[Am]ku.
 {end_of_verse}
 
 {start_of_chorus}

@@ -10,10 +10,10 @@
 {illustrationId: jelen-jehnedy_gpt-5-mini_v5_dalle3}
 {promptId: jelen-jehnedy_gpt-5-mini_v5}
 
-{start_of_verse: Mezihra}
+{start_of_interlude: Mezihra}
 𝄆[D][G][G/D][A][G][A] 𝄇 (3x)
 [Hmi][Asus4][G]
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 [D]Bejval jsem temnej jak [G]bouřkovej [D]mrak,
@@ -36,7 +36,7 @@ vítr sníh prohání [G]nad jehně[A]dy,
 [Hmi]bylo nám dobře [A]a bude nám [D]líp.
 {end_of_chorus}
 
-{verse: Mezihra}
+{interlude: Mezihra}
 
 {start_of_verse}
 [D]Někdy bys rozdal svůj [G]poslední [D]dech,
@@ -73,4 +73,4 @@ můžeš [D]s čistým srdcem [A]spát.
 
 {chorus}
 
-{verse: Mezihra}
+{interlude: Mezihra}

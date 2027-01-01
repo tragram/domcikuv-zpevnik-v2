@@ -23,10 +23,15 @@ a [D7]nevracej se s vopicí,
 {end_of_verse}
 
 {start_of_chorus}
-Já [E7]šel, šel dál, baby, [A7]kam mě Pánbůh zval,
-já [E7]šel, šel dál, baby, a [D7]furt jen tancoval,
-na [A7]každý divný hranici, na [D7]policejní stanici
-[E7]hrál jsem jenom rock'n'roll for [A7]you.
+Já [E7]šel, šel dál, baby,
+[A7]kam mě Pánbůh zval,
+já [E7]šel, šel dál, baby,
+a [D7]furt jen tancoval,
+
+na [A7]každý divný hranici,
+na [D7]policejní stanici
+[E7]hrál jsem jenom
+rock'n'roll for [A7]you.
 {end_of_chorus}
 
 {start_of_interlude}
@@ -61,8 +66,9 @@ a [D7]nový ráno šacovat
 a [E7]do mě vždycky pustí silnej [A7]proud.
 {end_of_verse}
 
-{chorus}
+{start_of_variant: append_content}
+[E7]hrál jsem jenom
+rock'n'roll for [A7]you.
+{end_of_variant}
 
-{start_of_chorus:}
-+ [E7]hrál jsem jenom rock'n'roll for [A7]you.
-{end_of_chorus}
+{chorus}

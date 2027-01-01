@@ -42,6 +42,7 @@ a v [D]devět třicet v pondělí.
 [Em]leží pod mou postelí
 a [D]i když jsme to nechtěli,
 [G]oblíkáš se, pročpak asi?
+
 [Em]Hodiny se zastaví
 a v [D]devět třicet v pondělí
 jsem [G]sám.[C]
@@ -73,12 +74,13 @@ a v [D]devět třicet v pondělí.
 [Em]leží pod mou postelí
 a [D]i když jsme to nechtěli,
 [G]oblíkáš se, pročpak asi?
+
 [Em]Hodiny se zastaví
 a v [D]devět třicet v pondělí
-máš [G]těžky srdce a mokrý řasy
+máš [G]těžký srdce a mokrý řasy
 [Em]když vycházíš ze dveří
 tak [D]sama tomu nevěříš
-[G]ó-ó-ó-nenech se! [Em]ó-ó-óó[D]
-[G]ó-ó-ó-nenech se! [Em]ó-ó-óó[D]
+
+𝄆 [G]ó-ó-ó-nenech se! [Em]ó-ó-óó[D] 𝄇
 [G][C][G][C][G]
 {end_of_chorus}

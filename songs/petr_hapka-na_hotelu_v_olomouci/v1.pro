@@ -25,7 +25,7 @@ na hotelu [D]v Olomou[A]ci.
 {end_of_verse}
 
 {start_of_chorus}
-3x 𝄆 [Em]Na, [Hm]na, na…[D][A] 𝄇
+𝄆 [Em]Na, [Hm]na, na…[D][A] 𝄇 (3x)
 [Em]Na, na, [G]na… [D][A]
 {end_of_chorus}
 
@@ -62,7 +62,7 @@ na hotelu [D]v Olomou[A]ci.
 {comment: transpozice!}
 
 {start_of_chorus}
-3x 𝄆 [F#m]Na, [C#m]na, na…[E][H] 𝄇
+𝄆 [F#m]Na, [C#m]na, na…[E][H] 𝄇 (3x)
 [F#m]Na, na, [A]na… [E][H]
 {end_of_chorus}
 

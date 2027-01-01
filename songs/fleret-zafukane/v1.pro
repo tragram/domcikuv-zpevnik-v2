@@ -25,15 +25,16 @@
 {end_of_chorus}
 
 {start_of_verse}
-[Ami]Už vašu [Asus2]chalupu z [Ami]dálky vid[Asus2]ím,
+[Ami]Už vašu [Asus2]chalupu z [Ami]dálky vi[Asus2]dím,
 [Ami]srdce sa [C]ozvalo, [G]bit ho sly[Ami]ším,
-[C]snáď enom [G]pár kroků [G]mi zostáv[C]á,
+[C]snáď enom [G]pár kroků [G]mi zostá[C]vá,
 a [F]budu u [C]tvého [E]okénka [Ami]stát. [Asus2][Ami][Asus2]
 {end_of_verse}
 
 {start_of_variant: replace_last_line}
 Okénko k tobě je zafúkané.
 {end_of_variant}
+
 {chorus}
 
 {start_of_verse}
@@ -46,4 +47,5 @@ Okénko k tobě je zafúkané.
 {start_of_variant: replace_last_line}
 Mé stopy k tobě sú zafúkané.
 {end_of_variant}
+
 {chorus}

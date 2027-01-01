@@ -24,9 +24,10 @@
 
 {start_of_chorus}
 [G]Chtěli jsme lítat, [D]chtěli jsme zářit
-[Am]Nevěděli, co to vlastně zn[C]amená
+[Am]Nevěděli, co to vlastně [C]znamená
 [G]Teď opustíš mě, [D]nemůžu věřit
 [Am]Doba je ledová a [C]kamenná
+
 [G]Já zvednu kytku, [D]co tady leží
 [Am]A položím ji tobě [C]na polštář
 [G]Asi už tušíš, [D]oč tady běží
@@ -42,24 +43,15 @@
 
 {start_of_verse}
 [Em]Je to pár hodin [G]a ty už nejsi
-[D]Tak ti hraju sv[A]oje blues
+[D]Tak ti hraju [A]svoje blues
 [Em]Zapálím oheň, [G]otevřu víno
-[D]Slzy a vzpomínky mý kl[A]usem v klus
+[D]Slzy a vzpomínky mý [A]klusem v klus
 {end_of_verse}
 
 {start_of_interlude}
 𝄆 [F][G][F][G] 𝄇
 {end_of_interlude}
 
-{start_of_chorus}
-[G]Chtěli jsme lítat, [D]chtěli jsme zářit
-[Am]Nevěděli, co to vlastně zn[C]amená
-[G]Teď opustíš mě, [D]nemůžu věřit
-[Am]Doba je ledová a [C]kamenná
-[G]Já zvednu kytku, [D]co tady leží
-[Am]A položím ji tobě [C]na polštář
-[G]Asi už tušíš, [D]oč tady běží
-[Am]Nikdy nikam nikomu se [C]nedovoláš
-{end_of_chorus}
+{chorus}
 
 {chorus}

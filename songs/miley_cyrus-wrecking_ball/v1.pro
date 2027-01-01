@@ -17,12 +17,12 @@ We [Em]kissed, I fell [G]under your spell
 A [D]love no one could [C]deny
 {end_of_verse}
 
-{start_of_chorus: Prechorus}
+{start_of_bridge: Pre-chorus}
 [C]Don't you ever say [Em]I just walked away
 [G]I will always want [C]you
 [C]I can't live a lie, [Em]running for my life
 [G]I will always want [C]you
-{end_of_chorus}
+{end_of_bridge}
 
 {start_of_chorus}
 I came in like a [G]wrecking ball[D]
@@ -39,14 +39,14 @@ It [Em]slowly turned, you let me [G]burn
 And [D]now, we're ashes on the [C]ground
 {end_of_verse}
 
-{chorus: Prechorus}
+{bridge: Pre-chorus}
 
 {chorus}
 
 {start_of_bridge}
 [C]I never meant to start a [Em]war
 I just wanted you to let [G]me in
-And instead of usin[Hm]g force
+And instead of u[Hm]sing force
 I guess I should've let [C]you in
 
 I never meant to start [Em]a war
@@ -57,7 +57,7 @@ I guess I should've let [Hm]you in
 {end_of_bridge}
 
 {start_of_variant: append_content}
-Yeah, [Em]you wrec[C]k me
+Yeah, [Em]you [C]wreck me
 {end_of_variant}
 
 {chorus}

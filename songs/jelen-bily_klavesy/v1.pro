@@ -16,7 +16,8 @@
 {start_of_verse}
 [D]Do vlasů sednul ti motýl jak uvadlej [A]list
 [D]Najednou je z tebe knížka co nemůžu [A]číst
-[D]Po všech těch ránech kdy slunce nás nechtělo [A]znát
+[D]Po všech těch ránech
+kdy slunce nás nechtělo [A]znát
 [D]Po všech těch probdělejch nocích
 teď najednou [F#m7]mám jít [E]spát
 {end_of_verse}
@@ -30,7 +31,8 @@ jen na bílý [A]klávesy (áá-[D]áá)
 
 {start_of_verse}
 [D]Potmě si maluješ oči a upíjíš [A]čaj
-[D]Tanec co tvý prsty po létech nazpaměť [A]znaj
+[D]Tanec co tvý prsty
+po létech nazpaměť [A]znaj
 [D]I slunce se rozhodlo že se dnes roze[A]dní
 [D]Že ze všech těch probdělejch nocí
 je ta dneš[F#m]ní posle[E]dní
@@ -47,15 +49,14 @@ na čem tu zále[F#m]ží [E]
 [D]ty jsi to jediný [Hm]co tady smysl [F#m]má [E]
 {end_of_bridge}
 
-{start_of_chorus}
-[Hm]Chtěl jsem už do smrti [D]hrát
-jen na bílý [A]klávesy (áá-[D]áá)
-[Hm]zpívat si s tebou a [D]řvát
+{start_of_variant: replace_last_line}
 že život nás [A]neděsí! (áá-[D]áá)
-{end_of_chorus}
+{end_of_variant}
+
+{chorus}
 
 {start_of_variant: replace_last_line}
-{comment: 3x}𝄆 Že život nás [A]neděsí! (áá-[C#m]áá--[Hm]aa) 𝄇
+𝄆 Že život nás [A]neděsí! (áá-[C#m]áá--[Hm]aa) 𝄇 (3x)
 {end_of_variant}
 
 {chorus}

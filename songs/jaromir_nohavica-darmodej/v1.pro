@@ -39,8 +39,8 @@ na svoje [E7]otázky, otáz[Ami]ky.
 {end_of_verse}
 
 {start_of_chorus: R1}
-[Ami]Na [Emi]na na [C].. [G][Ami][F][F#dim][E7]
-[Ami]Na [Emi]na na [C].. [G][Ami][F][F#dim][E7]
+𝄆 [Ami]Na [Emi]na na [C]..
+[G][Ami][F][F#dim][E7] 𝄇
 {end_of_chorus}
 
 {start_of_verse}

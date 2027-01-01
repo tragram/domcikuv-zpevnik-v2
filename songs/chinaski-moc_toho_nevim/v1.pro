@@ -53,7 +53,7 @@ takže [E]vůbec nevim o co de[D]
 [A]Oblíkám se v klusu,
 kurva [F#mi]láhev od šampusu
 tak [E]to jsem teda dobrej grant
-(3x) 𝄆 [D]Třeba je to ženská
+𝄆 [D]Třeba je to ženská
 [E]na celej život
-a [F]nebo je to buze[A]rant .. 𝄇
+a [F]nebo je to buze[A]rant .. 𝄇 (3x)
 {end_of_verse}

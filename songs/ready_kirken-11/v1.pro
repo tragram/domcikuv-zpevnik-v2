@@ -11,16 +11,20 @@
 {promptId: ready_kirken-11_gpt-4o-mini_v1}
 
 {start_of_verse}
-[Ami]Už ani nedivím se, [Emi]jak věci otáčí se
+[Ami]Už ani nedivím se,
+[Emi]jak věci otáčí se
 [Ami]Z radosti splín si klidně [Emi]vrhá stín
-[G]Sám sebe nepoznávám, [Dmi]dobrovolně se vzdávám
+[G]Sám sebe nepoznávám,
+[Dmi]dobrovolně se vzdávám
 [G]Můj přítel strach už troubí [Dmi]na poplach
 {end_of_verse}
 
 {start_of_verse}
-[Ami]Člověk když nachází [Emi]se opět na známém místě
+[Ami]Člověk když nachází [Emi]se
+opět na známém místě
 [Ami]Výchozí bod mu vlastně přij[Emi]de vhod
-[G]Stačí tak strašně málo, [Dmi]aby se ukázalo
+[G]Stačí tak strašně málo,
+[Dmi]aby se ukázalo
 [F]Pro jedno [G]kvítí se slunce [A]nerozsvítí
 {end_of_verse}
 
@@ -32,16 +36,20 @@ A tam si budu jen tak [Dmi]žít a [F]snít
 {end_of_chorus}
 
 {start_of_verse}
-[Ami]Možná že štěstí mív[Emi]á, kdo to tak neprožívá
+[Ami]Možná že štěstí mí[Emi]vá,
+kdo to tak neprožívá
 [Ami]A možná ne, to ať skryté [Emi]zůstane
-[G]Najednou šanci dávám i [Dmi]nepatrným zprávám
+[G]Najednou šanci dávám
+i [Dmi]nepatrným zprávám
 [G]Hledaný klid teď toužím podp[Dmi]latit [G]
 {end_of_verse}
 
 {start_of_verse}
-[Ami]Co tentokrát mi chy[Emi]stá osud já optimista
+[Ami]Co tentokrát mi chy[Emi]stá
+osud já optimista
 [Ami]Doufám, že zachytí mě do [Emi]sítí
-[G]Stačí tak strašně málo, [Dmi]aby se ukázalo
+[G]Stačí tak strašně málo,
+[Dmi]aby se ukázalo
 [F]Pro jedno [G]kvítí se slunce [A]nerozsvítí
 {end_of_verse}
 

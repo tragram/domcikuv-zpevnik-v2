@@ -13,12 +13,12 @@
 [Ami]Když mě brali za [C]vojáka,
 [G]stříhali mě doho[C]la,
 [Dmi]vypadal jsem jako [Ami]blbec,
-[E]jak ti všichni dok[F]ola, [G]-la, [C]-la, [G]-la,
+[E]jak ti všichni do[F]kola, [G]-la, [C]-la, [G]-la,
 [Ami]jak ti všichni [E]dokola. [Ami]
 {end_of_verse}
 
 {start_of_verse}
-[Ami]Zavřeli mě do kas[C]áren,
+[Ami]Zavřeli mě do ka[C]sáren,
 [G]začali mě uči[C]ti,
 [Dmi]jak mám správný voják [Ami]býti
 a [E]svou zemi chrá[F]niti, [G]-ti, [C]-ti, [G]-ti,
@@ -26,10 +26,10 @@ a [Ami]svou zemi [E]chrániti. [Ami]
 {end_of_verse}
 
 {start_of_verse}
-[Ami]Na pokoji po več[C]erce
-ke [G]zdi jsem se přitul[C]il,
+[Ami]Na pokoji po ve[C]čerce
+ke [G]zdi jsem se přitu[C]lil,
 [Dmi]vzpomněl jsem si na svou [Ami]milou,
-[E]krásně jsem si zabuli[F]l, [G]-lil, [C]-lil, [G]-lil,
+[E]krásně jsem si zabu[F]lil, [G]-lil, [C]-lil, [G]-lil,
 [Ami]krásně jsem [E]si zabu[Ami]lil.
 {end_of_verse}
 
@@ -43,8 +43,8 @@ po [Dmi]chodbě furt někdo [Ami]chodil,
 
 {start_of_verse}
 [Ami]Neplačte, vy oči [C]moje,
-[G]ona za to nem[C]ohla,
-[Dmi]protože mladá holka lásku potř[Ami]ebuje,
+[G]ona za to ne[C]mohla,
+[Dmi]protože mladá holka lásku po[Ami]třebuje,
 [E]tak si k lásce pomo[F]hla, [G]-hla, [C]-hla, [G]-hla,
 [Ami]tak si k lásce [E]pomohla. [Ami]
 {end_of_verse}

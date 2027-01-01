@@ -12,14 +12,14 @@
 
 {start_of_verse}
 [Am7]Sedím na kolejích,
-[D7]které nikam neved[G]ou,[C][G]
+[D7]které nikam neve[G]dou,[C][G]
 [Am7]koukám na kopretinu,
-jak [D7]miluje se s lebed[G]ou,
+jak [D7]miluje se s lebe[G]dou,
 
 [Am7]Mraky vzaly slunce
-[D7]zase pod svou ochran[G]u, [Emi]
+[D7]zase pod svou ochra[G]nu, [Emi]
 [Am7]jen ty nejdeš, holka zlatá,
-[D7]kdypak já tě dostan[G]u? [D7]
+[D7]kdypak já tě dosta[G]nu? [D7]
 {end_of_verse}
 
 {start_of_chorus}
@@ -33,14 +33,14 @@ jdem zpátky do [Am7]lesů
 
 {start_of_verse}
 [Am7]Vlak nám včera ujel
-[D7]ze stanice do neb[G]e,[C][G]
+[D7]ze stanice do ne[G]be,[C][G]
 [Am7]málo jsi se snažil,
-[D7]málo šel jsi do seb[G]e,
+[D7]málo šel jsi do se[G]be,
 
 [Am7]Šel jsi vlastní cestou,
-[D7]a to se zrovna nenos[G]í, [Emi]
+[D7]a to se zrovna neno[G]sí, [Emi]
 [Am7]i pes, kterej chce přízeň,
-napřed [D7]svýho pána popros[G]í. [D7]
+napřed [D7]svýho pána popro[G]sí. [D7]
 {end_of_verse}
 
 {chorus}

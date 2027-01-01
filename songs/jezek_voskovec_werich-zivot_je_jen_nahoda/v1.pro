@@ -16,7 +16,8 @@ a [G]krás[A7]ná [Ami]hvěz[D7]da.
 
 [G]Proč že [As]se [A]mi [B]každou noc
 o [A]tom [As]jen [G]zdá, že [F#]ta [F]hvě[E]zda
-mi [A7]dá to štěstí, o němž [G]se mi [D7]ve dne jen [G]zdá.
+mi [A7]dá to štěstí,
+o němž [G]se mi [D7]ve dne jen [G]zdá.
 
 [Hmi]Zdání [F#]klame, mimo to [Hmi]každý [E7]sen,
 který v no[D]ci [G#dim]mí[A7]váme,
@@ -27,7 +28,7 @@ zažene [D]pří[C]ští [D7]den. [D7+]
 [G]Život je jen [C7]náhoda,
 [G]jednou jsi dole, jednou [G7]nahoře,
 [C]život plyne, [Cmi]jak voda,
-[Es7]a [G]smrt je [D7]jako moř[G]e, [D+]
+[Es7]a [G]smrt je [D7]jako mo[G]ře, [D+]
 {end_of_chorus}
 
 {start_of_chorus}

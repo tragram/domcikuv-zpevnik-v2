@@ -13,7 +13,8 @@
 {start_of_verse}
 [D]Máš má ovečko [A]dávno spát
 i [G]píseň ptáků [D]končí
-[D]kvůli nám přestal [A]vítr vát jen [G]můra zírá [D]zvenčí
+[D]kvůli nám přestal [A]vítr vát
+jen [G]můra zírá [D]zvenčí
 Já [A]znám její zášť tak [G]vyhledej skrýš
 zas [A]má bílej plášť a [G]v okně je [A]mříž
 {end_of_verse}

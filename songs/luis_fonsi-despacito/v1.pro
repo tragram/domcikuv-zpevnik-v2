@@ -11,9 +11,9 @@
 {promptId: luis_fonsi-despacito_gpt-4o-mini_v1}
 
 {start_of_verse: Intro}
-[Em]Si, sabes que ya llevo rato mir[C]ándote
-[G]Tengo que bailar contigo [D]hoy(DY)
-[Em]Vi, que tu mirada ya estaba llam[C]ándome
+[Em]Si, sabes que ya llevo rato mi[C]rándote
+[G]Tengo que bailar contigo [D]hoy (DY)
+[Em]Vi, que tu mirada ya estaba lla[C]mándome
 [G]Muéstrame el camino que yo [D]voy (oh)
 {end_of_verse}
 
@@ -31,22 +31,22 @@ Esto hay que tomarlo sin ningún a[D]puro
 
 {start_of_chorus}
 Despa[Em]cito
-Quiero respirar tu cuello desp[C]acito
+Quiero respirar tu cuello despa[C]cito
 Deja que te diga cosas al oí[G]do
 Para que te acuerdes si no estás con[D]migo
 
-Despac[Em]ito
+Despa[Em]cito
 Quiero desnudarte a besos despa[C]cito
 Firmo en las paredes de tu labe[G]rinto
 Y hacer de tu cuerpo todo un manus[D]crito
-Sube[D]sube sube, sube sube
+Sube [D]sube sube, sube sube
 {end_of_chorus}
 
 {start_of_bridge}
 [Em]Quiero ver bailar tu pelo
 Quiero ser tu [C]ritmo
 Que le enseñes a mi [G]boca
-Tus lugares favor[D]itos (favorito, favorito baby)
+Tus lugares favo[D]ritos (favorito, favorito baby)
 {end_of_bridge}
 
 {start_of_bridge}
@@ -58,8 +58,9 @@ Y que olvides tu ape[D]llido
 {start_of_verse: Rap}
 Si te pido un beso, ven [Em]dármelo
 Yo sé que estás pensándolo
-Llevo tiempo inte[C]ntándolo,
+Llevo tiempo inten[C]tándolo,
 Mami esto es dando y dándolo
+
 Sabes que tu [G]corazón
 conmigo te hace bom bom
 Sabes que esa [D]beba
@@ -77,20 +78,21 @@ Empezamos [D]lento, después salvaje
 {end_of_verse}
 
 {start_of_bridge}
-Pasito a pas[Em]ito, suave suavecito
-Nos vamos pega[C]ndo, poquito a poquito
+Pasito a pa[Em]sito, suave suavecito
+Nos vamos pe[C]gando, poquito a poquito
 Cuando tú me [G]besas, con esa destreza
 Veo que eres [D]malicia, con delicadeza
 {end_of_bridge}
 
 {start_of_bridge}
 Pasito a pa[Em]sito, suave suavecito
-Nos vamos peg[C]ando, poquito a poquito
+Nos vamos pe[C]gando, poquito a poquito
 Y es que esa [G]belleza, es un rompecabezas
 Pero pa' mon[D]tarlo aquí tengo la pieza
 {end_of_bridge}
 
 {chorus}
+
 {start_of_chorus}
-[D]Despac[Em]ito
+[D]Despa[Em]cito
 {end_of_chorus}

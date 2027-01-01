@@ -27,7 +27,7 @@ Trpaj[E]zlík rubá do skály svým [G]kovem,
 {start_of_verse}
 Muž se [E]prokopá do jámy [G]lvové,
 zlo tam [A]číhá, nejsou zprávy [E]nové.
-Světlo [E]zhasne, ghůlové se [G]řítí,
+Světlo [E]zhasne, ghúlové se [G]řítí,
 trpa[A]slík je [G]pěkně [E]v řiti.
 {end_of_verse}
 

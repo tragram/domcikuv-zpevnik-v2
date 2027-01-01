@@ -14,7 +14,7 @@
 [G]Siis, kui ma üks[Hm]inda jään,
 [C]kõikjal vaid tuimust ja üksk[G]õiksust [D]näen.
 [G]Näib, et ei ho[Hm]oli maailm
-[C]sellest, kui kellelgi ku[G]rb on, ja [D]külm.[C]
+[C]sellest, kui kellelgi [G]kurb on, ja [D]külm.[C]
 {end_of_verse}
 
 {start_of_verse}
@@ -33,7 +33,7 @@
 
 {start_of_verse}
 [G]Siis, kui mul hä[Hm]sti on kõik,
-[C]päev on kui peotordi roo[G]siga lõi[D]k.
+[C]päev on kui peotordi roo[G]siga [D]lõik.
 Vaid si[G]is teeb rõ[Hm]õmu see õis,
 [C]kui teda jagada tei[G]ega võ[D]in.[C]
 {end_of_verse}
@@ -54,15 +54,15 @@ Vaid si[G]is teeb rõ[Hm]õmu see õis,
 {end_of_verse}
 
 {start_of_chorus}
-[A]Sõbrad, mu [E]kallid, ma ig[F#m]atsen[C#m]teid,
-[D]jagatult su[A]urem on[E]rõõm.
-[A]Jagatud kur[E]busest ri[F#m]ismed vaid[C#m]jäid,
-[D]murest jäi väi[A]kene[E]sõõm.
+[A]Sõbrad, mu [E]kallid, ma ig[F#m]atsen [C#m]teid,
+[D]jagatult su[A]urem on [E]rõõm.
+[A]Jagatud kur[E]busest ri[F#m]ismed vaid [C#m]jäid,
+[D]murest jäi väi[A]kene [E]sõõm.
 {end_of_chorus}
 
 {start_of_verse}
 [F#m]Läidame küü[E]nlad ja ka[D]minap[A]uud –
-[F#m]jälle on[D]valge ja[E]soe.
+[F#m]jälle on [D]valge ja [E]soe.
 [E]Täidame klaasid ja kastame suud,
-𝄆 [D]koos olles[A]mured ei[E]loe 𝄇 (3x)
+𝄆 [D]koos olles [A]mured ei [E]loe 𝄇 (3x)
 {end_of_verse}

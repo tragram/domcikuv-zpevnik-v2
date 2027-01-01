@@ -13,17 +13,21 @@
 [E][A][F#][H]
 {end_of_interlude}
 
-{start_of_verse}
-[E]Chlapeček [C]brečí, [E]nesmíš ho [C#]hladit
-[E]Když ho budeš [A]hladit, [F#]tak ho můžeš [H]zabít
+{start_of_verse: V1}
+[E]Chlapeček [C]brečí,
+[E]nesmíš ho [C#]hladit
+[E]Když ho budeš [A]hladit,
+[F#]tak ho můžeš [H]zabít
 {end_of_verse}
 
-{start_of_verse}
-[E]Seš víla [C]lipís, [E]máš bílý [C#]auto
-[E]Všechny nás [A]vozíš, a [F#]to máme [H]za to
+{start_of_verse: V2}
+[E]Seš víla [C]lipís,
+[E]máš bílý [C#]auto
+[E]Všechny nás [A]vozíš,
+a [F#]to máme [H]za to
 {end_of_verse}
 
-{start_of_bridge: Pre}
+{start_of_bridge: Pre-chorus}
 [E]Že známe [C]heslo[E], [C#]
 [E]že známe [A]heslo[F#], [H]
 [E][F#][C]Lipís mi kája! [E][F#][C]
@@ -43,25 +47,19 @@ nejlepší nohy ma[A]minky, maminky
 
 {interlude}
 
-{start_of_verse}
-[E]Chlapeček [C]brečí, [E]nesmíš ho [C#]hladit
-[E]Když ho budeš [A]hladit, [F#]tak ho můžeš [H]zabít
-{end_of_verse}
+{verse: V1}
 
-{start_of_verse}
-[E]Seš víla [C]lipís, [E]máš bílý [C#]auto
-[E]Všechny nás [A]vozíš, a [F#]to máme [H]za to
-{end_of_verse}
+{verse: V2}
 
-{bridge: Pre}
+{bridge: Pre-chorus}
 
 {chorus}
 
 {chorus}
 
 {start_of_chorus: R2}
-[E]Devatenáseto[D]smdesátdva..[G]. [A]
-[E]devatená[D]setosmdesátd[G]va..[A].
+[E]Devatenátset[D]osmdesátdva...[G][A]
+[E]devatenát[D]setosmdesát[G]dva...[A]
 {end_of_chorus}
 
 {chorus}

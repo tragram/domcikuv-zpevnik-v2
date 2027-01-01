@@ -39,8 +39,7 @@ To be [Dmi]near you to be [C]free. [G7]
 {end_of_verse}
 
 {start_of_bridge}
-Oh Lord, to be [Dmi]near you, [C]to be [G7]free.
-Oh Lord, to be [Dmi]near you, [C]to be [G7]free,
-Oh Lord, to be [Dmi]near you, [C]to be [G7]free,
+𝄆 Oh Lord, to be [Dmi]near you,
+[C]to be [G7]free, 𝄇 (3x)
 [G#maj7]Oh [Cmaj7]Lord.
 {end_of_bridge}

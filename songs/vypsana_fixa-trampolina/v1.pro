@@ -15,8 +15,9 @@
 {start_of_verse}
 [Am]V pokoji [C]je [G]tma
 a [F]taky v něm hraje muž s [D]tamburínou
-[Am]nějak se [C]rozehr[G]ál
+[Am]nějak se [C]roze[G]hrál
 a [F]vyčaroval klauna s [D]trampolínou
+
 [Am]dal mi [C]kočičí [G]oči
 a [F]po stole se roztekly [D]ciferníky
 [F]nemohlo to jen tak [D]skončit
@@ -24,10 +25,12 @@ a [F]po stole se roztekly [D]ciferníky
 {end_of_verse}
 
 {start_of_chorus}
-Chci [Am]zařvat, běžet, [C]letět, pak tě [G]obejmout
+Chci [Am]zařvat, běžet,
+[C]letět, pak tě [G]obejmout
 a [F]málokdo to [Am]chápe
 že je [C]někde něco [G]nade mnou
 a [F]klaun pro to [Am]skáče
+
 zařvat, [C]běžet, letět, [G]obejmout
 a [F]málokdo to [Am]chápe
 že je [C]někde něco [G]nade mnou
@@ -45,6 +48,7 @@ A [F]klaun pro to [Am*]
 a [F]taky v něm hraje muž s [D]tamburínou
 [Am]zahání [C]cizí [G]hlas
 [F]co říkal z kouta [D]jsem u tebe doma
+
 [Am]dal mi [C]kočičí [G]oči
 a [F]po stole se roztekly [D]ciferníky
 [F]nemohlo to jen tak [D]skončit
@@ -52,14 +56,19 @@ a [F]po stole se roztekly [D]ciferníky
 {end_of_verse}
 
 {start_of_chorus}
-Chci [Am]zařvat, běžet, [C]letět, pak tě [G]obejmout
+Chci [Am]zařvat, běžet,
+[C]letět, pak tě [G]obejmout
 a [F]málokdo to [Am]chápe
 že je [C]někde něco [G]nade mnou
 a [F]klaun pro to [Am]skáče
+
 zařvat, [C]běžet, letět, [G]obejmout
 a [F]málokdo to [Am]chápe
 že je [C]někde něco [G]nade mnou
 a [F]klaun pro to [Am]skáče.[C]
-𝄆 A [G]kyselý hrozny [F]nejsou hrozný [Am]skáče.[C] 𝄇 (3x)
-A [G]kyselý hrozny [F]nejsou hrozný [Am][C][G]
+
+𝄆 A [G]kyselý hrozny
+[F]nejsou hrozný [Am]skáče.[C] 𝄇 (3x)
+A [G]kyselý hrozny
+[F]nejsou hrozný [Am][C][G]
 {end_of_chorus}

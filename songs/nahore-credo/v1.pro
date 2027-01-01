@@ -3,17 +3,17 @@
 {key: E}
 {capo: 2}
 {tempo: 95}
-{language: other}
+{language: czech}
 {time: 2/4}
 {illustrationId: nahore-credo_gpt-4o-mini_v2_flux.1-dev}
 {promptId: nahore-credo_gpt-4o-mini_v2}
 
-{start_of_verse: Intro}
+{start_of_interlude: Intro}
 [Ami][H][E][Ami]
 [F][Ami][Ddim][C#]
 [Ami][H][E][Ami]
 [F][E][Ami]
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 [Ami]Tak rád bych [H]brečel, [E]tak se [Ami]směju,
@@ -34,22 +34,22 @@
 [Dmi]a nikdy [E]nepřestat se [Dmi]ptát.
 {end_of_chorus}
 
-{verse: Intro}
+{interlude: Intro}
 
 {start_of_verse}
 [Ami]Dokud se do [H]mě [E]nedá [Ami]zima,
 [F]zůstanu [Ami]hledět [Ddim]do [E]oblak.
-[Ami]Snad jsem tu [H]správně,[E]mezi [Ami]svýma.
+[Ami]Snad jsem tu [H]správně, [E]mezi [Ami]svýma.
 [F]Nebo mi [E]dávno ujel [Ami]vlak?
 
 [E]Vždyť je to jedno, už se [Ami]stmívá
 [G]a každá [C]cesta je [E]šedá teď.
-[Dmi]Rozcestích [E]nikdy[Ami]neu[D]bývá
+[Dmi]Rozcestích [E]nikdy [Ami]neu[D]bývá
 [F]a všechny [E]znám je [Ami]nazpaměť.
 {end_of_verse}
 
 {start_of_bridge}
-[F]Se strachem, [C]s láskou, [E]se záv[Ami]istí,
+[F]Se strachem, [C]s láskou, [E]se zá[Ami]vistí,
 [F]bloudit snad [C]budu na sto [E]let.
 [F]Vás se však [C]neptám, [E]jsem si [Ami]jistý,
 [F]že máte vlastní [E]odpověď.
@@ -58,6 +58,7 @@
 {start_of_variant: replace_last_line}
 [Dmi]A nikdy [E]nepřestat se
 {end_of_variant}
+
 {chorus}
 
 {chorus}

@@ -11,7 +11,7 @@
 {promptId: propadleek-opozdilec_gemini-3.5-flash-lite_v9}
 
 {start_of_interlude}
-𝄆 [Hmi][A][G][F#][Hmi] 𝄇 4x
+𝄆 [Hmi][A][G][F#][Hmi] 𝄇 (4x)
 {end_of_interlude}
 
 {start_of_verse}
@@ -64,6 +64,7 @@ a já zas [G]nemám
 [Hmi]Ono se to blbě [A]vysvětluje
 ale [G]dneska to vážně
 [F#]moje chyba ne[Hmi]ní.
+
 [Hmi][A]([Asus4])[A][G]Když budík [F#]nezazvo[Hmi]ní
 [Hmi][A]([Asus4])[A][G][F#][Hmi]
 {end_of_verse}
@@ -77,7 +78,7 @@ ale [G]dneska to vážně
 [G]probírala [F#]parabo[Hmi]la.
 
 [Hmi]Vlastně jsem [A]promeškal
-[G]všechny [F#]hodiny ra[Hmi]nní
+[G]všechny [F#]hodiny ran[Hmi]ní
 [Hmi]a proto [A]teď mám
 [G]mezery [F#]ve vzdělá[Hmi]ní.
 

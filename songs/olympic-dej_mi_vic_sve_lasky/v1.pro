@@ -11,7 +11,7 @@
 {promptId: olympic-dej_mi_vic_sve_lasky_gpt-4o-mini_v1}
 
 {start_of_verse}
-[Ami]Vymyslel jsem spoustu napadů, [C]aů,
+[Ami]Vymyslel jsem spoustu nápadů, [C]aů,
 co [Ami]podporujou hloupou nála[G7]du, [E7]aů,
 [Ami]hodit klíče do kanálu,
 [D]sjet po zadku [Dmi]holou skálu,
@@ -23,7 +23,7 @@ v [Ami]noci chodit [E7]strašit do [Ami]hradu[E]
 v [Ami]bílé plachtě chodím poza[G7]du, [E7]aů,
 [Ami]úplně melancholicky,
 s [D]citem pro věc [Dmi]jako vždycky
-[Ami]vyrábím tu [E7]hradní záh[Ami]adu, [G7]aů
+[Ami]vyrábím tu [E7]hradní zá[Ami]hadu, [G7]aů
 {end_of_verse}
 
 {start_of_chorus}
@@ -43,7 +43,7 @@ tvé [C]vlásky, [E7]aů.
 mi [Ami]dokonale zvednul nála[G]du, [E7]aů,
 [Ami]natrhám ti sedmikrásky,
 [D]tebe celou s [Dmi]tvými vlásky
-[Ami]zamknu si na [E]sedm záp[Ami]adů, [G]aů
+[Ami]zamknu si na [E]sedm zá[Ami]padů, [G]aů
 {end_of_verse}
 
 {start_of_variant: append_content}

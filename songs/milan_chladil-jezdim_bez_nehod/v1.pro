@@ -12,9 +12,9 @@
 
 {start_of_verse}
 Dva roky [C]jezdím bez nehod,
-s větrem se honím [C#dim]o zá-[Dmi7]vod.
+s větrem se honím [C#dim]o zá[Dmi7]vod.
 [G7]Na moje [Dmi7]obu[C#dim]tí
-je [Dmi7]spolehnu-tí [C#dim]
+je [Dmi7]spolehnutí [C#dim]
 a [Dmi7]motor má vždy [G7]správný [C]chod.
 {end_of_verse}
 

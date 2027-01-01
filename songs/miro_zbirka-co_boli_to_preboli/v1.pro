@@ -21,8 +21,8 @@
 {end_of_verse}
 
 {start_of_chorus: R1}
-[Dm]Tie tajomst[C]vá[F], pod hlad[A7]ino[Dm]u,
-[Dm]chcem v Tebe [C]nájs[F]ť, ale s [A7]ino[Dm]u.
+[Dm]Tie tajomst[C]vá[F], pod hla[A7]di[Dm]nou,
+[Dm]chcem v Tebe [C]nájs[F]ť, ale s [A7]i[Dm]nou.
 {end_of_chorus}
 
 {start_of_verse}
@@ -38,13 +38,15 @@
 {end_of_verse}
 
 {start_of_chorus: R2}
-[Dm]To tajemst[C]ví[F], pod hlad[A7]ino[Dm]u,
-[Dm]hledáš už [C]dá[F]l, někde s [A7]jino[Dm]u.
+[Dm]To tajemst[C]ví[F], pod hla[A7]di[Dm]nou,
+[Dm]hledáš už [C]dá[F]l, někde s [A7]ji[Dm]nou.
 {end_of_chorus}
 
 {start_of_bridge}
-[Dm]Smutek šel [Gm]sám se smíchem [Dm]spát [Gm][A7][Dm]
-[Dm]a z člunu [Gm]víc už nejde [Dm]brát. [Gm][A7][Dm]
+[Dm]Smutek šel [Gm]sám se smíchem [Dm]spát
+[Gm][A7][Dm]
+[Dm]a z člunu [Gm]víc už nejde [Dm]brát.
+[Gm][A7][Dm]
 {end_of_bridge}
 
 {start_of_verse}
@@ -60,7 +62,7 @@
 {end_of_verse}
 
 {start_of_chorus: R3}
-[Dm]Tie tajoms[C]tv[F]á, pod hlad[A7]ino[Dm]u,
-[Dm]hledáš už [C]rá[F]d, někde s [A7]jino[Dm]u,
-[Dm]někde s [A7]jino[Dm]u. [A][Dm]
+[Dm]Tie tajoms[C]tv[F]á, pod hla[A7]di[Dm]nou,
+[Dm]hledáš už [C]rá[F]d, někde s [A7]ji[Dm]nou,
+[Dm]někde s [A7]ji[Dm]nou. [A][Dm]
 {end_of_chorus}

@@ -12,7 +12,7 @@
 
 {start_of_verse}
 [Hmi]Zpí[A]vám [Gmaj]ptákům
-a [F#mi7]zvlášť holub[Hmi]ům,
+a [F#mi7]zvlášť holu[Hmi]bům,
 [Hmi]stá[A]val [Gmaj]v údolí
 [F#mi7]mém starý [Hmi]dům.
 [D]Ptá[A]ků [D]houf zalé[A]tal ke kro[D]vům,
@@ -62,9 +62,9 @@ ztra[F#mi7]cené údo[Hmi]lí.
 
 {chorus}
 
-{start_of_chorus}
+{start_of_verse}
 [Hmi]Zpí[A]vám [Gmaj]ptákům
-a [F#mi7]zvlášť holub[Hmi]ům,
+a [F#mi7]zvlášť holu[Hmi]bům,
 [Hmi]stá[A]val [Gmaj]v údolí
 [F#mi7]mém starý [Hmi]dům.
-{end_of_chorus}
+{end_of_verse}

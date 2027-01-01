@@ -11,14 +11,14 @@
 
 {start_of_verse}
 V [Ami]ponurém osvětlení [G]gotického [Ami]sálu
-[C]kupčíci vyděšení [Dmi]hledí do mis[E]álů
+[C]kupčíci vyděšení [Dmi]hledí do mi[E]sálů
 [Ami]a houfec [F]mordýřů si [G]žádá požeh[C]nání, [G]
 𝄆 [Dmi]vždyť první [Ami]z rytířů je [E7]Veličenstvo [Ami]Kat. 𝄇
 {end_of_verse}
 
 {start_of_verse}
 [Ami]Kněz-ďábel, co mši slouží, z [G]oprátky má [Ami]štolu,
-[C]pod fialovou komží [Dmi]láhev vitr[E]iolu,
+[C]pod fialovou komží [Dmi]láhev vi[E]triolu,
 [Ami]pach síry [F]z hmoždířů [G]se valí k rudé [C]kápi [G]
 𝄆 [Dmi]prvního z [Ami]rytířů, hle: [E7]Veličenstvo [Ami]Kat. 𝄇
 {end_of_verse}

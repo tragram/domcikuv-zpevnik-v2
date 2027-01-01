@@ -15,8 +15,7 @@ tak se vracím [Dmi]k svýmu nádra[Em]ží,
 abych šel zas [C]dál,
 přede mnou [F]stíny se [G7]plouží
 a [Ami]nad krajinou [Adim]krouží,
-podivnej [Dmi]pták, [Emi]
-pták nebo [C]mrak.
+podivnej [Dmi]pták, [Emi]pták nebo [C]mrak.
 {end_of_verse}
 
 {start_of_chorus}
@@ -24,10 +23,12 @@ pták nebo [C]mrak.
 ať [Emi]vidíš kousek [C]světa,
 vzít do dlaně [Dmi]dálku,
 [Emi]zase [Dmi]jednou [C]zkus.
+
 Telegrafní [Dmi]dráty,
 [Emi]hrajou [Dmi]Ti už [C]léta,
 to nekonečně [Dmi]dlou[Ebm]hý
 [Em]mono[Ebm]tón[Dm]ní [C]blues,
+
 [C]je ráno, je ráno, nohama [Dmi]stí[Ebm]ráš
 [Em]rosu na [Ebm]ko[Dm]le[C]jích.
 {end_of_chorus}
@@ -39,7 +40,7 @@ co si radši [Dm]počkaj' až se [Em]stmí
 a pak šlapou [C]dál,
 po kolejích [F]táhnou [G7]bosí
 a [Am]na špagátu [Adim]nosí,
-celej svůj [Dm]dům,[Em]deku a [C]rum.
+celej svůj [Dm]dům, [Em]deku a [C]rum.
 {end_of_verse}
 
 {start_of_variant: append_content}

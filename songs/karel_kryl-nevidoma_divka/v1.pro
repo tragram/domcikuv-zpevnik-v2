@@ -11,7 +11,7 @@
 
 {start_of_verse}
 V [C]zahradě [Dmi]za cihlovou [C]zídkou, [Dmi]
-[C]popsanou v [Dmi]slavných výroč[C]ích, [Dmi]
+[C]popsanou v [Dmi]slavných výro[C]čích, [Dmi]
 [C]sedává [Dmi]na podzim [E]na trávě [Ami]před besídkou
 [F]děvčátko s [G]páskou na [E]očích.
 {end_of_verse}

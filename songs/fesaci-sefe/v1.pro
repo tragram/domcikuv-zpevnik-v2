@@ -18,10 +18,12 @@ teď nesmím ani projít vážni[D]cí.
 {end_of_verse}
 
 {start_of_chorus}
-[D]Šéfe, [G]tak pusť mě zpátky [D]ke koním
+[D]Šéfe, [G]tak pusť mě
+zpátky [D]ke koním
 Šéfe, už [G]jiného nic [D]neumím.
 [A]Dej mi ještě naposledy [D]šanci,
-[A]přestal jsem pít - zas mám v rukou [G]cit,
+[A]přestal jsem pít -
+zas mám v rukou [G]cit,
 tak nech mě [D]na start jít.
 {end_of_chorus}
 
@@ -37,7 +39,7 @@ kde jiní mého koně [D]sedlají?
 {start_of_verse}
 [D]Když se Démon zabil na [G]proutí,
 říkali mi, svět se ne[D]zhroutí.
-ale já ten pocit nemoh' [G]snést.,
+ale já ten pocit nemoh' [G]snést,
 že jsem ho měl tenkrát jinak [D]vést.
 {end_of_verse}
 

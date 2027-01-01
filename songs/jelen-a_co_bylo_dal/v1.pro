@@ -7,9 +7,9 @@
 {illustrationId: jelen-a_co_bylo_dal_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: jelen-a_co_bylo_dal_gpt-5.4-mini_v7}
 
-{start_of_verse:Intro}
+{start_of_interlude: Intro}
 [Ami][Dmi][G][C][Ami]
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 Někdy si [Ami]říkám, jestli ještě znáš mý [Dmi]jméno,
@@ -35,7 +35,7 @@ A co bylo [C]dál, jenom [Ami]vítr,
 {start_of_verse}
 V uších mi [Ami]pořád zněly tvoje něžný [Dmi]věty,
 a do vla[G]sů ti sedal bílej [C]sníh, [Ami]
-z oblohy če[Ami]rný jak díra mezi [Dmi]světy,
+z oblohy čer[Ami]ný jak díra mezi [Dmi]světy,
 se na mě [E]snášel a studil na dla[Ami]ních. [G]
 {end_of_verse}
 

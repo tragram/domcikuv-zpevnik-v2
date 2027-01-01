@@ -53,7 +53,7 @@ Tady je [Ami]každá [C]rada velmi [G]drahá.[E7]
 
 {bridge}
 
-{start_of_verse}
+{start_of_verse: V3}
 Hledá se [Ami]žena, mladá [G]slečna,
 hledá se [F]žena nebez[G]pečná.
 Ráno [Ami]líná, v noci [C]věčná,
@@ -66,11 +66,6 @@ jenom [G]ona to může být.
 
 {bridge}
 
-{start_of_verse}
-Hledá se [Ami]žena, mladá [G]slečna,
-hledá se [F]žena nebez[G]pečná.
-Ráno [Ami]líná, v noci [C]věčná,
-jenom [G]ona to může být.
-{end_of_verse}
+{verse: V3}
 
 {bridge}

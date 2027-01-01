@@ -11,10 +11,10 @@
 {promptId: lihova-jesterice_gpt-5-mini_v4}
 
 {start_of_chorus}
-[G]Zatracená ještěřice ta nás mohla
-[D7]kousnout, ta nás mohla kousnout, ta nás mohla
-[G]kousnout kdyby jsme se jí nebáli mohli jsme si
-[D7]zazpívat a nebo taky zatančit a nebo taky [G]šoustnout
+[G]Zatracená ještěřice ta nás mohla [D7]kousnout,
+ta nás mohla kousnout, ta nás mohla [G]kousnout
+kdyby jsme se jí nebáli mohli jsme si [D7]zazpívat
+a nebo taky zatančit a nebo taky [G]šoustnout
 {end_of_chorus}
 
 {start_of_verse}

@@ -12,7 +12,8 @@
 {comment: Rytmus 4/4, svižně}
 
 {start_of_interlude}
-[C][F], [C][F], [Dm][F][C], [Dm][F][C]
+𝄆 [C][F] 𝄇
+𝄆 [Dm][F][C] 𝄇
 {end_of_interlude}
 
 {start_of_verse}

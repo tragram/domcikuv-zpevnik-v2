@@ -22,7 +22,7 @@
 
 {start_of_verse: 2}
 [D]Mám [Dsus2]rád [D]na [Dsus4]lou[D]ce [Dsus2]kví[D5]tí,
-[D]mám [Dsus2]rád, [D]když [Dsus4]slu[D]nce [Dsus2]sví[D5]tí,
+[D]mám [Dsus2]rád, [D]když [Dsus4]slun[D]ce [Dsus2]sví[D5]tí,
 prostě [C]já [Hm]mám [Am]rád léto [D]s tebou.
 {end_of_verse}
 
@@ -75,7 +75,7 @@ nám vnikne do srdcí,
 
 Já [A]chválím letní slunce čas
 a všechno kolem nás,
-tak si [G]říkám, svět je nádhe[D]rný.
+tak si [G]říkám, svět je nádher[D]ný.
 {end_of_chorus}
 
 {start_of_verse: 5}

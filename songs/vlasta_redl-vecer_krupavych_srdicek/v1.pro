@@ -15,10 +15,11 @@
 na [D9]talířku [H7]křupky,
 [Em]musel jsem se zasmát tomu,
 [Gm6]co má [Asus4]být [A7]dál,[A]
+
 [D]ta křupavá srdíčka
 a [D9]zapálená [H7]svíčka
 mi [Em]prozradily, že zas nejde o víc
-než o [Asus4]zaběhaný [A]rit[D]uál.
+než o [Asus4]zaběhaný [A]ri[D]tuál.
 {end_of_verse}
 
 {start_of_chorus: R1}
@@ -26,6 +27,7 @@ Tak to má [G]být,
 a sklenku [C]vína na dobrou [D]noc,
 k tomu pár [G]vět o tom,
 jak [Cmaj7]vzácný jsem host[D],
+
 tak to má [G]být,
 když tma [Cmaj7]nad městem
 převezme [Cm]moc
@@ -38,9 +40,10 @@ a chce se [Hm]žít,
 a [D9]pytlík na [H7]tabák,
 [Em]dopil jsem a vstal,
 že bude [Gm6]líp to dnes [Asus4]vzdát,[A7][A]
+
 a tys' mi [D]sáhla dlaní na čelo,
 v tu chvíli [D9]moc ti to [H7]slušelo
-a nav[Em]íc venku trochu pršelo,
+a na[Em]víc venku trochu pršelo,
 a tak jsem [A7]zůstal, a [D]rád.
 {end_of_verse}
 
@@ -48,7 +51,8 @@ a tak jsem [A7]zůstal, a [D]rád.
 To se přece [G]nedělá,
 chtít [C]víc, než dá se [D]dát,
 to není [G]fér,
-hrát podle [Cmaj7]vlastních pravide[D]l,
+hrát podle [Cmaj7]vlastních pravi[D]del,
+
 to není [G]fér,
 chtít jít, [Cmaj7]když je čas [Cm]spát
 a chce se [Hm]létat,
@@ -60,6 +64,7 @@ a chce se [Hm]létat,
 [D9]až mi z nich vyšla [H7]osmička,
 [Em]hle, nekonečno ze dvou malých
 [Gm6]vypečených [Asus4]nul,[A7][A]
+
 a ty jsi [D]bez váhání sáhla jen
 a špičku [D9]dovnitř [H7]otočila ven
 a vzniklo [Em]srdce z malých srdíček,

@@ -10,8 +10,8 @@
 {illustrationId: nirvana-where_did_you_sleep_last_night_gpt-4o-mini_v1_flux.1-dev}
 {promptId: nirvana-where_did_you_sleep_last_night_gpt-4o-mini_v1}
 
-{start_of_verse}
-[E5]My girl, my girl, don'[A]t lie [G]to me
+{start_of_verse: V1}
+[E5]My girl, my girl, [A]don't lie [G]to me
 Tell me [H]where did you [H/F#]sleep last [E5]night
 [E5]In the pines, in the pines,
 where the [A]sun don't ever [G]shine
@@ -33,22 +33,10 @@ Just [H]about a [H/F#]mile from [E5]here
 But his [H]body [H/F#]never was [E5]found
 {end_of_verse}
 
-{start_of_verse}
-[E5]My girl, my girl, don'[A]t lie [G]to me
-Tell me [H]where did you [H/F#]sleep last [E5]night
-[E5]In the pines, in the pines,
-where the [A]sun don't ever [G]shine
-I would [H]shiver the [H/F#]whole night [E5]through
-{end_of_verse}
+{verse: V1}
 
 {chorus}
 
-{start_of_verse}
-[E5]My girl, my girl, don'[A]t lie [G]to me
-Tell me [H]where did you [H/F#]sleep last [E5]night
-[E5]In the pines, in the pines,
-where the [A]sun don't ever [G]shine
-I would [H]shiver the [H/F#]whole night [E5]through
-{end_of_verse}
+{verse: V1}
 
 {chorus}

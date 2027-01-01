@@ -14,7 +14,7 @@
 Ten [C]den, co vítr [D]listí z města [G]svál,
 můj [C]džíp se vracel, [D]jako by se [Emi]bál,
 že [C]asfaltový [D]moře odliv [G]má
-a [C]stáj že svýho [D]koně nepozn[E]á.
+a [C]stáj že svýho [D]koně nepo[E]zná.
 {end_of_verse}
 
 {start_of_chorus}
@@ -27,13 +27,13 @@ Tenkrát, [G]když jsi mi, Terezo,
 řekla, že ráda mě [D]máš,
 tenkrát [Ami]ptal jsem se, Terezo,
 kolik mi polibků [Emi]dáš
-naposl[D]ed, naposl[G]ed.
+napo[D]sled, napo[G]sled.
 {end_of_chorus}
 
 {start_of_verse}
 Já [C]z dálky viděl [D]město v slunci [G]stát
 a [C]dál jsem se jen [D]s hrůzou mohl [Emi]ptát,
-proč [C]vítr mlátí [D]spoustou oken[G]ic,
+proč [C]vítr mlátí [D]spoustou oke[G]nic,
 proč [C]jsou v ulici [D]auta, jinak [E]nic?
 {end_of_verse}
 

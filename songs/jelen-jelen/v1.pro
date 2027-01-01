@@ -15,6 +15,7 @@
 [C5]od podzima listí[D5],
 [D5]mraky místo ptáků
 [C5]krouží nad Závistí[D5],
+
 [D5]kdyby jsi se někdy
 [C5]ke mně chtěla vrátit[D5],
 [D5]nesměla bys, lásko,
@@ -23,20 +24,21 @@
 
 {start_of_chorus}
 [Dm]Zabil jsem v lese [C]jele[F]na,
-bez nenávisti, [C]bez jmén[Dm]a,
+bez nenávisti, [C]bez jmé[Dm]na,
 [Dm]když přišel dolů k [C]řece [F]pít,
 krev teče do vody, [C]v srdci [Dm]klid.
 {end_of_chorus}
 
-{start_of_verse}
+{start_of_interlude}
 𝄆 [Dm][C][F][C][Dm] 𝄇
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 [D5]Voda teče k moři,
 [C5]po kamenech skáče[D5],
 [D5]jednou hráze boří.
 [C5]Jindy tiše pláče[D5].
+
 [D5]Někdy mám ten pocit,
 [C5]I když roky plynou[D5].
 [D5]Že vidím tvůj odraz,
@@ -50,6 +52,7 @@ krev teče do vody, [C]v srdci [Dm]klid.
 [C5]listí od podzima[D5].
 [D5]Čas se někam ztrácí,
 [C5]brzo bude zima[D5].
+
 [D5]Svět přikryje ticho,
 [C5]tečka za příběhem[D5].
 [D5]Kdo pozná, čí kosti,
@@ -65,6 +68,6 @@ když přišel dolů k [D]řece [G]pít,
 krev teče do vody, v [D]srdci [Em]klid.
 {end_of_chorus}
 
-{start_of_verse}
+{start_of_interlude}
 𝄆 [Em][D][G][D][Em] 𝄇
-{end_of_verse}
+{end_of_interlude}

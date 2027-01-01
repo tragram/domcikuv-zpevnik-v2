@@ -48,6 +48,6 @@ Someone [E]good.
 {chorus}
 
 {start_of_verse: Outro}
-4x 𝄆 [C#m]You're going to [G]reap
-just what you [D]sow. [D/C#][D/H][A] 𝄇
+𝄆 [C#m]You're going to [G]reap
+just what you [D]sow. [D/C#][D/H][A] 𝄇 (4x)
 {end_of_verse}

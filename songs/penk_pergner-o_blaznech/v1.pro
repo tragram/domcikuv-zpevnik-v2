@@ -12,7 +12,7 @@
 
 {start_of_verse}
 [E]Nevěř lidem, když jsou jak [H]psi,
-v boudá[A]ch, tlous[E]tnou
+v bou[A]dách, tlous[E]tnou
 [E]pro ně je víra míň než [H]kost,
 [A]pro níž [E]kousnou
 {end_of_verse}

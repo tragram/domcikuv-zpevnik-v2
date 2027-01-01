@@ -22,7 +22,7 @@ co tě [Dmaj7]volá do daleka.
 Když [F#m7]vyhoříš v něm [E]
 jak [Hm7]supernova,[Dadd9]
 [F#m7]nezapomeň[E]
-[Hm7]zas a znova[Dadd9],že ...
+[Hm7]zas a znova[Dadd9], že ...
 {end_of_verse}
 
 {start_of_chorus}
@@ -48,7 +48,7 @@ tam, kde [Dmaj7]touhy neroztály.
 [F#m7]A když padnem [E]
 [Hm7]z výšky dolů,[Dadd9]
 [F#m7]nezapomeň [E]
-[Hm7]zas a znovu[Dadd9],že ...
+[Hm7]zas a znovu[Dadd9], že ...
 {end_of_verse}
 
 {chorus}

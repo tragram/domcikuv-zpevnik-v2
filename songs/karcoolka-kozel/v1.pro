@@ -69,8 +69,8 @@ Jedééém…
 {chorus}
 
 {comment: Pohoda, klídeček tichoučko...}
-{comment: Nádech --> Lavina se řítí rychle!!!}
 
+{comment: Nádech --> Lavina se řítí rychle!!!}
 
 {start_of_verse: V3}
 [D]Lavina se řítí,

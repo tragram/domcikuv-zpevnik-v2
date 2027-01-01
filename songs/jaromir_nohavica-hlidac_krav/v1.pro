@@ -11,7 +11,7 @@
 {promptId: jaromir_nohavica-hlidac_krav_gpt-6.1-terra_v7}
 
 {start_of_verse}
-Kdy[D]ž jsem byl malý, říkali mi naši:
+[D]Když jsem byl malý, říkali mi naši:
 "Dobře se uč a jez chytrou kaši,
 [G]až jednou vyrosteš, [A]budeš doktorem [D]práv,
 {end_of_verse}
@@ -19,7 +19,7 @@ Kdy[D]ž jsem byl malý, říkali mi naši:
 {start_of_verse}
 Takový doktor sedí pěkně v suchu,
 bere velký peníze a škrábe se v uchu,"
-[G]já jim ale na to řek':"Chc[A]i být hlídačem [D]krav."
+[G]já jim ale na to řek': "[A]Chci být hlídačem [D]krav."
 {end_of_verse}
 
 {start_of_chorus}

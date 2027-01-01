@@ -60,7 +60,7 @@ Ei [F]tätä poikoo märkyys haittaa
 
 {start_of_verse}
 [Dmi][C][Dmi][Ami7][Dmi][F][Ami7][Dmi][Ami7][Dmi]
-4x Strč prst skrz krk
+𝄆 Strč prst skrz krk 𝄇 (4x)
 
-4x Nezaželezilo-li se železo
+𝄆 Nezaželezilo-li se železo 𝄇 (4x)
 {end_of_verse}

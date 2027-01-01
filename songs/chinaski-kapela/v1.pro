@@ -19,14 +19,17 @@ nebo ta [A]tvoje. [G]
 [D]Důležitý je co [A]bude dál,
 snad [Hmi]kapely kterejch se
 jaktě[G]živ nikdo z vás nenadál
-[D]už navždy [A]spolu pod knutou [G]rock'n'rollu.
+[D]už navždy [A]spolu
+pod knutou [G]rock'n'rollu.
 {end_of_verse}
 
 {start_of_chorus: R1}
 [Hmi]Třeba ta naše [A]kapela
-je [G]možná ta, co se [D]nikdy nepropadne
+je [G]možná ta,
+co se [D]nikdy nepropadne
 nebo [G]jo kdo [D]ví
-[A]a to je na tom [Hmi]to hezký a tutový,
+[A]a to je na tom
+[Hmi]to hezký a tutový,
 [D]že každej ví [A]kulový.
 {end_of_chorus}
 
@@ -51,18 +54,23 @@ pomalu [G]mizí hvězdy
 [D]minulé [A]dekády [G]
 
 [D]Důležitý je [A]co bude dál
-snad [Hmi]pět kaťáků v kulturáku a [G]v léťě festival
+snad [Hmi]pět kaťáků v kulturáku
+a [G]v létě festival
 [D]už navždy [A]spolu
 pod knutou [G]rock'n'rollu.
 {end_of_verse}
 
-{chorus: R1} (tvoje)
+{start_of_variant: replace_first_line}
+[Hmi]Třeba ta tvoje [A]kapela
+{end_of_variant}
+
+{chorus: R1}
 
 {start_of_chorus: R2}
-[Hmi]Slyšel jsem včer[A]a kapelu
-dobro[G]u tak, že [D]vypadly mi
+[Hmi]Slyšel jsem vče[A]ra kapelu
+do[G]brou tak, že [D]vypadly mi
 málem uši [G]z důlků [D]
-[A]a to jsem slyšel jeno[Hmi]m půlku
+[A]a to jsem slyšel je[Hmi]nom půlku
 [G]Takže [D]vím kulo[A]vý. [G]
 [G]Zase [D]vím kulový[A].
 {end_of_chorus}

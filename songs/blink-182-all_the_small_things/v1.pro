@@ -10,19 +10,23 @@
 {illustrationId: blink-182-all_the_small_things_gpt-4o-mini_v1_flux.1-dev}
 {promptId: blink-182-all_the_small_things_gpt-4o-mini_v1}
 
-{start_of_verse}
+{start_of_verse: V1}
 [C]All the [G]small things
 [F]True care, [G]truth brings
 [C]I'll take [G]one lift
 [F]Your ride [G]best trip
+
 [C]Always [G]I know
 [F]you'll be [G]at my show
-[C]Watching, [G]waiting, [F]commise[G]rating
+[C]Watching, [G]waiting,
+[F]commise[G]rating
 {end_of_verse}
 
 {start_of_chorus}
-[C]Say it ain't [G]so, I will not [F]go,
-Turn the lights [G]off, Carry me [C]home
+[C]Say it ain't [G]so,
+I will not [F]go,
+Turn the lights [G]off,
+Carry me [C]home
 [C][G][F][C]
 Na, [G]na... [F][C]
 {end_of_chorus}
@@ -34,23 +38,19 @@ Na, [G]na... [F][C]
 [F]Surprises, [G]let me know she cares
 {end_of_verse}
 
-
-{start_of_verse}
-[C]All the [G]small things
-[F]True care, [G]truth brings
-[C]I'll take [G]one lift
-[F]Your ride [G]best trip
-[C]Always [G]I know
-[F]you'll be [G]at my show
-[C]Watching, [G]waiting, [F]commise[G]rating
-{end_of_verse}
+{verse: V1}
 
 {chorus}
 
 {start_of_chorus}
-[C]Say it ain't so, I will not [G]go,
-Turn the lights [F]off, Carry me [C]home
-Keep your head still, I'll be your [G]thrill,
-The night will go [F]on, the night will go [F]on,
+[C]Say it ain't so,
+I will not [G]go,
+Turn the lights [F]off,
+Carry me [C]home
+
+Keep your head still,
+I'll be your [G]thrill,
+The night will go [F]on,
+the night will go [F]on,
 My little wind[C]mill
 {end_of_chorus}

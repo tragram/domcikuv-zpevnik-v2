@@ -12,15 +12,20 @@
 
 {start_of_verse}
 Zejtra [G]mám zejtra [Hm]mám svůj [Em]den [D]
-zejtra se mi [C]splní moje tajný [Hm]přání můj [Am]sen [D]
-dlouho tě [G]znám dlouho tě [Hm]znám mám tě [Em]rád [D]
-uvidím tě [C]zas uslyším tvůj [Hm]hlas [Am]možná [D]
+zejtra se mi [C]splní
+moje tajný [Hm]přání můj [Am]sen [D]
+dlouho tě [G]znám dlouho tě [Hm]znám
+mám tě [Em]rád [D]
+uvidím tě [C]zas
+uslyším tvůj [Hm]hlas [Am]možná [D]
 {end_of_verse}
 
 {start_of_verse}
 Zejtra [G]mám zejtra [Hm]mám svůj [Em]den [D]
-asi to tak [C]bude je to cejtit [Hm]všude je to cejtit [Am]všude [D]
-všude [G]tam kam se podí[Hm]vám něco z tebe [Em]mám [D]
+asi to tak [C]bude
+je to cejtit [Hm]všude je to cejtit [Am]všude [D]
+všude [G]tam kam se podí[Hm]vám
+něco z tebe [Em]mám [D]
 {end_of_verse}
 
 {start_of_bridge}
@@ -36,8 +41,10 @@ zejtra tě [Em]máááá[G]ám
 
 {start_of_verse}
 Zejtra [G]mám zejtra [Hm]mám svůj [Em]den [D]
-zejtra se mi [C]splní moje tajný [Hm]přání můj [Am]sen [D]
-všude [G]tam kam se [Hm]podívám něco z tebe [Em]mám [D]
+zejtra se mi [C]splní
+moje tajný [Hm]přání můj [Am]sen [D]
+všude [G]tam kam se [Hm]podívám
+něco z tebe [Em]mám [D]
 {end_of_verse}
 
 {start_of_bridge}

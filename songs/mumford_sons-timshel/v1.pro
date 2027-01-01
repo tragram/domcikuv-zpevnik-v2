@@ -39,5 +39,6 @@ His ladder to the [G]stars
 {start_of_bridge}
 And [C]I [G]will [Em]tell [C]the [G]night
 [C]Whis[G]per, [Em]"Lose [C]your [G]sight"
-But [C]I [G]can't [Em]move [C]the [G]moun[C]tains for [G]you
+But [C]I [G]can't [Em]move
+[C]the [G]moun[C]tains for [G]you
 {end_of_bridge}

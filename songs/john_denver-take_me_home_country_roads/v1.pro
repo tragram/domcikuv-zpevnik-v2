@@ -14,7 +14,8 @@
 [D]Almost heaven [Hmi]West Virginia
 [A]Blue Ridge Mountains, [G]Shenandoah [D]river
 life is old there [Hmi]older than the trees
-[A]younger than the mountains, [G]blowing like a [D]breeze.
+[A]younger than the mountains,
+[G]blowing like a [D]breeze.
 {end_of_verse}
 
 {start_of_chorus}
@@ -28,7 +29,8 @@ take me [G]home country [D]roads.
 [D]All my memories [Hmi]gather round her,
 [A]Miner's lady, [G]stranger to [D]blue water.
 Dark and dusty [Hmi]painted on the sky,
-[A]misty taste of moonshine [G]teardrops in my [D]eyes.
+[A]misty taste of moonshine
+[G]teardrops in my [D]eyes.
 {end_of_verse}
 
 {start_of_bridge}
@@ -37,8 +39,8 @@ in the [D]morning hours she calls me
 the [G]radio [D]reminds me
 of my [A]home far away
 
-And [Hmi]driving down the
-[C]road I get [G]feeling that I [D]should
+And [Hmi]driving down the [C]road
+I get [G]feeling that I [D]should
 have been home [A]yesterday, yester[A7]day.
 {end_of_bridge}
 

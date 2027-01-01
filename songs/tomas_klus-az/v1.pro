@@ -13,16 +13,16 @@
 {end_of_interlude}
 
 {start_of_verse}
-[Em]Až rozpustím [A]dým a k tomu sko[D]nčí další [G]den,
+[Em]Až rozpustím [A]dým a k tomu skon[D]čí další [G]den,
 tak půjdem [Em]oba [A]domů za tím [D]svým [G]štěstím. [Em]
-Jsem kolemjd[A]oucí z davu, sou[D]část osudu [G]
-a budu [Em]tebou [A]znovu osln[D]ěn.
+Jsem kolem[A]jdoucí z davu, sou[D]část osudu [G]
+a budu [Em]tebou [A]znovu osl[D]něn.
 {end_of_verse}
 
 {start_of_verse}
-[Em]Až rozpustíš [A]si vlasy, zít[D]řek bude tmo[G]u, asi. [Em]
+[Em]Až rozpustíš [A]si vlasy, zít[D]řek bude [G]tmou, asi. [Em]
 Jednou je bu[A]du česat [D]já. Jsou [G]plný krásy. [Em]
-Otevřu [A]okno, aby [D]všechno bylo [G]bíž, tady. [Em][A]
+Otevřu [A]okno, aby [D]všechno bylo [G]blíž, tady. [Em][A]
 Vždyť víš[D].
 {end_of_verse}
 

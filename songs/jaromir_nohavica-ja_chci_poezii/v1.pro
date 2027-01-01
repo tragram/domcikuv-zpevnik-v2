@@ -16,6 +16,7 @@ proč se mnou [Ami]nikdo nechce diskutovat
 [D7]o sonetech Karla [G]Hynka Máchy,
 to bych se [Ami]vážně nezlobil
 roze[Adim]bírat s tebou Máchův tro[H7]chej
+
 Jenomže [Emi]ty chceš podpis nebo fotku na mobil,
 a když bych ti ho [Ami]nedal,
 tak jsem frajer plochej[H7]
@@ -34,6 +35,7 @@ proč se mnou [Ami]nikdo nechce rozebírat
 [D7]jakou nejlíp koupit [G]maringotku,
 chtěl bych [Ami]běžet letním šerem
 nafu[Adim]kovat její čtyři [H7]kola
+
 Zapřáhnout [Emi]koně a pak zmizet
 někam do [Ami]daleka jižním směrem
 kde se jedí banány a pije [H7]Coca-Cola
@@ -46,6 +48,7 @@ kde se jedí banány a pije [H7]Coca-Cola
 aby to [Ami]šlo, aby to [D7]hrálo, aby to [G]fungovalo,
 já ale [Ami]nejsem Mikuláš
 já nejsem [Adim]agent české kampe[H7]ličky
+
 Klidně [Emi]ti dám dvacku na guláš
 a tobě hodím stovku do kra[Ami]bičky
 na všecky ty dětské domovy a na Afriku

@@ -25,8 +25,8 @@ osmý den [D]schází nám
 {end_of_verse}
 
 {start_of_chorus}
-[A]Tužku nemít [G]nic mi nepov[D]íš,
-[A]řekni prosím [G]aspoň přísl[D]oví
+[A]Tužku nemít [G]nic mi nepo[D]víš,
+[A]řekni prosím [G]aspoň pří[D]sloví
 [A]osmý den je [G]nutný já to [Emi]vím,
 [G]sedm nocí [Emi]spíš jen [D]spíš [G]vždy [D]spíš
 {end_of_chorus}
@@ -38,8 +38,8 @@ mlčky naše láska pomi[G]ne
 osmý den [D]scházel nám
 {end_of_verse}
 
-
 {start_of_variant: append_content}
 Vždyť [D]víš.
 {end_of_variant}
+
 {chorus}

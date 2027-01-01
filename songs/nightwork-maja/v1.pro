@@ -13,7 +13,8 @@
 {start_of_verse}
 [Fm][D#][C#][C]
 [Fm][D#][C#][C]
-Dum ba dum mba pa dum ba dum pa... tu du du du
+Dum ba dum mba pa
+dum ba dum pa... tu du du du
 [Fm]Maja [D#]Maja [C#]Maja [C]Maja
 {end_of_verse}
 
@@ -25,28 +26,35 @@ Dum ba dum mba pa dum ba dum pa... tu du du du
 {end_of_verse}
 
 {start_of_chorus}
-Z něj každé [Fm]ráno vylétává včelka [D#]Mája,
+Z něj každé [Fm]ráno
+vylétává včelka [D#]Mája,
 [C#]malá uličnice včelka [C]Mája.
-Z něj každé [Fm]ráno vylétává včelka [D#]Mája,
+Z něj každé [Fm]ráno
+vylétává včelka [D#]Mája,
 [C#]naše kamarádka včelka [C]Má-jajajaja
 {end_of_chorus}
 
 {start_of_verse}
 [Fm][D#][C#][C]
-Dum ba dum mba pa dum / Maja, Maja, Maja, Maja
+Dum ba dum mba pa dum
+Maja, Maja, Maja, Maja
 {end_of_verse}
 
 {start_of_verse}
 [Fm]Učení páni [D#]zkušení,
-[C#]já bych Vám rád teď [C]podotknul, nul, nul, nul, nul.
+[C#]já bych Vám rád teď [C]podotknul,
+nul, nul, nul, nul.
 [Fm]Nikdo z Vás nemá [D#]tušení,
 [C#]že v dálce stojí [C]malý úl.
 {end_of_verse}
 
 {start_of_chorus}
-Z něj každé [Fm]ráno vylétává včelka [D#]Mája,
+Z něj každé [Fm]ráno
+vylétává včelka [D#]Mája,
 [C#]malá uličnice včelka [C]Mája
-Z něj každé [Fm]ráno vylétává [D#]Mája, Mája ja ja ja
+
+Z něj každé [Fm]ráno
+vylétává [D#]Mája, Mája ja ja ja
 [C#]naše kamarádka včelka [C]Má-
 radadydap tap tada tadydy...
 [Fm]Maja, [D#]Maja, [C#]Maja, [C]Maja
@@ -56,5 +64,5 @@ radadydap tap tada tadydy...
 [Fm][D#][C#][C]
 La pa pa padadam
 [Fm]Maja [D#]Maja [C#]Maja [C]Maja...
-Respekt,[Fm]Respekt Maja [D#][C#][C]
+Respekt, [Fm]Respekt Maja [D#][C#][C]
 {end_of_verse}

@@ -48,7 +48,7 @@ Co děti... [E Riff ]mají si kde [A]hrát?
 
 {start_of_chorus}
 [E Riff]Co děti... mají si kde [A]hrát
-𝄆 [E Riff]...mají si kde [A]hrát 𝄇 (3X)
+𝄆 [E Riff]...mají si kde [A]hrát 𝄇 (3x)
 [E Riff]
 [A]
 {end_of_chorus}

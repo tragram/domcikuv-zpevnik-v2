@@ -12,14 +12,14 @@
 [Dmi][Am7][Gm7][A7]
 {end_of_interlude}
 
-{start_of_verse}
+{start_of_verse: V1}
 Jó, to se [Dmi]ptáci vznesli vysoko
 že nohy [Gm7]do medu se bořily
 a ticho [Am7]šumělo a vonělo
 a koňak [Gm7]bryndal na mý peřiny
 {end_of_verse}
 
-{start_of_verse}
+{start_of_verse: V2}
 Jó, to mi [Dmi]v srdci bylo divoko
 a budík [Am7]nepočítal vteřiny
 v hlavě to [Gm7]blejskalo a dunělo
@@ -42,19 +42,9 @@ tak [A]vypij aspoň deci
 
 {interlude}
 
-{start_of_verse}
-Jó, to se [Dmi]ptáci vznesli vysoko
-že nohy [Gm7]do medu se bořily
-a ticho [Am7]šumělo a vonělo
-a koňak [Gm7]bryndal na mý peřiny
-{end_of_verse}
+{verse: V1}
 
-{start_of_verse}
-Jó, to mi [Dmi]v srdci bylo divoko
-a budík [Am7]nepočítal vteřiny
-v hlavě to [Gm7]blejskalo a dunělo
-a prsty [A]do duší se nořily
-{end_of_verse}
+{verse: V2}
 
 {bridge}
 

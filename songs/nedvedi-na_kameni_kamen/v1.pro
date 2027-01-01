@@ -10,18 +10,18 @@
 
 {start_of_verse}
 Jako [C]suchej, starej strom,
-jako vš[Fmaj7]eničící hrom,
-jak v poli tr[C]áva
+jako [Fmaj7]všeničící hrom,
+jak v poli [C]tráva
 připa[C]dá mi ten náš svět, plnej [Fmaj7]řečí,
 a čím [Ami]víc, tím [G]líp se [C]mám.
 {end_of_verse}
 
 {start_of_chorus}
 Budem [Fmaj7]o něco se rvát,
-až tu [Ami]nezůstane stá[G]t
+až tu [Ami]nezůstane [G]stát
 na kameni [C]kámen,[C]
 a jestli [Fmaj7]není žádnej Bůh,
-tak nás [Ami]vezme země - vz[G]duch,
+tak nás [Ami]vezme země - [G]vzduch,
 no, a potom [C]amen.[C]
 {end_of_chorus}
 

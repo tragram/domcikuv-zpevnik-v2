@@ -20,7 +20,7 @@ Vystřel a [Em]nabij [C]
 {start_of_chorus}
 [Am]Když stříbro měníš v cín
 [C]Pak láska v heroin se [G]změní
-[F]V propadlišti krá[C]s
+[F]V propadlišti [C]krás
 [Am]A lačnost gilotin
 Po [C]nocích bezelstných
 Už [G]cení [F]zuby na [C]nás
@@ -31,14 +31,16 @@ Tak zrušte [D]čas
 [G]V noci bloudím tmou
 [D]A hledám tvoji zář
 Snad se [Em]to změní
-Jsi nejlepší, kterou zn[C]ám
+Jsi nejlepší, kterou [C]znám
+
 Jak [G]vůně sladkejch vín
 Tvá [D]ústa od malin
-Do mýho sn[Em]ění
-Jsi nejlepší kterou zn[C]ám
+Do mýho [Em]snění
+Jsi nejlepší kterou [C]znám
 {end_of_verse}
 
-{start_of_variant: replace_last_line}
+{start_of_variant: replace_last_n_lines: 2}
+Už [G]cení [F]zuby na [C]nás
 {end_of_variant}
 
 {chorus}

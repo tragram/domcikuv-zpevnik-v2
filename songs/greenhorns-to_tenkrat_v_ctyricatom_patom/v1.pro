@@ -33,7 +33,8 @@ To tenkrát v čtyřicátom [A]pátom,
 když Plzeň osvobodil [E]Patton
 s tanky a [E]děly, na jeepech bílý hvězdy [A]měli,
 jak pestrý krovky tančily holky ze Ško[E]dovky
-a místní [E]krásky zpívaly sborem: [A]"Škoda [D]lásky..."[A][E][A]
+a místní [E]krásky
+zpívaly sborem: [A]"Škoda [D]lásky..."[A][E][A]
 {end_of_chorus}
 
 {start_of_verse}
@@ -49,17 +50,22 @@ však jen [D]do tý doby, než mu přišla holka ze školy,
 [A]Šel do sborovny a u Marxových spisů
 [D]řek' tý úče, že jí dává kuli z dějepisu
 a [A]jestli chce, takže jí [F]uká[E]že ten [A]otoman,
-[A]kde seděli tenkát ti hoši v parkách,
+[A]kde seděli tenkrát ti hoši v parkách,
 [D]o coca-cole snili a horkejch párkách,
 já [A]o tom zpívám song, [F]ač je to [E]téma na [A]román.
 {end_of_verse}
 
-{start_of_variant: replace_first_line}
+{start_of_chorus: R2}
 Já [A]trvám na tom, že Plzeň osvobodil [E]Patton
-{end_of_variant}
-{chorus}
+s tanky a [E]děly, na jeepech bílý hvězdy [A]měli,
+jak pestrý krovky tančily holky ze Ško[E]dovky
+a místní [E]krásky
+zpívaly sborem: [A]"Škoda [D]lásky..."[A][E][A]
+{end_of_chorus}
 
-{start_of_variant: replace_last_line}
-A místní [E]krásky zpívaly sborem: [A]"Roll out the [D]Barrels..."[A][E][A]
+{start_of_variant: replace_last_n_lines: 2}
+A místní [E]krásky
+zpívaly sborem: [A]"Roll out the [D]Barrels..."[A][E][A]
 {end_of_variant}
+
 {chorus}

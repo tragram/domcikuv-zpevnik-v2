@@ -13,7 +13,7 @@
 {start_of_verse}
 Cesta je [Ami]prach a [G]štěrk
 a [Dmi]udusaná [Ami]hlína
-[C]a šedé [F]šmouhy [G7]kreslí do vlas[C]ů.
+[C]a šedé [F]šmouhy [G7]kreslí do vla[C]sů.
 𝄆 A z hvězdných [Dmi]drah má [G]šperk,
 co [C]kamením se [E]spíná
 a [Ami]pírka [G]touhy z [Emi]křídel [Ami]Pegasů. 𝄇
@@ -22,7 +22,7 @@ a [Ami]pírka [G]touhy z [Emi]křídel [Ami]Pegasů. 𝄇
 {start_of_verse}
 Cesta je [Ami]bič, je [G]zlá,
 jak [Dmi]pouliční [Ami]dáma,
-má v [C]ruce [F]štítky, [G7]v pase stanio[C]l.
+má v [C]ruce [F]štítky, [G7]v pase sta[C]niol.
 𝄆 A z očí [Dmi]chtíč jí [G]plá,
 když [C]háže do [E]neznáma
 dvě [Ami]křehké [G]snítky [Emi]rudých [Ami]gladiol 𝄇
@@ -42,7 +42,7 @@ kde [Dmi]na zemi [Ami]se zmítá
 a [C]písek [F]víří kří[G7]dlo holu[C]bí.
 𝄆 A marš [Dmi]mi hrál [G]zvuk děl,
 co [C]uklidnění [E]skýtá
-a [Ami]zvedá [G]chmýří, [Emi]které zah[Ami]ubí 𝄇
+a [Ami]zvedá [G]chmýří, [Emi]které za[Ami]hubí 𝄇
 {end_of_verse}
 
 {start_of_verse}
@@ -50,7 +50,7 @@ Cesta [Ami]je tér a [G]prach
 a [Dmi]udusaná [Ami]hlína,
 [C]mosazná [F]včelka od [G7]vlkodlaka. [C]
 𝄆 Rezavý [Dmi]kvér, můj [G]brach
-a [C]sto let star[E]á špína
+a [C]sto let sta[E]rá špína
 a [Ami]děsně [G]velká [Emi]bílá [Ami]oblaka 𝄇
 {end_of_verse}
 

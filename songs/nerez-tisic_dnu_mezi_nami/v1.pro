@@ -23,8 +23,10 @@
 Světlo a [F#m7]tma tak [C#m7]to [Cm7]jsem [Hm7]já
 zhasni a [F#m7]dělej, co se dělat [C#m7]může[Hm7]
 světlo a [F#m7]tma tak [C#m7]to [Cm7]jsem [Hm7]já
-𝄆 jestli chceš [F#m]nezůstane na mně ani [C#m7]ků[Hm7]že 𝄇
-jestli chceš [F#m]nezůstane na mně ani [Dma7]ků[Gma7]že
+𝄆 jestli chceš
+[F#m]nezůstane na mně ani [C#m7]ků[Hm7]že 𝄇
+jestli chceš
+[F#m]nezůstane na mně ani [Dma7]ků[Gma7]že
 {end_of_chorus}
 
 {start_of_verse: 2}

@@ -34,7 +34,7 @@
 {start_of_verse}
 [A]Pohádku to připomíná
 [D]o dvanácti měsíč[A]kách,
-[D]nechtěla mi říc[G]i sbohem,
+[D]nechtěla mi ří[G]ci sbohem,
 [A]teď by chtěla, abych plách.
 {end_of_verse}
 

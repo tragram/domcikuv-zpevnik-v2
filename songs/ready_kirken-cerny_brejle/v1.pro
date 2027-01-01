@@ -23,7 +23,7 @@ tak budu čekat [G]dál.
 {end_of_verse}
 
 {start_of_bridge}
-Ať mi někdo odp[Emi]oví,
+Ať mi někdo od[Emi]poví,
 proč přišlo tohle [C]období,
 tak náhlá změna [A]trasy
 má skrytej význam [H]asi. [H7]
@@ -48,11 +48,6 @@ ani pouhý [C#mi]vědomí,
 čekat až to [G]přejde.
 {end_of_verse}
 
-{start_of_bridge}
-Ať mi někdo [Emi]odpoví
-proč přišlo tohle [C]období
-tak náhlá změna [A]trasy
-má skrytej význam [H]asi [H7]
-{end_of_bridge}
+{bridge}
 
 {chorus}

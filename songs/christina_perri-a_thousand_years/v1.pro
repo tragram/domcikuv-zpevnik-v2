@@ -8,9 +8,9 @@
 {illustrationId: christina_perri-a_thousand_years_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: christina_perri-a_thousand_years_gpt-5.4-mini_v7}
 
-{start_of_verse}
+{start_of_interlude}
 [G][D/F#][Em7][D][Cadd9][Dsus4][D]
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 [Cadd9]Heart beats fast
@@ -18,6 +18,7 @@ Colors and [G/H]promises
 How to be [Em7]brave
 How can I [D/F#]love when [G]I'm
 [Cadd9]afraid to fall
+
 But watching you [G/H]stand alone
 All of my [Em7]doubt
 Suddenly [D/F#]goes [G]away some[Am]how
@@ -39,6 +40,7 @@ Beauty in [G/H]all she is
 I will be [Em7]brave
 I will not [D/F#]let a[G]nything
 [Cadd9]take away
+
 What's standing in [G/H]front of me
 Every [Em7]breath
 Every [D/F#]hour has [G]come to [Am]this

@@ -29,7 +29,6 @@ None of you are [Am]going to [G]heaven
 [Am]aliens [G]cooler than you[F]
 {end_of_chorus}
 
-
 {start_of_bridge}
 [Am]You shouldn't [G]abstain from rape just
 [Am]because you think that I [G]want you to [F]
@@ -58,7 +57,6 @@ You're not my [Am]children,
 you're a [G]bad game of sims [F]
 {end_of_chorus}
 
-
 {start_of_bridge}
 [Am]You shouldn't abstain from [G]pork
 'cause you [Am]think that I [G]want you to[F]
@@ -69,7 +67,6 @@ do you think I'm drawing the line
 at the fuckin' deli aisle?
 {end_of_bridge}
 
-
 {start_of_verse}
 [Am]You argue and you [F]bicker and you [C]fight [G]
 [Am]Atheists and [F]Catholics,
@@ -79,7 +76,6 @@ Over [F]what they think is [C]true [G]
 that maybe God does not [G]believe in you[F]
 {end_of_verse}
 
-
 {start_of_chorus}
 You pray so [Am]badly for [G]heaven [F]
 knowing any [Am]day may be
@@ -87,10 +83,11 @@ the [G]day that you [F]die
 But maybe life on [Am]earth could be [G]heaven [F]
 Doesn't just the thought [Am]of it
 make it [G]worth a try? [F]
+
 𝄆 [C]My love's the type of [F]thing
 that [C]you have to earn [G]
 And when you [C]earn [F]it
-you won'[C]t need it [G] 𝄇
+you [C]won't need it [G] 𝄇
 {end_of_chorus}
 
 {start_of_bridge}

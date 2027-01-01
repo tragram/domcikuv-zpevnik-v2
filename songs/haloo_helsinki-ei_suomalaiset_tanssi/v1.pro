@@ -67,18 +67,11 @@ Kato [D]täällä ele[A]tään
 Ja [Hm]Ennen tätä [G]päivää luu[D]lin
 {end_of_verse}
 
-{start_of_chorus}
+{start_of_variant: replace_first_line}
 Ei [A]suomalaiset [Hm]tanssi
-Mikä [G]cha-cha-cha?
-Mä [D]osaan vetää pel[A]kkää polkkaa
-Ei [Hm]tanssi Mi[G]tään sambadaa
-Mä [D]osaan vetää let[A]kajenkkaa
-Ei [Hm]tanssi Mikä [D]boogie-boog?
-Mä [G]osaan vetää vaan [A]valssimood
-Ei [Hm]tanssi, ei [G]tanssi, ei [D]tanssi [A]
+{end_of_variant}
 
-𝄆 Ei suomalaiset [Hm]tanssi [G][D][A] 𝄇
-{end_of_chorus}
+{chorus}
 
 {start_of_chorus}
 Ei [A]suomalaiset [Hm]tanssi

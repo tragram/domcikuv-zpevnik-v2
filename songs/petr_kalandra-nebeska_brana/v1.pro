@@ -23,19 +23,19 @@
 {end_of_chorus}
 
 {start_of_verse}
-[G]Jó má[D]mo zahrab moje pistol[Ami7]e
-[G]ať už z nich nikdy nikdo v živo[D]tě nemůže stř[C]ílet
+[G]Jó má[D]mo zahrab moje pisto[Ami7]le
+[G]ať už z nich nikdy nikdo v živo[D]tě nemůže [C]střílet
 [G]ještě se [D]sejdem za sto let[Ami7]
-[G]až se vydáš [D]na poslední výle[C]t
+[G]až se vydáš [D]na poslední vý[C]let
 {end_of_verse}
 
 {chorus}
 
 {start_of_verse}
-[G]Neber[D]u s sebou milý tváře [Ami7]
+[G]Nebe[D]ru s sebou milý tváře [Ami7]
 [G]žijte si tu [D]co se do vás [C]vejde
 [G]až popíšem [D]všechny diáře[Ami7]
-[G]všichni se tam za [D]tou bránou sejd[C]em
+[G]všichni se tam za [D]tou bránou sej[C]dem
 {end_of_verse}
 
 {start_of_chorus}
@@ -55,15 +55,13 @@
 {start_of_chorus}
 𝄆 [G]Knock, knock, [D]knockin' on heaven's [C]door,
 [G]Knock, knock, [D]knockin' on heaven's [Am7]door, 𝄇
-
-
 {end_of_chorus}
 
 {start_of_verse}
 [G]Mama [D]put my guns in the [C]ground
 [G]I can´t [D]shoot them any [Am7]more
 [G]That cold black [D]cloud is comin [C]down
-[G]I Feel I'm [D]knockin' on heaven's [C]door
+[G]I feel I'm [D]knockin' on heaven's [C]door
 {end_of_verse}
 
 {chorus}

@@ -15,7 +15,7 @@ K nebi [C]zírám, [F]ležím v trávě
 prsty [C]prosévám [F]teplou hlínu
 [Dmi]Míchám [G]kokteil právě
 z [Dmi]fantazie, [G]světla, stínů
-[Ami]Luisi, rozum[Fmaj7]íš [Ami][Gadd9]
+[Ami]Luisi, rozu[Fmaj7]míš [Ami][Gadd9]
 {end_of_verse}
 
 {start_of_verse}
@@ -31,12 +31,12 @@ Má [F]sílu [G]Anděl [C]zkázy
 [F]nohy mi [C]ztěžkly [G]záhy [C]
 a z [F]výšky na [G]mě [C]hází
 [F]opojení [G]
-{end_of_chorus}
 
 Zem se [C]z dálky [F]líně plouží
 pro[C]cesí [F]Mléčné dráhy
 jak [Dmi]zvláštně [G]každý touží
 [F]po spoje[Gadd9]ní
+{end_of_chorus}
 
 {start_of_verse}
 K nebi [C]zírám, [F]bosá v trávě

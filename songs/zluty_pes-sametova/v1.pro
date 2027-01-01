@@ -29,7 +29,7 @@ my [C]neměli podepsaný [F]úkoly,
 [C]Poučen z předchozích [F]nezdarů
 [C]sestrojil elektrickou [F]kytaru
 [C]a rock'n'roll byl
-[Ami]zrovna narozený dít[F]ě. [G]
+[Ami]zrovna narozený dí[F]tě. [G]
 {end_of_verse}
 
 {start_of_chorus}
@@ -42,12 +42,12 @@ taková [F]celá [G]sametová. [C]
 {start_of_verse}
 [C]Přišel čas a jako [F]náhoda
 [C]byla tu bigbítová [F]pohoda,
-[C]kytičky a [F]úsměvy sekretáro[G]k,
+[C]kytičky a [F]úsměvy sekretá[G]rok,
 
 [C]Sousedovic bejby [F]Milena
 je [C]celá blbá z Boba [F]Dylana,
 [C]ale to nevadí[Ami],
-já mám taky nár[F]ok. [G]
+já mám taky ná[F]rok. [G]
 {end_of_verse}
 
 {start_of_verse}
@@ -76,12 +76,12 @@ taková [F]celá [G]sametová. [C]
 [C]Přišel a zase [F]odešel
 a [C]nikdo se kvůli tomu [F]nevěšel
 [C]a po něm tu zbyly
-[Ami]samý volný zón[F]y. [G]
+[Ami]samý volný zó[F]ny. [G]
 {end_of_verse}
 
 {start_of_chorus}
 𝄆 [C]Vzpomínáš, jak jsi se [G]měla,
-[Ami]když jsi nic nevěděl[F]a,
+[Ami]když jsi nic nevědě[F]la,
 byla to [C]taková krásná [G]cela
 a byla [F]celá [G] 𝄇 sametová [C]
 {end_of_chorus}

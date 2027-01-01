@@ -12,15 +12,15 @@
 
 {start_of_verse: V1}
 Kapsy [C]mám, [F]abych v nich měl [C]díru
-boty mám a na nich letní pra[G]ch.
-Pod šir[E]ou obloh[E7]ou,
+boty mám a na nich letní [G]prach.
+Pod ši[E]rou oblo[E7]hou,
 jsem se [Ami]sám usa[F]dil,
 že [C]mám chuť v hlave si [Dmi]srovnat,
 [G7]pro co jsem [C]žil.
 {end_of_verse}
 
 {start_of_verse}
-Píseň [C]mám, [F]abych měl co zpíva[C]t,
+Píseň [C]mám, [F]abych měl co zpí[C]vat,
 oheň mám, aby mě tu [G]hřál.
 Pár snů [E]mám, abych [E7]dál
 za [Ami]nocí je tu [F]snil,
@@ -29,7 +29,7 @@ za [Ami]nocí je tu [F]snil,
 {end_of_verse}
 
 {start_of_verse}
-Louky [C]mám, [F]abych se moh' toul[C]at,
+Louky [C]mám, [F]abych se moh' tou[C]lat,
 lesy mám, abych měl kam [G]jít.
 Dlouhý pro[E]ud řeky [E7]mám,
 abych [Ami]shýbnul se a [F]pil,
@@ -41,7 +41,7 @@ abych [Ami]shýbnul se a [F]pil,
 Slunce [D]mám, [G]na cestu mi [D]svítí,
 štíty hor a jejich [A]úbočí.
 Lásky [F#]mám nesče[F#7]tné,
-abych se [Hmi]sám přesvědč[G]il,
+abych se [Hmi]sám přesvěd[G]čil,
 že [D]mám to, co mi [Emi]stačí,
 [A7]abych tu [D]žil.
 {end_of_verse}

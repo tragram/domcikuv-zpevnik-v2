@@ -13,17 +13,19 @@
 [Ami]s otrá[E]veným [Ami]vínem
 [Ami]Bledá holka [Dmi]přikryla tmu
 [G]černým [C]baldachýnem
+
 [E]Divá jízda na Parnasu
 [Ami]holka z oka loví řasu
-[Dmi]Ještě chvíly slyším basu
+[Dmi]Ještě chvíli slyším basu
 [C]purpurovým [E]stínem
 {end_of_verse}
 
 {start_of_verse}
 [Ami]Hubená noc [Dmi]přisedla si,
-[Ami]pobav[E]eně zv[Ami]adla
+[Ami]poba[E]veně [Ami]zvadla
 [Ami]Bledá holka [Dmi]přikryla tmu,
 [G]koukla [C]do zrcadla
+
 [E]Zablýsklo se nad Parnasem
 [Ami]marně hodil básník lasem
 [Dmi]Drobná píseň tenkým hlasem
@@ -45,6 +47,7 @@ kde jste mí [Dmi]piráti
 [Ami]s otrá[E]veným [Ami]vínem
 [Ami]Bledá holka [Dmi]přikryla tmu
 [G]černým [C]baldachýnem
+
 [E]Ztratila se v nočním dešti
 [Ami]moje tramvaj, vem ji nešť i
 [Dmi]básník ten jak Tokaj z Pešti
@@ -56,20 +59,22 @@ kde jste mí [Dmi]piráti
 nahořklých [Ami]nocí
 kde jste mí [Dmi]kumpáni
 [G]houpu se [C]v bocích
-[Dmi]Kde jste mé přízraky [G]Pobledlých [C]svic
-[Dmi]Vezte mě tramvaje[E]do Voko[Ami]vic
-[Dmi]Kde jste mé přízraky [Am]Pobledlých svic
-[Dmi]Vezte mě tramvaje[E]do Voko[Ami]vic
+
+[Dmi]Kde jste mé přízraky [G]pobledlých [C]svic
+[Dmi]Vezte mě tramvaje [E]do Voko[Ami]vic
+[Dmi]Kde jste mé přízraky [Am]pobledlých svic
+[Dmi]Vezte mě tramvaje [E]do Voko[Ami]vic
 {end_of_chorus}
 
 {start_of_verse}
 [Ami]Hubená noc [Dmi]přisedla si,
-[Ami]pobav[E]eně zv[Ami]adla
+[Ami]poba[E]veně [Ami]zvadla
 [Ami]Bledá holka [Dmi]přikryla tmu,
 [G]koukla [C]do zrcadla
+
 [E]Divá jízda na Parnasu
 [Ami]moje tramvaj mění trasu
-[Dmi]Ještě chvíly slyším basu
+[Dmi]Ještě chvíli slyším basu
 [C]Zachřadla, [E]až chřadla
 {end_of_verse}
 
@@ -78,6 +83,7 @@ kde jste mí [Dmi]kumpáni
 nahořklých [Ami]nocí
 kde jste mí [Dmi]kumpáni
 [G]V tichnoucích [C]krocích
+
 [Dmi]Zdravím vás přízraky [G]a pak už [C]nic
 [Dmi]jenom ty tramvaje [E]do Voko[Ami]vic
 [Dmi]Zdravím vás přízraky [Am]a pak už nic

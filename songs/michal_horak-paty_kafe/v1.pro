@@ -32,9 +32,9 @@ co mě nabu[A7]dí, abych semestr do[Dm]ďál?
 {end_of_chorus}
 
 {start_of_verse}
-[Dm]Přistih’ jsme se, jak jsem sežral [F]celý Merci,
+[Dm]Přistih’ jsem se, jak jsem sežral [F]celý Merci,
 [C]v jeden den, to nemůže bejt [G/H]zdravý.
-[Dm]Přistih’ jsem se jak jsem sežral [F]celý Merci,
+[Dm]Přistih’ jsem se, jak jsem sežral [F]celý Merci,
 [C]ke kafi holt sladký mě fakt [G/H]baví.
 {end_of_verse}
 
@@ -55,8 +55,10 @@ co mě nabu[A7]dí, abych deadline dodr[Dm]žel?
 {end_of_chorus}
 
 {start_of_verse}
-[Dm]Přistih’ jsem se, jak si dávám [F]šestý kafe... [C][G/H]
-[Dm]Přistih’ jsem se, jak jsem sežral da[F]lší Merci... [C][G/H]
+[Dm]Přistih’ jsem se,
+jak si dávám [F]šestý kafe... [C][G/H]
+[Dm]Přistih’ jsem se,
+jak jsem sežral dal[F]ší Merci... [C][G/H]
 [Dm]Sežral jsem i čokoládu [F]na vaření... [C][G/H]
 [Dm]Ale blbě kupodivu [F]mi furt není... [C]
 [G/H]Tak si ještě něco [Dm]dám.

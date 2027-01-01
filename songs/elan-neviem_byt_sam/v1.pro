@@ -20,9 +20,9 @@
 {end_of_verse}
 
 {start_of_chorus}
-Nevieš byť [F]sám,[C]nevieš byť [Dm]sám, [G]sám,
+Nevieš byť [F]sám, [C]nevieš byť [Dm]sám, [G]sám,
 v meste [B]sám žiť nechcem, [C]neviem byť [F]sám,[C]
-neviem byť [F]sám,[C]neviem byť [Dm]sám, [G]sám,
+neviem byť [F]sám, [C]neviem byť [Dm]sám, [G]sám,
 v meste, [B]lásky, kde ste, [C]neviem byť [F]sám.
 {end_of_chorus}
 

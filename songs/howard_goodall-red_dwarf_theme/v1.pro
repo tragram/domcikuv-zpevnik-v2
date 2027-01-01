@@ -20,18 +20,19 @@
 {end_of_tab}
 
 {start_of_verse}
-[C]It's cold out[Em]side there's [F]no kind of atmosphere
+[C]It's cold out[Em]side
+there's [F]no kind of atmosphere
 I'm [C]all alone [B]more or [A]less
 [F]Let me fly [F#dim]far away from here
 [C]Fun, [B]fun, [A]fun in the [Dm]sun, [As]sun, [G]sun
 {end_of_verse}
 
 {start_of_verse}
-[D]I want to [F#m]lie [G]shipwrecked and comatosed
+[D]I want to [F#m]lie
+[G]shipwrecked and comatose
 [D]Drinking fresh [C]mango [B]juice
-[G]Goldfish scholes [G#dim]niBling at my toes
-[D]Fun, [C]fun, [B]fun in the [Em]sun, [B]sun, [A]sun.
-[D]Fun, [C]fun, [B]fun in the [Em]sun, [B]sun, [A]sun.
+[G]Goldfish shoals [G#dim]nibbling at my toes
+𝄆 [D]Fun, [C]fun, [B]fun in the [Em]sun, [B]sun, [A]sun. 𝄇
 {end_of_verse}
 
 {start_of_tab}

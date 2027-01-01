@@ -8,7 +8,7 @@
 {illustrationId: poletime-letajici_koberec_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: poletime-letajici_koberec_gpt-5.4-mini_v7}
 
-{start_of_verse}
+{start_of_verse: V1}
 [C]Létající [Em]koberec [D7]letí krajinou,
 [G7]žena ho doma vysála, teď [As7]myslí [A]na ji[G7]nou.
 [C]Létající [Em]koberec [D7]letí krajinou,
@@ -55,11 +55,6 @@ Když tu byl [A]od slunce stín, [D7]od slunce stín,
 
 {chorus}
 
-{start_of_verse}
-[C]Létající [Em]koberec [D7]letí krajinou,
-[G7]žena ho doma vysála, teď [As7]myslí [A]na ji[G7]nou.
-[C]Létající [Em]koberec [D7]letí krajinou,
-[G7]šuby duby šuby duby ua ua [C]ua.
-{end_of_verse}
+{verse: V1}
 
 {chorus}

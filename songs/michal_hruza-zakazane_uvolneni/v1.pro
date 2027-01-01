@@ -21,7 +21,7 @@ stačí poslou[G]chat, co se [A]snažím [D]říct.
 [D]Můžeš tady [F#]stát, všemu vzdoro[Hmi]vat,
 udělat to [G]pak, tak [A]jak to máš [D]rád.
 [D]Nebudem se [F#]prát, nemusíš mít [Hmi]strach,
-chce to ako[G]rát realiz[A]ovat. [D]
+chce to ako[G]rát reali[A]zovat. [D]
 {end_of_verse}
 
 {start_of_bridge}
@@ -50,6 +50,7 @@ zakáza[G]né uvolně[D]ní.
 {start_of_variant: replace_last_line}
 Já se chci [G]vznášet nad ze[D]mí.
 {end_of_variant}
+
 {chorus: R1}
 
 {chorus: R1}

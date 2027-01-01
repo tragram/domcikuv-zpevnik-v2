@@ -36,6 +36,7 @@ E|-----------------|-----------------|-----------------|-----------------|
 [A]no one could save me but [E]you.
 [Hmi]It's strange what desire will
 [A]make foolish people [E]do.
+
 [Hmi]I never dreamed that I'd
 [A]meet somebody like [E]you.
 [Hmi]And I never dreamed that I
@@ -47,8 +48,7 @@ No, [Hmi]I [A]don't want to fall in [E]love.
 (This world is only gonna break your heart)
 No, [Hmi]I [A]don't want to fall in [E]love.
 (This world is only gonna break your heart)
-With [Hmi]you. [A][E]
-With [Hmi]you. [A][E]
+𝄆 With [Hmi]you. [A][E] 𝄇
 (This world is only gonna break your heart)
 {end_of_chorus}
 
@@ -57,13 +57,15 @@ With [Hmi]you. [A][E]
 [A]to make me feel this [E]way.
 [Hmi]What a wicked thing to do,
 [A]to let me dream of [E]you.
+
 [Hmi]What a wicked thing to say,
 [A]you never felt this [E]way.
 [Hmi]What a wicked thing to do,
 [A]to make me dream of [E]you and,
 {end_of_verse}
 
-{start_of_variant: replace_last_line}
+{start_of_variant: replace_last_n_lines: 2}
+𝄆 With [Hmi]you. [A][E] 𝄇
 {end_of_variant}
 
 {chorus}
@@ -77,10 +79,11 @@ With [Hmi]you. [A][E]
 [A]no one could save me but [E]you.
 [Hmi]It's strange what desire will
 [A]make foolish people [E]do.
+
 [Hmi]I never dreamed that I'd
 [A]love somebody like [E]you.
 [Hmi]And I never dreamed that I'd
-[A]loose somebody like [E]you no,
+[A]lose somebody like [E]you no,
 {end_of_verse}
 
 {start_of_chorus}
@@ -88,10 +91,12 @@ No, [Hmi]I [A]want to fall in [E]love.
 (This world is only gonna break your heart)
 No, [Hmi]I [A]want to fall in [E]love.
 (This world is only gonna break your heart)
+
 With [Hmi]you.[A][E]
 (This world is only gonna break your heart)
 With [Hmi]you. [A][E]
 (This world is only gonna break your heart)
+
 No, [Hmi]I... [A][E]
 (This world is only gonna break your heart)
 [Hm][A][E]

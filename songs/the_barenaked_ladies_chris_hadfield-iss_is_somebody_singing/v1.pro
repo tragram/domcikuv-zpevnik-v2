@@ -12,7 +12,7 @@
 
 {start_of_verse}
 [Em]On [D]solid fuel and [Am]wires,
-Turn the [C]key and [D]light the f[Em]ire,
+Turn the [C]key and [D]light the [Em]fire,
 We're [D]leaving Earth to[Am]day. [C][D]
 {end_of_verse}
 
@@ -22,7 +22,7 @@ We'll [C]soon be [D]out of [Em]sight,
 And [D]orbiting in [Am]Space. [C][D]
 {end_of_verse}
 
-{start_of_bridge: Pre}
+{start_of_bridge: Pre-chorus}
 [D]Pushed back in my [Em]seat,
 Look out my [G]window,
 [D]There goes [Cadd9]home.
@@ -40,7 +40,7 @@ I [D]can [Em]hear your voices
 
 If you could [G]see our [D]nation,
 From the [Am]Inter[G]nation[C]al Space [D]Station,
-You'd[Em]know why I want to
+You'd [Em]know why I want to
 [D]get back [C]soon (Get back soon).
 {end_of_chorus}
 
@@ -56,7 +56,7 @@ Ninety [C]minutes, [D]Moon to [Em]Sun,
 A [D]bullet can't go [Am]half as fast.
 {end_of_verse}
 
-{start_of_bridge: Pre}
+{start_of_bridge: Pre-chorus}
 [D]Floating from my [Em]seat,
 Look out my [G]window,
 [D]There goes [Cadd9]home (There goes home).
@@ -81,7 +81,7 @@ with[E]in a tiny [D]atmosphere
 [Cadd9][D][Cadd9]
 {end_of_bridge}
 
-{start_of_bridge: Pre}
+{start_of_bridge: Pre-chorus}
 [D]Pushed back in my [Em]seat,
 Look out my [G]window,
 [D]Here comes [Cadd9]home (Home).

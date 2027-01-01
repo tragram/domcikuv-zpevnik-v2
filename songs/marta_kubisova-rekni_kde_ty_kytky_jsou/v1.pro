@@ -8,16 +8,16 @@
 {illustrationId: marta_kubisova-rekni_kde_ty_kytky_jsou_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: marta_kubisova-rekni_kde_ty_kytky_jsou_gpt-5.4-mini_v7}
 
-{start_of_verse:1}
+{start_of_verse: 1}
 [G]Řekni, kde ty [Emi]kytky jsou,
-[C]co se s nim[D]a mohlo stát,
+[C]co se s ni[D]ma mohlo stát,
 [G]řekni, kde ty [Emi]kytky jsou,
-[C]kde moho[D]u být?
+[C]kde mo[D]hou být?
 
 [G]Dívky je tu [Emi]během dne
 [C]otrhaly do [D]jedné,
 [C]kdo to kdy [G]pochopí,
-[C]kdo to kdy [D]pochop[G]í.
+[C]kdo to kdy [D]pocho[G]pí.
 {end_of_verse}
 
 {start_of_verse}
@@ -36,7 +36,7 @@ s [C]sebou domů [D]odvedli
 [G]Řekni kde ti [Emi]muži jsou,
 co [C]se k čertu [D]mohlo stát
 [G]řekni kde ti [Emi]muži jsou,
-kd[C]e mohou [D]být.
+[C]kde mohou [D]být.
 
 [G]Muži v plné [Emi]polní jdou,
 [C]do války [D]zas je zvou

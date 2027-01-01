@@ -11,13 +11,13 @@
 {promptId: pavel_roth-zahrada_ticha_gpt-4o-mini_v1}
 
 {start_of_verse}
-Je tam brána zdoben[D]á, cestu oteví[Emi]rá,
-zahradu zele[C]nou, [G]všechno připomín[D]á.
+Je tam brána zdobe[D]ná, cestu oteví[Emi]rá,
+zahradu zele[C]nou, [G]všechno připomí[D]ná.
 {end_of_verse}
 
 {start_of_verse}
 Jako dým závo[D]jů, mlhou upřede[Emi]ných,
-vstupuješ do [C]ticha, [G]cestou vyvolený[D]ch.
+vstupuješ do [C]ticha, [G]cestou vyvole[D]ných.
 {end_of_verse}
 
 {start_of_verse}
@@ -32,11 +32,11 @@ v zahradě zele[C]ný, [G]kde sis za dětství [D]hrál.
 
 {start_of_verse}
 Kolik chceš, tolik [D]máš, očí otevře[Emi]ných,
-tam venku za bran[C]ou, [G]leží studený [D]sníh.
+tam venku za bra[C]nou, [G]leží studený [D]sníh.
 {end_of_verse}
 
 {start_of_verse}
-Z počátku uslyší[D]š vítr a ptačí [Emi]hlas
+Z počátku usly[D]šíš vítr a ptačí [Emi]hlas
 v zahradě zele[C]ný [G]přejdou do ticha [D]zas
 {end_of_verse}
 
@@ -47,5 +47,5 @@ v zahradě zele[C]ný, [G]v zahradě beze [D]snů.
 
 {start_of_verse}
 Uprostřed závra[D]tí, sluncem prosvíce[Emi]ných,
-vstupuješ do tic[C]ha, [G]cestou vyvolený[D]ch.
+vstupuješ do [C]ticha, [G]cestou vyvole[D]ných.
 {end_of_verse}

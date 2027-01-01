@@ -10,7 +10,7 @@
 {illustrationId: tri_sestry-sovy_v_mazutu_gpt-4o-mini_v1_flux.1-dev}
 {promptId: tri_sestry-sovy_v_mazutu_gpt-4o-mini_v1}
 
-{start_of_verse: Rec}
+{start_of_verse: Rec.}
 [G]Tak jsme byli [D]včera na Portě,[C][D]
 [G]a když jsme se vraceli [D]cestou domů[C]
 [D]tak jsme viděli [G]dřevorubce
@@ -34,7 +34,7 @@ hů a hů a hů, úplně blbě koukaj
 {end_of_chorus}
 
 {start_of_verse}
-[G]Hajný jde skl[D]esle [C]lesní [D]tišinou
+[G]Hajný jde [D]sklesle [C]lesní [D]tišinou
 a cestou sbírá umrlé zmije
 včera byl na Bábě a neví čí jsou
 jestli jsou to zmije nebo schizofrénie.
@@ -43,4 +43,5 @@ jestli jsou to zmije nebo schizofrénie.
 {start_of_variant: replace_last_line}
 Hů a hů a hů, úplně blbě čuměj!
 {end_of_variant}
+
 {chorus}

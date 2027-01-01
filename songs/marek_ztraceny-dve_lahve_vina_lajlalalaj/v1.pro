@@ -22,7 +22,7 @@ byly to dvě lahve [Dm]vína.
 {start_of_verse}
 [Dm]Bylo to okolo deváté,
 stalo se to po několi[Gm]káté
-a netušíte , jak se člověk [A7]stydí,
+a netušíte, jak se člověk [A7]stydí,
 když ho alkohol [Dm]znásilní.
 {end_of_verse}
 
@@ -49,9 +49,9 @@ dostal jsem ránu flaškou [Dm]vodky.
 
 {chorus}
 
-{start_of_verse: Solo}
+{start_of_interlude: Solo}
 [Dm][Gm][A7][Dm]
-{end_of_verse}
+{end_of_interlude}
 
 {comment: zpomalení}
 

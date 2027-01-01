@@ -11,7 +11,7 @@
 {promptId: kabat-colorado_gpt-4o-mini_v1}
 
 {start_of_verse}
-Táta vžd[G]ycky říkal: hochu, žádný str[C]achy,
+Táta [G]vždycky říkal: hochu, žádný [C]strachy,
 jseš kovboj, v [G]Coloradu můžeš krávy [D]pást,
 já radši [G]utratil jsem psa a všechny [C]prachy,
 do srdce [G]Evropy já [D]vodjel v klidu [G]krást.
@@ -21,21 +21,22 @@ do srdce [G]Evropy já [D]vodjel v klidu [G]krást.
 Narvaný [G]kapsy, prsteny, řetězy [C]zlatý
 tam kolem [G]krku místní Indiáni [D]maj',
 a ty, co [G]nemakaj', tak jsou nejvíc [C]bohatý,
-musím si [G]pohnout, dokav[D]áď tam roz[G]dávaj'.
+musím si [G]pohnout, doka[D]váď tam roz[G]dávaj'.
 {end_of_verse}
 
 {start_of_chorus}
 Z Billa [G]na Nováka změním si svý [C]jméno,
-a až tu [G]malou zemi celou rozkrad[D]em, rozkradem!,
-tak se [G]vrátím ve svý rodný Color[Emi]ado, [C]
+a až tu [G]malou zemi
+celou rozkra[D]dem, rozkradem!,
+tak se [G]vrátím ve svý rodný Colo[Emi]rado, [C]
 o tý [G]zlatý žíle [D]řeknu doma [G]všem.
 {end_of_chorus}
 
 {start_of_verse}
 Tam [G]kradou všichni, co blízko [C]vokolo bydlej',
-šerif se na [G]ně jenom hezky usmív[D]á,
+šerif se na [G]ně jenom hezky usmí[D]vá,
 kdyby [G]se nesmál, tak ho okamžitě [C]zmydlej',
-házej' mu [G]kosti za [D]to, že se ned[G]ívá.
+házej' mu [G]kosti za [D]to, že se ne[G]dívá.
 {end_of_verse}
 
 {start_of_verse}

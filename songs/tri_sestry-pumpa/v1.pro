@@ -25,10 +25,15 @@
 {end_of_verse}
 
 {start_of_chorus}
-[G]Láďa Padrůněk se [D]krčí u lahváčů [A]hůl ho podpírá
-[G]z nabídky jídel [D]Petr Novák právě [A]dlouze vybírá
-[G]u kasy Mejla se [D]cvičně snaží sbalit [A]novou pokladní
-[Hmi]Zuzana N. jak [A]na jmenovce stojí [E]je tu jen pár dní
+[G]Láďa Padrůněk se [D]krčí u lahváčů
+[A]hůl ho podpírá
+[G]z nabídky jídel [D]Petr Novák
+právě [A]dlouze vybírá
+
+[G]u kasy Mejla se [D]cvičně snaží
+sbalit [A]novou pokladní
+[Hmi]Zuzana N. jak [A]na jmenovce stojí
+[E]je tu jen pár dní
 {end_of_chorus}
 
 {start_of_verse}

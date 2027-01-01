@@ -79,7 +79,7 @@ And [C]sing [F]all you [C]want
 I [F]will not [C]hear what you [G]have to say
 'Cause [Am]I need [F]freedom [C]now
 And [Am]I need [F]to know [C]how
-To [F]live my [C]life as it'[G]s meant to be
+To [F]live my [C]life as [G]it's meant to be
 {end_of_bridge}
 
 {start_of_interlude}

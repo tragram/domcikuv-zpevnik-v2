@@ -40,7 +40,7 @@ E|---------------------|
 [Am]Píšu ti výmluvné řádky,
 [Dm]pletu [F]věnec krásnejch [Am]vět.
 
-[C]Nechávam je [G]pod zvonkovým [Am]drátem,
+[C]Nechávám je [G]pod zvonkovým [Am]drátem,
 [C]sousedi si čtou [G]je místo [Am]knih.
 [C]V suterénu [G]ba i v patře [Am]pátém,
 [C]budím buď to [G]pláč a nebo [E]smích.

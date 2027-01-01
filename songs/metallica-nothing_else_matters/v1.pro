@@ -12,13 +12,13 @@
 
 {start_of_verse}
 [Em]So close, no matter [D]how [C]far
-[Em]Couldn't be much more [D]from the he[C]art
+[Em]Couldn't be much more [D]from the [C]heart
 [Em]Forever trusting [D]who we [C]are
 [G]And [H7]nothing else [Em]matters
 {end_of_verse}
 
 {start_of_verse}
-[Em]Never opened mys[D]elf this [C]way
+[Em]Never opened my[D]self this [C]way
 [Em]Life is ours, we live it [D]our [C]way
 [Em]All these words, I don't [D]just [C]say
 [G]And [H7]nothing else [Em]matters
@@ -37,7 +37,7 @@
 [D]But I [Em]know
 {end_of_chorus}
 
-{start_of_verse}
+{start_of_verse: V4}
 [Em]So close, no matter [D]how far
 [Em]Couldn't be much more [D]from the heart
 [Em]Forever trusting [D]who we are
@@ -47,7 +47,7 @@
 {chorus}
 
 {start_of_verse}
-[Em]Never opened mys[D]elf this way
+[Em]Never opened my[D]self this way
 [Em]Life is ours, we live it [D]our way
 [Em]All these words, I don't [D]just say
 [G]And [H7]nothing else [Em]matters
@@ -65,12 +65,9 @@
 [D]Never cared for games they [C]play [A]
 [D]Never cared for what they [C]do [A]
 [D]Never cared for what they [C]know [A]
-[D]But I [Em]know sólo = 1x sloka
+[D]But I [Em]know
 {end_of_chorus}
 
-{start_of_verse}
-[Em]So close, no matter [D]how far
-[Em]Couldn't be much more [D]from the heart
-[Em]Forever trusting [D]who we are
-[G]And [H7]nothing else [Em]matters
-{end_of_verse}
+{comment: Sólo = 1x sloka}
+
+{verse: V4}

@@ -27,14 +27,15 @@ na rovných [C]cestách křivý stíny.
 Můj sladký [Emi]život mezi světy,
 mý sle[C]pý rány bez odvety.
 [G]Nepochopitelná touha [D]plout
-[*pauza*]Raději shořet, než vyhasn[Emi,]out! [C,][G,][D]
+[*pauza*]Raději shořet, než vyhas[Emi]nout!
+[C][G][D]
 {end_of_chorus}
 
 {start_of_verse}
 [Emi]Když má člověk svý usměvavý stavy
 [C]celej svět se baví s ním.
 [G]Zatímco chceš-li brečet,
-[D]musíš,člověče, sám
+[D]musíš, člověče, sám
 {end_of_verse}
 
 {start_of_verse}
@@ -52,8 +53,10 @@ mý sle[C]pý rány bez odvety.
 {end_of_verse}
 
 {start_of_verse}
-[Emi]A tak se kolem nás stahuje neúprosný čas.
-[C]A střepy loňských lét poskládám a chci zpět,
+[Emi]A tak se kolem nás
+stahuje neúprosný čas.
+[C]A střepy loňských lét
+poskládám a chci zpět,
 [G]ale už nemůžu se hnout
 [D]Raději shořet, než vyhasnout!
 {end_of_verse}

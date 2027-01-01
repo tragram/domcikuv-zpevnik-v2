@@ -15,6 +15,7 @@ I [G]follow the [Ami]Moscow
 Down to Gorky [G]park
 Listening to the [Ami]wind of [Emi]change [D]
 {end_of_verse}
+
 {start_of_verse}
 On [G]the august summer [Ami]night
 soldiers passing [G]by
@@ -24,8 +25,9 @@ Listening to the [Ami]wind of [Emi]change [D]
 {start_of_verse}
 The [G]world is closing [Ami]in
 Did you ever [G]think
-That we could be so [Ami]closed like [Emi]brothers [D]
+That we could be so [Ami]close like [Emi]brothers [D]
 {end_of_verse}
+
 {start_of_verse}
 The [G]future's in the [Ami]air
 Can feel it every[G]where
@@ -44,6 +46,7 @@ Dream [Emi]away [C]in a wind of [D]change
 And distant memo[G]ries
 Are buried in the [Ami]past for[Emi]ever [D]
 {end_of_verse}
+
 {start_of_verse}
 [G]Follow the Mos[Ami]cow
 And don't you go give [G]up

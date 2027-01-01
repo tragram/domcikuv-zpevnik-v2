@@ -21,26 +21,25 @@ Hlavu zamotám [Gm]
 Teď už chápu, co tím [Dm]mysleli, když říkali
 [F]Že všechny rány zahojí [C]čas
 [Gm]Vždyť všechny rány,
-co jsem [Dm]mělna srdci zmizely
+co jsem [Dm]měl na srdci zmizely
 [F]A zas jsem tomu vydán na [C]pospas
 {end_of_verse}
 
 {start_of_chorus}
 [Gm]A když mi [Dm]slíbíš
-Že neublížíš[F]Dám ti [C]lásku,
+Že neublížíš
+[F]Dám ti [C]lásku,
 kterou nikdo nepozná[Gm]
-Stačí jen [Dm]Přijít blíž
+Stačí jen [Dm]přijít blíž
 [F]Uvidíš že já[C]
-[Gm]Já tady budu [Dm]stát
+
+𝄆 [Gm]Já tady budu [Dm]stát
 Já tady budu [F]stát
-Já tady budu [C]stát
-[Gm]Já tady budu [Dm]stát
-Já tady budu [F]stát
-Já tady budu [C]stát
+Já tady budu [C]stát 𝄇
 {end_of_chorus}
 
 {start_of_verse}
-[Gm]Teď myslím na to všchno
+[Gm]Teď myslím na to všechno
 [Dm]Co bych s tebou chtěl prožít
 [F]Co bych ti chtěl všechno [C]dát
 [Gm]S tebou bych chtěl jít životem
@@ -53,6 +52,7 @@ Já tady budu [C]stát
 Ale ty mi za to [F]stojíš
 Jestli potřebuješ [C]čas
 Já ti ho můžu [Gm]dát
+
 Musíš si něčím [Dm]projít
 A až se to [F]zahojí
 Tak mi [C]věř

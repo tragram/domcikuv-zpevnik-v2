@@ -9,7 +9,7 @@
 {promptId: jaromir_nohavica-marenka_gpt-5.4-mini_v7}
 
 {start_of_verse}
-[Am]Naplakej Mařenko, [C]počkej na mně,
+[Am]Naplakej Mařenko, [C]počkej na mě,
 [G]chtěl jsem ti nabídnout [Am]svoje rámě.
 [F]Čeká nás cesta [Dm7]trnovým houštím,
 [E7]já svoje Mařenky [Am]neopouštím.

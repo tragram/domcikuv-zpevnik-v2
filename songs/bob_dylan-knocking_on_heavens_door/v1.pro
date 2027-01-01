@@ -10,9 +10,6 @@
 {illustrationId: bob_dylan-knocking_on_heavens_door_gpt-4o-mini_v1_flux.1-dev}
 {promptId: bob_dylan-knocking_on_heavens_door_gpt-4o-mini_v1}
 
-{subtitle: }
-{pdf_filename: bob_dylan_knocking_on_heavens_door.pdf}
-
 {start_of_verse}
 [G]Mama take this [D]badge off of [Am7]me
 [G]I can't [D]use it any[C]more
@@ -21,10 +18,10 @@
 {end_of_verse}
 
 {start_of_chorus}
-[G]Knock, knock, [D]knockin' on heaven's [Am7]door
-[G]Knock, knock, [D]knockin' on heaven's [C]door
-[G]Knock, knock, [D]knockin' on heaven's [Am7]door
-[G]Knock, knock, [D]knockin' on heaven's [C]door
+𝄆 [G]Knock, knock,
+[D]knockin' on heaven's [Am7]door
+[G]Knock, knock,
+[D]knockin' on heaven's [C]door 𝄇
 {end_of_chorus}
 
 {start_of_verse}

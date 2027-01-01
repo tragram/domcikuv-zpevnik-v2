@@ -15,7 +15,7 @@
 {start_of_verse}
 [Bma7]A jsem [Gmi/Es]zas já [Gm]hluboko [Bma7]nad věcí
 [Cm7]a jsem zas [F]já [Bma7]palčivá v [Gmi/Es]záblescích[Gmi/Es]
-[Bma7]dívám se [Gmi/Es]do tebe,[Gm]lesklá a[Bma7]vzdálená
+[Bma7]dívám se [Gmi/Es]do tebe, [Gm]lesklá a [Bma7]vzdálená
 [Cm7]jsem trochu z [F]ocele [Bma7]a trochu [Gmi/Es]smířená[Gmi/Es]
 [Bma7]A trochu [Asus]smíře[A]ná
 {end_of_verse}
@@ -23,8 +23,9 @@
 {start_of_chorus}
 [Dm]Zasej mě v kamení, [Gm]sklidíš mě v rozpuku,
 [C]trhej mě z kořenů, [F]vezmu tě za ruku
-[Bma7]Jsem tvoje nálada,[Gm]jsem tvoje poslední
-[Esus]půlnoční zahrada v dlážděném pol[A]edni
+[Bma7]Jsem tvoje nálada, [Gm]jsem tvoje poslední
+[Esus]půlnoční zahrada v dlážděném po[A]ledni
+
 [Dm]Jsem drátek ze stříbra [Gm]na noze holubí
 [C]chytám tě za křídla, [F]jsem celá naruby
 [Bma7]Jsem rána bez hluku, [Gm]lesklá a vzdálená

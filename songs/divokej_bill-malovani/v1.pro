@@ -19,7 +19,7 @@
 {start_of_verse: Intro}
 [Dm]Nesnaž se, znáš se,
 [B]řekni mi [C]co je jiný,
-[Dm]jak v kleci máš se[B][C]pro nevinný
+[Dm]jak v kleci máš se [B][C]pro nevinný
 [Dm]noci dlouhý [B]jsou plný [C]touhy
 a [Dm]lásky nás dvou [B]
 {end_of_verse}

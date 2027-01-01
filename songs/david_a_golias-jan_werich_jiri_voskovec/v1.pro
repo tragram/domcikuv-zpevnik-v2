@@ -24,7 +24,7 @@
 
 {start_of_verse: V}
 [C]Samuelova [Ami]kniha nám [Dmi7]povídá, [G7]
-[C]jak na žida [Ami]přišla veliká bíd[Dmi7]a, [G7]
+[C]jak na žida [Ami]přišla veliká bí[Dmi7]da, [G7]
 [C]jak ti bídní [Ami]Filištíni
 [F]válku vést [Fmi]nebyli líní.
 [C]Až potkali [As]Davi[G7]da.
@@ -75,5 +75,5 @@ Mějme [G7]hlavy v písku, [E7]jako pštrosy,
 [C]ale o krk i o [Ami]značný [Dmi7]obnosy[G7]
 [C]a proto by [Ami]měly masy,
 [F]říct své slovo [Fmi]všemi hlasy,
-[C]dřív neš nás smrt [D7]po[G7]ko[C]sí
+[C]dřív než nás smrt [D7]po[G7]ko[C]sí
 {end_of_verse}

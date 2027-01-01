@@ -12,7 +12,8 @@
 
 {start_of_verse}
 Ta [C]stará [G]dobrá hra je [D]okoukaná.
-[C]Nediv se [G]brácho, kdekdo ji [D]zná.
+[C]Nediv se [G]brácho,
+kdekdo ji [D]zná.
 [C]Přestaň se [G]ptát, bylo nebylo [D]líp.
 [C]Včera je včera, [G]bohužel bohu[D]dík.
 {end_of_verse}
@@ -26,14 +27,17 @@ Ta [C]stará [G]dobrá hra je [D]okoukaná.
 
 {start_of_chorus: R2}
 [C]Nic není jako [G]dřív,
-[D]ačkoliv máš všechno [Em]co si vždycky chtěla.
+[D]ačkoliv máš všechno
+[Em]co si vždycky chtěla.
 [C]Nic není jako [G]dřív,
-[D]ačkoliv drobná para[Em]lela by tu byla.
+[D]ačkoliv drobná para[Em]lela
+by tu byla.
 {end_of_chorus}
 
 {start_of_verse}
 [C]Snad nevě[G]říš na tajný zname[D]ní.
-[C]Všechno to harampádí - [G]balábile - [D]mámení.
+[C]Všechno to harampádí -
+[G]balábile - [D]mámení.
 [C]Vážení platící, [G]jak všeobecně [D]ví se,
 [C]včera i dneska, [G]stále ta samá [D]píseň.
 {end_of_verse}
@@ -62,15 +66,16 @@ Ta [C]stará [G]dobrá hra je [D]okoukaná.
 
 {start_of_chorus}
 [C]Bohužel bohu[G]dík je s námi,
-[D]ta nenahmatatelná [Em]intimita těla.
+[D]ta nenahmatatelná
+[Em]intimita těla.
 [C]Nic není jako [G]dřív, jen fámy,
-[D]bla-bla-bl[Em]a-bla et-cetera.
+[D]bla-bla-[Em]bla-bla et-cetera.
 {end_of_chorus}
 
 {start_of_chorus}
 [C]Nic není jako [G]dřív
 [D]nic není jak [Em]bejvávalo,
-[C]bohužel bohud[G]ík,
+[C]bohužel bohu[G]dík,
 [D]co myslíš ségra,
 je to [Em]hodně nebo málo?
 {end_of_chorus}

@@ -13,10 +13,15 @@
 {end_of_interlude}
 
 {start_of_verse}
-[G]Ta krásná dívka, [Am]co se bojí o [D]svoji krásu
-[G]Athéna [Am7/E]jméno má [C]za starých [G]dávných časů.
-[G]Odhodí flétnu, [Am]hrát nejde s [D]nehybnou tváří
-[G]Kdo si ji [Am7]najde dřív, [C]tomu se [G]přání zmaří. [G/F♯]
+[G]Ta krásná dívka,
+[Am]co se bojí o [D]svoji krásu
+[G]Athéna [Am7/E]jméno má
+[C]za starých [G]dávných časů.
+
+[G]Odhodí flétnu,
+[Am]hrát nejde s [D]nehybnou tváří
+[G]Kdo si ji [Am7]najde dřív,
+[C]tomu se [G]přání zmaří. [G/F♯]
 {end_of_verse}
 
 {start_of_chorus}
@@ -27,10 +32,15 @@ a [C]hrát [C/H]líp [C/A]než [G]bůh. 𝄇
 {end_of_chorus}
 
 {start_of_verse}
-[G]Bláznivý nápad, [Ami]snad nejvýš [D]Marsyas míří
-[G]Apollón [Am7]souhlasí, [C]oba se s [G]trestem smíří.
-[G]Král Midas má říct, [Ami]kdo je lepši, [D]Apollón zpívá
-[G]O život [Am7]soupeří, [C]jen jeden [G]vítěz bývá. [G/F♯]
+[G]Bláznivý nápad,
+[Ami]snad nejvýš [D]Marsyas míří
+[G]Apollón [Am7]souhlasí,
+[C]oba se s [G]trestem smíří.
+
+[G]Král Midas má říct,
+[Ami]kdo je lepší, [D]Apollón zpívá
+[G]O život [Am7]soupeří,
+[C]jen jeden [G]vítěz bývá. [G/F♯]
 {end_of_verse}
 
 {chorus}
@@ -38,10 +48,15 @@ a [C]hrát [C/H]líp [C/A]než [G]bůh. 𝄇
 {interlude}
 
 {start_of_verse}
-[G]Obrátí nástroj, [Ami]už ví, že [D]nebude chválen
-[G]Prohrál a [Ami7]zápolí [C]podveden [G]vůlí krále.
-[G]Sám v tichém hloučku, [Ami]sám na strom [D]připraví ráhno
-[G]Satyra k [Ami7]hrůze všech [C]zaživa z [G]kůže stáhnou. [G/F♯]
+[G]Obrátí nástroj,
+[Ami]už ví, že [D]nebude chválen
+[G]Prohrál a [Ami7]zápolí
+[C]podveden [G]vůlí krále.
+
+[G]Sám v tichém hloučku,
+[Ami]sám na strom [D]připraví ráhno
+[G]Satyra k [Ami7]hrůze všech
+[C]zaživa z [G]kůže stáhnou. [G/F♯]
 {end_of_verse}
 
 {start_of_chorus}
@@ -52,10 +67,15 @@ a [C]hrát [C/H]líp [C/A]než [G]bůh. 𝄇
 {end_of_chorus}
 
 {start_of_verse}
-[G]Ta krásná dívka, [Ami]co se bála [D]o svoji krásu
-[G]Dárkyně [Am7]moudrosti [C]za starých [G]dávných časů.
-[G]Teď v tichém hloučku, [Ami]v jejích rukou [D]úroda, spása
-[G]Athéna [Ami7]jméno má, [C]chybí jí [G]tvář a krása. [G/F♯]
+[G]Ta krásná dívka,
+[Ami]co se bála [D]o svoji krásu
+[G]Dárkyně [Am7]moudrosti
+[C]za starých [G]dávných časů.
+
+[G]Teď v tichém hloučku,
+[Ami]v jejích rukou [D]úroda, spása
+[G]Athéna [Ami7]jméno má,
+[C]chybí jí [G]tvář a krása. [G/F♯]
 {end_of_verse}
 
 {start_of_chorus}

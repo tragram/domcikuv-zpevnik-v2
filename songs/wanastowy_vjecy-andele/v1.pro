@@ -14,7 +14,7 @@
 [H]Co Tě to [C#mi]hned po ránu [E]napadá
 [H]nohy, ruce, [C#mi]komu je chceš [E]dát,
 [H]je to v krvi [C#mi]co Tvou hlavu [E]přepadá
-[H]chtělas padnou[C#mi]t do hrobu a [E]spát
+[H]chtělas pad[C#mi]nout do hrobu a [E]spát
 {end_of_verse}
 
 {start_of_chorus}

@@ -16,7 +16,6 @@ pro něj jsem pouhej disko[A]cvok,
 pro mámu pořád jen dítě [D]jsem.
 {end_of_verse}
 
-
 {start_of_verse}
 [D]Brácha ten, hlídá jen svůj job,
 stal se z něj velkej pán a [A]snob,
@@ -31,10 +30,14 @@ kdo jsem já, to nemaj poně[D]tí.
 {end_of_bridge}
 
 {start_of_chorus}
-Já chci žít [D]nonstop, krásně a [A]nonstop
-a s tím, co [G]přijde [A]mám chuť se [D]rvát.
+Já chci žít [D]nonstop,
+krásně a [A]nonstop
+a s tím, co [G]přijde
+[A]mám chuť se [D]rvát.
+
 [D]Nonstop, já chci žít [A]nonstop,
-a s tím, co [G]přijde [A]mám chuť se [D]rvát.
+a s tím, co [G]přijde
+[A]mám chuť se [D]rvát.
 {end_of_chorus}
 
 {start_of_verse}
@@ -45,13 +48,15 @@ vymyslet, jak by se zmáknout [D]dal,
 
 {start_of_verse}
 [D]Nejsem už dítě mejdanů,
-teď jsem svůj, tím už zůstan[A]u,
+teď jsem svůj, tím už zůsta[A]nu,
 jenomže, to právě jen ty [D]víš.
 {end_of_verse}
 
 {start_of_bridge}
-[Hmi]Už nejsem dítě mejdanů, [G]už nejsem módní [A]hit,
-[Hmi]láká mě vůně príma dnů a [G]chci je nonstop [A]žít,
+[Hmi]Už nejsem dítě mejdanů,
+[G]už nejsem módní [A]hit,
+[Hmi]láká mě vůně príma dnů
+a [G]chci je nonstop [A]žít,
 {end_of_bridge}
 
 {chorus}

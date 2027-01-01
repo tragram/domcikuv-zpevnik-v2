@@ -55,7 +55,7 @@ a [F#]uplakanej [H7]smích
 A [E]písničky a [G#m]šťastný míle
 [E7]na tuláckej [A]pas
 už [Am]spolkla díra [E]kamenná
-[Esusb6(b9)]tunel jménem[E]čas.
+[Esusb6(b9)]tunel jménem [E]čas.
 {end_of_verse}
 
 {start_of_verse}
@@ -63,6 +63,7 @@ Než [E]poslední vlak [G#m]vodjede
 a [E7]to už bude [A]zlý,
 snad [Am]ňákej minér [E]šikovnej
 ten [F#]tunel zava[H7]lí.
+
 A [E]veksl zpátky [G#m]přehodí
 v tý [E7]chvíli ako[A]rát,
 i [Am]kapela se [E]probudí

@@ -14,12 +14,12 @@
 [Ami]Každý ráno boty [G]zouval,
 [Ami]orosil si nohy v [G]trávě,
 [Ami]že se lidi mají rádi [G]doufal
-[Ami]a proc[Emi]itli [Ami]právě.
+[Ami]a pro[Emi]citli [Ami]právě.
 
-[Ami]Každy ráno dlouze [G]zíval,
-[Ami]utřel čelo do ruk[G]ávu,
+[Ami]Každý ráno dlouze [G]zíval,
+[Ami]utřel čelo do ru[G]kávu,
 [Ami]a při chůzi tělem semtam [G]kýval,
-[Ami]před seb[Emi]ou sta [Ami]sáhů.
+[Ami]před se[Emi]bou sta [Ami]sáhů.
 {end_of_chorus}
 
 {start_of_verse}

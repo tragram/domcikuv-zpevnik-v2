@@ -8,9 +8,9 @@
 {illustrationId: nerez-kocky_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: nerez-kocky_gpt-5.4-mini_v7}
 
-{start_of_verse: Intro}
+{start_of_interlude: Intro}
 [Amaj7][E7sus4]
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 Když kočky [Amaj7]řvou,
@@ -46,6 +46,7 @@ hou houpy [Amaj7]hou. [E7sus4]
 líbali se na jaro,
 [Amaj7]léto jsme milovali,
 na podzim spali, hej!
+
 [Dm7]Pili jsme na zimu,
 [Bmaj7]líbali se na jaro
 [Cmaj7]léto jsme [Hm7]milovali[Bmaj7]
@@ -79,6 +80,7 @@ není to [Bmaj7]bolestí.
 líbali se na jaro,
 [E7sus4]léto jsme milovali,
 na podzim spali, hej! 𝄇
+
 [Amaj7]Pili jsme na zimu,
 líbali se na jaro,
 [Cmaj7]léto jsme [Hm7]milovali[Bmaj7]

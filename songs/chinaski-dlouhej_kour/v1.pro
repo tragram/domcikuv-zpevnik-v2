@@ -20,7 +20,8 @@ cestu [D]zpátky hmm cestu [C]zpát[G]ky
 {start_of_verse}
 [D]Naše noc je mladá vane jižní [C]vítr,
 papírový kří[G]dla vzduchem [D]víří
-řekni co bys [C]ráda než nám [G]ráno plány [D]zkříží
+řekni co bys [C]ráda
+než nám [G]ráno plány [D]zkříží
 {end_of_verse}
 
 {start_of_chorus}

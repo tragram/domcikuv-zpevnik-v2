@@ -19,14 +19,14 @@ ale [C]jiný mi za [F]ní cho[C]dí 𝄇
 
 {start_of_verse}
 𝄆 [C]Vy mládenci, kteří jste [F]jako já
-[C]nemilujte doopravd[G]y 𝄇
+[C]nemilujte dooprav[G]dy 𝄇
 𝄆 [G]pomilujte, [F]pošpásujte, [C]
 ale [C]lásku jí [F]neslibujte [C] 𝄇
 {end_of_verse}
 
 {start_of_verse}
-𝄆 [C]Zdálo se mě ze čtvrtka [F]na pátek
+𝄆 [C]Zdálo se mně ze čtvrtka [F]na pátek
 [C]že jsem se svou Andulkou [G]spal 𝄇
 𝄆 [G]probudím se, [F]obrátím [C]se
-ale [C]jak mě ten [F]sen okl[C]amal 𝄇
+ale [C]jak mě ten [F]sen o[C]klamal 𝄇
 {end_of_verse}

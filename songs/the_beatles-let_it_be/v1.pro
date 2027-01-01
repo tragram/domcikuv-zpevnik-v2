@@ -10,7 +10,7 @@
 {illustrationId: the_beatles-let_it_be_gpt-4o-mini_v1_flux.1-dev}
 {promptId: the_beatles-let_it_be_gpt-4o-mini_v1}
 
-(TBD: jiné akordy?)
+{comment: TBD: jiné akordy?}
 
 {start_of_verse}
 When I [C]find myself in [G]times of trouble
@@ -25,7 +25,7 @@ she is [Am]standing right in [F]front of me
 {end_of_verse}
 
 {start_of_chorus}
-Let it [Ami]be let it [C/G]be Let it [F]be let it [C]be
+Let it [Ami]be let it [C/G]be let it [F]be let it [C]be
 [C]whisper words of [G]wisdom let it [F]be. [C]
 {end_of_chorus}
 

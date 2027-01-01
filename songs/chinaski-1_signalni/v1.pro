@@ -11,9 +11,11 @@
 {promptId: chinaski-1_signalni_gpt-4o-mini_v1}
 
 {start_of_verse}
-Až si [G]zejtra ráno [C]řeknu zase [Em]jednou provždy dost,
+Až si [G]zejtra ráno [C]řeknu
+zase [Em]jednou provždy dost,
 [G]právem se mi [C]budeš tiše [Em]smát.
-Jak [G]omluvit si [C]svoji slabost, [Em]nenávist a zlost,
+Jak [G]omluvit si [C]svoji slabost,
+[Em]nenávist a zlost,
 když [G]za všechno si [C]můžu vlastně [Em]sám.
 {end_of_verse}
 
@@ -33,7 +35,8 @@ jaký si to [F]uděláš [B]takový to [Dm]máš.
 Až se [G]dneska večer [C]budu tvářit
 [Em]zas jako Karel Gott,
 [G]budu zpívat [C]vampam [Em]tydapam.
-Všechna [G]sláva, polní [C]tráva, ale [Em]peníz přijde vhod,
+Všechna [G]sláva, polní [C]tráva,
+ale [Em]peníz přijde vhod,
 [G]jak jsem si to [C]udělal, tak to [Em]mám.
 {end_of_verse}
 

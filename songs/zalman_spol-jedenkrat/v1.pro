@@ -20,13 +20,14 @@ no já [D]vím, lepší už to se mnou [A]nebude,
 {start_of_verse}
 Snad jsem [Hmi]ji nechal u [A]tebe na klíně,
 nemůžu [Emi]říct, že jen tak [G]nevinně,
-bylas' [D]jak ostrov na pusté pevn[A]ině,
+bylas' [D]jak ostrov na pusté pev[A]nině,
 [Gmaj7]v rouše Evině.
 {end_of_verse}
 
 {start_of_chorus}
 Snad jeden[D]krát, snad za pár [A]dní,
-odněkud z [Emi]dálek, kde slunce už [D]nezapadá, [A]
+odněkud z [Emi]dálek,
+kde slunce už [D]nezapadá, [A]
 přiletí k [D]nám pár bílejch [A]vran,
 jak posel [Gmaj7]naděje. [A][Hmi]
 {end_of_chorus}

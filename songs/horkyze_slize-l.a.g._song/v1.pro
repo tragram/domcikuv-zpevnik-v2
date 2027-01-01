@@ -47,19 +47,20 @@
 
 {chorus}
 
-{start_of_verse}
-
-{comment: Rec.: (akordy sloka)}
+{start_of_verse: Rec.}
+{comment: Akordy sloky}
 Ok, that's enough for now.
 Thanks very much,
 you been a great audience.
 Hey, you come sick...
 Sorry, I had a curry last night...
+
 Those of you in the front
 might want to move back a bit
 and those of you in the back open
 a few windows a little bit
-so we can getsome air in here...
+so we can get some air in here...
+
 Ok, well, I have to tell you the next one
 is gonna be: Lesbian's and Gay's song.
 {end_of_verse}

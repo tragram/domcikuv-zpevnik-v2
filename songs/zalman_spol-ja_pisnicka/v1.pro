@@ -25,19 +25,19 @@ se můj [Em]strach do klína schová[Am]vá.
 {end_of_chorus}
 
 {start_of_verse}
-To[Am]já, zrozená v hos[G]podách na tácku
-raněný[Em]ch ospalých milen[Am]ců,
+To [Am]já, zrozená v hos[G]podách na tácku
+raně[Em]ných ospalých milen[Am]ců,
 [Am]to já, zrozená, vyry[G]tá na placku,
-směju se po [Em]stěnách cizinc[Am]ům.
+směju se po [Em]stěnách cizin[Am]cům.
 {end_of_verse}
 
 {chorus}
 
 {start_of_verse}
-To[Am]já, písnička, lež[G]ím tu před vámi,
+To [Am]já, písnička, le[G]žím tu před vámi,
 jenom tak[Em], spoutaná toli[Am]krát,
-[Am]to já, písnička, provd[G]aná za pány,
-kteří pro [Em]lásku smí o mně hr[Am]át.
+[Am]to já, písnička, pro[G]vdaná za pány,
+kteří pro [Em]lásku smí o mně [Am]hrát.
 {end_of_verse}
 
 {chorus}

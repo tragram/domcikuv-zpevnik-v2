@@ -8,9 +8,9 @@
 {illustrationId: marie_rottrova-lasko_vonis_destem_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: marie_rottrova-lasko_vonis_destem_gpt-5.4-mini_v7}
 
-{start_of_verse: Intro}
+{start_of_interlude: Intro}
 [E][F][F#][F][E][Em]
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_tab}
 |--------0-------0---------0--------0----------0-------0-------0-------0-|
@@ -48,7 +48,7 @@
 [Em]Jde déšť a já jdu s ním, [Hsus4]jdu městem, jež znám
 [Em]a hledám stopy včerej[Hsus4]ší, včerejší,
 [D2]jdu stejným směrem jak dřív [Em/Cis]a vzpomínám
-[Cmaj]a všechno [Em/Ais]zdá se krásně[Hsus4]jší.
+[Cmaj]a všechno [Em/Ais]zdá se krásněj[Hsus4]ší.
 {end_of_verse}
 
 {start_of_verse}
@@ -100,7 +100,7 @@
 
 {start_of_verse}
 [Em]I déšť jak dřív je stejný, [Hsus4]i já, já jsem táž,
-[Em]jen cosi skříplo v orloj[Hsus4]ích, v orlojích,
+[Em]jen cosi skříplo v orlo[Hsus4]jích, v orlojích,
 [D2]byls tu a stále jsi, jenom se [Em/Cis]ukrýváš,
 [Cmaj]jdu deštěm ve [Em/Ais]Tvých šlépějích, [Hsus4]ó má lásko.
 {end_of_verse}

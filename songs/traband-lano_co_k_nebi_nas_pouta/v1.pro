@@ -16,6 +16,7 @@
 [C]s holkama laško[G7]val
 A [C]bylo mi fuk, co je,
 [Dmi]hlavně když fajfka mi [C]dout[G7]ná
+
 Co [C]bylo už není,
 [Dmi]všechno mý jmění jsem
 [E7]dávno rozfofro[Ami]val
@@ -33,6 +34,7 @@ Jsme [C]silný jak silný je
 [C]na mou duši![G7]
 [C]Objedná si drink
 [Dmi]a sedne si vedle do [C]kou[G7]ta
+
 [C]Pak se nakloní ke mně
 [Dmi]a povídá jemně: [E7]Matou[Ami]ši!
 Jsme [C]silný jak silný je
@@ -49,6 +51,7 @@ Jsme [C]silný jak silný je
 [C]Esli se nemýlíte?[G7]
 [C]A co je vám do mě,
 [Dmi]starýho mrcho[C]žrou[G7]ta?
+
 [C]On na to: Pojď, dej se
 [Dmi]na moji loď, má [E7]jméno Eterni[Ami]té
 Jsme [C]silný jak silný je
@@ -67,6 +70,7 @@ Jsme [C]silný jak silný je
 [D]jako bys břitvou [A7]šmik
 [D]Jako když po ránu
 [Emi]vzbudí tě křik ko[D]hou[A7]ta
+
 Tak [D]povídám: Jdem!
 A [Emi]ještě ten den stal se
 [F#7]ze mě námoř[Hmi]ník
@@ -84,11 +88,12 @@ Jsme [D]silný jak silný je
 [D]vítr začíná [A7]vát!
 [D]Černý myšlenky
 [Emi]vymeťme někam do [D]kou[A7]ta
+
 [D]Hudba ať hraje
 [Emi]o dobytí ráje,
 [F#7]teď není čeho se [Hmi]bát
-𝄆 Jsme [D]silný jak silný
-[Emi]je lano, co k nebi nás [D]pou[A7]tá 𝄇
+𝄆 Jsme [D]silný jak silný [Emi]je
+lano, co k nebi nás [D]pou[A7]tá 𝄇
 {end_of_verse}
 
 {start_of_interlude}

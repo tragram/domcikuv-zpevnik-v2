@@ -29,8 +29,8 @@ někdo [Dm]do písku
 [C]poskládal. [Dm]
 
 Slzy v [F]očích měl
-a v [C]ruce znav[Am]ený
-lodní[Dm]deník,
+a v [C]ruce zna[Am]vený
+lodní [Dm]deník,
 co [C]sám do něj [Dm]psal.
 {end_of_chorus}
 
@@ -50,13 +50,13 @@ a [C]jméno [Dm]“Sten.”
 
 {start_of_verse}
 [Dm]Já, Bob Green,
-mám [C]tváře zjizv[Am]ený,
+mám [C]tváře zjiz[Am]vený,
 štěkot [Dm]psa zněl,
 když [C]jsem se [Dm]smál.
 
 Druhej kříž mám
 a [C]spím pod [Am]zemí,
-že jsem fal[Dmi]ešný
+že jsem fa[Dmi]lešný
 [C]karty [Dm]hrál.
 {end_of_verse}
 
@@ -67,15 +67,16 @@ a [C]spím pod [Am]zemí,
 snad [C]vyvolá jen [Am]vztek,
 Fatty [Dm]Rodgers těm
 [C]dvoum život [Dm]vzal.
+
 Svědomí měl,
 vedle [C]nich si [Am]klek…
 {end_of_verse}
 
-{start_of_bridge: Rec.}
+{start_of_verse: Rec.}
 Vím, trestat je lidský,
 ale odpouštět božský.
 snad mi tedy Bůh odpustí.
-{end_of_bridge}
+{end_of_verse}
 
 {start_of_chorus: R2}
 [F]Jen tři kříže

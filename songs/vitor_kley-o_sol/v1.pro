@@ -11,11 +11,11 @@
 {promptId: vitor_kley-o_sol_gpt-4o-mini_v1}
 
 {start_of_verse}
-Ô [Em7]sol, Vê se não [D9]esquece
+Ô [Em7]sol, vê se não [D9]esquece
 e me [Am7]ilumina
 Pre[Em7]ciso de [D9]você [Am7]aqui
 
-Ô sol Vê se enriquece
+Ô sol, vê se enriquece
 a minha melanina
 Só você me faz sorrir
 {end_of_verse}
@@ -44,15 +44,15 @@ Quem foi, vai vai [Cmaj7]vai
 [D4]Quem foi
 {end_of_chorus}
 
-
 {start_of_bridge}
 𝄆 [Cmaj7](sol) Vem aquece a minha alma
 [Am7]E mantém a minha calma
 [Em7]Não esquece que eu existo
-[D4]E me faz ficar tranquilo 𝄇 [Cmaj7], [D4]
+[D4]E me faz ficar tranquilo 𝄇 [Cmaj7][D4]
 {end_of_bridge}
 
 {start_of_variant: append_content}
 Vai vai [Cmaj7]vai
 {end_of_variant}
+
 {chorus}

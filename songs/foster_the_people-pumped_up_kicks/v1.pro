@@ -23,7 +23,7 @@ He's a [A]cowboy kid
 Yeah, he [Em]found a six-shooter gun[G]
 In his [D]dad's closet
 with a [A]box of fun things
-And [Em]I don't even know wha[G]t
+And [Em]I don't even know [G]what
 But he's [D]coming for you,
 yeah, he's [A]coming for you
 {end_of_verse}

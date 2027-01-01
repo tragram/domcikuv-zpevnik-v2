@@ -46,7 +46,7 @@ víš, já [G]musim skočit [D]mám jí tak [A]rád
 
 {start_of_verse}
 Slečna [Em]Anna je za [G]vodou
-kle[A]sám černou poh[C]odou
+kle[A]sám černou po[C]hodou
 [Em]vážně nevim [G]co udě[C]lám
 [Em]Kráska se [G]nezabíjí
 ona se v [A]zrcadlech objímá [C]
@@ -66,7 +66,7 @@ tak [Em]proč chci na tom
 {start_of_chorus}
 [C]Panebože vrať mi [Em]vílu,
 [D]nebo jenom trochu [C]její lá[Em]sky
-víš já [G]nechi skočit [D]mám jí tak [A]rád
+víš já [G]nechci skočit [D]mám jí tak [A]rád
 [C]Panebože dej mi [Em]sílu,
 [D]vzpomenu si na [C]obrázky
 [Em]bylo léto [G]devět[D]adevade[A]sát
@@ -89,7 +89,7 @@ Anna to [A]netuší nevní[C]má
 {start_of_chorus}
 [C]Jó panebože vrať [Em]mi [D]vílu,
 nebo jenom trochu [C]její [Em]lásky
-víš, já [G]nechi skočit [D]mám jí tak [A]rád
+víš, já [G]nechci skočit [D]mám jí tak [A]rád
 [C]Panebože dej mi [Em]sílu,
 [D]vzpomenu si na [C]obrázky
 [Em]bylo léto [G]devět[D]adevade[A]sát

@@ -94,12 +94,12 @@ mám [C]nejspíš kočku [D]s errorem
 
 {start_of_bridge}
 Ráda [Emi]dlouze sedá v [C]okně
-[D]Anebo ve dveř[Emi]ích
+[D]Anebo ve dve[Emi]řích
 Bůh ví, proč nejradši v zimě
 Když venku padá sníh
 
 Když pak [Emi]v bytě máme [C]mínus dvacet
-[D]Tak nás zahřív[G]á
+[D]Tak nás zahří[G]vá
 Aspoň pocit, že v tu chvíli naši
 krev neprolívá. OU!
 {end_of_bridge}

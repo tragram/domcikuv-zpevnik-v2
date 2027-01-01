@@ -25,10 +25,12 @@ podivnej [F6]pták[F#6][G6], pták nebo [C]mrak.
 ať [G6]vidíš kousek [C]světa,
 vzít do dlaně [F6]dálku
 [G6]zase jednou [C]zkus,
+
 telegrafní [F6]dráty
 [G6]hrajou ti už [C]léta
 to nekonečně [F6]dlou[F#6]hý
 [G6]mono[F#6]tón[F6]ní [C]blues
+
 Je [C]ráno, je ráno, nohama [F6]stí[F#6]ráš
 [G6]rosu na [F#6]ko[F6]le[C]jích.
 {end_of_chorus}
@@ -38,7 +40,7 @@ Je [C]ráno, je ráno, nohama [F6]stí[F#6]ráš
 co se nocí [C]toulaj'
 [C]co si radši [F6]počkaj' až [F#6]se [G6]stmí
 a pak šlapou [C]dál
-po kolejí[F6]ch táhnou [G6]bosí
+po kole[F6]jích táhnou [G6]bosí
 a na [Ami]špagátě [Cdim]nosí
 celej svůj [F6]dům[F#6], [G6]deku a [C]rum.
 {end_of_verse}
@@ -47,4 +49,5 @@ celej svůj [F6]dům[F#6], [G6]deku a [C]rum.
 Nohama [F6]stí[F#6]ráš
 [G6]rosu na [F#6]ko[F6]le[C]jích.
 {end_of_variant}
+
 {chorus}

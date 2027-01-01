@@ -72,7 +72,7 @@ si vzpomenu [G]rád, vzpomenu [Am]rád
 
 {start_of_verse}
 [Am]Někdo z vás, kdo [G]chutnal dálku,
-jeden z[Am]těch, co rozu[E]měj
+jeden z [Am]těch, co rozu[E]měj
 Ať vám [Am]poví, proč mi [G]říkaj
 proč mi [F]říkaj toulavej[Am]
 {end_of_verse}

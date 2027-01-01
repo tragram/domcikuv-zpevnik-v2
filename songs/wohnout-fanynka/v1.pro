@@ -12,7 +12,8 @@
 [Em]Na kraji pódia stojí fanynka,
 [D]pohupuje tělem do rytmu zlehýnka.
 [Em]Chce si zaplavat, sem tam se ponořit,
-[D]do moře lidskejch hlav, a tak čeká na svůj hit,
+[D]do moře lidskejch hlav,
+a tak čeká na svůj hit,
 na svůj [Em]hit.
 {end_of_verse}
 
@@ -20,15 +21,22 @@ na svůj [Em]hit.
 [Em]Jak sebou opilá rumová pralinka
 [D]zvedá ruce k davu, zvedá kolínka.
 [Em]Chce si zaplavat, sem tam se ponořit
-[D]do moře lidskejch hlav, a tak čeká na svůj hit,
+[D]do moře lidskejch hlav,
+a tak čeká na svůj hit,
 na svůj [Em]hit, na svůj hit, na svůj hit.
 {end_of_verse}
 
 {start_of_chorus}
-Když hra[Em]jou (když hrajou) jen pro [G]ni (jen pro mě),
-celá [D]se (celá se) rozzá[A]ří (rozzářím).
-Na kra[Em]ji (na kraji) pódi[G]a (pódia)
-ruce [D]svý (ruce svý) rozpa[A]ží (rozpažím).
+Když hra[Em]jou (když hrajou)
+jen pro [G]ni (jen pro mě),
+celá [D]se (celá se)
+rozzá[A]ří (rozzářím).
+
+Na kra[Em]ji (na kraji)
+pódi[G]a (pódia)
+ruce [D]svý (ruce svý)
+rozpa[A]ží (rozpažím).
+
 A vr[C]há střemhlav se do [Em]moře hlav,
 rukou [C]proud ji pryč uná[Em]ší.
 {end_of_chorus}
@@ -37,7 +45,8 @@ rukou [C]proud ji pryč uná[Em]ší.
 [Em]Hned na poprvý se to nepovedlo,
 [D]moře ji nazpátek z vody vyvrhlo.
 Jenže [Em]vona, to se ví, nedá se zaskočit
-a tak [D]znovu začne tančit a vyvolávat hit
+a tak [D]znovu začne tančit
+a vyvolávat hit
 ten svůj [Em]hit, ten svůj hit, ten svůj hit.
 {end_of_verse}
 

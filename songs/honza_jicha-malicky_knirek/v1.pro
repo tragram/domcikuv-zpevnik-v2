@@ -18,6 +18,7 @@ D|---0---0---0---0----0---0---0---0----0---0---0---0---0---0---0---0--|
 A|--------------------------------------------------------------------|
 E|-3-------3-------2--------2--------0-------0-------2-------2--------|
 {end_of_tab}
+
 {start_of_verse}
 Jsi moje [G]životní štěstí, ale [D/F#]jak rána pěstí
 [Emi]je když ke mně [D/F#]obrátíš
@@ -26,11 +27,11 @@ vždy při [G]milování svoje [D/F#]tetování
 {end_of_verse}
 
 {start_of_verse}
-Trochu mě trápí ta lebka a hnáty
-na tvým mundůru a ta pravice vzhůru
-Tvé heilování a bombery naleštěný
-a ten citát z Mein Kampfu
-cos nám napsala na noční lampu
+Trochu mě [G]trápí ta [D/F#]lebka a hnáty
+na tvým [Em]mundůru a ta [D/F#]pravice vzhůru
+Tvé [G]heilování a [D/F#]bombery naleštěný
+a ten [Em]citát z Mein Kampfu
+cos nám [D/F#]napsala na noční lampu
 {end_of_verse}
 
 {start_of_tab}
@@ -49,37 +50,40 @@ E|-3-------3-------1--------1-------0-------0-------1-------1--------|
 {end_of_chorus}
 
 {start_of_verse}
-Pouštíš si telku na Soud v Norimberku,
-vidím dost zášti a ne slz,
-však mohl všimnout jsem si, že tvoji dva psi
-se jmenují Goering a Goebbels.
-{start_of_verse}
+Pouštíš si [G]telku na [D/F#]Soud v Norimberku,
+[Em]vidím dost zášti a ne [D/F#]slz,
+však mohl [G]všimnout jsem si,
+že [D/F#]tvoji dva psi
+se [Em]jmenují Goering a [D/F#]Goebbels.
+{end_of_verse}
 
 {start_of_verse}
-Na našem prvním rande jsi řekla „Hoch die Hände!“
-Já řekl: „Jsi má víla,“ ty na to: „Bílá síla!“
-a snad jsem paranoik, ale nemám tolik
-radosti, když mě do sprchy posíláš.
+Na našem [G]prvním rande
+jsi [D/F#]řekla „Hoch die Hände!“
+Já [Em]řekl: „Jsi má víla,“ ty na to: [D/F#]„Bílá síla!“
+a snad jsem [G]paranoik, ale [D/F#]nemám tolik
+[Em]radosti, když mě do sprchy [D/F#]posíláš.
 {end_of_verse}
 
 {start_of_chorus}
-Myslím, že jsi nácek.
-Nelži lásko. Nejsi nácek?
-Zakočil jsem tě otázkou?
+[G]Myslím, že jsi [F]nácek.
+[F]Nelži lásko. [G]Nejsi [E]nácek?
+[G]Zaskočil jsem tě [F]otázkou?
 {end_of_chorus}
 
 {start_of_verse}
-Na šaty, co jsem ti snes, sis vyšila SS,
-máš největší z válečných sbírek
-a trochu mě sere, když říkáš: vypadáš skvěle,
-pokud mi vyraší maličký knírek.
+Na [G]šaty, co jsem ti snes, [D/F#]sis vyšila SS,
+máš [Em]největší z válečných [D/F#]sbírek
+a trochu mě [G]sere,
+když říkáš: [D/F#]vypadáš skvěle,
+pokud mi [Em]vyraší maličký [D/F#]knírek.
 {end_of_verse}
 
 {start_of_verse}
-Tvé krédo je asi: hlavně nemíchat rasy,
-hlavně v krvi žádné znečištění!
-A když je mi ouvej, tak řekneš: nezoufej,
-však všechno má konečné řešení.
+Tvé krédo je [G]asi: hlavně [D/F#]nemíchat rasy,
+hlavně v [Em]krvi žádné [D/F#]znečištění!
+A když je mi [G]ouvej, tak řekneš: [D/F#]nezoufej,
+však [Em]všechno má konečné [D/F#]řešení.
 {end_of_verse}
 
 {start_of_chorus}
@@ -90,14 +94,16 @@ Tak už slez z toho tanku
 {end_of_chorus}
 
 {start_of_bridge}
-[Hm]Říkáš: láska je [C]slepá, tak [Hm]odkud to [C]vím?
+[Hm]Říkáš: láska je [C]slepá,
+tak [Hm]odkud to [C]vím?
 Ale potkal [Am]jsem tě i na [D]Poctě Wagnerovi
 {end_of_bridge}
 
 {start_of_chorus}
 Vím, že jsi nácek
 Vím, že jsi česká pýcha
-a jsem si jisté, jako já jsem Jichanukovič Moric.
+a jsem si jistý, jako já jsem
+Jichanukovič Moric.
 {end_of_chorus}
 
 {start_of_tab}

@@ -53,7 +53,7 @@ Co se [B]divíš,
 když si [Gm]pletou
 co dělaj milenky, co [Eb]mámy [Eb]
 a proto [B]neni dobrej [F]nápad
-[Dm]věřit že je něco [Gm]přednáma
+[Dm]věřit že je něco [Gm]před náma
 {end_of_verse}
 
 {chorus}

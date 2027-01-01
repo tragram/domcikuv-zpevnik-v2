@@ -27,7 +27,7 @@ Nechtěl bych bejt v jejich kůži
 {start_of_verse}
 [D]Nám je to jedno
 [C]A tak si dáme jedno
-[D]A vožerem si huby jako v[C]poslední [D]den
+[D]A vožerem si huby jako v [C]poslední [D]den
 [D]Budem se bavit
 [C]A do rána slavit
 [D]A tak vyval sudy a [C]posaď se mi [D]sem
@@ -45,5 +45,5 @@ Nechtěl bych bejt v jejich kůži
 [G]Ať točí se [F]svět
 Vždyť [G]dneska vůbec nikdo neví
 [F]Zda se zítra Ježíš zjeví
-[G]A není to [F]naposl[G]ed
+[G]A není to [F]napo[G]sled
 {end_of_chorus}

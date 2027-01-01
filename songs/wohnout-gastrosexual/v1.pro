@@ -15,7 +15,7 @@ A [H]málem to neus[F#m]tál
 že [H]jsem gastrose[F#m]xuál
 
 [F#m]Ale jen co se z lehu [E]zved
-Př[H]ísně se zazu[F#m]bil
+[H]Přísně se zazu[F#m]bil
 [F#m]blíž jsem si k němu [E]sed
 a [H]všechno mu vyklo[D]pil
 {end_of_verse}
@@ -41,7 +41,7 @@ na [Hm]léto si pak uva[E]řím
 [F#m]S tou tváří vaší [E]nevinou
 [H]já bych nemaro[F#m]dil
 [F#m]zkuste svůj úlet [E]rozvinout
-[H]Doktor mi porad[D]dil
+[H]Doktor mi pora[D]dil
 {end_of_verse}
 
 {start_of_variant: replace_last_line}

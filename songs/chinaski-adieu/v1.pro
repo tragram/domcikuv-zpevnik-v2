@@ -14,7 +14,9 @@
 Už [Ami]dlouho mě [G]znají v tomhle podniku
 [C]už všichni přesně ví, [F]kdy vezmu za kliku.
 [Ami]Sem často večer chodím [G]svlažit ret
-a [C]dát si rendez-vous s Mademol[F]selle Cabernet.
+a [C]dát si rendez-vous
+s Mademoi[F]selle Cabernet.
+
 Však dneska [Ami]všechno bylo jinak
 [G]nečekala sama, nýbrž [F]byl s ní on,
 Monsieur [G]Sauvignon.
@@ -32,14 +34,14 @@ a do rána zpívali:
 [Dmi]Adieu, [F]adieu
 [C]Dnes naposled se [G]napijem.
 [Dmi]Adieu, [F]adieu
-[C]A potísíci zahra[G]jem tu věčnou píse[F]ň.
+[C]A potisící zahra[G]jem tu věčnou pí[F]seň.
 {end_of_chorus}
 
 {start_of_verse}
 [Ami]Už dlouho se mi [G]smějou v tomhle podniku
 [C]úplně všichni [F]včetně četníků,
 [Ami]když občas večer chodím [G]posedět
-a [C]vzpomínat na Mademoi[F]selle Cebernet,
+a [C]vzpomínat na Mademoi[F]selle Cabernet,
 jak [Ami]utekla mi tenkrát [G]s mým
 špatným [F]svědomím.
 {end_of_verse}
@@ -47,8 +49,10 @@ jak [Ami]utekla mi tenkrát [G]s mým
 {chorus}
 
 {start_of_verse}
-Prý nejhezčí jsou [Ami]návraty ke starejm [G]zlozvykům,
-snad [C]proto to beru za kliku po [F]slepu v tomhle podniku.
+Prý nejhezčí jsou [Ami]návraty
+ke starejm [G]zlozvykům,
+snad [C]proto to beru za kliku
+po [F]slepu v tomhle podniku.
 [Ami]Kam jinam bych [G]taky šel
 má [F]sladká Mademoiselle.
 {end_of_verse}

@@ -28,6 +28,7 @@ Má[G]ma mě doma držela
 a [D]táta na mě dřel,
 já moh' jsem jít hned študovat,
 kdy[G]bych jen [D]trochu [G]chtěl,
+
 voženit se, vzít si ňákou [D]trajdu copatou
 a za její lásku platit
 [G]celou vej[D]pla[G]tou, [D]hó [Em]hou.
@@ -37,7 +38,7 @@ a za její lásku platit
 [Em]Potom [G]do knajpy [D]jsem zašel
 a tam [G]uslyšel [D]ten [G]žvást,
 že na lodích [D]je veselo
-a [Em]fasuj[D]ou tam [Em]chlast.
+a [Em]fasu[D]jou tam [Em]chlast.
 
 A tak [G]honem jsem se [D]nalodil
 na sta[G]rej [D]vratkej [G]křáp,
@@ -56,7 +57,7 @@ a my lodníci se [D]vsázeli,
 Všechny [G]krysy z lodi [D]zmizely
 a v [G]dálce [D]maják [G]zhas',
 a první byl hned [D]kapitán,
-kdo [Em]měl ko[D]rkovej [Em]pás.
+kdo [Em]měl kor[D]kovej [Em]pás.
 {end_of_verse}
 
 {chorus}
@@ -70,7 +71,7 @@ do [Em]vody [D]ledo[Em]vý.
 K ránu [G]bouře trochu [D]ustala,
 já [G]mořskou [D]nemoc [G]měl,
 všem, co [G]můžou [D]chodit po zemi,
-[Em]jsem tol[D]ik zá[Em]viděl.
+[Em]jsem to[D]lik zá[Em]viděl.
 {end_of_verse}
 
 {chorus}

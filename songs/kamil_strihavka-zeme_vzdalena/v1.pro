@@ -23,26 +23,28 @@
 {end_of_verse}
 
 {start_of_chorus}
-[C]Znám tě mnohem [G]víc, země [Dmi]vzdálená,
-[Ami]spát s tajemn[G]ou závra[D]tí.
+[C]Znám tě mnohem [G]víc,
+země [Dmi]vzdálená,
+[Ami]spát s tajem[G]nou závra[D]tí.
 {end_of_chorus}
 
 {start_of_verse}
 [C]Roky ztratí [G]sílu,
 [Dmi]když ti dál šeptám:
-[Ami]While my guit[G]ar gently [D]weeps.
+[Ami]While my gui[G]tar gently [D]weeps.
 {end_of_verse}
 
 {start_of_verse}
 [C]Pod správnou [G]hvězdou
 v malým [Dmi]ráji chtěl jsem říct:
-[Ami]Still my guit[G]ar gently [D]weeps.
+[Ami]Still my gui[G]tar gently [D]weeps.
 {end_of_verse}
 
 {start_of_bridge}
 [B]Den chová stín v zác[F]lonách,
 [C]toulavej pár [G]koček, strach,
-[B]sen ti skrývá na [F]víčkách, že jsi mou[C].
+[B]sen ti skrývá na [F]víčkách,
+že jsi mou[C].
 {end_of_bridge}
 
 {start_of_bridge}
@@ -53,9 +55,9 @@ v malým [Dmi]ráji chtěl jsem říct:
 {end_of_bridge}
 
 {start_of_chorus}
-[D]Znám tě mnohem [A]víc, země [Emi]vzdálená,
-[Hmi]spát s tajemn[A]ou závra[E]tí.
+[D]Znám tě mnohem [A]víc,
+země [Emi]vzdálená,
+[Hmi]spát s tajem[A]nou závra[E]tí.
 {end_of_chorus}
-
 
 {chorus}

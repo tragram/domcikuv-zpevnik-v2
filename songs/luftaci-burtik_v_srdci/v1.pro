@@ -49,7 +49,7 @@ kdy [Dm]rozevřou se, kdo to ví
 
 {chorus}
 
-{start_of_verse: Recitativ}
+{start_of_verse: Rec.}
 [Ami]Už nehoníme se za sny,
 je to všechno mastný
 seš poslední, tak zhasni
@@ -59,7 +59,6 @@ Vzpomínej na to,
 co znáš od mala
 už ani ta budoucnost
 není co bejvala
-
 
 {comment: Postupná gradace:}
 𝄆 Jen jediná je jistota 𝄇 (4x)

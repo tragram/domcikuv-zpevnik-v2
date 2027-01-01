@@ -24,7 +24,7 @@ and [C]starting conversations
 {end_of_bridge}
 
 {start_of_chorus}
-Lad[Am]y, run[G]ning down to the rip[C]tide,
+La[Am]dy, run[G]ning down to the rip[C]tide,
 taken away to the [Am]dark side,
 [G]I wanna be your [C]left hand man
 [Am]I love you [G]when you're singing that [C]song
@@ -55,4 +55,5 @@ and [C]heads to New York City
 {end_of_bridge}
 
 {chorus}
+
 {chorus}

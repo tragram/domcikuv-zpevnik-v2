@@ -50,6 +50,7 @@ Býti věčně na cestách
 a k ránu spícím plícím život vdechovat
 Nechtěj mě milovat, nechtěj mě milovat,
 nechtěj mě milovat
+
 Já mám Marie rád
 když má moje bytí spád
 Býti věčně na cestách

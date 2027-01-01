@@ -13,7 +13,7 @@
 {start_of_verse}
 Až [Ami]mě zítra ráno v pět
 [C]ke zdi postaví,
-[F]ještě si nap[G7]osled
+[F]ještě si na[G7]posled
 dám [C]vodku na zdra[Ami7]ví.
 
 Z očí [Dmi]pásku strhnu [G]si,
@@ -21,7 +21,7 @@ to abych [C]viděl [Emi]na ne[Ami]be,
 a [Dmi]pak vzpomenu [E7]si
 má [Ami]lásko na [Ami7]tebe.
 Na na[Dmi]ná[G]ná[C]ná [Emi]ná[Ami]
-a [Dmi]pak vzpomenu [E7]si na teb[Ami]e.
+a [Dmi]pak vzpomenu [E7]si na te[Ami]be.
 {end_of_verse}
 
 {start_of_verse}
@@ -40,7 +40,7 @@ a [Dmi]co jsem si nadro[E7]bil, si i vypi[Ami]ju.
 
 {start_of_verse}
 Až [Ami]zítra ráno v pět
-[C]poručík řekne:"Pal!",
+[C]poručík řekne: "Pal!",
 [F]škoda bude těch [G7]let,
 kdy [C]jsem tě nelí[Ami7]bal,
 

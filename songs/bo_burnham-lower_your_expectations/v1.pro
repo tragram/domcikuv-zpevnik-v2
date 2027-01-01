@@ -27,7 +27,7 @@ Without [H]being attracted to any of them
 {start_of_bridge: Pre-chorus}
 [C#m]Now you might [A]think that this guy
 [C#m]only e[H]xists in your [E]mind
-[A]Well guess wh[C#m]at: [H]You're right
+[A]Well guess [C#m]what: [H]You're right
 {end_of_bridge}
 
 {start_of_chorus}
@@ -48,7 +48,9 @@ Say fuck it, [H]sweep me off them
 [A]The kinda girl that you can show to your folks
 Loves the [H]movies that you like
 and always laughs at your jokes
+{end_of_verse}
 
+{start_of_verse}
 [E]A real girl, a hot girl, a really hot girl
 [C#m]A brand new really hot real doll
 [A]Wants to impress you doesn't care if you notice
@@ -63,7 +65,7 @@ And [H]only ever uses you to tickle her throat with
 
 {start_of_chorus}
 [E]If you want [C#m]love [A]
-[H]Lower your expec[E]tations a lo[C#m]t
+[H]Lower your expec[E]tations a [C#m]lot
 You might think your [A]dick is a gift,
 I [H]promise it's not
 

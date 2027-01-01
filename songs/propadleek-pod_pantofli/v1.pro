@@ -23,7 +23,7 @@ Je jedna ku milionu
 {end_of_verse}
 
 {start_of_bridge}
-[Am]Wooo[G]o, Láď[Dm]ovi řeknu čus
+[Am]Wooo[G]o, Lá[Dm]ďovi řeknu čus
 a omluvim se mu
 [Am]Wooo[G]o, jenom [Dm]nám ujel bus,
 tak vynech z toho Emu
@@ -40,7 +40,7 @@ lep[Dm]ší, nežli žít pod pod[F]patkem
 [C]Už nemám [G]ani čas (wooo),
 [Dm]jít na páteční [F]pivo
 [C]Po kouskách [G]zas a zas
-dáv[Dm]ám celý svůj [G]život [Am]jí
+dá[Dm]vám celý svůj [G]život [Am]jí
 {end_of_chorus}
 
 {start_of_interlude}
@@ -50,7 +50,7 @@ dáv[Dm]ám celý svůj [G]život [Am]jí
 {start_of_verse}
 [Am]Dneska se zdá vše být [G]v pohodě
 [Dm]Sešli jsme se jako parta v hospodě
-[Am]Ale Láďova Anna [G]Nadržená jako panna
+[Am]Ale Láďova Anna [G]nadržená jako panna
 [Dm]Neponechává nic náhodě
 [Am]Je veselo všichni [G]fajn se maj
 

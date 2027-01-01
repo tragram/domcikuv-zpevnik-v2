@@ -26,7 +26,7 @@ a jseš [E7]věrná jenom jim
 
 {start_of_chorus}
 [F]Ještě jedno kafe bych si [E7]dal,
-[F]ještě jedno kafe, krucin[E7]ál,
+[F]ještě jedno kafe, kruci[E7]nál,
 než pojedu [Ami]dál
 {end_of_chorus}
 
@@ -34,7 +34,7 @@ než pojedu [Ami]dál
 [Ami]Tvůj táta, to je vandrák
 a [G]od přírody zběh
 a [F]místo písmen učí tě jen
-dorovnáva[E7]t dech,
+dorovná[E7]vat dech,
 {end_of_verse}
 
 {start_of_verse}
@@ -57,7 +57,7 @@ co je mimo [E7]tenhle svět,
 A tvá [Ami]rozkoš nezná hranic,
 [G]děvče s hlasem skřivana,
 jen [F]tvý srdce je jak moře
-sam[E7]ý tajemství a tma.
+sa[E7]mý tajemství a tma.
 {end_of_verse}
 
 {chorus}

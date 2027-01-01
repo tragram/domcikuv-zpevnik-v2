@@ -27,12 +27,11 @@
 {start_of_chorus}
 [G]Když si [D]někdo [C]pozor [G]nedá,
 jak se [D]vlastně [C]želva hle[G]dá,
-[C]ona ho na něco nachyt[D]á[D7]á,
-i [C]když si to později vyčít[D]á[D7]á
+[C]ona ho na něco nachy[D]tá[D7]á,
+i [C]když si to později vyčí[D]tá[D7]á
 {end_of_chorus}
 
 {start_of_interlude}
-
 {comment: Sólo harmonika na sloku}
 {end_of_interlude}
 

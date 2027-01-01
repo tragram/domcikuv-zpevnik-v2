@@ -18,8 +18,8 @@ než minu [G]Jihlavu [D]hodím Prahu za hlavu
 {end_of_verse}
 
 {start_of_verse}
-[A]Jedu Jak Pražák hlava [E]nehlava
-[G]mám jediný [D]cíl a Přede mnou Je Pálava
+[A]Jedu jak Pražák hlava [E]nehlava
+[G]mám jediný [D]cíl a přede mnou je Pálava
 [A]Už od Brna jsem jako [E]na trní,
 ta [G]sladká píseň tak [D]blízko zní.
 {end_of_verse}
@@ -46,6 +46,7 @@ ale [G]já mizím na [D]Moravu.
 {end_of_verse}
 
 {chorus: R1}
+
 {start_of_chorus: R2}
 [A]My tady totiž [E]máme,
 [G]všechno co [D]na světě máš [A]rád.
@@ -54,13 +55,15 @@ ale [G]já mizím na [D]Moravu.
 {end_of_chorus}
 
 {start_of_bridge}
-[C#mi]Tak Se tu Žije
-[D]na Padesátý rovnoběžce
-[E]v Mírném klima našeho podnebí
+[C#mi]Tak se tu žije
+[D]na padesátý rovnoběžce
+[E]v mírném klima našeho podnebí
 [C#mi]Je krásné nemít [D]nikdy dost
 a [E]dělat věci jen tak pro radost.
 {end_of_bridge}
 
 {chorus: R1}
+
 {chorus: R2}
+
 {chorus: R1}

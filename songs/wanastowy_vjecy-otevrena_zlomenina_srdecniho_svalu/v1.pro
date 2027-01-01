@@ -24,7 +24,7 @@ Narovnám ti [G]páteř, poškrábu ti záda,
 [C]špínu jedný noci, [Eb]který neuletíš
 {end_of_verse}
 
-{start_of_verse}
+{start_of_verse: V3}
 Otevřená [G]zlomenina srdečního svalu,
 [D]trápení a kocovina, vůně tvýho žalu
 [Am]vypustíš svou hříšnou duši do slanýho moře,
@@ -54,11 +54,6 @@ Tvůj pramínek [G]vlasů zaliju včelím voskem,
 [C]tak mi řekni, má opičko, [Eb]proč tě marně hledám
 {end_of_verse}
 
-{start_of_verse}
-Otevřená [G]zlomenina srdečního svalu,
-[D]trápení a kocovina, vůně tvýho žalu
-[Am]vypustíš svou hříšnou duši do slanýno moře,
-[C]neumírej děvče moje, [Eb]chci ti říct, že
-{end_of_verse}
+{verse: V3}
 
 {chorus}

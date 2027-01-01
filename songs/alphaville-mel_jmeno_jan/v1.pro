@@ -12,19 +12,19 @@
 
 {start_of_verse}
 [C]Chtěl by [G]žít
-a přitom nemůže dýcha[Ami]t
+a přitom nemůže dý[Ami]chat
 oheň mu [F]spaluje šaty i [G]tvář.
 Všude cítí [Dmi]žár.
-Ta příšerná chv[F]íle
+Ta příšerná [F]chvíle
 zdá se nekonečně dlouhá.
 {end_of_verse}
 
 {start_of_verse}
 [C]Chtěl by [G]žít
-a znovu se díva[Ami]t.
+a znovu se dí[Ami]vat.
 Už ví, co [F]znamená světlo i [G]stín.
 Všude cítí [Dmi]žár.
-Jak dlouhá bude chv[F]íle,
+Jak dlouhá bude [F]chvíle,
 kdy se tělo ohni vzpírá.
 {end_of_verse}
 
@@ -38,13 +38,13 @@ A [G]teď ho soudci [Dmi]zatratí,
 [C]Měl jméno [G]Jan,
 ten kdo tu v plamenech [Ami]stál
 měl jméno [F]Jan,
-[G]Jak požár zemi zac[Dmi]hvátí,
+[G]Jak požár zemi za[Dmi]chvátí,
 [F]to jméno, [G]to jméno [C]Jan.
 {end_of_chorus}
 
 {start_of_verse}
 [C]Chtěl by [G]žít
-a znovu pravdu svou hlása[Ami]t
+a znovu pravdu svou hlá[Ami]sat
 řetězy [F]spoutaný u kůlu [G]sám.
 Všude cítí [Dmi]žár.
 A stačilo říct
@@ -74,7 +74,7 @@ a jeho popel
 {start_of_verse}
 [C]A soudci [G]spěchají pryč,
 něco přece jim schá[Ami]zí
-kdo ani [F]pařed ohněm neztratí [G]tvář,
+kdo ani [F]před ohněm neztratí [G]tvář,
 vždycky vyhrá[Dmi]vá
 a jeho jméno
 [F]v celé zemi symbolem se stává.

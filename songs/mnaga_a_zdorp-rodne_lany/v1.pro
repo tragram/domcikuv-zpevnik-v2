@@ -39,8 +39,10 @@ asi [Am]jen kyselej [C]smích a fakturační úda[Am]je
 {interlude}
 
 {start_of_verse}
-[Am]Z tajných [C]míst je dneska [G]asfaltová [D]cyklostezka [Ami][C][G][D]
-náš rodný [Am]dům [C][G]ustoupil [D]billboardům [Ami][C][G][D]
+[Am]Z tajných [C]míst je dneska
+[G]asfaltová [D]cyklostezka [Ami][C][G][D]
+náš rodný [Am]dům
+[C][G]ustoupil [D]billboardům [Ami][C][G][D]
 Pryč je řeka či[Am]stá zbylo jen [C]málo mí[G]sta [D]a
 [Am]zůstali jsme [C]jen my děti, [G]zmatené i ve [D]čtyřiceti
 {end_of_verse}

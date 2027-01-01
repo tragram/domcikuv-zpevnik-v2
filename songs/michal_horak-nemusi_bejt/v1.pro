@@ -25,10 +25,8 @@ Ale [Hm]i když si [G]stěžuju, [A]mám to tu [D]rád.
 {end_of_bridge}
 
 {start_of_chorus}
-[A]To není [F#7]výhružka, [Hm]to není [G]hejt
-Jen [D]říkám, že [G]to, co je, [A]nemusí [D]bejt.
-[A]To není [F#7]výhružka, [Hm]to není [G]hejt
-Jen [D]říkám, že [G]to, co je, [A]nemusí [D]bejt.
+𝄆 [A]To není [F#7]výhružka, [Hm]to není [G]hejt
+Jen [D]říkám, že [G]to, co je, [A]nemusí [D]bejt. 𝄇
 {end_of_chorus}
 
 {start_of_verse}

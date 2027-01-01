@@ -32,7 +32,7 @@ to když [Fm]zrovna nejsme [Eb]stálí.
 
 Najednou [Ab]blízký jsou si [Eb]vzdálený
 to z [Fm]očí kouká [Db]nám.
-Tak na chvílí [Fm]stůj, vzpomí[Db]nej,
+Tak na chvíli [Fm]stůj, vzpomí[Db]nej,
 no a [Fm]přiznej, taky jsme se [Eb]báli,
 co bude [Ab]dál.
 {end_of_chorus}

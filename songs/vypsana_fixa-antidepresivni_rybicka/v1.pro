@@ -12,22 +12,25 @@
 
 {start_of_verse}
 Ona má [C]antidepre[Emi]sivní rybi[F]čku
-[C]vytetovanou na nej[Emi]tajněšjím mí[F]stě
-[C]možná je pod srd[Emi]cem a možná trochu [F]níž
-[C]ona muže všude pros[Emi]tě tam - kam si vy[F]myslíš
+[C]vytetovanou na nej[Emi]tajnějším mí[F]stě
+[C]možná je pod srd[Emi]cem
+a možná trochu [F]níž
+[C]ona může všude pros[Emi]tě
+tam - kam si vy[F]myslíš
 {end_of_verse}
 
 {start_of_chorus}
 A ona [C]plave [G]z orgánu do orgánu
 žere [Ami]plevel [D]kterej po ránu
-[C]omotáva mozek a [G]kotníky na konci [Am]pelesti [D]hu!
+[C]omotává mozek a [G]kotníky
+na konci [Am]pelesti [D]hu!
 {end_of_chorus}
 
-{start_of_chorus}
+{start_of_variant: replace_first_line}
 A ona [C]plave [G]z modřiny do modřiny
-žere [Ami]plevel [D]kterej po ránu
-[C]omotáva mozek a [G]kotníky na konci [Am]pelesti [D]hu!
-{end_of_chorus}
+{end_of_variant}
+
+{chorus}
 
 {start_of_verse}
 [C]Veze si antidepre[Emi]sivní rybi[F]čku

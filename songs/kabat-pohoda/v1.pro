@@ -25,7 +25,9 @@
 {start_of_chorus}
 [D]Když se u nás chlapi [A]poperou,
 tak jenom [E]nožem anebo [Hm]sekerou.
-V zimě tam [D]dlouhý noci [A]jsou a tuhej [Hm]mráz!
+V zimě tam [D]dlouhý noci [A]jsou
+a tuhej [Hm]mráz!
+
 [D]Jak jsou naše cesty [A]zavátý,
 tak vezmem [E]vidle a nebo [Hm]lopaty,
 když něco [D]nejde, co na tom [A]sejde?

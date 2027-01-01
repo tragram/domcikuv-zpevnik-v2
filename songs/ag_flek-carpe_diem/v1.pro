@@ -15,7 +15,9 @@
 podí[G]vej, celá planeta [Emi]blázní,
 a já [Ami]neuroním ani [Dmi7]slzu pro ni,
 jenom [G]zamknu dům.
-[E]Půjdu po [Ami]kolejích až [Dmi7]na konečnou,
+
+[E]Půjdu po [Ami]kolejích
+až [Dmi7]na konečnou,
 hle, jak [G]mám krok vojensky [Emi]rázný
 a [Ami]nezastavím ani [Dmi7]na červenou,
 natruc [G]předpisům.
@@ -24,7 +26,8 @@ natruc [G]předpisům.
 {start_of_chorus}
 Tak [Ami]tady mě [G]máš,
 [Ami]dnes můžeš [G]říkat klidně, co [C]chceš,
-zbylo tak málo vět, tak [Ami]málo slov, co [G]nelžou.
+zbylo tak málo vět,
+tak [Ami]málo slov, co [G]nelžou.
 {end_of_chorus}
 
 {start_of_verse}
@@ -32,7 +35,9 @@ zbylo tak málo vět, tak [Ami]málo slov, co [G]nelžou.
 setři [G]růž, nikdo nás nena[Emi]táčí,
 je [Ami]poslední den a [Dmi7]zbyla nám jen
 miska [G]cukroví.
-[E]Ať všechny [Ami]hospody dnes [Dmi7]doženou plán,
+
+[E]Ať všechny [Ami]hospody
+dnes [Dmi7]doženou plán,
 ať svět [G]z posledního pije a [Emi]tančí,
 já [Ami]nebudu pít, nechám [Dmi7]naplno znít
 v hlavě [G]všechno, co mám.
@@ -43,7 +48,9 @@ v hlavě [G]všechno, co mám.
 nejde [G]vyplnit a nejde vzít [Emi]zpátky,
 tak ať [Ami]točí se svět, mladší [Dmi7]o deset let,
 na desce [G]Jethro Tull.
-[E]Ať platí [Ami]aspoň dnes, co [Dmi7]dřív jsem jen lhal,
+
+[E]Ať platí [Ami]aspoň dnes,
+co [Dmi7]dřív jsem jen lhal,
 carpe [G]diem, život je [Emi]krátký,
 v [Ami]tvých očích je klid a [Dmi7]nemám chuť snít,
 co by [G]bylo dál.

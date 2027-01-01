@@ -21,19 +21,22 @@
 [C]A to se ví, to se ví, že jim chlapi nechybí,
 [G]A to se ví, to se ví, že jim chlapi nechybí
 [C]A to se ví, to se ví, že jim chlapi nechybí
-[D]a tak si zpívají, když čůrají u cesty ve křoví.
+[D]a tak si zpívají,
+když čůrají u cesty ve křoví.
 {end_of_chorus}
 
 {start_of_verse}
 [G]Tři kámošky, psycholožky, uzavřely [Emi]sázku,
 [G]která suchou nohou řeku překro[Emi]čí.
 [G]Dvě tam spadly, třetí asi zlomila si [Emi]nohu,
-[G]teď válejí se smíchy [D]po jehlič[G]í.
+[G]teď válejí se smíchy [D]po jehli[G]čí.
 {end_of_verse}
 
-{start_of_variant: replace_last_line}
-A tak si [D]zpívají, když ždímají si prádlo krajkový.
+{start_of_variant: replace_last_n_lines: 2}
+A tak si [D]zpívají,
+když ždímají si prádlo krajkový.
 {end_of_variant}
+
 {chorus}
 
 {start_of_verse}
@@ -43,9 +46,11 @@ A tak si [D]zpívají, když ždímají si prádlo krajkový.
 [G]Teď utíkaj, když je píchaj [D]svině pruho[G]vaný.
 {end_of_verse}
 
-{start_of_variant: replace_last_line}
-A tak si [D]zpívají a jsou šťastný i když jsou napuchlý.
+{start_of_variant: replace_last_n_lines: 2}
+A tak si [D]zpívají
+a jsou šťastný i když jsou napuchlý.
 {end_of_variant}
+
 {chorus}
 
 {start_of_verse}
@@ -55,7 +60,9 @@ A tak si [D]zpívají a jsou šťastný i když jsou napuchlý.
 [G]a budou dělat, že se [D]nic nesta[G]lo.
 {end_of_verse}
 
-{start_of_variant: replace_last_line}
-A teď už [D]spinkají a jsou nahý, tak přejem hezký sny.
+{start_of_variant: replace_last_n_lines: 2}
+A teď už [D]spinkají
+a jsou nahý, tak přejem hezký sny.
 {end_of_variant}
+
 {chorus}

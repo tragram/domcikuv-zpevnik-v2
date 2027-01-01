@@ -42,8 +42,8 @@ patří sem [Emi]popel a každá [G]láska
 {chorus}
 
 {start_of_verse}
-[D]Nad stádem [A]koní
-[Emi], podkovy [G]zvoní, zvoní
+[D]Nad stádem [A]koní,
+[Emi]podkovy [G]zvoní, zvoní
 [D]Černý vůz [A]vlečou
 [Emi]a slzy [G]tečou a já šeptám
 {end_of_verse}

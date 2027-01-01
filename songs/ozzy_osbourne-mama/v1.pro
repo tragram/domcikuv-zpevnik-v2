@@ -59,6 +59,7 @@ I'm coming [C]ho[D]me[H]
 {bridge: B1}
 
 {chorus}
+
 {start_of_chorus}
 [E]I'm coming [C]ho[D]me[E]
 I'm coming [C]ho[D]me[E]

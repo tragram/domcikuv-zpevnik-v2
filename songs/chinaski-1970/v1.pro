@@ -16,12 +16,14 @@ možná by bylo lepší [F#mi]lhát,
 jsem silnej ročník [G]sedmdesát,
 tak začni počítat.
 {end_of_verse}
+
 {start_of_verse}
 [D]Nechci tu hloupě [Emi]vzpomínat,
 koho taky dneska [F#mi]zajímá
 silnej ročník [G]sedmdesát,
 tak začni počítat.
 {end_of_verse}
+
 {start_of_verse}
 [D]Tenkrát tu bejval [Emi]jinej stát
 a já byl blbej na [F#mi]kvadrát,
@@ -44,6 +46,7 @@ možná by bylo lepší [F#mi]lhát,
 jsem silnej ročník [G]sedmdesát,
 nemohl jsem si vybírat.
 {end_of_verse}
+
 {start_of_verse}
 [D]Tak mi to přestaň [Emi]vyčítat,
 naříkat co jsem za [F#mi]případ,
@@ -54,6 +57,7 @@ a možná, že jsem rád.
 {start_of_variant: replace_last_line}
 A nikdy nebojuj [A]sám!
 {end_of_variant}
+
 {bridge}
 
 {start_of_chorus}

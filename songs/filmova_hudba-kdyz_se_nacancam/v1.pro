@@ -12,8 +12,8 @@
 
 {start_of_verse}
 [A]Rumělku ve tvá[D]řích,
-ležím v polšt[E7]ářích,
-to mě právě bav[A]í,
+ležím v pol[E7]štářích,
+to mě právě ba[A]ví,
 
 Nic mě netí[D]ží,
 jen si prohlí[E7]žím
@@ -22,8 +22,8 @@ všechny šperky, co [A]mám.
 [A7]A svět mi radosti [D]chystá
 a v [E7]kramflecích jsem si [A]jistá,
 [F#mi]když se načan[D]čám,
-když se nača[E7]nčám,
-když se nača[A]nčám.
+když se načan[E7]čám,
+když se načan[A]čám.
 {end_of_verse}
 
 {start_of_verse}
@@ -38,8 +38,8 @@ copak ušít si [A]dám.
 [A7]A svět mi rukama [D]tleská,
 jsem [E7]roztomilá a [A]hezká,
 [F#mi]když se načan[D]čám,
-když se nača[E7]nčám,
-když se nača[A]nčám.
+když se načan[E7]čám,
+když se načan[A]čám.
 {end_of_verse}
 
 {start_of_chorus}
@@ -47,6 +47,7 @@ když se nača[A]nčám.
 o mě tu [A]kráčí,
 [E]jen já, jen [D]já
 jsem princezna [A]tvá,
+
 ta která udělá [D]hačí
 a k [E]vladaření ji [A]stačí,
 [A]když se načan[D]čá,

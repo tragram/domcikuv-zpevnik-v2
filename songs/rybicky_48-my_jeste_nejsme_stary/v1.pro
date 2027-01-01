@@ -13,16 +13,21 @@ Má paní [F#]odjela na celý víkend,
 co [D#m]já tu budu dělat [H]sám,
 [F#]zůstal jsem tu s naším psíkem,
 na free [D#m]video se podí[H]vám.
+
 Až [F#]vyhodím kapesníky [H]promáčený,
-slib [D#mi]manželce, že budu hodný, bude [H]promlčený,
-obvolám [F#]přátel pár, [C#]ještě se necítím [H]stár.
+slib [D#mi]manželce, že budu hodný,
+bude [H]promlčený,
+obvolám [F#]přátel pár,
+[C#]ještě se necítím [H]stár.
 {end_of_verse}
 
 {start_of_verse}
 [D#mi]Nad sklenkou [F#]rozeberem celej svět,
 [H]co bylo dobrý, co bysme [C#]vzali [F#]zpět,
 inventuru v hlavě každej [C#]sám. [Ddim]
-[D#mi]Někdo je zamilovaný, někdo je nešťas[H]tný,
+
+[D#mi]Někdo je zamilovaný,
+někdo je nešťas[H]tný,
 reality show, slova co [C#]vyhas[F#]ly,
 Emily, co každej z nás měl [C#]rád,
 z tý už je [H]stará [C#]paní, ale [F#]my...
@@ -43,7 +48,7 @@ nechce vidět při placení občanku. [G]
 {end_of_verse}
 
 {start_of_verse}
-Ať je to jak chce, zvyknou se nedá, [D]
+Ať je to jak chce, zvyknout se nedá, [D]
 že tělo bolí, když z postele se zvedá, [A]
 že už nemám takovej tah na branku, [C]
 když hodně piju, nepasuje klíč do zámku. [G]
@@ -51,7 +56,7 @@ když hodně piju, nepasuje klíč do zámku. [G]
 
 {start_of_chorus: R1}
 𝄆 [G]My ještě nejsme starý,
-[D]my ještě nejsme starý,né, [C]
+[D]my ještě nejsme starý, né, [C]
 i když nás to čím dál víc bolí, [F]
 my ještě nejsme starý.[G] 𝄇
 {end_of_chorus}

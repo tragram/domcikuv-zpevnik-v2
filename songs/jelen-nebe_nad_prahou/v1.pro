@@ -21,8 +21,8 @@ všichni [Emi]andělé odtáhli nad Ber[D]lín.
 
 {start_of_chorus}
 [G]Máš jídlo na pět dnů a přestřihaný drá[D]ty,
-[G]a přijít o pár snů, jsou povolen[A]ý ztrá[Hmi]ty,
-nikdo je nepočí[A]tá,nikdo je nepočí[G]tá.[Gadd9]
+[G]a přijít o pár snů, jsou povole[A]ný ztrá[Hmi]ty,
+nikdo je nepočí[A]tá, nikdo je nepočí[G]tá.[Gadd9]
 {end_of_chorus}
 
 {interlude}

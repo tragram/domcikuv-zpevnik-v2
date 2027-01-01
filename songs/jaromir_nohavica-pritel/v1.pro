@@ -52,8 +52,9 @@ a [Ami]vlasy, vlasy kratší,
 [G]no a co, vem to [D/F#]ďas.
 {end_of_verse}
 
-{start_of_variant: replace_last_line}
-(+nejlepší) [Cmaj7]sám, [Cadd9]sám, [C]sám,
+{start_of_variant: replace_last_n_lines: 2}
+{comment: můj nejlepší příteli}
+[Cmaj7]sám, [Cadd9]sám, [C]sám,
 peru se teď [G]sám. [D]
 {end_of_variant}
 
@@ -75,8 +76,9 @@ a [Ami]byla velká voda,
 [G]a tobě i to posled[D/F#]ní.
 {end_of_verse}
 
-{start_of_variant: replace_last_line}
-(+nejlepší) [Cmaj7]sám, [Cadd9]sám,
+{start_of_variant: replace_last_n_lines: 2}
+{comment: můj nejlepší příteli}
+[Cmaj7]sám, [Cadd9]sám,
 [C]sám, zpívám tady [G]sám. [D/F#]
 {end_of_variant}
 
@@ -88,7 +90,7 @@ a [Ami]byla velká voda,
 
 {start_of_verse}
 Jestlipak [G]vzpomínáš si na to, jakýs' [D/F#]byl,
-jenom mi [C]netvrď, že tě život nauči[D]l,
+jenom mi [C]netvrď, že tě život nau[D]čil,
 [Ami]člověk, to není páčka,
 [C]kterou si, kdo chce, mačká,
 [G]to už jsem dávno pocho[D/F#]pil.
@@ -102,8 +104,9 @@ a [Ami]přesto líto je mi,
 [G]společný slunko nesví[D/F#]tí.
 {end_of_verse}
 
-{start_of_variant: replace_last_line}
-(+ztracený) [Cmaj7]sám, [Cadd9]sám,
+{start_of_variant: replace_last_n_lines: 2}
+{comment: můj ztracený příteli}
+[Cmaj7]sám, [Cadd9]sám,
 [C]sám, dýchám tady [G]sám.
 {end_of_variant}
 

@@ -10,17 +10,27 @@
 {promptId: petr_kunstmuller-posledni_dopis_gpt-4o-mini_v1}
 
 {start_of_verse}
-[C]Až budeš můj poslední dopis v poště číst
-[G]Tak snad, sakra, pochopíš, že je to dávno pryč
-[Ami]Tak Ti dojde, co jsem Ti nestihla všechno říct
-V tvojí [G]duši zarachotí vod svědomí klíč.
+[C]Až budeš můj poslední dopis
+v poště číst
+[G]Tak snad, sakra, pochopíš,
+že je to dávno pryč
+
+[Ami]Tak Ti dojde, co jsem Ti
+nestihla všechno říct
+V tvojí [G]duši zarachotí
+vod svědomí klíč.
 {end_of_verse}
 
 {start_of_verse}
-[C]A do očí snad prvně v životě se slzy řinou
-[G]Nočním městem prožene se jako blesk tvůj vůz.
-Na chvíli [Ami]zapomeneš, že máš možná někde holku jinou
-a tom já Ti teďka [F]zpívám svůj poslední [G]blues.
+[C]A do očí snad prvně v životě
+se slzy řinou
+[G]Nočním městem prožene se
+jako blesk tvůj vůz.
+
+Na chvíli [Ami]zapomeneš,
+že máš možná někde holku jinou
+a o tom já Ti teďka [F]zpívám
+svůj poslední [G]blues.
 {end_of_verse}
 
 {start_of_chorus}
@@ -31,26 +41,41 @@ Po [Ami]dálnici života [F]jeď
 {end_of_chorus}
 
 {start_of_verse}
-[C]Až budeš můj poslední dopis v poště číst
-[G]Vztekem rozšlap klidně všechno, co jsi míval tolik rád
-[Ami]Potom zas a znova pročti slzama prosolenej list
-Jenom [G]přestaň si se mnou jak kočka a myší hrát
+[C]Až budeš můj poslední dopis
+v poště číst
+[G]Vztekem rozšlap klidně všechno,
+co jsi míval tolik rád
+
+[Ami]Potom zas a znova pročti
+slzama prosolenej list
+Jenom [G]přestaň si se mnou
+jak kočka s myší hrát
 {end_of_verse}
 
 {start_of_verse}
-[C]Vždyť jen zjistíš že ten dopis nikdy nejde vrátit
-Do ticha [G]zazní holt co zpívá se jen v e-moll
-Pro ten [Ami]pocit chci tě tedko vlastní rukou život zkrátit
-Ve větru [F]zlomil se od trávy další stvol
+[C]Vždyť jen zjistíš že ten dopis
+nikdy nejde vrátit
+Do ticha [G]zazní holt
+co zpívá se jen v e-moll
+
+Pro ten [Ami]pocit chci tě teďko
+vlastní rukou život zkrátit
+Ve větru [F]zlomil se
+od trávy další stvol
 {end_of_verse}
 
 {chorus}
 
 {start_of_verse}
-[C]Až budeš můj poslední dopis v poště číst
-Marně [G]budeš křičet, vlasy rvát a skály lámat
-[Ami]Marně budeš spílat Bohu až vrátí ten strašnej list
-Sakra [G]jak se jen mohla v někom takhle strašně zklamat
+[C]Až budeš můj poslední dopis
+v poště číst
+Marně [G]budeš křičet,
+vlasy rvát a skály lámat
+
+[Ami]Marně budeš spílat Bohu
+až vrátí ten strašnej list
+Sakra [G]jak se jen mohla
+v někom takhle strašně zklamat
 {end_of_verse}
 
 {start_of_chorus}

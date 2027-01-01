@@ -28,7 +28,7 @@ zmátlo Tě [F#]strachem, že pády [A]bolí.[H]
 [E]jen rozum nutí ho k bě[H]hu.
 [E]věř však Ty, synu člově[A]ka,
 [E]že's nedílná součást příbě[H]hu.
-Ty jsi já,[F#]jako já Tebou [A]jsem,
+Ty jsi já, [F#]jako já Tebou [A]jsem,
 společ[F#]ná je nám planeta [A]Zem.[H]
 {end_of_verse}
 

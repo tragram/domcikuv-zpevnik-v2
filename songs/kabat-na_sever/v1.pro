@@ -17,7 +17,6 @@ G|-7-7-7-7-7-7-7-7-7---7-7-7-7-7-7-7-7
 {end_of_tab}
 
 {start_of_interlude: Intro}
-
 {comment: Riff (6x)}
 [D]
 {end_of_interlude}

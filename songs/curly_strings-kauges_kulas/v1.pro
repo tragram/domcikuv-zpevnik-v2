@@ -20,7 +20,7 @@ aga noorel [Am]neiul, neist ei[F]piisa.
 Jooksen [C]randa, koduküla [G]randa,
 et saada [Am]pruuniks, teiseks[F]juuniks.
 Võtan [C]kaasa, reketid ja[G]maki, kuid
-rannas on vaid ük[Am]s võrku paikav [F]papi.
+rannas on vaid [Am]üks võrku paikav [F]papi.
 {end_of_verse}
 
 {start_of_chorus}
@@ -46,7 +46,7 @@ Seal on [Am]noored, teised [F]noored
 {chorus}
 
 {start_of_chorus: Outro}
-(2x) Korraks [Dm]vaatan,
+𝄆 Korraks [Dm]vaatan,
 seljataha [G]veel
-Tühi [Dm]rand ja nõmmeliivat[G]ee
+Tühi [Dm]rand ja nõmmeliivat[G]ee 𝄇
 {end_of_chorus}

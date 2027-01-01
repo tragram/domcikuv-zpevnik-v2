@@ -22,8 +22,10 @@ Ještě [Em]spí a spí a spí, dívka [D]zakletá,
 {start_of_chorus}
 [G]To se [A]schválně dětem [Em]říká,
 [C]aby s [D]důvěrou šly [G]spát, [H7]klidně spát,
-že se [Em]dům probou[D]zí a ta [G]kráska proci[C]tá, [Hm]
-[Am]zatím spí tam [Hm]dál, spí tam v [Em]růžích.
+že se [Em]dům probou[D]zí
+a ta [G]kráska proci[C]tá, [Hm]
+[Am]zatím spí tam [Hm]dál,
+spí tam v [Em]růžích.
 {end_of_chorus}
 
 {start_of_interlude}
@@ -40,7 +42,10 @@ Vyjdi [Em]zítra za ní a nevěř [D]pohádkám,
 {chorus}
 
 {start_of_bridge}
-[Em]Musíš vyjít [D]sám, nesmíš [G]věřit pohád[C]kám, [Hm]
-[Am]čeká dívka [Hm]dál, spí tam v [Em]růžích,
-[C]čeká dívka [Hm]dál, spí tam v [E]růžích.
+[Em]Musíš vyjít [D]sám,
+nesmíš [G]věřit pohád[C]kám, [Hm]
+[Am]čeká dívka [Hm]dál,
+spí tam v [Em]růžích,
+[C]čeká dívka [Hm]dál,
+spí tam v [E]růžích.
 {end_of_bridge}

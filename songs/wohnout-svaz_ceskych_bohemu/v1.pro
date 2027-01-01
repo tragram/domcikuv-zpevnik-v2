@@ -66,21 +66,21 @@ od [C]školy problé[G]my.
 {end_of_verse}
 
 {start_of_verse}
-[G]V partě je Blek[Dmi]ota,
-Jekota, Mek[Ami]ota,
+[G]V partě je Ble[Dmi]kota,
+Jekota, Me[Ami]kota,
 dost často [F]hovoříme
 o [C]smyslu živo[G]ta.
 {end_of_verse}
 
 {start_of_verse}
 Jako je třeba [Dmi]teď,
-mám tisíc otáz[Ami]ek,
-na žádnou vzpomí[F]nku,
+mám tisíc otá[Ami]zek,
+na žádnou vzpomín[F]ku,
 si [C]skládám obrá[G]zek.
 {end_of_verse}
 
 {start_of_verse}
-[G]Z těžkejch ran líž[Dmi]u se,
+[G]Z těžkejch ran lí[Dmi]žu se,
 včera jsme [Ami]slavili,
 svatýho Vyšu[F]se.
 {end_of_verse}
@@ -95,10 +95,10 @@ svatýho Vyšu[F]se.
 [G]Svět zrychluje svý otáčky,
 [Dmi]sousedka peče koláčky.
 [Ami]Hlášen stav nouze nejvyšší,
-[G]Zástupy českejch bohému,
+[G]Zástupy českejch bohémů,
 [Dmi]vyráží ven do terénů
 [Ami]šavlí z kvalitního vína
-[F]bojovat [C]proti systém[G]u.
+[F]bojovat [C]proti systé[G]mu.
 {end_of_bridge}
 
 {start_of_chorus}

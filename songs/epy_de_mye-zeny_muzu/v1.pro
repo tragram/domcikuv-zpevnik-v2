@@ -82,6 +82,7 @@ a [D]nadávat už i [A]na sebe
 [Hmi]umět tak znovu [A]chlapa svést
 co [Hmi]ještě [F#mi]všechno
 [G]musí [F#mi]snést ...
+
 [D]ženy mužů [G]létavých
 [D]ženy mužů [A]lezoucích
 [D]ženy mužů [G]statečných

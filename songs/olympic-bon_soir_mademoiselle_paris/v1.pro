@@ -25,7 +25,7 @@ bonso[F]ir, mademoi[G]selle [Ami]Paris.
 {end_of_chorus}
 
 {start_of_verse}
-[Ami]Znám [E7]bulvár Saint Mich[Ami]elle,
+[Ami]Znám [E7]bulvár Saint Mi[Ami]chelle,
 [G]tam jsem včera [C]šel s Marie-[E7]Claire,
 [Ami]vím, [E7]jak zní z úst krásnejch [Ami]žen
 [G]slůvka "car je [C]t'aime, oh, mon [E7]cher".

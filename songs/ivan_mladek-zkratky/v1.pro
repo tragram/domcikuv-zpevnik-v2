@@ -28,8 +28,9 @@ Mé [G7]DKW S[C]PZ AB[E7]T dvacet pět [A7]pade[D7]sát
 {end_of_verse}
 
 {start_of_bridge}
-Jse[G7]m RND[C]r. CSC. [E7]z ČVUT v [A7]Praze [D7]dvě
-[G]v ČS[Em]AO [Am]v Praze [D7]tři [A7]já mám [D7]tlačen[G]ku. [D7]
+[G7]Jsem RND[C]r. CSC. [E7]z ČVUT v [A7]Praze [D7]dvě
+[G]v ČS[Em]AO [Am]v Praze [D7]tři
+[A7]já mám [D7]tlačen[G]ku. [D7]
 {end_of_bridge}
 
 {start_of_chorus}
@@ -37,7 +38,8 @@ Jse[G7]m RND[C]r. CSC. [E7]z ČVUT v [A7]Praze [D7]dvě
 BMW a [A7]NSU, KDF i [D]MG
 [G]za dvě [Em]LP [Am]KT[D7]O
 [G]DK[Em]W mám [Am]na G[D7]O,
-[C]když dosta[C#dim]nu na [G]ČV[Em]UT [A7]syna [D7]Kelblo[G]vé. [D7]
+[C]když dosta[C#dim]nu na [G]ČV[Em]UT
+[A7]syna [D7]Kelblo[G]vé. [D7]
 {end_of_chorus}
 
 {start_of_verse}
@@ -56,7 +58,8 @@ BMW a [A7]NSU, KDF i [D]MG
 Šofér ČS[A7]AD má o Šumana [D]zájem.
 [G]Mistr [Emi]od Č[Ami]SA[D7]O
 [G]známou [Emi]má na [Ami]PK[D7]O,
-[C]její [C#dim]bratr v [G]OU[Emi]NZ [A7]dělá [D7]sestřič[G]ku. [D7]
+[C]její [C#dim]bratr v [G]OÚ[Emi]NZ
+[A7]dělá [D7]sestřič[G]ku. [D7]
 {end_of_chorus}
 
 {start_of_verse}
@@ -75,5 +78,6 @@ BMW a [A7]NSU, KDF i [D]MG
 SPZ AB[A7]T 25-50 do [D]šrotu.
 [G]Z ČS[Emi]SR [Ami]do M[D7]LR
 [G]z ČV[Emi]UT [Ami]RN[D7]Dr.
-[C]musí [C#dim]chudák [G]s ČS[Emi]AD [A7]nebo [D7]s ČS[G]D!
+[C]musí [C#dim]chudák [G]s ČS[Emi]AD
+[A7]nebo [D7]s ČS[G]D!
 {end_of_chorus}

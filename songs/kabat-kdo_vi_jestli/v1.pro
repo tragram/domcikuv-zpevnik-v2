@@ -37,10 +37,11 @@ Všechno je [C]jinak,
 Naštvaná Země chrlí tuny žhavý [F]lávy.
 Děti na stráni hledaj [Ami]fialový [G]krávy.
 Jak prav[F]da vypadá, kdo [C]z vás to ví?
+
 Nikdo jí [C]nezná,
 stejně jak rychle objeví se rychle [F]zmizí,
 doufám, že nelže a je [Ami]pořád stejně [G]ryzí
-a slz[F]y na pavlači [C]neroní. [C]
+a sl[F]zy na pavlači [C]neroní. [C]
 {end_of_chorus}
 
 {start_of_chorus: R3}
@@ -59,5 +60,7 @@ bude to chvíli a nebo [C]pár let.
 {end_of_bridge}
 
 {verse: V1}
+
 {verse: V2}
+
 {chorus: R1}

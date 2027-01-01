@@ -24,6 +24,7 @@
 [D]motorku z korku, Maďarku, Norku,
 [F]Japonku, Polku, [E]Mongolku z vdolku,
 [A]uzenou rolku, zelenou jolku.
+
 [F#mi]Jenom ne tuhle cikánskou holku,
 [D]jenom ne tuhle cikánskou holku,
 [F]jenom ne tuhle [E]cikánskou holku,

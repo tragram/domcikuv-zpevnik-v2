@@ -42,7 +42,7 @@ je [A]úspěšně se vyvinout ve [D]vzorný plátce daní
 Víc než [D]do kanclu z kanclu [Em]splácet hypotéku
 a [A]ke kafi si ráno dát tři [D]cukry a hrst léků
 [Hmi]život je dar tak žij ho [Emi]než uteče ti
-čekáním [A]na důchod ve sto[D]pěti
+čekáním [A]na důchod ve sto [D]pěti
 {end_of_verse}
 
 {chorus}
@@ -58,4 +58,5 @@ a [A]ke kafi si ráno dát tři [D]cukry a hrst léků
 Tak [A]proč se mě tak blbě
 ale vážně hodně blbě [D]ptáš?
 {end_of_variant}
+
 {chorus}

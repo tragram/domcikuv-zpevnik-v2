@@ -71,6 +71,7 @@ jak [A]tetě potom řeknu.
 Hej [C]teto! Já [G]ho fakt zabil.
 [H7]Ten bídák sežral magnet
 a k to[Em]pení se přitavil.
+
 Hej [C]teto, co [G]na to říci?
 [H7]Můžeš si ho maximálně
 při[Em]pnout na lednici.

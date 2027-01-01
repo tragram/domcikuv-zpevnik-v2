@@ -28,13 +28,13 @@ veď mě [F]dál, cesto [C]má.
 [C]Chodím dlouho [Ami]po všech cestách,
 [G]všechny znám [F]je, jen ta [C]má mi zbývá,
 [C]je jak dívky, [Ami]co jsem měl tak rád,
-[G]plná žáru bývá, hned [F]zas samý chla[C]d.
+[G]plná žáru bývá, hned [F]zas samý [C]chlad.
 {end_of_verse}
 
 {chorus}
 
 {start_of_bridge}
-[Ami]Pak na patn[G]ík
+[Ami]Pak na pat[G]ník
 posled[C]ní napíšu křídou
 [F]jméno své, a [C]pod něj,
 že jsem [G]žil [C]hrozně [G]rád,
@@ -44,7 +44,7 @@ a [G]půjdu spát, půjdu [G7]spát.
 {end_of_bridge}
 
 {chorus}
+
 {start_of_chorus}
-Veď mě [G]dál cesto [C]má.
-Veď mě [G]dál cesto [C]má.
+𝄆 Veď mě [G]dál cesto [C]má. 𝄇
 {end_of_chorus}

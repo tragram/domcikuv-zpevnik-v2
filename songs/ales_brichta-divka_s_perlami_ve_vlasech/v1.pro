@@ -12,9 +12,9 @@
 
 {start_of_verse}
 [Ami]Zas mě tu [G]máš,
-něj[Dmi]ak se [Ami]mračíš
+ně[Dmi]jak se [Ami]mračíš
 [Ami]vybledlej [G]smích
-už [Dmi]ve dveříc[Ami]h.
+už [Dmi]ve dve[Ami]řích.
 
 [Ami]S čelenkou [G]z perel
 [Dmi]svatozář [Ami]ztrácíš
@@ -76,8 +76,8 @@ pro [Dmi]svoje [Ami]touhy,
 
 [Ami]Co vlastně [G]zbývá
 [Dmi]jen slzy [Ami]pouhý
-[Ami]ze svatební[G]ch
-[Dmi]zvonů, z neb[Ami]eskejch bran.
+[Ami]ze svateb[G]ních
+[Dmi]zvonů, z ne[Ami]beskejch bran.
 {end_of_verse}
 
 {chorus: R2}

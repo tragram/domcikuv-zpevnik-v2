@@ -10,9 +10,9 @@
 {illustrationId: mnaga_zdorp-nejlip_jim_bylo_gpt-5-mini_v4_nano-banana-2}
 {promptId: mnaga_zdorp-nejlip_jim_bylo_gpt-5-mini_v4}
 
-{start_of_verse: Intro}
+{start_of_interlude: Intro}
 [C][Fmaj7][C][Fmaj7][C][Fmaj7][C]
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 Nejlíp jim [C]bylo, [Fmaj7][C][Fmaj7]
@@ -36,7 +36,7 @@ a čas běžel [C]skvěle.
 [Ami]spolu potmě na scho[C]dech.
 {end_of_chorus}
 
-{verse: Intro}
+{interlude: Intro}
 
 {start_of_verse}
 Pak se [C]ztratili [Fmaj7][C][Fmaj7]

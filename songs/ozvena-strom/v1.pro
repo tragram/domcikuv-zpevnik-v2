@@ -31,7 +31,7 @@ sám v celém [E]okolí.
 Korunu [F#mi]měl (korunu měl)
 i když ne [D]ze zlata[Dmi],
 a jeho [A]pokladem
-byla [E]tráva střap[A]atá.
+byla [E]tráva střa[A]patá.
 {end_of_chorus}
 
 {start_of_verse}
@@ -66,7 +66,7 @@ už [E]snad ani nevnímal.
 [Ami]Při stavbě se objevilo,
 že [G]silnice bude dál,
 [Ami]a tak kousek od nové cesty
-[G]smutný pařez stá.
+[G]smutný pařez stál.
 
 [F]Dětem a [G]výletníkům
 z výšky [Ami]nikdo nemával
@@ -83,5 +83,5 @@ sám v celém [E]okolí.
 Korunu [F#mi]měl (korunu měl)
 i když ne [D]ze zlata[Dmi],
 𝄆 a jeho [A]pokladem
-byla [E]tráva střap[A]atá. 𝄇
+byla [E]tráva střa[A]patá. 𝄇
 {end_of_chorus}

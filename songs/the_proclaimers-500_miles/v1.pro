@@ -90,12 +90,12 @@ who's [A]lonely without [D5]you
 {start_of_verse}
 And when I'm [D5]dreaming,
 well I know I'm gonna dream
-I'm gonna [G5]Dream about
+I'm gonna [G5]dream about
 the [A]time when I'm with [D5]you
 {end_of_verse}
 
 {start_of_verse}
-When I [D5]go out(When I go out),
+When I [D5]go out (When I go out),
 well I know I'm gonna be
 I'm gonna [G5]be the man
 who [A]goes along with [D5]you

@@ -116,5 +116,5 @@ válka s lidojedy legrace,
 už nese[G7]dává v sedle,
 ve volbách [C]byla vedle.
 Stoletou Mary, babičku [D7]Mary,
-volbama [G7]zabitou vzal k sobě Manito[C]u.[E7]
+volbama [G7]zabitou vzal k sobě Mani[C]tou.[E7]
 {end_of_chorus}

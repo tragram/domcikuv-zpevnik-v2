@@ -21,7 +21,7 @@ A [C]kdo při tobě bude [B]stát
 
 {start_of_chorus}
 Víš já [F]mám spoustu
-[Ami]známejch v podz[Dmi]emí
+[Ami]známejch v pod[Dmi]zemí
 A divá [B]Bára se mnou spí
 Když je [F]noc všechno
 [Ami]krásný zdá se [G]mi

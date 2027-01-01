@@ -12,7 +12,7 @@
 
 {start_of_chorus}
 [C]Jede jede mašinka
-kouří [F]se jí z komí[C]nka
+kouří [F]se jí z komín[C]ka
 𝄆 jede [F]jede do [G]dáli
 veze [F]samý vožra[C]lý 𝄇
 {end_of_chorus}
@@ -27,13 +27,13 @@ my budem [F]zpívat a budem [C]hrát 𝄇
 {start_of_verse}
 [C]Lásko má jsi jediná,
 do [F]třinácti nevin[C]ná
-𝄆 vyhrn[F]u si rukáv[G]y
-praštím s [F]tebou do tráv[C]y 𝄇
+𝄆 vyhr[F]nu si ruká[G]vy
+praštím s [F]tebou do trá[C]vy 𝄇
 {end_of_verse}
 
 {chorus}
 
-{start_of_verse: Recitativ}
+{start_of_verse: Rec.}
 Pozor hlášení:
 Vlak do dáli opustí z první
 koleje druhé nástupiště ve 13 hodin![C]
@@ -43,15 +43,15 @@ koleje druhé nástupiště ve 13 hodin![C]
 
 {start_of_verse}
 [C]Přijde ke mně průvodčí
-[F]kleštičkama zat[C]očí
-𝄆 lístk[F]y prosím [G]nemám prosím,
+[F]kleštičkama za[C]točí
+𝄆 líst[F]ky prosím [G]nemám prosím,
 jak to [F]prosím – to máte [C]tak: 𝄇
 {end_of_verse}
 
 {start_of_verse}
 [C]Jel jsem jednou tramvají
 [F]pod sedačkou [C]potají
-𝄆 přist[F]oupila sta[G]rší dáma,
+𝄆 při[F]stoupila star[G]ší dáma,
 při[F]sedla mi dař[C]bujána. 𝄇
 {end_of_verse}
 

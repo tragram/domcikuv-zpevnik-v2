@@ -12,7 +12,7 @@
 
 {start_of_chorus}
 Oh [C]Herr, bitte gib mir
-meine [F]Sprache zur[C]ück,
+meine [F]Sprache zu[C]rück,
 ich [C]sehne mich nach Frieden
 und 'nem [F]kleinen Stückchen [G]Glück.
 
@@ -70,12 +70,13 @@ Ich [F]fühl' mich beim Communicating
 un[C]sicher wie [C7]nie,
 da [D]nützt mir auch kein Bodyguard.
 Ich [G]brauch Security!
+{end_of_bridge}
 
 {chorus}
 
 {start_of_bridge}
 Ich [F]will, dass beim Coffee-Shop
-“Kaff[C]eehaus” oben draufsteht,
+“Kaf[C]feehaus” oben draufsteht,
 [F]oder dass beim Auto-Crash
 die “[C]Lufttasche” aufgeht,
 
@@ -86,19 +87,19 @@ Und [F]schön wär's, wenn wir Bodybuilder
 {end_of_bridge}
 
 {start_of_chorus}
-Oh H[C#]err, please help, denn meine
-[F#]Language macht mir S[C#]tress,
+Oh [C#]Herr, please help, denn meine
+[F#]Language macht mir [C#]Stress,
 ich [C#]sehne mich nach Peace
-und a [F#]bit of Happin[G#]ess.
+und a [F#]bit of Happi[G#]ness.
 
 [C#]Hilf uns, dass wir understand
-in d[F#]ieser schweren [F#7]Zeit,
-[C#]open unsre H[F#]earts,
-make die H[G#]irne w[C#]eit.
+in [F#]dieser schweren [F#7]Zeit,
+[C#]open unsre [F#]Hearts,
+make die [G#]Hirne [C#]weit.
 {end_of_chorus}
 
 {start_of_chorus}
-Oh L[D#]ord, please gib mir
+Oh [D#]Lord, please gib mir
 meine [G#]Language [D#]back,
 ich [D#]krieg hier bald die crisis,
 man, it [G#]has doch keinen [A#]Zweck.

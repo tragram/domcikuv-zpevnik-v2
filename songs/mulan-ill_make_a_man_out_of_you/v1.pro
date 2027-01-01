@@ -24,8 +24,8 @@ out of [Am]you [G][Am]
 
 {start_of_verse}
 [Am]Tranquil as [G/H]a forest [C]
-[G/H]But [C]on f[Dm]ire within [G]
-[Am]Once you fin[G/H]d your cent[C]er
+[G/H]But [C]on [Dm]fire within [G]
+[Am]Once you [G/H]find your cen[C]ter
 [G/H]you [C]are [Dm]sure to win[G/H]
 
 You're a [F/A]spineless, pale, pa[G/H]thetic lot
@@ -41,6 +41,7 @@ out of [Am]you [G][Am]
 those who [Am]knew me
 [G/H]Boy, was I a fool
 in [C]school for cutting [Fsus2]gym
+
 [Fsus2]This guy's got 'em
 [G]scared to death
 [E/G#]Hope he doesn't see
@@ -56,6 +57,7 @@ We must be [G/H]swift as the
 [G]Be a [F/A]man
 [F]With all the [G]force
 of a [E7]great ty[Am]phoon
+
 [G]Be a [F/A]man
 [F]With all the [G]strength
 of a [E7]raging [Am]fire

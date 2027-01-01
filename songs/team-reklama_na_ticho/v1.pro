@@ -8,25 +8,27 @@
 {illustrationId: team-reklama_na_ticho_gpt-5.4-mini_v7_nano-banana-2}
 {promptId: team-reklama_na_ticho_gpt-5.4-mini_v7}
 
-{start_of_verse}
+{start_of_interlude}
 [Cm][B][Fm][Cm][Cm]
-{end_of_verse}
+{end_of_interlude}
 
-{start_of_verse: 1}
+{start_of_verse}
 [Cm]Reklamu na ticho dnes v telke dávajú,
 [Cm]každý z nás spozornie, [Ab]len čo zbadá[B]ju.
 [Cm]Reklamu na ticho, ten súčasný hit,
-[Cm]krásnym tichom z dovozu [Ab]naplňtě svoj [B]byt.
+[Cm]krásnym tichom z dovozu
+[Ab]naplňtě svoj [B]byt.
 {end_of_verse}
 
 {start_of_chorus}
 [Ab]Móžetě [B]ho zohnať [Eb]len pod rukou,
 [Ab]nááádherné [B]ticho [Eb]hor. [Ebsus4][Eb]
 [Ab]Výberové [B]ticho [Eb]so zárukou,
-[Ab]získa ho, [B]kto príde [Cm]skoo-oo-or.[Cm][B][Cm][B]
+[Ab]získa ho, [B]kto príde [Cm]skoo-oo-or.
+[Cm][B][Cm][B]
 {end_of_chorus}
 
-{start_of_verse: 2}
+{start_of_verse}
 [Cm]Pred Tuzákom stojí rad dlhý, pomalý,
 [Cm]v tlačenici musíš stáť - [Ab]ticho dosta[B]li,
 [Cm]v konzervách a plechovkách od Coca Coly,
@@ -35,11 +37,12 @@
 
 {chorus}
 
-{start_of_verse: 3}
-[Cm]Reklama na [Gm]ticho, [Cm]zo všetkých strán [Gm]znie,
-[Cm]vo farbe a s [Gm]hudbou - [Ab]je to úžasn[B]é,
+{start_of_verse}
+[Cm]Reklama na [Gm]ticho,
+[Cm]zo všetkých strán [Gm]znie,
+[Cm]vo farbe a s [Gm]hudbou - [Ab]je to úžas[B]né,
 [Cm]decibely [Gm]hluku to [Cm]ticho znáso[Gm]bí,
-[Cm]minulo sa [Gm]ticho, [Ab]nie sú zásob[B]y.
+[Cm]minulo sa [Gm]ticho, [Ab]nie sú záso[B]by.
 {end_of_verse}
 
 {chorus}
@@ -50,7 +53,7 @@
 
 {comment: transpozice!}
 
-{start_of_verse: 2}
+{start_of_verse}
 [C#m]Pred Tuzákom stojí rad dlhý, pomalý,
 [C#m]v tlačenici musíš stáť - [A]ticho dosta[H]li,
 [C#m]v konzervách a plechovkách od Coca Coly,

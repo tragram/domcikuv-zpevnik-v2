@@ -9,8 +9,8 @@
 {promptId: katerina_marie_ticha-tancime_spolu_gemini-3.5-flash-lite_v9}
 
 {start_of_verse: I}
-[G]Hej[C]Hej [G]Ó[D]ó[C]ó
-[Em]Hej[C]Hej [G]ó[D]ó[C]ó[C]
+[G]Hej [C]Hej [G]Ó[D]ó[C]ó
+[Em]Hej [C]Hej [G]ó[D]ó[C]ó[C]
 {end_of_verse}
 
 {start_of_verse}
@@ -45,9 +45,12 @@ ti [G]pořád [D]mám co [C]říct
 {verse: I}
 
 {start_of_chorus}
-[G]Tančíme [D]spolu píseň [C]je nám tak [G]blízká
-[Em]schovej mě k [D]sobě, sama [C]nemůžu [D]jít
-[G]věř [D]tomu, že [C]všem se nám [G]stýská
+[G]Tančíme [D]spolu
+píseň [C]je nám tak [G]blízká
+[Em]schovej mě k [D]sobě,
+sama [C]nemůžu [D]jít
+[G]věř [D]tomu,
+že [C]všem se nám [G]stýská
 [Em]všechno [D]můžeme [C]mít
 {end_of_chorus}
 

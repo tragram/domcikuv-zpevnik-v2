@@ -38,7 +38,7 @@ ta šance se [G]nevrací.
 
 {start_of_verse}
 A taky necou[Hmi]vej
-i když to budou ch[D]tít
+i když to budou [D]chtít
 a oni budou,
 až ti bude ou[A]vej,
 o mě se můžeš [G]opřít.
@@ -48,11 +48,12 @@ o mě se můžeš [G]opřít.
 Co chceš si [A]přej
 a já to [C#m7]udělám,
 ty jsi můj snílek [F#mi]
-a život fl[D]ám
-vel[A]ikej (velikej),
+a život [D]flám
+
+ve[A]likej (velikej),
 kde všechno mů[C#m7]žem mít,
 nic víc nemu[F#mi]síme,
-akorát ží[D]t!!!
+akorát [D]žít!!!
 {end_of_chorus}
 
 {interlude}
@@ -83,6 +84,7 @@ Co chceš si [F#mi]přej
 a já to [A]udělám,
 ty jsi můj [E]snílek
 a život [Hmi]flám
+
 velikej(veli[F#mi]kej),
 kde všechno mů[A]žem mít,
 nic víc nemu[E]síme,
@@ -91,15 +93,16 @@ akorát [Hmi]žít!
 
 {start_of_chorus}
 Akorát [A]žít
-a já to uděl[C#m7]ám,
-ty jsi můj sníl[F#mi]ek
+a já to udě[C#m7]lám,
+ty jsi můj sní[F#mi]lek
 a život [D]flám
-vel[A]ikej (velikej),
+
+ve[A]likej (velikej),
 kde všechno mů[C#m7]žem mít,
-nic víc nemusím[F#mi]e,
+nic víc nemusí[F#mi]me,
 akorát [D]žít!!!
 {end_of_chorus}
 
-{start_of_verse: Outro}
+{start_of_interlude: Outro}
 [F#mi][A][E][Hmi]
-{end_of_verse}
+{end_of_interlude}

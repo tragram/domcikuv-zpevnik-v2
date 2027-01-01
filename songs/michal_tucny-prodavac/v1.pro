@@ -10,7 +10,7 @@
 {illustrationId: michal_tucny-prodavac_gpt-4o-mini_v1_flux.1-dev}
 {promptId: michal_tucny-prodavac_gpt-4o-mini_v1}
 
-{start_of_verse: Rec}
+{start_of_verse: Rec.}
 [G]Pojďte všichni dovnitř,
 pozvěte si všechny známé,
 my vám dobrou radu dáme,
@@ -40,14 +40,19 @@ a [D]toužil jsem se prodavačem [G]stát.
 {end_of_verse}
 
 {start_of_chorus}
-[G]Pět deka, deset deka, dvacet deka, třicet deka,
-[C]kilo chleba, kilo cukru, jeden rohlík, jedna veka,
+[G]Pět deka, deset deka,
+dvacet deka, třicet deka,
+[C]kilo chleba, kilo cukru,
+jeden rohlík, jedna veka,
 [D7]všechno máme, co kdo chcete,
 obchod kvete, jen si račte [G]říct, [D7]
 
-[G]Čtyři kila, deset kilo, dvacet kilo, třicet kilo,
-[C]navážíme, zabalíme, klaníme se, to by bylo,
-[D7]prosím pěkně, mohu nechat o jedenáct deka [G]víc?
+[G]Čtyři kila, deset kilo,
+dvacet kilo, třicet kilo,
+[C]navážíme, zabalíme,
+klaníme se, to by bylo,
+[D7]prosím pěkně, mohu nechat
+o jedenáct deka [G]víc?
 {end_of_chorus}
 
 {start_of_verse}

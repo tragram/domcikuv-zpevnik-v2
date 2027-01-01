@@ -25,8 +25,8 @@ And [C]I'm the only [G]one and I walk [Dm]alone
 {end_of_verse}
 
 {start_of_bridge: B1}
-[F]I [C]walk alo[G]ne, I walk alo[Dm]ne
-[F]I [C]walk alo[G]ne, I walk a-
+[F]I [C]walk a[G]lone, I walk a[Dm]lone
+[F]I [C]walk a[G]lone, I walk a-
 {end_of_bridge}
 
 {start_of_chorus}
@@ -46,16 +46,16 @@ someone out [Dm]there will find me
 
 {start_of_verse}
 [Dm]I'm walking [F]down the line
-[C]That divides me som[G]ewhere in my [Dm]mind
+[C]That divides me some[G]where in my [Dm]mind
 On the [F]border line
-[C]Of the edge and [G]where I walk alo[Dm]ne
+[C]Of the edge and [G]where I walk a[Dm]lone
 {end_of_verse}
 
 {start_of_verse}
-[Dm]Read betw[F]een the lines
-[C]What's fucked up and ever[G]ything's alri[Dm]ght
+[Dm]Read be[F]tween the lines
+[C]What's fucked up and ever[G]ything's al[Dm]right
 Check my [F]vital signs
-[C]To know I'm still [G]alive and I walk alon[Dm]e
+[C]To know I'm still [G]alive and I walk a[Dm]lone
 {end_of_verse}
 
 {bridge: B1}

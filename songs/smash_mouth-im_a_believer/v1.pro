@@ -26,7 +26,7 @@ E|--------------------------------------------------|
 
 {start_of_bridge: B1}
 [C]Love was out to [G]get me,
-[C]that's the way it seeme[G]d
+[C]that's the way it [G]seemed
 [C]Disappointment [G]haunted all my [D]dreams
 {end_of_bridge}
 
@@ -55,9 +55,9 @@ I couldn't [F]leave her if I tried
 
 {chorus}
 
-{start_of_verse: Mezihra}
+{start_of_interlude: Mezihra}
 𝄆 [G][D][G][G] 𝄇
-{end_of_verse}
+{end_of_interlude}
 
 {bridge: B2}
 

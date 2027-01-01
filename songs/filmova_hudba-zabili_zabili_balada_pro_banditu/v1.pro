@@ -22,7 +22,7 @@
 {end_of_chorus}
 
 {start_of_verse}
-[D]Špatně ho [G]zabili, [Emi]špatně pochov[G]ali,
+[D]Špatně ho [G]zabili, [Emi]špatně pocho[G]vali,
 [D]vlci ho [G]pojedli, [Emi]ptáci rozklo[G]vali.
 {end_of_verse}
 

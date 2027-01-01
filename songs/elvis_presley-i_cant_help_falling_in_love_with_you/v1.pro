@@ -10,8 +10,6 @@
 {illustrationId: elvis_presley-i_cant_help_falling_in_love_with_you_gpt-4o-mini_v1_flux.1-dev}
 {promptId: elvis_presley-i_cant_help_falling_in_love_with_you_gpt-4o-mini_v1}
 
-{pdf_filename: elvis_presley_i_cant_help_falling_in_love.pdf}
-
 {start_of_verse}
 [C]Wise [Em]men [Am]say
 only [F]fools [C]rush [G]in
@@ -33,7 +31,7 @@ If [F]I [G]can't [Am]help
 [Em]Some things [A7]are meant to [Dm]be [G]
 {end_of_chorus}
 
-{start_of_verse}
+{start_of_verse: V3}
 [C]Take [Em]my [Am]hand,
 take my [F]whole [C]life [G]too
 For [F]I [G]can't [Am]help
@@ -42,12 +40,7 @@ For [F]I [G]can't [Am]help
 
 {chorus}
 
-{start_of_verse}
-[C]Take [Em]my [Am]hand,
-take my [F]whole [C]life [G]too
-For [F]I [G]can't [Am]help
-[F]falling in [C]love [G]with [C]you
-{end_of_verse}
+{verse: V3}
 
 {start_of_verse}
 For [F]I [G]can't [Am]help

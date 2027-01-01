@@ -14,7 +14,7 @@
 [C]Měsíc na nebeskou [Emi]báň,
 [F]rozehnal svá hvězdná [C]stá[G]da,
 [C]do morku kostí se [Emi]mráz [F]vkrádá,
-[C]kabátkem rozedran [Emi]ým,
+[C]kabátkem rozedra[Emi]ným,
 [F]táhne ti na holá [C]zá[G]da,
 [Ami]vše čím si projdem se [Emi]v nás [F]střádá.
 {end_of_verse}
@@ -34,7 +34,7 @@
 [F]hádej po čem [G]jen,
 
 [C]Jaká síla hýbá [G]vším,
-[F]co i hory přená [Emi]ší,
+[F]co i hory přená[Emi]ší,
 [Dmi]co je lék [Emi]čím vše se [F]léčí,
 vždyť [G]víš přeci [C]jen – láskou.
 {end_of_chorus}

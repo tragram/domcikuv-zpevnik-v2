@@ -19,6 +19,7 @@
 od půl [C#mi]devátý, do osmi [Emi]ráno
 Co nám [H]brání bejt spolu [D#mi]jenom ty a já,
 nebuď [C#mi]včerejší no tak [Emi]Kláro
+
 Pro tebe [H]slibuju, žaluju denně [D#mi]piju jak Dán
 [C#mi]ve skrytu duše marně [Emi]tajně doufám
 že [H]já, jenom [G#mi]já
@@ -32,6 +33,7 @@ jsem ten tvůj vysněný [E]pán [Emi]
 a [C#mi]plácám a [Emi]plácám
 jsi vážně [H]úžasná já tě [D#mi]nejspíš miluju,
 [C#mi]no ty mi dáváš .. [Emi]jééé
+
 [H]Zabalit, vyrazit, rychle [D#mi]frčíme dál
 [C#mi]bereme čáru [Emi]šup do kočáru
 [H]Já jenom [G#mi]já jsem ten tvůj vysněný [E]pán
@@ -54,9 +56,10 @@ Hele kotě [C]na co tě [Emi]nalákám?
 [Dmi]mám doma sbírku [Fmi]cinknutejch srdcovejch králů
 [C]naslouchám následně [Emi]vím kudy kam
 [Dmi]dáme si partičku a [Fmi]skončíme k [C]ránu
+
 Počkám až [Emi]usneš [Dmi]a [Fmi]budu se ti [C]zdát
 Jenom já [Ami]jsem ten tvůj vysněný [F]pán
-inženýr žadný šar[Fmi]latán ..
+inženýr žádný šar[Fmi]latán ..
 {end_of_verse}
 
 {start_of_verse}
@@ -67,5 +70,5 @@ Královno, má ty to víš co bych si přál
 {end_of_verse}
 
 {start_of_chorus}
-3x [C#]Ná nanana[Bmi]nananaá aáá[F#]aáa [F#mi]
+𝄆 [C#]Ná nanana[Bmi]nananaá aáá[F#]aáa [F#mi] 𝄇 (3x)
 {end_of_chorus}

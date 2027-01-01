@@ -27,10 +27,11 @@ voči, [A]čaroděj [E]týhle noci,
 [A]moc kouzel [E]neodloučíš,
 [H]jsi bílá, sny kroužíš,
 [A]snad k ránu [E]nezabloudíš.
+
 [A]Mělas plamen v očích, co
 [E]utajený touhy [H]zná, ó-jé-jé,
 [A]zaklínám ten zločin,
-[E]netvař se tak, že jsi zl[H]ááá.
+[E]netvař se tak, že jsi [H]zlááá.
 {end_of_bridge}
 
 {start_of_verse}
@@ -52,10 +53,11 @@ jsem [H]zlodějů koní král.
 [A]svý tělo [E]neovládáš,
 [H]Tvůj anděl, co padá,
 [A]už nevíš, [E]co bys ráda.
+
 [A]Do Tvých vlasů
 [E]vplétá vůni ohně [H]sááám, jé-jé,
 [A]zbejvá spousta času,
-[E]já ho tisíce let zn[H]ááám.
+[E]já ho tisíce let [H]znááám.
 {end_of_bridge}
 
 {start_of_verse}
@@ -69,11 +71,12 @@ Vlasy [G]od vína, kouzlo [E]zhasíná,
 ve [H]sbírce zvadlejch [A]růží,
 Bože [G]zastav čas,
 ráno [F]začíná se mi [D]smát.
+
 Marně [G]vzpomínáš,
 chtělas [E]na pár chvil
 vzít [H]do nebe a [A]dál,
 v růžích [G]usínáš,
-jsem [F]noční duch, ne kr[D]ál.
+jsem [F]noční duch, ne [D]král.
 {end_of_chorus}
 
 {start_of_verse}
@@ -94,29 +97,33 @@ budu [F#]sááám, jé-jé-jé.
 {end_of_bridge}
 
 {start_of_interlude}
-𝄆 [D][A][C][H] 𝄇 {comment: 3x}
+𝄆 [D][A][C][H] 𝄇 (3x)
 [D][A][C]
 {end_of_interlude}
 
 {start_of_chorus}
 Vlasy [G]od vína, kouzlo [E]zhasíná,
-ve [Hm]sbírce zvadlejch [A]růží,
+ve [H]sbírce zvadlejch [A]růží,
 Bože [G]zastav čas,
 ráno [F]začíná se mi [D]smát.
+
 Marně [G]vzpomínáš,
 chtělas [E]na pár chvil
-vzít [Hm]do nebe a [A]dál,
+vzít [H]do nebe a [A]dál,
 v růžích [G]usínáš, jsem [F]noční duch...
 {end_of_chorus}
 
 {start_of_chorus}
 Vlasy [G]od vína, kouzlo [E]umírá,
-ve [Hm]sbírce zvadlejch [A]růží,
-Bože [G]zastav čas, ráno [F]začíná,
+ve [H]sbírce zvadlejch [A]růží,
+Bože [G]zastav čas,
+ráno [F]začíná,
+
 marně [G]vzpomínáš,
 chtělas [E]na pár chvil
-vzít [Hm]do nebe a [A]dál,
+vzít [H]do nebe a [A]dál,
 v růžích [G]usínáš,
+
 jsem [F]noční duch, ne [D]král,
 jsem [G]noční duch, ne [D]král,
 jsem [F]noční duch a [G]netopír,

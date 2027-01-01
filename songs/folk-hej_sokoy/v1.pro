@@ -10,7 +10,7 @@
 {promptId: folk-hej_sokoy_gpt-4o-mini_v1}
 
 {start_of_verse}
-[Am]Hej, tamgdzieś znad czarnej wody
+[Am]Hej, tam gdzieś znad czarnej wody
 [G]Wsiada na koń kozak młody
 [Am]Czule żegna się z dziewczyną
 [E7]Jeszcze czulej z [Am]U[G]kra[C]i[G]ną
@@ -25,7 +25,8 @@
 [C]Hej, hej, hej sokoły
 [G]Omijajcie góry, lasy, doły
 [Am]Dzwoń, dzwoń, dzwoń dzwoneczku
-[E7]Mój stepowy, [Am]dzwoń, [E7]dzwoń, [Am]dzwoń
+[E7]Mój stepowy,
+[Am]dzwoń, [E7]dzwoń, [Am]dzwoń
 {end_of_chorus}
 
 {start_of_verse}

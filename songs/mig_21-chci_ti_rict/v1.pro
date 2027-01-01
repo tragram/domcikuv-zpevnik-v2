@@ -68,7 +68,8 @@ ale ode dneška od půl jedný
 musíme bejt zodpovědný 𝄇
 
 Mít tak promyšlenej plán,
-ale nemám ho, nemám ho, nemám (a tak!)
+ale nemám ho, nemám ho,
+nemám (a tak!)
 {end_of_bridge}
 
 {chorus}

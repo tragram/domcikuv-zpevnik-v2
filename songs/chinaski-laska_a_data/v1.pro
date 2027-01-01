@@ -14,10 +14,10 @@
 [D]máme kliku že jsme se [Hmi]nikdy nevi[A]děli
 {end_of_verse}
 
-{start_of_verse}
+{start_of_interlude}
 [D][G][Hmi][A]
 [D][G][Hmi][A][G]
-{end_of_verse}
+{end_of_interlude}
 
 {start_of_verse}
 [Hmi]Už nejsi má já nejsem tvůj

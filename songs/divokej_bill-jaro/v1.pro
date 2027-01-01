@@ -44,7 +44,7 @@ mám jedno [D]přání [H]aby bylo [Emi]jaro
 {end_of_verse}
 
 {start_of_variant: append_content}
-Aby bylo [Emi]jaro, ab[H]y bylo [C]jaro, aby bylo [Emi]jaro
+Aby bylo [Emi]jaro, [H]aby bylo [C]jaro, aby bylo [Emi]jaro
 {end_of_variant}
 
 {chorus}
@@ -52,16 +52,11 @@ Aby bylo [Emi]jaro, ab[H]y bylo [C]jaro, aby bylo [Emi]jaro
 {start_of_verse}
 Tak [Emi]jdu tou ulicí a moje nohy se ple[D]tou
 a zima na mě volá, co si dělal v [Emi]létě?
-Já nebudu se bát, sady zase rozkv[C]etou
-a bude [H]krásně na sv[Emi]ětě.
+Já nebudu se bát, sady zase roz[C]kvetou
+a bude [H]krásně na [Emi]světě.
 {end_of_verse}
 
-{start_of_chorus}
-Je konec [D]léta, za[C]čátek pod[Emi]zimu
-a půlka [D]světa se [H]chystá na zi[Emi]mu.
-Konec kou[D]pání, [C]tak [H]zase za [Emi]rok,
-mám jedno [D]přání [H]aby bylo [Emi]jaro.
-{end_of_chorus}
+{chorus}
 
 {start_of_bridge}
 Aby bylo [Emi]jaro, [H]aby bylo ja[C]ro,

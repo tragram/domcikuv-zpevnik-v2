@@ -24,11 +24,14 @@
 [F]tam tě nečekám, [G]moje smutná lady.
 {end_of_verse}
 
-
 {start_of_chorus}
-[Ami]Pojď ke mně a dej mi ruku, [Emi]ať ji políbím,
-[Ami]tvé oči jsou tak blízko, [Emi]já ti nabízím,
-nabí[F]zím toulá[G]ní, poslou[F]chej volá[G]ní.
+[Ami]Pojď ke mně a dej mi ruku,
+[Emi]ať ji políbím,
+[Ami]tvé oči jsou tak blízko,
+[Emi]já ti nabízím,
+
+nabí[F]zím toulá[G]ní,
+poslou[F]chej volá[G]ní.
 Tohle je [C]ráj, tohle je [Ami]ráj,
 tohle je [F]ráj, tohle je [G]rá-á-áj.
 {end_of_chorus}

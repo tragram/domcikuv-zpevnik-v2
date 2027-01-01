@@ -51,5 +51,5 @@ nebo když [G]padá [C]déšť.
 {comment: Refrén znovu ještě o tón výš:} [E][A][H]
 
 {start_of_chorus: Outro}
-𝄆 [E]Nebo když [H]padá [E]déšť 𝄇 3x
+𝄆 [E]Nebo když [H]padá [E]déšť 𝄇 (3x)
 {end_of_chorus}

@@ -12,12 +12,12 @@
 
 {start_of_verse}
 Poslou[C]chám jak v dáli [F]temný bonga [Ami]zní
-něco tu kol[G]em zavo[F]ní
+něco tu ko[G]lem zavo[F]ní
 to starej [C]šaman cocu [G]žvejká
 {end_of_verse}
 
 {start_of_verse}
-Hodně [C]ví taky už [F]nikam nesp[Ami]ěchá
+Hodně [C]ví taky už [F]nikam ne[Ami]spěchá
 namísto [G]nože v ruce [F]má
 vyhaslou [C]dýmku tiše [G]dejchá
 {end_of_verse}
@@ -30,7 +30,7 @@ když děti na [C]svět ze tmy [G]přijdou
 
 {start_of_verse}
 Sedí [C]sám a nikdo [F]nemá tolik [Ami]sil
-aby ho [G]něčím uraz[F]il
+aby ho [G]něčím ura[F]zil
 to jenom [C]pro něj hvězdy [G]vyjdou
 {end_of_verse}
 
@@ -41,7 +41,7 @@ ten slyší v [C]dálce bonga [G]znít
 {end_of_verse}
 
 {start_of_verse}
-Kolikrá[C]t se ještě [F]vrátim abych [Ami]žil
+Koli[C]krát se ještě [F]vrátim abych [Ami]žil
 a co jsem [G]nezvlád napra[F]vil
 chtěl bych [C]spláchnout jednou [G]rád
 {end_of_verse}

@@ -39,17 +39,17 @@ Do vlasů ti zabrouká[C], pá pa pá [G]pá
 {chorus}
 
 {start_of_verse}
-[G]Na obloze [D]křídla tažnej[Ami]ch ptáků
-Tak už na svý bráchy zavol[G]ej
+[G]Na obloze [D]křídla taž[Ami]nejch ptáků
+Tak už na svý bráchy zavo[G]lej
 Na tváře ti [D]padaj slzy z mra[Ami]ků
-A Bůh nám sebral beznadě[G]j
+A Bůh nám sebral bezna[G]děj
 {end_of_verse}
 
 {start_of_verse}
 [G]V duši zbylo [D]světlo z jedný [Ami]holky
 Do vrásek stromů padá [G]déšť
 [G]Poslední dny [D]hodiny a [Ami]roky
-Do vlasů ti zabrouká[C]m, pá pa pá [G]pá
+Do vlasů ti zabrou[C]kám, pá pa pá [G]pá
 {end_of_verse}
 
 {chorus}

@@ -25,11 +25,16 @@ výdrž [D#]má.
 {end_of_verse}
 
 {start_of_verse}
-[C7]Na kytaru válí, [Fm]zpívá ze všech sil,
+[C7]Na kytaru válí,
+[Fm]zpívá ze všech sil,
 tak [A#]pojď, půjdem [D#]s ním.
-A všechno [C7]zvládnem snáze, [Fm]když nás bude [D7]víc,
-stále [G]víc a [Dm7]víc, no tak [G]dej si [Dm]říct,
-spousta [G]nápa[Dm]dů. parta [A#]kamarádů.
+
+A všechno [C7]zvládnem snáze,
+[Fm]když nás bude [D7]víc,
+stále [G]víc a [Dm7]víc,
+no tak [G]dej si [Dm]říct,
+spousta [G]nápa[Dm]dů,
+parta [A#]kamarádů.
 {end_of_verse}
 
 {start_of_verse}

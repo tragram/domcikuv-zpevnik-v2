@@ -24,7 +24,7 @@ a od tý doby [D]od čerta k ďáblu,
 [F]se po tý [C]cestě [G]potloukám.
 {end_of_verse}
 
-{start_of_bridge: Pre}
+{start_of_bridge: Pre-chorus}
 [Hmi]Lás[A]ko, jedi[G]ná
 [Hmi]lásko[A]... [G]
 {end_of_bridge}
@@ -34,7 +34,8 @@ a od tý doby [D]od čerta k ďáblu,
 [C]vzpomenu si [G]na to,
 jak měl jsem tě [D]rád,
 a nevzal si tě [A]za ženu,
-[C]každý ráno [G]budu se proklín[D]at,
+[C]každý ráno [G]budu se proklí[D]nat,
+
 já vůl, [A]já blázen,
 [C]kdo postaví [G]mé nohy na zem,
 [D]kdo to [A]pro mě kromě
@@ -43,7 +44,7 @@ já vůl, [A]já blázen,
 
 {start_of_verse}
 [G]Jednou ráno až si [D]vzpomeneš,
-[F]pošli mi [C]prosím adres[G]u,
+[F]pošli mi [C]prosím adre[G]su,
 ať mé noční můry [D]zaženeš,
 [F]ať strachy [C]o tebe se netře[G]su,
 {end_of_verse}
@@ -55,27 +56,27 @@ ať chceš nebo ne já [D]najdu tě,
 [F]a zvednu [C]tvůj draho[G]kam.
 {end_of_verse}
 
-{bridge: Pre}
+{bridge: Pre-chorus}
 
 {chorus}
 
 {start_of_bridge}
 [G]Všechna má [D]rána jsou prázdná,
 [F]a v nedohlednu
-[C]šťastný konec příběh[G]u,
+[C]šťastný konec příbě[G]hu,
 příběhu [D]starýho blázna,
-[F]co vyměnil [C]pýchu za něh[G]u.
+[F]co vyměnil [C]pýchu za ně[G]hu.
 {end_of_bridge}
 
-{bridge: Pre}
+{bridge: Pre-chorus}
 
 {start_of_chorus}
 [D]Slibuju v příštím [A]životě
 [C]po druhý [G]stejnou chybu, neudě[D]lám,
 ať chceš nebo ne já [A]najdu tě,
 [C]a zvednu a [G]rozsvítím tvůj draho[D]kam,
+
 já vůl [A]já blázen,
 [C]kdo postaví [G]mé nohy na zem.
-[D]Kdo to [A]pro mě kromě [C]tebe [G]udělá?
-[D]Kdo to [A]pro mě kromě [C]tebe [G]udělá?
+𝄆 [D]Kdo to [A]pro mě kromě [C]tebe [G]udělá? 𝄇
 {end_of_chorus}

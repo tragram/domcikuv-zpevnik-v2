@@ -26,18 +26,18 @@ v náruči zhebkne [C]ti
 tvá první nebo [Gmi]pátá,
 
 [A]Než kdo cokoli [Dmi]zví,
-rány se zajizv[C]í
+rány se zajiz[C]ví
 a [A]budeš jako [Dmi]táta. [B][A]
 {end_of_chorus}
 
 {start_of_verse}
 [Dmi]Spinkej, synáčku, spi,
 zavři očička [C]svý,
-mám[A]a vypere plen[Dmi]ky, [B][A]
+má[A]ma vypere plen[Dmi]ky, [B][A]
 
 [Dmi]Odrosteš Sunaru,
 usedneš u [C]baru
-u trochu jiné skl[Dmi]enky. [B][A]
+u trochu jiné [Dmi]sklenky. [B][A]
 {end_of_verse}
 
 {start_of_chorus}

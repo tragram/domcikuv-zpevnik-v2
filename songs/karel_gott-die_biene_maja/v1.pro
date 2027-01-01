@@ -29,7 +29,7 @@ Maja fliegt durch ihre [A]Welt,
 [A]diese kleine, [A7]freche Biene [Hm]Maja.[E]
 [D]Maja, alle lieben [G]Maja!
 [D/A]Maja! [D/A]Maja!
-[D/A]Maja! Erz[A]ähle uns von [D]dir!
+[D/A]Maja! Er[A]zähle uns von [D]dir!
 {end_of_chorus}
 
 {start_of_verse}

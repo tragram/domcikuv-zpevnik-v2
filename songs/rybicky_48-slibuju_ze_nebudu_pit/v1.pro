@@ -46,17 +46,17 @@ to přísa[D]hám.
 {chorus}
 
 {start_of_verse}
-Kde jsem včera byl,
-jak jsem se asi měl.
-Snad kamarádi ví,
-když já to zapomněl.
+Kde jsem včera [A]byl,
+jak jsem se [C#mi]asi měl.
+Snad [D]kamarádi ví,
+když já to [Dmi]zapomněl.
 {end_of_verse}
 
 {start_of_verse}
-V krku mě bolí,
-takže se asi zpívalo.
-A když dneska smutno je,
-tak včera asi bylo veselo.
+V krku mě [A]bolí,
+takže se [C#mi]asi zpívalo.
+A když [D]dneska smutno je,
+tak včera [Dmi]asi bylo veselo.
 {end_of_verse}
 
 {bridge: B1}
@@ -79,5 +79,5 @@ Už jenom [A]na svatbách a nebo [E]promocích.
 Na [A]oslavách, nebo [E]večírcích.
 [F#mi]Přes den ne, jenom [D]po nocích.
 𝄆 [A]Slíbuju, že nebudu [E]pít,
-to přísá[D]hám. 𝄇
+to přísa[D]hám. 𝄇
 {end_of_verse}

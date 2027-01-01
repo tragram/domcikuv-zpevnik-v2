@@ -22,7 +22,7 @@ Ale [C]kdybych byl [G]gay
 [Ami]srdce bych ti [F]dal
 kdybych byl gay, hned bych ti namaloval
 ten nejhezčí akt jaký nedá se sehnat
-jen [G]že nejsem gay
+jen[G]že nejsem gay
 a tak [F]dej tu ruku [G]pryč z mýho [C]stehna!
 {end_of_chorus}
 
@@ -31,6 +31,7 @@ a tak [F]dej tu ruku [G]pryč z mýho [C]stehna!
 jen tohle [G]pro mě není
 [C]Až někdy [G]jindy [F]snad
 budeme [G]naladění
+
 [C]Tak [G]hrozně [F]rád
 [G]bych ti dovolil víc
 [C]Já bych za [G]tebou stál [F]
@@ -52,6 +53,7 @@ Jenže [G]nejsem gay, tak [F]nešahej mi [G]prosím
 tvůj [G]jazyk na mém
 [C]z tvé [G]pěsti ve [F]mně
 nikdy [G]nešlehl plamen
+
 [C]Ale [G]nové [F]cesty
 jsou teď [G]otevřené
 [C]a tak [G]gatě [F]dolů

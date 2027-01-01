@@ -26,14 +26,14 @@ nie po [F]mojej [A7]vôli,
 
 {start_of_verse}
 [Dmi]Za [G]Janíčkom, [Dmi]za [G]Palíčkom,
-[Dmi]krok [A7]by nespr[Dmi]avila,
+[Dmi]krok [A7]by ne[Dmi]spravila,
 [Dmi]za [G]Ďuríčkom, [Dmi]za [G]Mišíčkom,
 [Dmi]Dunaj [A7]preskočila. [Dmi]
 {end_of_verse}
 
 {start_of_chorus}
 𝄆 [B]Dunaj, [C7]Dunaj, [F]Dunaj, Dunaj,
-[C]aj to širé [F]pole, [A7],
+[C]aj to širé [F]pole, [A7]
 [Dmi]len za [G]jedným, [Dmi]len za [G]jedným,
 [Dmi]potešenie [A7]moje. [Dmi] 𝄇
 {end_of_chorus}

@@ -40,11 +40,11 @@ neče[Emi]kám. [G] 𝄇
 Na chodbách [D]v bludných kruzích
 zářiv[A]ka vyhasíná,
 já ti [Emi]do infuzí
-chci přil[G]ít trochu vína.
+chci při[G]lít trochu vína.
 {end_of_verse}
 
 {start_of_verse}
-Na nebi jiný[D]ch sluncí,
+Na nebi ji[D]ných sluncí,
 jak se tam [A]asi cítíš,
 s nebes[Emi]kou interpunkcí,
 [G]jiným tulákům svítíš.

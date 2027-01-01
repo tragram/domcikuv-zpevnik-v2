@@ -10,7 +10,7 @@
 {illustrationId: krystof-cesta_gpt-4o-mini_v1_flux.1-dev}
 {promptId: krystof-cesta_gpt-4o-mini_v1}
 
-{start_of_interlude:Intro}
+{start_of_interlude: Intro}
 [C][G][Am][F][G]
 {end_of_interlude}
 
@@ -25,7 +25,7 @@ kus [F]něhy ti za nehty [G]slíbí a dají.
 Víc [C]síly, se prát,
 na dně víc [G]dávat než brát,
 a i [Ami]když se vleče
-a je schůdná jen v kleče
+a je schůdná jen vkleče
 donutí [F]přestat se zbytečně [G]ptát.
 {end_of_verse}
 

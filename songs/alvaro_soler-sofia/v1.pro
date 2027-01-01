@@ -11,9 +11,9 @@
 {promptId: alvaro_soler-sofia_gpt-4o-mini_v2}
 
 {start_of_verse}
-[F#m]Sueño cuando era pequeñ[A]o
-Sin preocupación [E]en el cor[D]azón
-[F#m]Sigo viendo a quel mome[A]nto
+[F#m]Sueño cuando era peque[A]ño
+Sin preocupación [E]en el co[D]razón
+[F#m]Sigo viendo aquel mome[A]nto
 Se desvane[E]ció, desapare[D]ció
 [D]Ya no te creo, [F#m]ya no te deseo[E], eh [E]oh
 [D]Solo te dejo, [F#m]solo te deseo[E], eh oh [C#]
@@ -24,6 +24,7 @@ Se desvane[E]ció, desapare[D]ció
 [Hm]Sin tu mirada, sigo
 [D]Dime, Sofí[A]a, [E]¿Cómo te mira?
 Dime [Hm]¿Cómo te mira? Dime
+
 [D]Sé que no, sé que no [A]o, Sé que so[E]lo
 Sé que ya no [Hm]soy oy oy oy
 [D]Mira, Sofi[A]a [E]Sin tu mirada, sigo
@@ -42,8 +43,10 @@ El te hizo vo[E]lar, el te hizo so[D]ñar
 {chorus}
 
 {start_of_bridge}
-Y, por [Hm]qué no me dices la verdad? [A][E]
-[Hm]Sigo sin tu mirada, Sofia [F#m](Ey [A]ey, [E]ey ey)
+Y, por [Hm]qué no me dices la verdad?
+[A][E]
+[Hm]Sigo sin tu mirada, Sofia
+[F#m](Ey [A]ey, [E]ey ey)
 Y, por [Hm]qué no me dices la verdad?
 {end_of_bridge}
 

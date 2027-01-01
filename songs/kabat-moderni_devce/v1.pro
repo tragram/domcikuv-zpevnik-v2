@@ -25,7 +25,7 @@
 [G]vypadaj svatě, jenže [F]maj rohy
 [C]to jsem si našel [F]moc špatnou cestu
 [G]piju a kouřím, ježiš [F]já klesnul.
-[C]Chtěl bych být jiný[F], bystrý a krásny
+[C]Chtěl bych být jiný[F], bystrý a krásný
 [G]milovat děvče a být [F]s ním šťastný
 [C]oléo, [F]oléo Leo Kanga[G]sero.
 {end_of_verse}
@@ -35,7 +35,8 @@ Jenže já jsem den[C]ně ožralej
 [G]denně ožralej, mám [Dmi]velikej
 pupek smrdím a [C]sem špina[G]vej.
 [C]Hodne piju, jím, [G]ženský nebalím
-[Dmi]a když někdy o sobě vím [C]hned to [G]oslavím.
+[Dmi]a když někdy o sobě vím
+[C]hned to [G]oslavím.
 {end_of_chorus}
 
 {start_of_interlude}

@@ -36,8 +36,9 @@ Zas o tobě [Am]zpívám,
 𝄆 [Em]Mariáno!
 Jestli to bude něco víc,
 beru [C]všechno nebo nic.
-Kvůli tobě stránku nebo [Am]psanou.
-Špiním, když nemůžu spát.
+Kvůli tobě stránku nepo[Am]psanou
+špiním, když nemůžu spát.
+
 Mám tě [C]asi trochu rád.
 Mám tě [H]asi trochu 𝄇
 [Em]Mariáno
@@ -57,10 +58,7 @@ Jo, to se občas stá[C]vá,
 je v cizím bytě [Hm]vstávat. [C][D]
 {end_of_verse}
 
-{start_of_verse}
-Když [Hm]ráno [C]svítá a nevím kudy [D]kam.
-Zas o tobě [Am]zpívám,
-{end_of_verse}
+{bridge}
 
 {chorus}
 
