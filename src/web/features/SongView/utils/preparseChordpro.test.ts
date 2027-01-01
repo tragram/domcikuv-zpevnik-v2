@@ -893,6 +893,28 @@ Only line
 
   // --- COMPREHENSIVE VARIANT TESTS ---
 
+  describe("should leave lines out with an empty variant", () => {
+    const song = (variant: string) =>
+      preparseDirectives(
+        `{start_of_chorus}\nA\nB\n\nC\n{end_of_chorus}\n{start_of_variant: ${variant}}\n{end_of_variant}\n{chorus}`,
+      )
+        .split("{end_of_chorus}")
+        .slice(1, 3)
+        .map((part) =>
+          part.split("\n").filter((line) => line && !line.startsWith("{")),
+        );
+
+    it.each([
+      ["replace_last_line", ["A", "B"], ["...B"]],
+      ["replace_last_n_lines: 3", ["A"], ["...A"]],
+      ["replace_first_line", ["B", "C"], ["B..."]],
+      ["replace_last_n_lines: 9", [], []],
+      ["append_content", ["A", "B", "C"], []],
+    ])("%s", (variant, expanded, shorthand) => {
+      expect(song(variant)).toEqual([expanded, shorthand]);
+    });
+  });
+
   describe("should correctly apply variant", () => {
     it("prepend_content", () => {
       const input = `

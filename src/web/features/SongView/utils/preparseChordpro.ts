@@ -9,6 +9,7 @@
 import {
   applyVariant,
   EXPANDED_SECTION_DIRECTIVE,
+  isEffectiveVariant,
   SHORTHAND_SECTION_DIRECTIVE,
   variantHandlers,
 } from "./variantHandlers";
@@ -222,6 +223,10 @@ export function preparseDirectives(
   let currentVariationArgs: string[] = [];
   let currentVariationContent: string[] | null = null;
   let variantActive = false;
+  /** A variant that waits for the recall below it. */
+  const hasPendingVariant = () =>
+    currentVariationContent !== null &&
+    isEffectiveVariant(currentVariationType, currentVariationContent);
 
   // Regex for variants
   const variantStartRegex =
@@ -400,7 +405,7 @@ export function preparseDirectives(
         // "(Nx)" multiplier instead of separate recall blocks. A pending
         // variant must not be absorbed — it applies to the recall below it.
         let consecutiveModifier = "";
-        if (!currentVariationContent || currentVariationContent.length === 0) {
+        if (!hasPendingVariant()) {
           const consecutiveInfo = detectConsecutiveRecalls(
             songLines,
             i + 1,
@@ -454,7 +459,7 @@ export function preparseDirectives(
         // A pending variant applies only to the recall directly below it,
         // so it must not be condensed into a "(Nx)" multiplier
         const consecutiveInfo =
-          currentVariationContent && currentVariationContent.length > 0
+          hasPendingVariant()
             ? { count: 1, key: "", lastIndex: i }
             : detectConsecutiveRecalls(songLines, i, callRegex);
 
@@ -504,7 +509,7 @@ export function preparseDirectives(
         );
 
         // Apply Variant
-        if (currentVariationContent && currentVariationContent.length > 0) {
+        if (currentVariationContent && hasPendingVariant()) {
           if (!currentVariationType) {
             // Unrecognized variant, but we collected lines
             processedLines.push(
@@ -547,9 +552,6 @@ export function preparseDirectives(
             );
             contentToInsert = expandedContent.concat(shorthandContent);
           }
-          currentVariationType = null;
-          currentVariationArgs = [];
-          currentVariationContent = null;
         } else {
           // Standard Recall
           const singleLineLyric =
@@ -576,6 +578,10 @@ export function preparseDirectives(
             `{end_of_${directive}}`,
           ];
         }
+
+        currentVariationType = null;
+        currentVariationArgs = [];
+        currentVariationContent = null;
 
         // Use a strict null/undefined check to prevent dropping empty lines ("")
         processedLines.push(

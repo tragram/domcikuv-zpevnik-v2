@@ -107,6 +107,41 @@ export const variantHandlers: Record<string, VariantHandler> = {
   },
 };
 
+const isBlank = (content: string[]) => content.every((line) => !line.trim());
+
+/**
+ * Whether a variant changes the recall below it. An empty one does only if it
+ * replaces lines: then they are left out.
+ */
+export const isEffectiveVariant = (type: string | null, content: string[]) =>
+  !isBlank(content) || !!type?.startsWith("replace_");
+
+/**
+ * An empty replacement leaves the lines out. The line that is now the last
+ * (or first) one then stands in for the variant's content, so that the
+ * shorthand shows where to end (or start).
+ */
+function leaveOutLines(lines: string[], type: string, args: string[]) {
+  const lyricStartIdx = getLyricStartIdx(lines);
+  const fromStart = type === "replace_first_line";
+  const count =
+    type === "replace_last_n_lines" ? parseInt(args[0] || "1", 10) : 1;
+  let lyrics = lines.slice(lyricStartIdx, -1);
+  lyrics = fromStart
+    ? lyrics.slice(count)
+    : lyrics.slice(0, Math.max(0, lyrics.length - count));
+  // an empty line that separated the lines left out
+  while (lyrics.length > 0 && !lyrics.at(fromStart ? 0 : -1)?.trim()) {
+    if (fromStart) lyrics.shift();
+    else lyrics.pop();
+  }
+  return {
+    lines: [...lines.slice(0, lyricStartIdx), ...lyrics, ...lines.slice(-1)],
+    type: fromStart ? type : "replace_last_line",
+    content: lyrics.slice(fromStart ? 0 : -1).slice(0, 1),
+  };
+}
+
 export function applyVariant(
   originalLines: string[],
   variantType: string,
@@ -124,6 +159,19 @@ export function applyVariant(
       `{comment: Warning: Unprocessed or Invalid Variant (${variantType})}`,
       ...variantContent,
     ];
+  }
+
+  if (isBlank(variantContent)) {
+    if (!isEffectiveVariant(variantType, variantContent)) return originalLines;
+    const rest = leaveOutLines(originalLines, variantType, args);
+    return rest.content.length > 0
+      ? applyVariant(rest.lines, rest.type, rest.content, repeat, sectionTitle)
+      : [
+          originalLines[0],
+          repeat ? EXPANDED_SECTION_DIRECTIVE : SHORTHAND_SECTION_DIRECTIVE,
+          sectionTitle,
+          ...originalLines.slice(-1),
+        ];
   }
 
   // Handle multi-line variant content by joining

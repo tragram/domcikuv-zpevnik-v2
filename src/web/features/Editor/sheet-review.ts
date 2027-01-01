@@ -2,7 +2,7 @@ import { normalizeWhitespace, replaceRepetitions } from "src/lib/chordpro";
 import { parseChord } from "src/lib/chords";
 import { formatChordpro } from "src/lib/formatChordpro";
 import { preparseDirectives } from "../SongView/utils/preparseChordpro";
-import { applyVariant } from "../SongView/utils/variantHandlers";
+import { applyVariant, isEffectiveVariant } from "../SongView/utils/variantHandlers";
 
 const NUMBERED_VERSE = /\{start_of_verse:\s*[1-9]\d*\.*\s*\}/g;
 
@@ -71,7 +71,7 @@ function writeOut(chordpro: string): string[] {
       section = undefined;
     } else if (recall && !section) {
       const lines = sections.get(`${recall[1]}:${recall[2] ?? ""}`) ?? sections.get(recall[1]) ?? [];
-      played.push(...(variant?.lines.length ? applyVariant(lines, variant.type, variant.lines, true, "", variant.args) : lines));
+      played.push(...(variant && isEffectiveVariant(variant.type, variant.lines) ? applyVariant(lines, variant.type, variant.lines, true, "", variant.args) : lines));
       variant = undefined;
     } else if (section) {
       section.lines.push(line);
