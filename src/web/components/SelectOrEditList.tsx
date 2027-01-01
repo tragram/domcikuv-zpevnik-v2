@@ -2,6 +2,7 @@ import * as React from "react";
 import { Check, ChevronsUpDown, Plus } from "lucide-react";
 import { useLingui } from "@lingui/react/macro";
 
+import { to_ascii } from "src/lib/song-ids";
 import { cn } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
 import {
@@ -18,9 +19,13 @@ import {
   PopoverTrigger,
 } from "~/components/ui/popover";
 
+const normalize = (text: string) => to_ascii(text).trim().toLowerCase();
+
 interface SelectOrEditListProps extends Pick<React.ComponentProps<"button">,
   "id" | "disabled" | "aria-label" | "aria-invalid" | "aria-required" | "aria-describedby"> {
   options: string[];
+  /** The text shown for an option. Searching finds both the text and the option itself. */
+  getLabel?: (option: string) => string;
   value?: string;
   onValueChange?: (value: string) => void;
   placeholderCollapsed?: string;
@@ -32,6 +37,7 @@ interface SelectOrEditListProps extends Pick<React.ComponentProps<"button">,
 
 export default function SelectOrEditList({
   options: initialOptions,
+  getLabel = (option) => option,
   value,
   onValueChange,
   placeholderCollapsed,
@@ -61,24 +67,21 @@ export default function SelectOrEditList({
   };
 
   const handleAddNew = () => {
-    if (searchValue.trim() && !options.includes(searchValue.trim())) {
-      const newOption = searchValue.trim();
-      setOptions((prev) => [...prev, newOption]);
-      onValueChange?.(newOption);
-      setOpen(false);
-      setSearchValue("");
-    }
+    const newOption = searchValue.trim();
+    setOptions((prev) => [...prev, newOption]);
+    onValueChange?.(newOption);
+    setOpen(false);
+    setSearchValue("");
   };
 
+  const query = normalize(searchValue);
+  const searchTexts = (option: string) => [option, getLabel(option)].map(normalize);
   const filteredOptions = options.filter((option) =>
-    option.toLowerCase().includes(searchValue.toLowerCase())
+    searchTexts(option).some((text) => text.includes(query))
   );
 
   const showAddNew =
-    searchValue.trim() &&
-    !options.some(
-      (option) => option.toLowerCase() === searchValue.toLowerCase()
-    );
+    query && !options.some((option) => searchTexts(option).includes(query));
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -90,12 +93,13 @@ export default function SelectOrEditList({
           aria-expanded={open}
           className={cn("w-full justify-between focus:outline-none", className)}
         >
-          {value || placeholderCollapsed}
+          {value ? getLabel(value) : placeholderCollapsed}
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-30" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-full p-0">
-        <Command>
+        {/* The options are filtered above. */}
+        <Command shouldFilter={false}>
           <CommandInput
             placeholder={placeholderSearch}
             value={searchValue}
@@ -121,7 +125,7 @@ export default function SelectOrEditList({
                         value === option ? "opacity-100" : "opacity-0"
                       )}
                     />
-                    {option}
+                    {getLabel(option)}
                   </CommandItem>
                 ))}
               </CommandGroup>

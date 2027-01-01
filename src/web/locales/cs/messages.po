@@ -1630,6 +1630,7 @@ msgstr "Nebo"
 msgid "Original content"
 msgstr "Původní obsah"
 
+#: src/web/features/Editor/MetadataEditor.tsx
 #: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
 msgid "Other"
 msgstr "Ostatní"

@@ -14,11 +14,13 @@ import useLocalStorageState from "use-local-storage-state";
 
 import { UserData } from "src/web/hooks/use-user-data";
 import { parseYoutubeId } from "src/lib/youtube";
+import { SONG_LANGUAGES } from "src/lib/song-types";
 import { metronomeBeatNote } from "src/lib/time-signature";
 import NoteGlyph from "~/components/NoteGlyph";
 import SelectOrEditList from "~/components/SelectOrEditList";
 import { Button } from "~/components/ui/button";
 import { useSongDB } from "~/hooks/use-songDB";
+import { songLanguageName } from "~/lib/i18n";
 import { EditorState } from "~/types/types";
 import { guessKey } from "../SongView/utils/guessKey";
 import MetadataField from "./components/MetadataField";
@@ -34,6 +36,8 @@ import { indexEditorCatalog } from "./editor-catalog";
 // Playful Czech example values, deliberately the same in every UI language.
 const EXAMPLE_ARTIST = "František Omáčka";
 const EXAMPLE_TITLE = "Apassionata v F";
+
+const KNOWN_LANGUAGES = SONG_LANGUAGES.filter((language) => language !== "all");
 
 interface MetadataEditorProps {
   editingSongId?: string;
@@ -140,7 +144,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
   onExecuteFeature,
   onTranspose,
 }) => {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const { songDB, catalog } = useSongDB(userData);
   const catalogIndex = useMemo(() => indexEditorCatalog(catalog), [catalog]);
   const artistSuggestions = useMemo(
@@ -273,7 +277,15 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
           renderInput={(props) => (
             <SelectOrEditList
               {...props}
-              options={Object.keys(songDB.languages)}
+              // Languages of the catalog first. The other known ones are offered too,
+              // so that nobody adds them again under a translated name.
+              options={[...new Set([...Object.keys(songDB.languages), ...KNOWN_LANGUAGES])]}
+              getLabel={(language) =>
+                (
+                  songLanguageName(language) ??
+                  (language === "other" ? t`Other` : language)
+                ).toLocaleLowerCase(i18n.locale)
+              }
               placeholderCollapsed={t`Select language`}
               placeholderSearch={t`Find or add language`}
               noOptionsFoundText={t`No language found.`}
