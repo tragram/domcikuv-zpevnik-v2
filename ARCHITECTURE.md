@@ -55,7 +55,7 @@ of truth). **`src/lib` imports nothing from `src/web` or `src/worker`.**
   validation), the API response types (`api-types.ts`), the SessionSync
   WebSocket protocol (`session-sync.ts`) and the JSend response parser
   (`jsend.ts`).
-- `chordpro.ts`, `chords2chordpro.ts`, `formatChordpro.ts` — ChordPro
+- `chordpro.ts`, `chords2chordpro.ts`, `chordSyllables.ts`, `formatChordpro.ts` — ChordPro
   parsing/generation/formatting.
 - `chords.ts` — the only place that reads, writes, transposes and spells chord
   names, including the Czech H/B. ChordSheetJS only lays out the sheet; it

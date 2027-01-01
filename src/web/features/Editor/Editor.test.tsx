@@ -116,9 +116,9 @@ it("shows the tidied sheet for review and uses it only once accepted", async () 
   const original = "{start_of_verse: 1}\n[C]Text\n{end_of_verse}";
   const tidied = "{start_of_verse}\n[C]Text\n{end_of_verse}";
   type(original);
-  vi.mocked(reviewSheet).mockResolvedValueOnce({ chordpro: tidied, notes: [] });
+  vi.mocked(reviewSheet).mockResolvedValueOnce({ chordpro: tidied.replace("[C]T", "T[C]"), notes: [] });
   await act(() => actions.onExecuteFeature({ id: "review_sheet" }));
-  expect(reviewSheet).toHaveBeenCalledWith(tidied); // the exact rules come first
+  expect(reviewSheet).toHaveBeenCalledWith(tidied); // the exact rules come first, and again after the AI
   expect(actions.pendingAiEdit).toEqual({ originalContent: original, newContent: tidied, notes: [] });
   expect(draft()).toBe(original);
   act(() => actions.onAcceptAiEdit(tidied));

@@ -536,12 +536,13 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
         setIsProcessing(true);
         const review = await reviewSheet(tidySheet(previousContent));
         if (openEditorKey.current !== editorStateKey) return; // another song was opened
-        if (review.chordpro === previousContent && review.notes.length === 0) {
+        newContent = tidySheet(review.chordpro); // the AI adds chords too
+        if (newContent === previousContent && review.notes.length === 0) {
           toast.info(t`The AI found nothing to tidy up.`);
         } else {
           setPendingAiEdit({
             originalContent: previousContent,
-            newContent: review.chordpro,
+            newContent,
             notes: review.notes,
           });
         }

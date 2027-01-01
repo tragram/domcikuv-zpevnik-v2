@@ -1,5 +1,6 @@
 import { normalizeWhitespace, replaceRepetitions } from "src/lib/chordpro";
 import { parseChord } from "src/lib/chords";
+import { moveChordsToSyllables } from "src/lib/chordSyllables";
 import { formatChordpro } from "src/lib/formatChordpro";
 import { preparseDirectives } from "../SongView/utils/preparseChordpro";
 import { applyVariant, isEffectiveVariant } from "../SongView/utils/variantHandlers";
@@ -20,7 +21,7 @@ export function removeUnusedVerseNumbers(chordpro: string): string {
 
 /** Everything with exact rules, so that the AI only gets what needs judgment. */
 export const tidySheet = (chordpro: string) =>
-  normalizeWhitespace(replaceRepetitions(removeUnusedVerseNumbers(chordpro)));
+  normalizeWhitespace(moveChordsToSyllables(replaceRepetitions(removeUnusedVerseNumbers(chordpro))));
 
 export interface SheetReviewChecks {
   /** Original lines with words that are no longer sung in their place. */
@@ -164,7 +165,7 @@ const onlyNew = (before: string[], after: string[]) =>
 
 /** Finds what the AI should not have changed. It can't be trusted to say so. */
 export function checkSheetReview(original: string, result: string): SheetReviewChecks {
-  const before = readWords(original);
+  const before = readWords(moveChordsToSyllables(original)); // done on purpose, not by the AI
   const after = readWords(result);
   const known = new Set(before.map(({ text }) => text));
   const matches = alignWords(before, after);

@@ -25,8 +25,8 @@ describe("removeUnusedVerseNumbers", () => {
   });
 });
 
-it("tidies up repeat signs and spacing", () => {
-  expect(tidySheet("{start_of_verse: 1}\n|: [C]La la :|\n{end_of_verse}\n{chorus}"))
+it("tidies up repeat signs, spacing and chords inside syllables", () => {
+  expect(tidySheet("{start_of_verse: 1}\n|: L[C]a la :|\n{end_of_verse}\n{chorus}"))
     .toBe("{start_of_verse}\n𝄆 [C]La la 𝄇\n{end_of_verse}\n\n{chorus}");
 });
 
@@ -52,6 +52,13 @@ describe("checkSheetReview", () => {
       section("verse", "𝄆 [E]Déšť padá 𝄇 (3x)"),
     );
     expect(checkSheetReview(original, result)).toEqual(fine);
+  });
+
+  it("only accepts a moved chord if it was inside a syllable", () => {
+    const original = section("verse", "Ř[C]ekni, že máš oč[F]i");
+    expect(checkSheetReview(original, tidySheet(original))).toEqual(fine);
+    const result = section("verse", "[C]Řekni, že máš [F]oči");
+    expect(checkSheetReview(original, result)).toEqual({ ...fine, changedChords: ["[C]Řekni, že máš o[F]či"] });
   });
 
   // The AI once turned a verse made of two earlier ones into such a recall.
