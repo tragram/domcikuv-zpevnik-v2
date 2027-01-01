@@ -534,9 +534,10 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
         }
       } else if (featureId === "review_sheet") {
         setIsProcessing(true);
-        const review = await reviewSheet(tidySheet(previousContent));
+        const { language } = editorState;
+        const review = await reviewSheet(tidySheet(previousContent, language));
         if (openEditorKey.current !== editorStateKey) return; // another song was opened
-        newContent = tidySheet(review.chordpro); // the AI adds chords too
+        newContent = tidySheet(review.chordpro, language); // the AI adds chords too
         if (newContent === previousContent && review.notes.length === 0) {
           toast.info(t`The AI found nothing to tidy up.`);
         } else {
@@ -544,6 +545,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
             originalContent: previousContent,
             newContent,
             notes: review.notes,
+            language,
           });
         }
       }
@@ -661,6 +663,7 @@ const Editor: React.FC<EditorProps> = ({ songData, versionId }) => {
             <ContentEditor
               ref={contentEditorRef}
               editorContent={editorState.chordpro}
+              language={editorState.language}
               setEditorContent={updateContent}
               pendingAiEdit={pendingAiEdit}
               isProcessing={isProcessing}

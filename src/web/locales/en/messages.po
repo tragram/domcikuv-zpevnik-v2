@@ -11,6 +11,11 @@ msgstr ""
 msgid "(editable)"
 msgstr "(editable)"
 
+#. placeholder {0}: suggestions.length
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "{0, plural, one {# suggestion for the sheet} other {# suggestions for the sheet}}"
+msgstr "{0, plural, one {# suggestion for the sheet} other {# suggestions for the sheet}}"
+
 #: src/web/features/SongList/useYoutubeExport.ts
 msgid "{addedCount, plural, one {Added # video to your YouTube playlist.} other {Added # videos to your YouTube playlist.}}"
 msgstr "{addedCount, plural, one {Added # video to your YouTube playlist.} other {Added # videos to your YouTube playlist.}}"
@@ -447,6 +452,10 @@ msgstr "ChordPro content is required"
 #: src/web/features/SongView/settings/ChordSettingsMenu.tsx
 msgid "Chords inline"
 msgstr "Chords inline"
+
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "Chords inside a syllable instead of at its start"
+msgstr "Chords inside a syllable instead of at its start"
 
 #: src/web/features/Editor/components/Snippets.tsx
 msgid "Chorus"
@@ -974,6 +983,10 @@ msgstr "Fits song to screen (no scrolling needed)"
 msgid "Fits song to screen width"
 msgstr "Fits song to screen width"
 
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "Fix"
+msgstr "Fix"
+
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "Following {host}'s feed"
 msgstr "Following {host}'s feed"
@@ -1286,6 +1299,14 @@ msgstr "Logging in..."
 msgid "Logo"
 msgstr "Logo"
 
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "Long lines: they make all the letters small on a phone"
+msgstr "Long lines: they make all the letters small on a phone"
+
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "Long section: an empty line in the middle makes it easier to read"
+msgstr "Long section: an empty line in the middle makes it easier to read"
+
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "Lost connection to feed, reconnecting..."
 msgstr "Lost connection to feed, reconnecting..."
@@ -1342,6 +1363,10 @@ msgstr "Meter"
 #: src/web/features/Editor/ContentEditor.tsx
 msgid "Misc"
 msgstr "Misc"
+
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "Missing space after a comma"
+msgstr "Missing space after a comma"
 
 #: src/web/features/Editor/components/MetadataField.tsx
 msgid "Modified"
@@ -1855,6 +1880,10 @@ msgstr "Repairing…"
 msgid "Repeat sections"
 msgstr "Repeat sections"
 
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "Repeats written without the signs 𝄆 𝄇"
+msgstr "Repeats written without the signs 𝄆 𝄇"
+
 #: src/web/features/Editor/components/Snippets.tsx
 msgid "Repetition"
 msgstr "Repetition"
@@ -1949,6 +1978,10 @@ msgstr "Revision applied"
 #: src/web/components/SongRevisionHistory.tsx
 msgid "Revision history"
 msgstr "Revision history"
+
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "Same section written out again: a recall is enough"
+msgstr "Same section written out again: a recall is enough"
 
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Save"
@@ -2047,6 +2080,10 @@ msgstr "Searching external sources failed."
 #: src/web/features/SongList/SongList.tsx
 msgid "Searching external sources…"
 msgstr "Searching external sources…"
+
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "Section labels that are not needed"
+msgstr "Section labels that are not needed"
 
 #: src/web/components/SelectOrEditList.tsx
 msgid "Select an option..."
@@ -2585,6 +2622,7 @@ msgid "Undo reload"
 msgstr "Undo reload"
 
 #: src/web/features/Editor/components/AiReviewPanel.tsx
+#: src/web/features/Editor/components/SheetSuggestions.tsx
 msgid "Unknown chords"
 msgstr "Unknown chords"
 

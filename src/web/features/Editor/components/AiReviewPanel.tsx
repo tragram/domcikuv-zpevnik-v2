@@ -22,15 +22,17 @@ export interface AiEdit {
   newContent: string;
   /** Only when the AI tidied up the whole sheet, not for filled in chords. */
   notes?: SheetReview["notes"];
+  language?: string;
 }
 
-const SheetFindings = ({ original, result, notes }: {
+const SheetFindings = ({ original, result, notes, language }: {
   original: string;
   result: string;
+  language?: string;
   notes: SheetReview["notes"];
 }) => {
   const deferredResult = useDeferredValue(result);
-  const checks = useMemo(() => checkSheetReview(original, deferredResult), [original, deferredResult]);
+  const checks = useMemo(() => checkSheetReview(original, deferredResult, language), [original, deferredResult, language]);
   const problems = [
     { id: "missing", title: <Trans>Text missing or moved</Trans>, items: checks.missingText },
     { id: "new", title: <Trans>Text that was not there</Trans>, items: checks.newText },
@@ -86,7 +88,7 @@ export interface AiReviewPanelProps {
 }
 
 export const AiReviewPanel: React.FC<AiReviewPanelProps> = ({
-  edit: { originalContent, newContent, notes },
+  edit: { originalContent, newContent, notes, language },
   onAccept,
   onReject,
 }) => {
@@ -116,7 +118,7 @@ export const AiReviewPanel: React.FC<AiReviewPanelProps> = ({
             </Trans>}
           </p>
           {notes ? (
-            <SheetFindings original={originalContent} result={editedContent} notes={notes} />
+            <SheetFindings original={originalContent} result={editedContent} notes={notes} language={language} />
           ) : <div className="flex items-start gap-1.5 rounded-md bg-warning/10 border border-warning/30 px-2.5 py-2 text-xs text-warning">
             <AlertTriangle className="size-3.5 shrink-0 mt-0.5" />
             <span>

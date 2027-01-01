@@ -395,6 +395,8 @@ splitting by technical layer:
   are too long for a phone (`lib/longLines.ts`), and `checkSheetReview`
   compares the song as it is sung before and after, because the AI can't be
   trusted to report its own mistakes. Nothing is saved until the admin approves.
+  Everyone sees suggestions under the text, found by rules without AI
+  (`sheet-suggestions.ts`); they never block saving.
 - **Gallery** — illustration browsing grid.
 - **AdminDashboard** — tables + forms for moderating songs, users,
   illustrations, and illustration prompts.

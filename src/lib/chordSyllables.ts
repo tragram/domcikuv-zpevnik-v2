@@ -80,9 +80,10 @@ function moveInWord(source: string, followsChord: boolean, czech: boolean): stri
  * from elsewhere often have them above its vowel, or a letter off: "d[B]upou"
  * becomes "[B]dupou" and "housenk[F]ové" "housen[F]kové". In other languages
  * than Czech and Slovak this is only done where the syllable starts the word.
+ * The language is guessed if the song has none, or "other".
  */
-export function moveChordsToSyllables(chordpro: string): string {
-  const language = guessLanguage(chordpro);
+export function moveChordsToSyllables(chordpro: string, songLanguage?: string): string {
+  const language = !songLanguage || songLanguage === "other" ? guessLanguage(chordpro) : songLanguage;
   const czech = language === "czech" || language === "slovak";
   let isSungPart = true;
   return chordpro.split("\n").map((line) => {

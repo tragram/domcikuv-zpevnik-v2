@@ -5,6 +5,13 @@ describe("moveChordsToSyllables", () => {
   // "Ř" makes the language clear, as in a real sheet.
   const czech = (line: string) => moveChordsToSyllables(`Ř\n${line}`).slice(2);
 
+  it("uses the language of the song, and guesses it only if there is none", () => {
+    const sheet = "housenk[F]a";
+    expect(moveChordsToSyllables(sheet, "czech")).toBe("housen[F]ka");
+    expect(moveChordsToSyllables(`Ř ${sheet}`, "finnish")).toBe(`Ř ${sheet}`);
+    expect(moveChordsToSyllables(`Ř ${sheet}`, "other")).toBe("Ř housen[F]ka");
+  });
+
   it.each([
     // above the vowel, or a letter off
     ["d[B]upou", "[B]dupou"],

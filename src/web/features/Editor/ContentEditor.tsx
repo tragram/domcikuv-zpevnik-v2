@@ -13,6 +13,7 @@ import { Trans } from "@lingui/react/macro";
 import { cn } from "~/lib/utils";
 import "./Editor.css";
 import { AiReviewPanel, type AiEdit } from "./components/AiReviewPanel";
+import { SheetSuggestions } from "./components/SheetSuggestions";
 import {
   SnippetButton,
   SnippetButtonSection,
@@ -129,6 +130,7 @@ export interface ContentEditorRef {
 
 interface ContentEditorProps {
   editorContent: string;
+  language?: string;
   setEditorContent: (content: string) => void;
   pendingAiEdit: AiEdit | null;
   isProcessing: boolean;
@@ -140,6 +142,7 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
   (
     {
       editorContent,
+      language,
       setEditorContent,
       pendingAiEdit,
       isProcessing,
@@ -191,6 +194,34 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
       });
 
       view.focus();
+    };
+
+    const showLine = (index: number) => {
+      const view = cmRef.current?.view;
+      if (!view || index >= view.state.doc.lines) return;
+      const line = view.state.doc.line(index + 1);
+      view.dispatch({
+        selection: { anchor: line.from, head: line.to },
+        effects: EditorView.scrollIntoView(line.from, { y: "center" }),
+      });
+      view.focus();
+    };
+
+    /** Replaces only the part that differs, so that the text doesn't jump away. */
+    const applyFix = (fix: (chordpro: string) => string) => {
+      const view = cmRef.current?.view;
+      if (!view) return;
+      const before = view.state.doc.toString();
+      const after = fix(before);
+      if (after === before) return;
+      const shorter = Math.min(before.length, after.length);
+      let start = 0;
+      while (start < shorter && before[start] === after[start]) start++;
+      let end = 0;
+      while (end < shorter - start && before.at(-1 - end) === after.at(-1 - end)) end++;
+      view.dispatch({
+        changes: { from: start, to: before.length - end, insert: after.slice(start, after.length - end) },
+      });
     };
 
     return (
@@ -280,6 +311,13 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
               className="h-full w-full outline-none text-base"
             />
           </div>
+          <SheetSuggestions
+            content={editorContent}
+            language={language}
+            disabled={isProcessing}
+            onShowLine={showLine}
+            onFix={applyFix}
+          />
         </div>
       </div>
     );

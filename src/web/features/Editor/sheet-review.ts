@@ -19,9 +19,61 @@ export function removeUnusedVerseNumbers(chordpro: string): string {
   return chordpro.replace(NUMBERED_VERSE, "{start_of_verse}");
 }
 
+/** Labels that only say the type of the section again, unlike "Intro" or "Rec.". */
+const PLAIN_LABELS = {
+  verse: /^(?:V|S|Verse|Sloka)\.?\s*\d*\.?$/i,
+  chorus: /^(?:(?:R|C|Ref|Refr[eé]n|Chorus)\.?\s*\d*|\d+)\.?$/i,
+  bridge: /^(?:(?:B|Bridge)\.?\s*\d*|\d+)\.?$/i,
+  interlude: /^(?:(?:I|Interlude)\.?\s*\d*|\d+)\.?$/i,
+};
+
+/** For every recall of this type the line where the section it repeats starts. */
+function findRecalled(lines: string[], type: string): (number | undefined)[] {
+  const starts = new Map<string, number>();
+  let last: number | undefined;
+  return lines.flatMap((line, index) => {
+    const start = START.exec(line.trim());
+    if (start?.[1] === type) starts.set(start[2] ?? "", last = index);
+    const recall = RECALL.exec(line.trim());
+    return recall?.[1] === type ? [starts.get(recall[2] ?? "") ?? last] : [];
+  });
+}
+
+/**
+ * Labels are only needed to tell apart sections that come back. If the recalls
+ * of a type repeat the same sections without its labels, all of them go.
+ */
+export function removeUnneededLabels(chordpro: string): string {
+  let lines = removeUnusedVerseNumbers(chordpro).split("\n");
+  for (const [type, plainLabel] of Object.entries(PLAIN_LABELS)) {
+    const unlabelled = lines.map((line) => {
+      const directive = START.exec(line.trim()) ?? RECALL.exec(line.trim());
+      return directive?.[1] === type && directive[2] && plainLabel.test(directive[2])
+        ? line.replace(/\s*:[^}]*\}/, "}")
+        : line;
+    });
+    const before = findRecalled(lines, type);
+    const after = findRecalled(unlabelled, type);
+    if (before.every((start, index) => start === after[index])) lines = unlabelled;
+  }
+  return lines.join("\n");
+}
+
+/** "pes,přes" and "pes,[C]přes", but not in tabs and directives. */
+export function addMissingSpaces(chordpro: string): string {
+  let inTab = false;
+  return chordpro.split("\n").map((line) => {
+    if (/^\s*\{start_of_tab\b/.test(line)) inTab = true;
+    if (/^\s*\{end_of_tab\b/.test(line)) inTab = false;
+    return inTab || /^\s*\{/.test(line)
+      ? line
+      : line.replace(/(?<=\p{L}[,;!?])(?=(?:\[[^\]]*\])*\p{L})/gu, " ");
+  }).join("\n");
+}
+
 /** Everything with exact rules, so that the AI only gets what needs judgment. */
-export const tidySheet = (chordpro: string) =>
-  normalizeWhitespace(moveChordsToSyllables(replaceRepetitions(removeUnusedVerseNumbers(chordpro))));
+export const tidySheet = (chordpro: string, language?: string) =>
+  normalizeWhitespace(moveChordsToSyllables(addMissingSpaces(replaceRepetitions(removeUnneededLabels(chordpro))), language));
 
 export interface SheetReviewChecks {
   /** Original lines with words that are no longer sung in their place. */
@@ -164,8 +216,8 @@ const onlyNew = (before: string[], after: string[]) =>
   unique(after).filter((item) => !before.includes(item));
 
 /** Finds what the AI should not have changed. It can't be trusted to say so. */
-export function checkSheetReview(original: string, result: string): SheetReviewChecks {
-  const before = readWords(moveChordsToSyllables(original)); // done on purpose, not by the AI
+export function checkSheetReview(original: string, result: string, language?: string): SheetReviewChecks {
+  const before = readWords(moveChordsToSyllables(original, language)); // done on purpose, not by the AI
   const after = readWords(result);
   const known = new Set(before.map(({ text }) => text));
   const matches = alignWords(before, after);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkSheetReview, removeUnusedVerseNumbers, tidySheet } from "./sheet-review";
+import { checkSheetReview, removeUnneededLabels, removeUnusedVerseNumbers, tidySheet } from "./sheet-review";
 
 const section = (name: string, ...lines: string[]) =>
   [`{start_of_${name}}`, ...lines, `{end_of_${name.split(/[: ]/)[0]}}`].join("\n");
@@ -22,6 +22,29 @@ describe("removeUnusedVerseNumbers", () => {
   it("keeps them if {verse} would start to mean another verse", () => {
     const mixed = sheet(section("verse", "First"), numbered, "{verse}");
     expect(removeUnusedVerseNumbers(mixed)).toBe(mixed);
+  });
+});
+
+describe("removeUnneededLabels", () => {
+  it("removes the label of the only chorus, also from its recalls", () => {
+    expect(removeUnneededLabels(sheet(section("chorus: R", "A"), section("verse: V1", "B"), "{chorus: R}")))
+      .toBe(sheet(section("chorus", "A"), section("verse", "B"), "{chorus}"));
+  });
+
+  it("keeps the labels if a recall would repeat another section without them", () => {
+    const needed = sheet(section("chorus: R1", "A"), section("chorus: R2", "B"), "{chorus: R1}");
+    expect(removeUnneededLabels(needed)).toBe(needed);
+  });
+
+  it("removes them if every recall repeats the latest section anyway", () => {
+    expect(removeUnneededLabels(sheet(section("chorus: R1", "A"), "{chorus: R1}", section("chorus: R2", "B"), "{chorus: R2}")))
+      .toBe(sheet(section("chorus", "A"), "{chorus}", section("chorus", "B"), "{chorus}"));
+  });
+
+  it("keeps names and the time signature", () => {
+    const named = sheet(section("bridge: Pre-chorus", "A"), section("verse: Rec.", "B"), section("chorus: Outro", "C"));
+    expect(removeUnneededLabels(named)).toBe(named);
+    expect(removeUnneededLabels(section("interlude 4/4: I1", "[C]"))).toBe(section("interlude 4/4", "[C]"));
   });
 });
 
