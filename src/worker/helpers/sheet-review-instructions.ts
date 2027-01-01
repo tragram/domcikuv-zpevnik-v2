@@ -60,7 +60,7 @@ EDIT
      another way, e.g. with arrows, rewrite it stroke by stroke. If it is only
      described in words, keep the words as a comment.
 3. Labels
-   - Unused verse numbers were already removed. Keep the other labels.
+   - Labels that are not needed were already removed. Keep the other labels.
    - Add a label only where a recall needs it: {start_of_verse: V1} for a verse
      that comes back later as {verse: V1}, or R1 and R2 (B1 and B2) if a chorus
      (bridge) comes back after another one with different words. Sections with
