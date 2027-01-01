@@ -1152,6 +1152,10 @@ msgstr "Neplatná píseň"
 msgid "Invalid YouTube URL or video id"
 msgstr "Neplatný odkaz na YouTube nebo ID videa"
 
+#: src/web/components/FavoriteButton.tsx
+msgid "Its key and capo will no longer be synced between your devices."
+msgstr "Tónina a kapo se už nebudou synchronizovat mezi tvými zařízeními."
+
 #. Placeholder for a person's full name
 #: src/web/routes/(auth)/signup.tsx
 msgid "John Doe"

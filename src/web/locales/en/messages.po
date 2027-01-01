@@ -1152,6 +1152,10 @@ msgstr "Invalid song"
 msgid "Invalid YouTube URL or video id"
 msgstr "Invalid YouTube URL or video id"
 
+#: src/web/components/FavoriteButton.tsx
+msgid "Its key and capo will no longer be synced between your devices."
+msgstr "Its key and capo will no longer be synced between your devices."
+
 #. Placeholder for a person's full name
 #: src/web/routes/(auth)/signup.tsx
 msgid "John Doe"

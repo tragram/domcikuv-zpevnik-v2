@@ -56,7 +56,12 @@ export function useToggleFavorite(
     void changeSongbook(queryClient, userId, { songId: song.id, kind: "remove" });
     toast(t`Removed from your songbook`, {
       id: toastId,
-      description: song.title,
+      description: (
+        <>
+          <p>{song.title}</p>
+          <p>{t`Its key and capo will no longer be synced between your devices.`}</p>
+        </>
+      ),
       action: { label: t`Undo`, onClick: () => add(saved) },
     });
   };
