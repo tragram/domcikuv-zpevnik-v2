@@ -153,7 +153,7 @@ const unreadableChords = (chordpro: string) =>
   Array.from(chordpro.matchAll(/\[([^\]\n]*)\]/g), (match) => match[1])
     .filter((text) => text.split(/\s+/).some((part) => part && !parseChord(part)));
 
-const renderWarnings = (chordpro: string) =>
+export const renderWarnings = (chordpro: string) =>
   Array.from(
     preparseDirectives(formatChordpro(chordpro)).matchAll(/\{comment: ((?:Warning|Error|Invalid)[^}]*)\}/g),
     (match) => match[1],

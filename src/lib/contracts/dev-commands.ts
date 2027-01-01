@@ -185,6 +185,12 @@ export const DEV_COMMANDS: readonly DevCommand[] = [
   },
   // --- Database -------------------------------------------------------------
   {
+    id: "sheets:push", script: "sheets:push", group: "Database", kind: "manual",
+    summary: "Writes the sheets edited in songs/ to the production database. Only a preview without -- --apply.",
+    help: "Needed before such sheets are pushed to GitHub, because the nightly sync would bring the old ones back. Sheets edited in production meanwhile are skipped.",
+    reads: "songs/, git history, production database", writes: "production database",
+  },
+  {
     id: "dev:init", script: "dev:init", group: "Database", kind: "manual",
     summary: "First-time setup: creates the local database and fills it with the songs from the songs folder.",
     writes: "local database",

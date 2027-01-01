@@ -166,6 +166,7 @@
     "audio:lookup": "tsx scripts/audio-analysis/lookup-reference.ts",
     "audio:report": "tsx scripts/audio-analysis/report.ts",
     "audio:apply": "tsx scripts/audio-analysis/apply.ts",
+    "sheets:push": "tsx scripts/push-sheets.ts",
     "test": "vitest",
     "i18n:extract": "lingui extract --clean"
   }

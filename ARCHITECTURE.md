@@ -505,6 +505,8 @@ R2 backup into the local D1 for dev), `staticData2DB.ts` (seed local D1 from
 `songs/`), `db-query.mjs` (ad hoc D1 queries), `youtube-backfill/*` (fetch →
 manual review on `/dev` → push pipeline for YouTube ids, key, capo, tempo and
 meter), `audio-analysis/*` (detects tempo, meter and key from the videos),
+`push-sheets.ts` (writes sheets edited in `songs/` to production, because the
+nightly sync would otherwise replace them; skips what was edited there meanwhile).
 
 ---
 
