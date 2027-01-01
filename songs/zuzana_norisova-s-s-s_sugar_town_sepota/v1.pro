@@ -10,9 +10,11 @@
 {illustrationId: zuzana_norisova-s-s-s_sugar_town_sepota_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: zuzana_norisova-s-s-s_sugar_town_sepota_gemini-3.5-flash-lite_v9}
 
+{start_of_interlude}
 {start_of_strumming}
 𝄆 [G]d u d u | [Am]d u d u | [C]d u d u |[Hm]d u - dud| 𝄇 (2x)
 {end_of_strumming}
+{end_of_interlude}
 
 {start_of_verse}
 [G]Akáty [Am]šumí, když [C]padá [Hm]déšť,
