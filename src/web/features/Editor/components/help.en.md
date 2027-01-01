@@ -29,22 +29,27 @@ content2
 Labels may contain letters, numbers, spaces and `+_-/.`. In short, they must match `[\w\-_+ .\p{L}]+`.
 
 ## Interludes
-Instrumental parts without lyrics can be labelled and recalled like other sections (`{interlude}`), and readers can hide them in the chord settings.
+Instrumental parts can be labelled and recalled like other sections (`{interlude}`), and readers can hide them in the chord settings.
 ```chordpro
 {start_of_interlude: Riff}
 |: [Am][C][G] :| (4x)
 {comment: Shouting over: Hop hop hop}
 {end_of_interlude}
 ```
-An interlude may contain only chords, strumming patterns, repeat signs (`|: :|`, `(4x)`) and comments; anything else gets a warning. Write anything sung or shouted over it as a comment, in the song's language.
+An interlude usually contains only chords, strumming (see below), tabs and comments. Lyrics are allowed too, but if something is really sung there, a verse, chorus or bridge fits better: readers who hide interludes would not see it. A shout can also be a comment, in the song's language.
 
 ## Strumming patterns
-Interludes can also show how to strum. A chord applies to the stroke right after it. The time signature is optional; if given, every measure is checked to have the right number of beats.
+Show how to strum in a block of its own. It can stand alone, or anywhere inside a verse, chorus, bridge or interlude. A chord applies to the stroke right after it. The time signature is optional; if given, every measure is checked to have the right number of beats.
 ```chordpro
-{start_of_interlude 4/4}
+{start_of_chorus}
+{start_of_strumming 4/4}
 |: [C]d du -u du | [G]D dU ux du :| (2x)
-{end_of_interlude}
+{end_of_strumming}
+[C]Hello [G]world!
+{end_of_chorus}
 ```
+The block has no label and cannot be recalled by itself: put it in an interlude for that. In part variants, it counts as one line. Readers can hide strumming in the chord settings.
+
 Each space-separated group is **one beat**, split evenly between its strokes: `du` = two eighths, `udu` = triplet, `dudu` = four sixteenths.
 
 | Symbol | Meaning |

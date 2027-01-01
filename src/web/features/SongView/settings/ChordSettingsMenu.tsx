@@ -2,7 +2,7 @@ import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import React from "react";
-import { Guitar, Piano, ChevronsLeftRightEllipsis, Music4 } from "lucide-react";
+import { Guitar, Piano, ArrowDownUp, ChevronsLeftRightEllipsis, Music4 } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import {
   DropdownMenuCheckboxItem,
@@ -16,6 +16,7 @@ export interface ChordSettings {
   czechChordNames: boolean;
   inlineChords: boolean;
   showInterludes: boolean;
+  showStrumming: boolean;
 }
 
 const chordSettingsNames = [
@@ -23,6 +24,7 @@ const chordSettingsNames = [
   "czechChordNames",
   "inlineChords",
   "showInterludes",
+  "showStrumming",
 ];
 
 const chordSettingsValues: Record<
@@ -44,6 +46,11 @@ const chordSettingsValues: Record<
     label: msg`Show interludes`,
     description: msg`Shows instrumental interlude sections`,
   },
+  showStrumming: {
+    icon: <ArrowDownUp />,
+    label: msg`Show strumming`,
+    description: msg`Shows strumming patterns`,
+  },
 };
 
 export const chordSettingsClassNames = (chords: ChordSettings) => {
@@ -51,6 +58,7 @@ export const chordSettingsClassNames = (chords: ChordSettings) => {
     chords.inlineChords ? "chords-inline" : "",
     chords.showChords ? "" : "chords-hidden",
     chords.showInterludes ? "" : "interludes-hidden",
+    chords.showStrumming ? "" : "strumming-hidden",
   ];
 };
 

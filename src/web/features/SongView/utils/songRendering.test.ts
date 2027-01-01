@@ -56,7 +56,7 @@ it("guesses the key from the directive or the first chord", () => {
 // the rule that its hook applies can be tested here
 it("allows only the inline style that strumming emits", () => {
   const song = Object.assign(SongData.empty(), {
-    chordpro: "{start_of_interlude}\n[C]du d\n{end_of_interlude}",
+    chordpro: "{start_of_strumming}\n[C]du d\n{end_of_strumming}",
   });
   const styles = Array.from(renderSong(song, 0, true).matchAll(/style="([^"]*)"/g), (m) => m[1]);
   expect(styles).toContain("--strum-span: 5");

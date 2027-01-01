@@ -94,21 +94,25 @@ export function normalizeWhitespace(content: string): string {
   // Split content into lines
   const lines = trimmed.split("\n");
   const processed: string[] = [];
-  let inSection = false;
+  let section: string | null = null;
   let justEnteredSection = false;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
 
-    const isStartDirective = !!line.match(/^\{start_of_[^}]+\}$/);
-    const isEndDirective = !!line.match(/^\{end_of_[^}]+\}$/);
+    const [, edge, type] = line.match(/^\{(start|end)_of_(\w+)[^}]*\}$/) ?? [];
+    // Tabs and strumming inside another section are a part of it.
+    const isNested =
+      section !== null && section !== type && /^(?:tab|strumming)$/.test(type ?? "");
+    const isStartDirective = edge === "start" && !isNested;
+    const isEndDirective = edge === "end" && !isNested;
     const isOtherDirective =
       !!line.match(/^\{[^}]+\}$/) && !isStartDirective && !isEndDirective;
 
     // Handle empty lines
     if (line === "") {
       // Preserve empty lines within sections (but not right after start directive)
-      if (inSection && !justEnteredSection) {
+      if (section !== null && !justEnteredSection) {
         processed.push("");
       }
       continue;
@@ -118,7 +122,7 @@ export function normalizeWhitespace(content: string): string {
     // Inside a section a directive is one of its lines, e.g. a comment: an
     // empty line there would render as a gap in the section.
     if (
-      (isStartDirective || (isOtherDirective && !inSection)) &&
+      (isStartDirective || (isOtherDirective && section === null)) &&
       processed.length > 0
     ) {
       processed.push("");
@@ -128,10 +132,10 @@ export function normalizeWhitespace(content: string): string {
 
     // Track section state
     if (isStartDirective) {
-      inSection = true;
+      section = type;
       justEnteredSection = true;
     } else if (isEndDirective) {
-      inSection = false;
+      section = null;
       justEnteredSection = false;
     } else {
       justEnteredSection = false;

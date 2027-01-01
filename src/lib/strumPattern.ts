@@ -1,13 +1,14 @@
 /**
- * Strumming patterns inside interludes — a simplified take on ChordPro issue
- * #85 (https://github.com/ChordPro/chordpro/issues/85).
+ * Strumming patterns — a simplified take on ChordPro issue #85
+ * (https://github.com/ChordPro/chordpro/issues/85).
  *
  * ```chordpro
- * {start_of_interlude 4/4}
+ * {start_of_strumming 4/4}
  * 𝄆 [C]d du -u du | [G]D dU ux du 𝄇 (2x)
- * {end_of_interlude}
+ * {end_of_strumming}
  * ```
  *
+ * The block stands on its own or inside another section (see preparseChordpro).
  * The time signature is optional. Every whitespace-separated group is one beat
  * and its strokes divide the beat evenly (`du` = two eighths, `udu` = a
  * triplet, `dudu` = four sixteenths):
@@ -22,7 +23,7 @@
  * Upper-case D/U/W/M/X are the accented versions. A chord applies to the
  * stroke that follows it (`[C]d du` or `d[G]u`).
  *
- * Interludes may contain nothing else besides chords, repeat signs (𝄆 𝄇,
+ * The block may contain nothing else besides chords, repeat signs (𝄆 𝄇,
  * |: :|) with their counts ("(4x)", "x4") and comments.
  */
 
@@ -75,10 +76,10 @@ export type StrumIssue =
   | { type: "unknownText"; text: string }
   | { type: "measureLength"; measure: number; beats: number; expected: number };
 
-export interface InterludeLine {
+export interface StrumLine {
   /**
    * strum — has strokes and parses cleanly; chords — chords, repeat signs and
-   * comments only (rendered as before); invalid — contains anything else.
+   * comments only (an ordinary chord line); invalid — contains anything else.
    */
   kind: "strum" | "chords" | "invalid";
   items: StrumItem[];
@@ -127,11 +128,11 @@ export function parseTimeSignature(value: string): TimeSignature | null {
   return beats >= 1 && unit >= 1 ? { beats, unit } : null;
 }
 
-/** Parses one line of an interlude (ChordPro source, chords in brackets). */
-export function parseInterludeLine(
+/** Parses one line of ChordPro source (chords in brackets) as strumming. */
+export function parseStrumLine(
   line: string,
   timeSignature: TimeSignature | null = null,
-): InterludeLine {
+): StrumLine {
   const items: StrumItem[] = [];
   const issues: StrumIssue[] = [];
   const measures: number[] = [];
@@ -257,7 +258,7 @@ export function describeStrumIssue(issue: StrumIssue): string {
     case "invalidTimeSignature":
       return `Invalid time signature "${issue.value}" (expected e.g. 4/4).`;
     case "unknownText":
-      return "An interlude may contain only chords, strumming (d u w m x - D U W M X |), repeat signs and comments. Write lyrics as a comment.";
+      return "Strumming may contain only strokes (d u w m x - D U W M X), chords, bar lines, repeat signs and comments.";
     case "measureLength":
       return `Measure ${issue.measure} has ${issue.beats} beats instead of ${issue.expected}.`;
   }

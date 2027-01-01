@@ -4,11 +4,12 @@ import { formatExplicitRepeatCounts } from "./repeatCounts";
 import { detectRepeatedChordPatterns } from "./repeatedChords";
 import {
   layOutSectionNames,
+  markSungInterludes,
   processExpandedSections,
   processSectionTitles,
   SECTION_TYPES,
 } from "./sections";
-import { placeTimeSignatures, renderStrumRows } from "./strumming";
+import { markStrummingOnly, placeTimeSignatures, renderStrumRows } from "./strumming";
 import { restoreNestedTabs } from "./tabs";
 import { groupSplitWords, splitMultiWordColumns } from "./words";
 
@@ -20,8 +21,8 @@ export { compareChordLists } from "./repeatedChords";
  * - sections: expanded/shorthand recalls first, so later steps see the final
  *   paragraphs; section markers once strum rows exist, laid out once tabs and
  *   repeated chords are known
- * - strumming: interlude lines with strokes become strum grids; their time
- *   signatures go under the section names once those are laid out
+ * - strumming: the lines of strumming blocks become strum grids; the time
+ *   signatures of interludes go under their names once those are laid out
  * - comments, tabs: warnings, nested tabs put back
  * - repeatedChords: marks chords that repeat an earlier section
  * - repeatCounts: "(2x)" next to lyric repeat signs becomes a badge
@@ -29,7 +30,7 @@ export { compareChordLists } from "./repeatedChords";
  * - words: must run last, it wraps columns that earlier steps expect in rows
  *
  * @param songTimeSignature - the song's own meter (e.g. "4/4"), shown in the
- *   heading: interludes in the same one do not repeat it
+ *   heading: strumming in the same one does not repeat it
  */
 export function postProcessChordPro(
   htmlString: string,
@@ -47,7 +48,9 @@ export function postProcessChordPro(
   doc = detectRepeatedChordPatterns(doc, classNames);
   layOutSectionNames(doc);
   placeTimeSignatures(doc);
+  markStrummingOnly(doc);
   formatExplicitRepeatCounts(doc);
+  markSungInterludes(doc); // a count such as (2x) is no longer text
   markChordRows(doc);
   splitMultiWordColumns(doc);
   groupSplitWords(doc);

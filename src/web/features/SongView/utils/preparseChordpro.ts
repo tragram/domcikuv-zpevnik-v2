@@ -15,10 +15,9 @@ import {
 } from "./variantHandlers";
 import {
   describeStrumIssue,
-  parseInterludeLine,
+  parseStrumLine,
   parseTimeSignature,
   type StrumIssue,
-  type TimeSignature,
 } from "src/lib/strumPattern";
 export const SECTION_TITLE_COMMENT = (
   repeatKey: string | null,
@@ -32,12 +31,20 @@ const NESTED_TAB_POSITION_COMMENT = (id: number) =>
   `{comment: %nested_tab_position: ${id}%}`;
 const NESTED_TAB_SOURCE_COMMENT = (id: number) =>
   `{comment: %nested_tab_source: ${id}%}`;
+/** Section of a strumming block that stands outside any other section. */
+const STRUMMING_SECTION = "strumming";
+const STRUMMING_START = /^\s*\{start_of_strumming\b([^}]*)\}/;
+const STRUMMING_END = /^\s*\{end_of_strumming\}/;
+/** Ends an unclosed strumming block: any section directive or recall. */
+const SECTION_DIRECTIVE =
+  /^\s*\{(?:(?:start|end)_of_|(?:verse|chorus|bridge|interlude)\s*[:}])/;
 /**
- * Carries an interlude's time signature to post-processing, which shows it
- * at the start of the interlude's first strumming line.
+ * ChordSheetJS cannot nest sections, so the directives of a strumming block
+ * become comments around its lines. Post-processing draws what is in between.
  */
-export const TIME_SIGNATURE_COMMENT = ({ beats, unit }: TimeSignature) =>
-  `{comment: %time_signature: ${beats}/${unit}%}`;
+const STRUMMING_START_COMMENT = (timeSignature: string) =>
+  `{comment: %strumming_start${timeSignature && `: ${timeSignature}`}%}`;
+const STRUMMING_END_COMMENT = "{comment: %strumming_end%}";
 
 /**
  * Warnings come in two kinds:
@@ -59,9 +66,55 @@ const warningComment = (text: string) =>
   `{comment: Warning: ${text.replace(/[{}]/g, "")}}`;
 
 const strumWarning = (issue: StrumIssue, line?: string) =>
-  warningComment(
-    `${describeStrumIssue(issue)}${line ? ` (${line.trim()})` : ""}`,
+  `${describeStrumIssue(issue)}${line ? ` (${line.trim()})` : ""}`;
+
+interface StrummingBlock {
+  /** The lines between marker comments, joined. Empty if there are none. */
+  content: string;
+  /** Texts of authoring warnings. */
+  warnings: string[];
+  /** Index of the first line after the block. */
+  nextIndex: number;
+}
+
+/** Reads the strumming block that starts on the given line. */
+function readStrummingBlock(lines: string[], start: number): StrummingBlock {
+  const warnings: string[] = [];
+  const [, args, label] = lines[start]
+    .match(STRUMMING_START)![1]
+    .match(/^([^:]*)(?::(.*))?$/)!;
+  const timeSignature = parseTimeSignature(args);
+  if (args.trim() && !timeSignature) {
+    warnings.push(strumWarning({ type: "invalidTimeSignature", value: args.trim() }));
+  }
+  if (label?.trim()) {
+    warnings.push("Strumming cannot have a label. Put it in an interlude with that label.");
+  }
+
+  let end = start + 1;
+  while (end < lines.length && !SECTION_DIRECTIVE.test(lines[end])) end++;
+  const isClosed = end < lines.length && STRUMMING_END.test(lines[end]);
+  if (!isClosed) warnings.push("Strumming was not closed. Closing it automatically.");
+
+  const content = lines.slice(start + 1, end);
+  for (const line of content) {
+    const { kind, issues } = parseStrumLine(line, timeSignature);
+    // one warning for a line with forbidden content, whatever its measures
+    const shown = kind === "invalid"
+      ? issues.filter((issue) => issue.type === "unknownText").slice(0, 1)
+      : issues;
+    warnings.push(...shown.map((issue) => strumWarning(issue, line)));
+  }
+  const text = content.join("\n").trim();
+  const marker = STRUMMING_START_COMMENT(
+    timeSignature ? `${timeSignature.beats}/${timeSignature.unit}` : "",
   );
+  return {
+    content: text && [marker, text, STRUMMING_END_COMMENT].join("\n"),
+    warnings,
+    nextIndex: isClosed ? end + 1 : end,
+  };
+}
 
 /**
  * ChordSheetJS supports tab sections, but cannot nest sections: opening a tab
@@ -75,8 +128,6 @@ const strumWarning = (issue: StrumIssue, line?: string) =>
 const DEFAULT_SECTION_DIRECTIVES = ["chorus", "bridge", "verse", "interlude"];
 const DEFAULT_SECTION_LABELS = ["R", "B", "", "I"];
 const DEFAULT_SECTION_SHORTHANDS = ["R", "B", "V", "I"];
-/** The section that holds strumming patterns and takes a time signature. */
-const STRUM_SECTION = "interlude";
 
 // ==================== DIRECTIVE PROCESSING ====================
 
@@ -174,11 +225,11 @@ export function preparseDirectives(
     directive,
     label: labels[i],
     shortHand: shortHands[i],
-    // Interludes may carry a time signature for their strumming patterns:
-    // {start_of_interlude 4/4: I1}
+    // {start_of_interlude 4/4: I1} is from before strumming had a block of its
+    // own. The time signature no longer does anything.
     startRegex: new RegExp(
       `^\\{start_of_${directive}${
-        directive === STRUM_SECTION ? "(?:\\s+(?<args>[^:}]*?))?\\s*" : ""
+        directive === "interlude" ? "(?:\\s+(?<args>[^:}]*?))?\\s*" : ""
       }(?::\\s*(?<label>[\\w\\-_+. \\p{L}]+))?\\}`,
       "u",
     ),
@@ -200,8 +251,6 @@ export function preparseDirectives(
   let currentDirective: string | null = null;
   let currentContent: string[] | null = null;
   let currentKey: string | null = null;
-  // Time signature of the open interlude, for checking its measure lengths
-  let currentTimeSignature: TimeSignature | null = null;
   // Warnings about the open section's content. They go at the end of the
   // emitted definition (above the section, ChordSheetJS would merge them into
   // its paragraph and lose the section type) and not into the stored copy,
@@ -273,6 +322,14 @@ export function preparseDirectives(
 
     // Collect variant content
     if (variantActive) {
+      // A section directive in there would end the section it is put into
+      if (STRUMMING_START.test(line) || STRUMMING_END.test(line)) {
+        if (STRUMMING_START.test(line)) {
+          processedLines.push(...editorWarning("A variant cannot contain strumming."));
+        }
+        i++;
+        continue;
+      }
       if (currentVariationContent !== null) {
         currentVariationContent.push(line);
       }
@@ -326,6 +383,33 @@ export function preparseDirectives(
       }
     }
 
+    if (STRUMMING_START.test(line)) {
+      const { content, warnings, nextIndex } = readStrummingBlock(songLines, i);
+      const comments = warnings.flatMap(editorWarning);
+      if (currentContent !== null) {
+        // a single item, so that variants cannot replace a part of the block
+        if (content) currentContent.push(content);
+        sectionWarnings.push(...comments);
+      } else if (content || comments.length > 0) {
+        processedLines.push(
+          [
+            `{start_of_${STRUMMING_SECTION}}`,
+            ...(content ? [content] : []),
+            ...comments,
+            `{end_of_${STRUMMING_SECTION}}`,
+          ].join("\n"),
+        );
+      }
+      i = nextIndex;
+      continue;
+    }
+    if (STRUMMING_END.test(line)) {
+      const comments = editorWarning("Strumming was closed, but not started.");
+      (currentContent ? sectionWarnings : processedLines).push(...comments);
+      i++;
+      continue;
+    }
+
     let directiveMatched = false;
     for (const {
       directive,
@@ -370,21 +454,15 @@ export function preparseDirectives(
         currentDirective = directive;
         const sectionLabel = startMatch.groups?.label;
         currentKey = sectionLabel || label || defaultKey;
-        // ChordSheetJS must not see the time signature
+        // ChordSheetJS must not see an old time signature
         currentContent = [
           `{start_of_${directive}${sectionLabel ? `: ${sectionLabel}` : ""}}`,
         ];
-        currentTimeSignature = null;
         const args = startMatch.groups?.args?.trim();
         if (args) {
-          currentTimeSignature = parseTimeSignature(args);
-          if (currentTimeSignature) {
-            currentContent.push(TIME_SIGNATURE_COMMENT(currentTimeSignature));
-          } else if (showEditorWarnings) {
-            sectionWarnings.push(
-              strumWarning({ type: "invalidTimeSignature", value: args }),
-            );
-          }
+          sectionWarnings.push(
+            ...editorWarning(`"${args}" belongs to start_of_strumming, not to the interlude.`),
+          );
         }
         directiveMaps[directive] ??= new Map();
         directiveMatched = true;
@@ -553,9 +631,13 @@ export function preparseDirectives(
             contentToInsert = expandedContent.concat(shorthandContent);
           }
         } else {
-          // Standard Recall
+          // Standard Recall. A strumming block is one item, but it can have
+          // several lines between its two markers.
           const singleLineLyric =
-            contentToInsert.length === 3 ? contentToInsert[1] : null;
+            contentToInsert.length === 3 &&
+            contentToInsert[1].split("\n").length <= 3
+              ? contentToInsert[1]
+              : null;
 
           // Condensed recalls must carry the "(Nx)" marker in the expanded
           // block too, otherwise all repetitions but one silently disappear
@@ -596,20 +678,6 @@ export function preparseDirectives(
     // Add regular lines
     if (!directiveMatched) {
       if (currentContent !== null) {
-        if (
-          showEditorWarnings &&
-          currentDirective === STRUM_SECTION &&
-          line.trim()
-        ) {
-          const { kind, issues } = parseInterludeLine(line, currentTimeSignature);
-          // one warning for a line with forbidden content, whatever its measures
-          const shown = kind === "invalid"
-            ? issues.filter((issue) => issue.type === "unknownText").slice(0, 1)
-            : issues;
-          for (const issue of shown) {
-            sectionWarnings.push(strumWarning(issue, line));
-          }
-        }
         currentContent.push(line);
       } else if (STANDALONE_COMMENT.test(line)) {
         // ChordSheetJS would merge a loose comment into the paragraph of the

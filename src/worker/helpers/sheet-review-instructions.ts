@@ -14,8 +14,9 @@ FORMAT
 - A section is {start_of_TYPE} ... {end_of_TYPE} or {start_of_TYPE: Label}.
   TYPE is verse, chorus, bridge, interlude or tab. The optional label is only a
   displayed name, e.g. {start_of_interlude: Intro}, {start_of_chorus: R2}.
-  An interlude can also have a time signature before the colon, which is not a
-  label: {start_of_interlude 4/4} or {start_of_interlude 4/4: Intro}. Keep it.
+- A strumming pattern is {start_of_strumming} ... {end_of_strumming}, alone or
+  inside a section. It can have a time signature, {start_of_strumming 4/4}, which
+  you keep, but it has no label and no recall.
 - {chorus} or {chorus: R2} on its own line is a recall: it repeats the section
   of that type and label. The same works for verse, bridge and interlude.
   Without a label it repeats the latest section of that type without a label.
@@ -46,13 +47,14 @@ EDIT
    - A pre-chorus is {start_of_bridge: Pre-chorus}.
    - "Rec." means recitative, a spoken part: {start_of_verse: Rec.}. Always keep
      it, it tells the singer not to sing.
-   - An interlude may contain only chords, strumming, repeat signs and comments.
-     Put a short shout without chords in a comment. If the words are really sung,
-     or have chords on their syllables, change the TYPE to verse, chorus or
+   - An interlude usually has no lyrics, but a short shout in it may stay.
+     If the words are really sung, or have chords on their syllables, change the TYPE to verse, chorus or
      bridge and keep the label.
    - Put sung lines that are outside of any section into one.
    - Split a section that clearly contains several verses. Remove empty sections.
-2. Strumming, only inside interludes
+2. Strumming, only inside {start_of_strumming} ... {end_of_strumming}
+   - Put a pattern that stands outside such a block into one, at the same place.
+     {start_of_interlude 4/4} is an old form: the 4/4 goes to the block.
    - Every group separated by spaces is one beat: d down, u up, x muted, - rest,
      w and m down and up on muted strings, capitals are accents, | is a bar line.
      Example: 𝄆 [C]d du -u du | [G]d du -u du 𝄇

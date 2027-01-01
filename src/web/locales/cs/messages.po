@@ -1307,6 +1307,10 @@ msgstr "Dlouhé řádky: na mobilu kvůli nim bude celé písmo malé"
 msgid "Long section: an empty line in the middle makes it easier to read"
 msgstr "Dlouhá sekce: s prázdným řádkem uprostřed se čte lépe"
 
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "Looks like strumming: it is only drawn in a strumming block"
+msgstr "Vypadá to jako rytmus úhozů: vykreslí se jen ve vlastním bloku"
+
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "Lost connection to feed, reconnecting..."
 msgstr "Spojení s živým sdílením bylo ztraceno, připojuji znovu..."
@@ -1318,6 +1322,10 @@ msgstr "Snížit kapo"
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "Lowest and highest sung notes with octave numbers, e.g. c1-g2. Used by the vocal range filter."
 msgstr "Nejnižší a nejvyšší zpívaný tón s číslem oktávy, např. c1-g2. Používá ho filtr hlasového rozsahu."
+
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "Lyrics in an interlude: another type of section may fit better"
+msgstr "Text v mezihře: možná se víc hodí jiný typ části"
 
 #: src/web/features/SongView/components/SongVersionBadge.tsx
 #: src/web/routes/(auth)/submissions.tsx
@@ -2190,6 +2198,10 @@ msgstr "Zobrazit původní obsah"
 msgid "Show QR code"
 msgstr "Zobrazit QR kód"
 
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Show strumming"
+msgstr "Zobrazit rytmus úhozů"
+
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "Showing the current official version of this song."
 msgstr "Zobrazuje se aktuální oficiální verze této písně."
@@ -2217,6 +2229,10 @@ msgstr "Zobrazí instrumentální mezihry"
 #: src/web/features/SongView/settings/LayoutSettings.tsx
 msgid "Shows repeated sections (e.g. a second identical chorus) instead of referencing them"
 msgstr "Vypíše opakované části (např. druhý stejný refrén) celé místo odkazu na ně"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Shows strumming patterns"
+msgstr "Zobrazí, jak píseň hrát pravou rukou"
 
 #: src/web/routes/(auth)/login.tsx
 #: src/web/routes/(auth)/signup.tsx
@@ -2349,6 +2365,10 @@ msgstr "Stav:"
 #: src/web/features/SongView/components/TempoMeta.tsx
 msgid "Stop metronome"
 msgstr "Zastavit metronom"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Strumming"
+msgstr "Rytmus úhozů"
 
 #: src/web/routes/(auth)/route.tsx
 msgid "Submissions"

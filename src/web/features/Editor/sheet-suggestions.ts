@@ -1,22 +1,25 @@
+import { findBareStrumming, wrapBareStrumming } from "src/lib/bareStrumming";
 import { replaceRepetitions } from "src/lib/chordpro";
 import { parseChord } from "src/lib/chords";
 import { isConvertibleFormat } from "src/lib/chords2chordpro";
 import { moveChordsToSyllables } from "src/lib/chordSyllables";
 import { findLongLines } from "src/lib/longLines";
+import { parseStrumLine } from "src/lib/strumPattern";
 import { addMissingSpaces, removeUnneededLabels } from "./sheet-review";
 
 const SECTION = /^\{start_of_(verse|chorus|bridge)\b[^}]*\}$/;
 /** From here on, a section is easier to read in two halves. */
 const LONG_SECTION = 8;
+const STRUMMING = /\{start_of_strumming[^}]*\}[\s\S]*?\{end_of_strumming\}\n*/g;
 
 export type SuggestionId =
-  | "chords" | "repeats" | "labels" | "unknownChords" | "commas" | "longLines" | "halves" | "recalls";
+  | "chords" | "repeats" | "labels" | "unknownChords" | "commas" | "longLines" | "halves" | "recalls" | "interludes" | "strumming";
 
 export interface SheetSuggestion {
   id: SuggestionId;
   /** The lines it is about, counted from zero. */
   lines: number[];
-  /** Only if the rule is exact: the whole sheet with this one thing fixed. */
+  /** Only if it is clear what to do: the whole sheet with this one thing fixed. */
   fix?: (chordpro: string) => string;
 }
 
@@ -50,13 +53,28 @@ function findSectionLines(lines: string[]) {
     if (SECTION.test(line)) start = index;
     if (start < 0 || !/^\{end_of_(?:verse|chorus|bridge)\}$/.test(line)) return;
     const content = lines.slice(start + 1, index).join("\n").trim();
-    if (content && !content.includes("\n\n") && content.split("\n").length >= LONG_SECTION) halves.push(start);
+    const sung = content.replace(STRUMMING, "").trim();
+    if (sung && !sung.includes("\n\n") && sung.split("\n").length >= LONG_SECTION) halves.push(start);
     const section = `${SECTION.exec(lines[start])?.[1]}\n${content}`;
     if (content && known.has(section)) recalls.push(start);
     known.add(section);
     start = -1;
   });
   return { halves, recalls };
+}
+
+/** Lines with lyrics in interludes, where usually nothing is sung. */
+function findInterludeLyrics(lines: string[]): number[] {
+  let inInterlude = false;
+  let inBlock = false;
+  return lines.flatMap((line, index) => {
+    const [, edge, type] = /^\{(start|end)_of_(\w+)/.exec(line) ?? [];
+    if (type === "interlude") inInterlude = edge === "start";
+    else if (type) inBlock = edge === "start";
+    // neither chords, repeat signs nor bare strumming, which has its own suggestion
+    const isText = /\p{L}/u.test(line) && parseStrumLine(line).kind === "invalid";
+    return inInterlude && !inBlock && isText ? [index] : [];
+  });
 }
 
 /** What could be better in the sheet, found by rules without AI. */
@@ -82,7 +100,9 @@ export function findSuggestions(chordpro: string, language?: string): SheetSugge
   return [
     { id: "unknownChords" as const, lines: unknownChords },
     ...fixable,
+    { id: "strumming" as const, lines: findBareStrumming(chordpro), fix: wrapBareStrumming },
     { id: "recalls" as const, lines: recalls },
+    { id: "interludes" as const, lines: findInterludeLyrics(lines) },
     { id: "longLines" as const, lines: findLongLines(chordpro).map(({ index }) => index) },
     { id: "halves" as const, lines: halves },
   ].filter((suggestion) => suggestion.lines.length > 0);

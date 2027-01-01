@@ -29,22 +29,27 @@ obsah2
 Označení může obsahovat písmena, číslice, mezery a znaky `+_-/.`. Zkrátka musí odpovídat výrazu `[\w\-_+ .\p{L}]+`.
 
 ## Mezihry
-Instrumentální části bez textu se dají označit a zopakovat jako ostatní části (`{interlude}`) a čtenáři si je mohou skrýt v nastavení akordů.
+Instrumentální části se dají označit a zopakovat jako ostatní části (`{interlude}`) a čtenáři si je mohou skrýt v nastavení akordů.
 ```chordpro
 {start_of_interlude: Riff}
 |: [Ami][C][G] :| (4x)
 {comment: Pokřikuje se: Hop hop hop}
 {end_of_interlude}
 ```
-Mezihra smí obsahovat jen akordy, rytmus úhozů, značky opakování (`|: :|`, `(4x)`) a komentáře; u čehokoli jiného se zobrazí varování. Co se přes ni zpívá nebo pokřikuje, napiš jako komentář v jazyce písně.
+V mezihře bývají jen akordy, rytmus úhozů (viz níže), taby a komentáře. Text v ní být může, ale pokud se tam opravdu zpívá, hodí se spíš sloka, refrén nebo bridge: kdo má mezihry skryté, text by neviděl. Pokřik může být i komentář v jazyce písně.
 
 ## Rytmus úhozů
-Mezihra může ukázat i to, jak hrát. Akord platí pro úhoz hned za ním. Takt je nepovinný; když ho zadáš, zkontroluje se, že má každý takt správný počet dob.
+Jak hrát, ukážeš ve zvláštním bloku. Může stát samostatně, nebo kdekoli ve sloce, refrénu, bridgi či mezihře. Akord platí pro úhoz hned za ním. Takt je nepovinný; když ho zadáš, zkontroluje se, že má každý takt správný počet dob.
 ```chordpro
-{start_of_interlude 4/4}
+{start_of_chorus}
+{start_of_strumming 4/4}
 |: [C]d du -u du | [G]D dU ux du :| (2x)
-{end_of_interlude}
+{end_of_strumming}
+[C]Ahoj [G]světe!
+{end_of_chorus}
 ```
+Blok nemá označení a samostatně ho zopakovat nejde: k tomu ho dej do mezihry. Ve variantách částí se počítá jako jeden řádek. Čtenáři si rytmus mohou skrýt v nastavení akordů.
+
 Každá skupina oddělená mezerami je **jedna doba**, rovnoměrně rozdělená mezi své úhozy: `du` = dvě osminy, `udu` = triola, `dudu` = čtyři šestnáctiny.
 
 | Značka | Význam |

@@ -245,6 +245,7 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
                 onInsert={insertSnippet}
               />
               <SnippetButton snippetKey="tab_env" onInsert={insertSnippet} />
+              <SnippetButton snippetKey="strumming_env" onInsert={insertSnippet} />
             </SnippetButtonSection>
             <SnippetButtonSection label={<Trans>Recalls</Trans>}>
               <SnippetButton

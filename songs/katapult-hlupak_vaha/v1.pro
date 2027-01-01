@@ -9,9 +9,11 @@
 {time: 4/4}
 {illustrationId: katapult-hlupak_vaha_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: katapult-hlupak_vaha_gemini-3.5-flash-lite_v9}
-
 {start_of_interlude}
+
+{start_of_strumming}
 [Am]d d d du [G][D][F][G][Am]
+{end_of_strumming}
 {end_of_interlude}
 
 {start_of_verse: 1}

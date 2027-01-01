@@ -8,9 +8,11 @@
 {illustrationId: fantom-pysnej_kral_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: fantom-pysnej_kral_gemini-3.5-flash-lite_v9}
 
-{start_of_interlude 4/4}
+{start_of_interlude}
+{start_of_strumming 4/4}
 𝄆 [Dsus2]d[D]u -[Dsus2]u [D]d [D]d 𝄇 (3x) [Am6]d[Am7]u -[Am6]u [Am7]d [Am7]d
 𝄆 [Am6]d[Am7]u -[Am6]u [Am7]d [Am7]d 𝄇 (3x) [Dsus2]d[D]u -[Dsus2]u [D]d [D]d
+{end_of_strumming}
 {comment: Předehru lze hrát i do slok ...}
 {end_of_interlude}
 

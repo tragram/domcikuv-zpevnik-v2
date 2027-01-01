@@ -174,19 +174,22 @@ and continue here`;
     });
   });
 
-  describe("Interludes", () => {
-    it("does not capitalize strumming, where upper case means an accent", () => {
-      const input =
-        "{start_of_interlude 4/4: I1}\n[C]d du xu du\n{end_of_interlude}\nlyrics";
-      expect(formatChordpro(input)).toBe(
-        "{start_of_interlude 4/4: I1}\n[C]d du xu du\n{end_of_interlude}\nLyrics",
-      );
+  describe("Strumming", () => {
+    it("is not capitalized, unlike the lyrics below it", () => {
+      const block = "{start_of_strumming 4/4}\nd du xu du\n{end_of_strumming}";
+      expect(formatChordpro(`{start_of_verse}\n${block}\nlyrics\n{end_of_verse}`))
+        .toBe(`{start_of_verse}\n${block}\nLyrics\n{end_of_verse}`);
     });
 
-    it("still converts repeat signs in interludes", () => {
-      expect(
-        formatChordpro("{start_of_interlude}\n|: [C] d du :| (2x)\n{end_of_interlude}"),
-      ).toBe("{start_of_interlude}\n𝄆 [C]d du 𝄇 (2x)\n{end_of_interlude}");
+    it("does not reach past the next section if it is not closed", () => {
+      expect(formatChordpro("{start_of_strumming}\nd du\n{start_of_verse}\nlyrics"))
+        .toBe("{start_of_strumming}\nd du\n{start_of_verse}\nLyrics");
     });
   });
+
+  it("treats interludes like any other section", () => {
+    expect(formatChordpro("{start_of_interlude}\n[C]hop hop\n|: [C] [G] :| (2x)\n{end_of_interlude}"))
+      .toBe("{start_of_interlude}\n[C]Hop hop\n𝄆 [C][G] 𝄇 (2x)\n{end_of_interlude}");
+  });
+
 });

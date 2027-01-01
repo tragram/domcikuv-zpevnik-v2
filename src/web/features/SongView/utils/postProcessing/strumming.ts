@@ -1,14 +1,15 @@
 import {
   beatCountLabel,
-  parseInterludeLine,
+  parseStrumLine,
   type StrumItem,
   type StrumSlot,
 } from "src/lib/strumPattern";
 import { createElement, createRepetitionCount } from "./dom";
 import { createStrokeIcon, STROKE_SYMBOLS } from "./strokeIcons";
 
-/** Marker comment left by preparsing for an interlude's time signature. */
-const TIME_SIGNATURE_PATTERN = /^%time_signature:\s*(\d+\/\d+)%$/;
+/** Marker comments that preparsing puts around the lines of a strumming block. */
+const BLOCK_START = /^%strumming_start(?::\s*(\d+\/\d+))?%$/;
+const BLOCK_END = /^%strumming_end%$/;
 
 /** One measure of a strumming line, before it is laid out on the grid. */
 interface Measure {
@@ -21,7 +22,7 @@ interface Measure {
   tail: Element;
 }
 
-/** An interlude line with strumming, and the chord elements it refers to. */
+/** A line with strumming, and the chord elements it refers to. */
 interface StrumLine {
   row: Element;
   measures: Measure[];
@@ -194,73 +195,101 @@ function createStrumGrid(doc: Document, lines: StrumLine[]): HTMLDivElement {
   return grid;
 }
 
+/** Re-reads a rendered line as strumming. Chord-only lines and others are left alone. */
+function readStrumLine(doc: Document, row: Element): StrumLine | undefined {
+  const children = Array.from(row.children);
+  if (children.length === 0 || !children.every((child) => child.matches(".column"))) return;
+
+  const chordElements: Element[] = [];
+  let source = "";
+  for (const column of children) {
+    const chord = column.querySelector(":scope > .chord");
+    if (chord?.textContent?.trim()) {
+      source += `[${chordElements.length}]`;
+      chordElements.push(chord);
+    }
+    source += column.querySelector(":scope > .lyrics")?.textContent ?? "";
+  }
+  const { kind, items } = parseStrumLine(source);
+  return kind === "strum" ? { row, chordElements, measures: toMeasures(doc, items) } : undefined;
+}
+
+/** Removes a marker comment, with its row unless there is something else in it. */
+function removeMarker(comment: Element): void {
+  const row = comment.closest(".row");
+  comment.remove();
+  if (row?.childElementCount === 0) row.remove();
+}
+
 /**
- * Renders interlude lines that contain strumming: consecutive ones share one
- * row with a grid. The interlude's time signature (marker left by preparsing)
- * is put before the first one, for placeTimeSignatures, unless it is the
- * song's own, which the heading already shows. Chord-only lines keep their
- * usual rendering.
+ * Renders the strumming blocks, which preparsing left between two marker
+ * comments: consecutive lines with strokes share one row with a grid. The
+ * block's time signature goes before the first one, unless it is the song's
+ * own, which the heading already shows.
  *
- * The line is re-read from ChordSheetJS's columns so that the chords are the
+ * The lines are re-read from ChordSheetJS's columns so that the chords are the
  * transposed, notation-converted ones.
  */
 export function renderStrumRows(doc: Document, songTimeSignature?: string): void {
-  const pendingTimeSignatures = new Map<Element, string>();
-  const groups: StrumLine[][] = [];
-  for (const row of Array.from(doc.querySelectorAll(".paragraph.interlude > .row"))) {
-    const paragraph = row.parentElement!;
-    const children = Array.from(row.children);
+  for (const comment of Array.from(doc.querySelectorAll(".comment"))) {
+    const text = comment.textContent?.trim() ?? "";
+    if (BLOCK_END.test(text)) removeMarker(comment);
+    const start = BLOCK_START.exec(text);
+    if (!start) continue;
 
-    const timeSignature = children.length === 1
-      ? children[0].matches(".comment") &&
-        children[0].textContent?.trim().match(TIME_SIGNATURE_PATTERN)?.[1]
-      : undefined;
-    if (timeSignature) {
-      if (timeSignature !== songTimeSignature) {
-        pendingTimeSignatures.set(paragraph, timeSignature);
+    const groups: StrumLine[][] = [];
+    const isEnd = (element: Element) =>
+      Array.from(element.querySelectorAll(".comment")).some((other) =>
+        BLOCK_END.test(other.textContent?.trim() ?? ""));
+    let row = comment.closest(".row")?.nextElementSibling;
+    for (; row && !isEnd(row); row = row.nextElementSibling) {
+      const line = readStrumLine(doc, row);
+      if (!line) continue;
+      const group = groups.at(-1);
+      if (group?.at(-1)?.row === row.previousElementSibling) group?.push(line);
+      else groups.push([line]);
+    }
+
+    groups.forEach((lines, index) => {
+      const strumRow = createElement(doc, "row strum-row");
+      if (index === 0 && start[1] && start[1] !== songTimeSignature) {
+        strumRow.appendChild(createTimeSignature(doc, start[1]));
       }
-      row.remove();
-      continue;
-    }
-
-    if (children.length === 0 || !children.every((child) => child.matches(".column"))) {
-      continue;
-    }
-    const chordElements: Element[] = [];
-    let source = "";
-    for (const column of children) {
-      const chord = column.querySelector(":scope > .chord");
-      if (chord?.textContent?.trim()) {
-        source += `[${chordElements.length}]`;
-        chordElements.push(chord);
-      }
-      source += column.querySelector(":scope > .lyrics")?.textContent ?? "";
-    }
-
-    const { kind, items } = parseInterludeLine(source);
-    if (kind !== "strum") continue;
-    const line: StrumLine = { row, chordElements, measures: toMeasures(doc, items) };
-
-    const group = groups[groups.length - 1];
-    if (group && group[group.length - 1].row === row.previousElementSibling) group.push(line);
-    else groups.push([line]);
-  }
-
-  for (const lines of groups) {
-    const strumRow = createElement(doc, "row strum-row");
-    const paragraph = lines[0].row.parentElement!;
-    const timeSignature = pendingTimeSignatures.get(paragraph);
-    if (timeSignature) strumRow.appendChild(createTimeSignature(doc, timeSignature));
-    pendingTimeSignatures.delete(paragraph);
-    strumRow.appendChild(createStrumGrid(doc, lines));
-    lines[0].row.replaceWith(strumRow);
-    for (const { row } of lines.slice(1)) row.remove();
+      strumRow.appendChild(createStrumGrid(doc, lines));
+      lines[0].row.replaceWith(strumRow);
+      for (const { row } of lines.slice(1)) row.remove();
+    });
+    removeMarker(comment);
   }
 }
 
-/** Moves each time signature under its section's name, where it takes no room from the strumming. */
+/**
+ * Moves an interlude's time signature under its name, where it takes no room
+ * from the strumming. Elsewhere it stays before the strumming: it belongs to
+ * the pattern, not to what is sung.
+ */
 export function placeTimeSignatures(doc: Document): void {
-  for (const time of Array.from(doc.querySelectorAll(".strum-time"))) {
-    time.closest(".paragraph")?.querySelector(".section-marker")?.appendChild(time);
+  for (const time of Array.from(doc.querySelectorAll(".paragraph.interlude .strum-time"))) {
+    const marker = time.closest(".paragraph")?.querySelector(".section-marker");
+    // there is room for one
+    if (marker && !marker.querySelector(".strum-time")) marker.appendChild(time);
+  }
+}
+
+/**
+ * Marks interludes with nothing but strumming, and their shorthand recalls:
+ * with strumming hidden, only a name would be left of them.
+ */
+export function markStrummingOnly(doc: Document): void {
+  for (const paragraph of Array.from(doc.querySelectorAll(".paragraph.interlude"))) {
+    if (!paragraph.querySelector(".strum-row")) continue;
+    const hasMore = Array.from(paragraph.querySelectorAll(".lyrics, .chord, .comment, .tab"))
+      .some((element) => element.textContent?.trim() && !element.closest(".strum-row"));
+    if (hasMore) continue;
+    paragraph.classList.add("strumming-only");
+    const twin = paragraph.nextElementSibling;
+    if (paragraph.matches(".expanded-section") && twin?.matches(".shorthand-section")) {
+      twin.classList.add("strumming-only");
+    }
   }
 }

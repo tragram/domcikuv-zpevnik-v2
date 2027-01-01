@@ -12,7 +12,9 @@ const MESSAGES: Record<SuggestionId, React.ReactNode> = {
   repeats: <Trans>Repeats written without the signs 𝄆 𝄇</Trans>,
   labels: <Trans>Section labels that are not needed</Trans>,
   commas: <Trans>Missing space after a comma</Trans>,
+  strumming: <Trans>Looks like strumming: it is only drawn in a strumming block</Trans>,
   recalls: <Trans>Same section written out again: a recall is enough</Trans>,
+  interludes: <Trans>Lyrics in an interlude: another type of section may fit better</Trans>,
   longLines: <Trans>Long lines: they make all the letters small on a phone</Trans>,
   halves: <Trans>Long section: an empty line in the middle makes it easier to read</Trans>,
 };

@@ -92,6 +92,16 @@ describe("analyzeSongLayoutPressure", () => {
     expect(pressure.widthOpportunity).toBeNull();
   });
 
+  it("excludes strumming, which wraps, but not the section around it", () => {
+    const pressure = analyzeSongLayoutPressure(
+      "{start_of_chorus}\n{start_of_strumming 4/4}\nd du d du d du\n{end_of_strumming}\nABCD\n{end_of_chorus}",
+      measureByCharacter,
+    );
+    expect(pressure.widestLine).toBe("ABCD");
+    expect(pressure.widestRowEm).toBeCloseTo(5.2);
+    expect(pressure.visibleRows).toBe(2);
+  });
+
   it("estimates the savings and identifies source lines for one or several outliers", () => {
     const single = analyzeSongLayoutPressure(
       "{title: Example}\nAAAAAAAAAA\n{comment: This is not a lyric row}\nBBBBBB\nCCCCC",

@@ -14,20 +14,21 @@ export interface LongLine {
 export const findLongLines = (chordpro: string): LongLine[] => {
   const longLines: LongLine[] = [];
   let indent = 0;
-  let skip = false;
+  let inBlock = false; // tabs and strumming, also inside another section
   chordpro.split("\n").forEach((line, index) => {
     const text = line.trim();
+    const block = text.match(/^\{(start|end)_of_(?:tab|strumming)\b/);
+    if (block) inBlock = block[1] === "start";
+    if (block || inBlock) return;
     const start = text.match(/^\{start_of_(\w+)[^:}]*(?::\s*([^}]*))?\}/);
     if (start) {
       const [, type, label] = start;
-      skip = type === "tab" || type === "interlude";
       indent = type === "chorus" || (type !== "variant" && label?.trim()) ? INDENT : 0;
     } else if (text.startsWith("{end_of_")) {
-      skip = false;
       indent = 0;
     }
-    const isSung = /\p{L}/u.test(text.replace(/\[[^\]]*\]/g, ""));
-    if (skip || text.startsWith("{") || !isSung) return;
+    const isSung = /\p{L}/u.test(text.replace(/\[[^\]]*\]|\d+\s*x|x\s*\d+/g, ""));
+    if (text.startsWith("{") || !isSung) return;
     const length = text.replace(/[[\]]/g, "").length + indent;
     if (length > MAX_LINE_LENGTH) longLines.push({ index, length, text });
   });

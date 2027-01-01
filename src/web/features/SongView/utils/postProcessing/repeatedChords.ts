@@ -49,12 +49,13 @@ const comparableName = (chord: string) =>
     .replace(/maj?(?=\d)/, "maj")
     .replace(/sus(?!\d)/, "sus4");
 
+/** The chords above lyrics. Those of a strumming pattern are not a part of the progression. */
 function getChords(elements: Element[]): ChordElement[] {
   const chords: ChordElement[] = [];
   for (const element of elements) {
     for (const chordElement of Array.from(element.querySelectorAll(".chord"))) {
       const chord = chordElement.textContent?.trim();
-      if (chord) chords.push({ element: chordElement, chord: comparableName(chord) });
+      if (chord && !chordElement.closest(".strum-row")) chords.push({ element: chordElement, chord: comparableName(chord) });
     }
   }
   return chords;

@@ -380,7 +380,10 @@ splitting by technical layer:
   vocal range, songbook) + sort.
 - **SongView** — the core rendering surface:
   - `utils/` — ChordPro → renderable structure, transpose math, column
-    layout, font sizing.
+    layout, font sizing. ChordSheetJS cannot nest sections, so blocks inside
+    them get special treatment in `preparseChordpro.ts`: tabs are moved out and
+    put back after parsing, strumming (`{start_of_strumming 4/4}`, grammar in
+    `lib/strumPattern.ts`) stays in place between two marker comments.
   - `hooks/useSongTranspose.ts` — per-user pinned key/capo logic (capo never
     re-spells chords, only shifts the sounding pitch — see project memory
     `songbook-personalization`).

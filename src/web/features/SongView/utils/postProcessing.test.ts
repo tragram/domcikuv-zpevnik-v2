@@ -32,7 +32,7 @@ function renderDocument(chordpro: string) {
   return new DOMParser().parseFromString(processed, "text/html");
 }
 
-describe("strumming in interludes (via postProcessChordPro)", () => {
+describe("strumming blocks (via postProcessChordPro)", () => {
   /** Each strumming line as text: chords in brackets, arrows, counts in parens. */
   const strumRows = (root: ParentNode) =>
     Array.from(root.querySelectorAll(".strum-line"), (row) =>
@@ -57,20 +57,93 @@ describe("strumming in interludes (via postProcessChordPro)", () => {
 
   it("renders strum lines with chords, counts, bars and repeats", () => {
     const doc = renderDocument(`
-{start_of_interlude 4/4}
+{start_of_strumming 4/4}
 𝄆 [C]d du -u W | [G]D dU m ux 𝄇 (2x)
-{end_of_interlude}`);
+{end_of_strumming}`);
     expect(strumRows(doc)).toEqual([
       "2× 𝄆 [C]↓(1) ↓(2) ↑(&) ·(3) ↑(&) ↓!×(4) | [G]↓!(1) ↓(2) ↑!(&) ↑×(3) ↑✕(4) 𝄇",
     ]);
-    expect(doc.body.textContent).not.toContain("%time_signature");
+    expect(doc.body.textContent).not.toContain("%");
   });
 
-  it("keeps chord-only interlude lines as they were", () => {
+  it("leaves everything outside a block alone", () => {
+    const doc = renderDocument(`
+{start_of_verse}
+[C]Before
+{start_of_strumming}
+d du
+{end_of_strumming}
+[G]du du
+{end_of_verse}
+{start_of_interlude 4/4}
+[C]d du
+{end_of_interlude}`);
+    expect(strumRows(doc)).toEqual(["↓(1) ↓(2) ↑(&)"]);
+    const verse = doc.querySelector(".paragraph.verse")!;
+    expect(Array.from(verse.children, (row) => row.classList.contains("strum-row")))
+      .toEqual([false, true, false]);
+  });
+
+  it("keeps the name of a section above a pattern without chords", () => {
+    const doc = renderDocument(`
+{start_of_chorus: R1}
+{start_of_strumming}
+d du
+{end_of_strumming}
+[G]Only line
+{end_of_chorus}`);
+    const chorus = doc.querySelector(".paragraph.chorus")!;
+    expect(chorus.firstElementChild?.classList).toContain("section-marker--stacked");
+    expect(chorus.querySelector(".strum-row ~ .row")?.textContent).toContain("Only");
+  });
+
+  it("does not take the pattern's chords for a part of the progression", () => {
+    const verses = renderSections(`
+{start_of_verse}
+{start_of_strumming}
+[C]d du [G]d du
+{end_of_strumming}
+[C]One [G]two [Am]three
+{end_of_verse}
+{start_of_verse}
+[C]Four [G]five [Am]six
+{end_of_verse}`);
+    expect(verses.map(({ hidden }) => hidden)).toEqual([false, true]);
+  });
+
+  it("marks interludes, and their recalls, that have nothing but strumming", () => {
+    const marks = (extra: string) =>
+      Array.from(renderDocument(`
+{start_of_interlude: I1}
+{start_of_strumming}
+[C]d du
+{end_of_strumming}${extra}
+{end_of_interlude}
+[C]Lyrics
+{interlude: I1}`).querySelectorAll(".paragraph.interlude"), (paragraph) =>
+        paragraph.classList.contains("strumming-only"));
+    expect(marks("")).toEqual([true, true, true]);
+    expect(marks("\n[C][G]")).toEqual([false, false, false]);
+  });
+
+  it("leaves the time signature beside the pattern, except in interludes", () => {
+    const doc = renderDocument(`
+{start_of_chorus: R1}
+{start_of_strumming 3/4}
+d d d
+{end_of_strumming}
+Lyrics
+{end_of_chorus}`);
+    expect(doc.querySelector(".strum-time")?.parentElement?.classList).toContain("strum-row");
+  });
+
+  it("keeps chord-only lines as they were", () => {
     const doc = renderDocument(`
 {start_of_interlude}
+{start_of_strumming}
 𝄆 [C][G] 𝄇 (2x)
 d du
+{end_of_strumming}
 {end_of_interlude}`);
     expect(doc.querySelectorAll(".strum-row")).toHaveLength(1);
     expect(
@@ -83,8 +156,10 @@ d du
 
   it("renders strumming in the expanded copy of a recalled interlude too", () => {
     const doc = renderDocument(`
-{start_of_interlude 3/4: I1}
+{start_of_interlude: I1}
+{start_of_strumming 3/4}
 [Am]d du du
+{end_of_strumming}
 {end_of_interlude}
 [C]Lyrics
 {interlude: I1}`);
@@ -96,12 +171,12 @@ d du
 
   it("puts consecutive lines on one grid whose measures all have the same columns", () => {
     const doc = renderDocument(`
-{start_of_interlude}
+{start_of_strumming}
 𝄆 [C]du -u d d 𝄇 (3x) [G]d d d d
 [Am]d udu
 {comment: Slower}
 [F]d d |
-{end_of_interlude}`);
+{end_of_strumming}`);
     expect(strumRows(doc)).toEqual([
       "3× 𝄆 [C]↓(1) ↑(&) ·(2) ↑(&) ↓(3) ↓(4) 𝄇 [G]↓(1) ↓(2) ↓(3) ↓(4)",
       "[Am]↓(1) ↑(2) ↓(&) ↑(a)",
@@ -124,11 +199,11 @@ d du
 
   it("keeps a count and chords that have no measure of their own", () => {
     const doc = renderDocument(`
-{start_of_interlude}
+{start_of_strumming}
 𝄆 [C]d d
 [G]d d 𝄇 (2x)
 | d d | [Am]d d [F]
-{end_of_interlude}`);
+{end_of_strumming}`);
     expect(strumRows(doc)).toEqual([
       "𝄆 [C]↓(1) ↓(2)",
       "[G]↓(1) ↓(2) 𝄇 2×",
@@ -143,7 +218,7 @@ d du
     { name: "I", lines: "[C]d d", recalls: "\n{interlude: I}", parent: "section-marker--single" },
   ])("puts the time signature under the section's name ($parent)", ({ name, lines, recalls, parent }) => {
     const doc = renderDocument(
-      `{start_of_interlude 2/4: ${name}}\n${lines}\n{end_of_interlude}${recalls}`,
+      `{start_of_interlude: ${name}}\n{start_of_strumming 2/4}\n${lines}\n{end_of_strumming}\n{end_of_interlude}${recalls}`,
     );
     const times = doc.querySelectorAll(".strum-time");
     expect(Array.from(times, (time) => time.textContent)).toEqual(["24"]);
@@ -151,11 +226,11 @@ d du
   });
 
   it("shows the time signature only when it differs from the song's", () => {
-    const source = "{start_of_interlude 4/4}\n[C]d d d d\n{end_of_interlude}";
+    const source = "{start_of_strumming 4/4}\n[C]d d d d\n{end_of_strumming}";
     const html = new HtmlDivFormatter().format(new ChordProParser().parse(preparseDirectives(source)));
     expect(postProcessChordPro(html, undefined, "4/4")).not.toContain("strum-time");
     expect(postProcessChordPro(html, undefined, "3/4")).toContain("strum-time");
-    expect(postProcessChordPro(html, undefined, "4/4")).not.toContain("%time_signature");
+    expect(postProcessChordPro(html, undefined, "4/4")).not.toContain("%strumming");
   });
 
   it.each([
@@ -164,7 +239,7 @@ d du
     { name: "Intro", lines: "[C]d d\n[G]d d", layout: "section-marker--stacked" },
     { name: "Intro", lines: "[C]d d", layout: "section-marker--horizontal" },
   ])("puts strumming beside a bar if the name fits ($name, $layout)", ({ name, lines, layout }) => {
-    const doc = renderDocument(`{start_of_interlude: ${name}}\n${lines}\n{end_of_interlude}`);
+    const doc = renderDocument(`{start_of_interlude: ${name}}\n{start_of_strumming}\n${lines}\n{end_of_strumming}\n{end_of_interlude}`);
     expect(doc.querySelector(`.${layout}`)?.textContent).toBe(name);
   });
 });
@@ -184,21 +259,29 @@ describe("recalls after a line outside any section", () => {
     },
   );
 
-  it("warns above the interlude about wrong measures and forbidden text", () => {
+  it("warns in the interlude about wrong measures, but not about lyrics", () => {
     const doc = renderDocument(`
-{start_of_interlude 3/4}
+{start_of_interlude}
+{start_of_strumming 3/4}
 d du
+{end_of_strumming}
 [A][G] A. I. D. S.
 {end_of_interlude}`);
     const text = doc.body.textContent ?? "";
     expect(text).toContain("Measure 1 has 2 beats instead of 3. (d du)");
-    expect(text).toContain(
-      "An interlude may contain only chords, strumming (d u w m x - D U W M X |), repeat signs and comments. Write lyrics as a comment. ([A][G] A. I. D. S.)",
-    );
-    // the forbidden line is still shown, as ordinary chords and text
     expect(text).toContain("S.");
     // warnings are marked so that they wrap instead of scrolling
-    expect(doc.querySelectorAll(".comment.comment--warning")).toHaveLength(2);
+    expect(doc.querySelectorAll(".comment.comment--warning")).toHaveLength(1);
+  });
+
+  it("marks interludes with lyrics, and their recalls, so that they stay without chords", () => {
+    const marks = (line: string) =>
+      Array.from(renderDocument(
+        `{start_of_interlude: I1}\n${line}\n{end_of_interlude}\n[C]Text\n{interlude: I1}`,
+      ).querySelectorAll(".paragraph.interlude"), (paragraph) => paragraph.classList.contains("sung"));
+    expect(marks("[C]Hop hop")).toEqual([true, true, true]);
+    expect(marks("𝄆 [C][G] 𝄇 (2x)\n{comment: Solo}")).toEqual([false, false, false]);
+    expect(marks("{start_of_strumming}\nd du\n{end_of_strumming}")).toEqual([false, false, false]);
   });
 });
 
@@ -692,7 +775,6 @@ over one chord
   });
 
   it("only hides an interlude when its chord progression is an exact match", () => {
-    // lyrics are forbidden in interludes, so warnings precede these
     const sections = renderSections(`
 {start_of_interlude}
 [A]one [D]two [E]three

@@ -21,7 +21,7 @@ B|-777
   });
 
   describe("interludes", () => {
-    it("moves the time signature out of the directive into a marker", () => {
+    it("keep old ones together, with a warning about their time signature", () => {
       expect(
         preparseDirectives(
           "{start_of_interlude 6/8: I1}\n[C]d du du du du du\n{end_of_interlude}",
@@ -30,27 +30,98 @@ B|-777
         [
           "{start_of_interlude}",
           "{comment: %section_title: I1%}",
-          "{comment: %time_signature: 6/8%}",
           "[C]d du du du du du",
+          '{comment: Warning: "6/8" belongs to start_of_strumming, not to the interlude.}',
           "{end_of_interlude}",
         ].join("\n"),
       );
     });
 
-    it("warns about an invalid time signature and forbidden content", () => {
+    it.each(["[C]Hop hop", "[C]du du", "[C] - [G]", "𝄆 [C][G] 𝄇 (2x)"])("may contain %s", (line) => {
+      const result = preparseDirectives(`{start_of_interlude}\n${line}\n{end_of_interlude}`);
+      expect(result).not.toContain("Warning");
+      expect(result).toContain(`\n${line}\n`);
+    });
+  });
+
+  describe("strumming blocks", () => {
+    const block = "{start_of_strumming 4/4}\n[C]d du -u du\n{end_of_strumming}";
+    const marked = "{comment: %strumming_start: 4/4%}\n[C]d du -u du\n{comment: %strumming_end%}";
+    const warnings = (source: string) =>
+      Array.from(preparseDirectives(source).matchAll(/Warning: ([^}]*)\}/g), (match) => match[1]);
+
+    it("get a section of their own outside any other", () => {
+      expect(preparseDirectives(`${block}\n\n{start_of_verse}\nA\n{end_of_verse}`)).toBe(
+        `{start_of_strumming}\n${marked}\n{end_of_strumming}\n{start_of_verse}\nA\n{end_of_verse}`,
+      );
+    });
+
+    it.each(["verse", "chorus", "bridge", "interlude"])("stay inside a %s", (type) => {
+      const result = preparseDirectives(`{start_of_${type}}\n${block}\n[G]\n{end_of_${type}}`);
+      expect(result.replace(/\{comment: %section_title.*\n/, "")).toBe(
+        `{start_of_${type}}\n${marked}\n[G]\n{end_of_${type}}`,
+      );
+    });
+
+    it("are recalled with their section", () => {
       const result = preparseDirectives(
-        "{start_of_interlude 4}\n[C]Hop hop\n{end_of_interlude}",
+        `{start_of_chorus: R}\n${block}\nA\n{end_of_chorus}\nB\n{chorus: R}`,
       );
-      expect(result).toContain(
-        '{comment: Warning: Invalid time signature "4" (expected e.g. 4/4).}',
-      );
-      // a single warning for the whole line
-      expect(result.match(/Warning: An interlude/g)).toHaveLength(1);
-      expect(result).toContain(
-        "{comment: Warning: An interlude may contain only chords, strumming (d u w m x - D U W M X |), repeat signs and comments. Write lyrics as a comment. ([C]Hop hop)}",
-      );
-      // the line itself is kept
-      expect(result).toContain("[C]Hop hop");
+      expect(result.split(marked)).toHaveLength(3);
+    });
+
+    it("count as one line, which variants replace as a whole", () => {
+      const recall = (variant: string, content: string) =>
+        preparseDirectives(
+          `{start_of_chorus}\n${content}\n{end_of_chorus}\nB\n{start_of_variant: ${variant}}\nNew\n{end_of_variant}\n{chorus}`,
+        ).split("%expanded_section%}")[1].split("{end_of_chorus}")[0];
+      expect(recall("replace_last_line", `A\n${block}`)).toContain("\nA\nNew\n");
+      expect(recall("replace_last_line", `${block}\nA`)).toContain(`${marked}\nNew\n`);
+      expect(recall("replace_first_line", `${block}\nA`)).toContain("\nNew\nA\n");
+      expect(recall("append_content", `A\n${block}`)).toContain(`${marked}\nNew\n`);
+      expect(recall("prepend_content", `${block}\nA`)).toContain(`New\n${marked}\nA`);
+    });
+
+    it("appear in the shorthand of a section without anything else, if they have one line", () => {
+      const shorthand = (content: string) =>
+        preparseDirectives(`{start_of_verse}\n${content}\n{end_of_verse}\nB\n{verse}`)
+          .split("%shorthand_section%}")[1];
+      expect(shorthand(block)).toContain("d du -u du");
+      expect(shorthand("{start_of_strumming}\nd d\nu u\n{end_of_strumming}")).not.toContain("d d");
+    });
+
+    it("end at the next section or recall if they are not closed", () => {
+      const closing = ["Strumming was not closed. Closing it automatically."];
+      for (const rest of ["{end_of_verse}", "{start_of_chorus}\nA\n{end_of_chorus}"]) {
+        const source = `{start_of_verse}\n{start_of_strumming}\nd d\n${rest}`;
+        expect(warnings(source)).toEqual(expect.arrayContaining(closing));
+        expect(preparseDirectives(source)).toContain("d d\n{comment: %strumming_end%}");
+      }
+      expect(preparseDirectives("{start_of_strumming}\nd d")).toContain("%strumming_end%");
+      expect(warnings("{start_of_strumming}\nd d\n{chorus: R}")).toEqual(closing);
+    });
+
+    it("warn about what is wrong in them, but only in the editor", () => {
+      const source = "{start_of_strumming 4: Riff}\nHop hop\n{end_of_strumming}";
+      expect(warnings(source)).toEqual([
+        'Invalid time signature "4" (expected e.g. 4/4).',
+        "Strumming cannot have a label. Put it in an interlude with that label.",
+        "Strumming may contain only strokes (d u w m x - D U W M X), chords, bar lines, repeat signs and comments. (Hop hop)",
+      ]);
+      expect(warnings("{start_of_strumming 3/4}\nd du\n{end_of_strumming}")).toEqual([
+        "Measure 1 has 2 beats instead of 3. (d du)",
+      ]);
+      expect(
+        preparseDirectives(source, undefined, undefined, undefined, { showEditorWarnings: false }),
+      ).not.toContain("Warning");
+    });
+
+    it("cannot break a section from inside a variant, or with a stray end", () => {
+      const source = `{start_of_chorus}\nA\n{end_of_chorus}\nB\n{start_of_variant: append_content}\n${block}\n{end_of_variant}\n{chorus}`;
+      expect(warnings(source)).toEqual(["A variant cannot contain strumming."]);
+      expect(preparseDirectives(source)).not.toContain("_of_strumming");
+      expect(preparseDirectives("{start_of_verse}\n{end_of_strumming}\nA\n{end_of_verse}"))
+        .not.toContain("{end_of_strumming}");
     });
   });
 
@@ -528,10 +599,10 @@ Chorus line
 
       it("hide strumming warnings", () => {
         const result = readerView(
-          "{start_of_interlude 4}\n[C]Hop hop\n{end_of_interlude}",
+          "{start_of_interlude 4/4}\n[C]d du\n{end_of_interlude}",
         );
         expect(result).not.toContain("Warning");
-        expect(result).toContain("[C]Hop hop");
+        expect(result).toContain("[C]d du");
       });
 
       it("keep warnings that explain text shown raw", () => {

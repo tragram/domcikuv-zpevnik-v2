@@ -54,6 +54,15 @@ export const snippets = {
         : `{start_of_tab}\n\n{end_of_tab}\n`,
     cursorOffset: "{start_of_tab}\n".length,
   },
+  strumming_env: {
+    name: msg`Strumming`,
+    letter: "S",
+    template: (selection?: string) =>
+      selection
+        ? `{start_of_strumming}\n${selection}\n{end_of_strumming}`
+        : `{start_of_strumming}\n\n{end_of_strumming}\n`,
+    cursorOffset: "{start_of_strumming}\n".length,
+  },
   chorus_recall: {
     name: msg`Chorus`,
     letter: "C",

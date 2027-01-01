@@ -54,6 +54,29 @@ it("finds long sections without an empty line", () => {
   expect(found(verse(...Array<string>(4).fill(line), "", ...Array<string>(4).fill(line)))).toEqual([]);
 });
 
+it("does not count strumming as lines of a section", () => {
+  const strumming = ["{start_of_strumming 4/4}", "[C]d du -u du", "{end_of_strumming}"];
+  expect(found(verse(...strumming, ...Array<string>(7).fill(line)))).toEqual([]);
+  expect(found(verse(...strumming, ...Array<string>(8).fill(line)))).toEqual([["halves", [0]]]);
+});
+
+it("offers to put strumming in interludes into a block", () => {
+  const sheet = "{start_of_interlude 4/4}\n[C]d du -u du\n{end_of_interlude}";
+  const [suggestion, ...others] = findSuggestions(sheet);
+  expect(others).toEqual([]);
+  expect(suggestion).toMatchObject({ id: "strumming", lines: [1] });
+  const fixed = suggestion.fix?.(sheet) ?? "";
+  expect(fixed).toContain("{start_of_strumming 4/4}\n[C]d du -u du\n{end_of_strumming}");
+  expect(findSuggestions(fixed)).toEqual([]);
+});
+
+it("finds lyrics in interludes", () => {
+  const interlude = (...lines: string[]) => ["{start_of_interlude: Solo}", ...lines, "{end_of_interlude}"].join("\n");
+  expect(found(interlude("[C]Hop hop", "{comment: pes}", "[G]hej"))).toEqual([["interludes", [1, 3]]]);
+  expect(found(interlude("𝄆 [C][G] 𝄇 (4x)", "[C] - [G]", "{start_of_tab}", "e|--3--|", "{end_of_tab}",
+    "{start_of_strumming}", "d du", "{end_of_strumming}"))).toEqual([]);
+});
+
 it("finds a section that only repeats an earlier one of the same type", () => {
   expect(found(`${verse(line)}\n\n${verse(line)}`)).toEqual([["recalls", [4]]]);
   expect(found(`${verse(line)}\n\n${verse(line).replaceAll("verse", "chorus")}`)).toEqual([]);

@@ -32,6 +32,7 @@ export interface ChordSettings {
   czechChordNames: boolean;
   inlineChords: boolean;
   showInterludes: boolean;
+  showStrumming: boolean;
 }
 
 // Constants and preset configurations
@@ -131,6 +132,7 @@ export const useViewSettingsStore = create<SettingsState>()(
         czechChordNames: true,
         inlineChords: true,
         showInterludes: true,
+        showStrumming: true,
       },
       notationFollowsLanguage: false,
       shareSession: false,

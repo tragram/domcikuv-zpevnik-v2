@@ -42,7 +42,7 @@ describe("moveChordsToSyllables", () => {
     "se[C]stra ses[C]tra sest[C]ra, dob[C]rou", // a syllable can start in any of these places
     "po[C]učit, šampi[D]on", // two vowels, two syllables
     "Č[C]SSR, h[C]mm",
-    "{start_of_interlude}\n[C]d du u[G]d\n{end_of_interlude}",
+    "{start_of_strumming 4/4}\n[C]d du u[G]d\n{end_of_strumming}",
   ])("leaves the rest as it is: %s", (line) => {
     expect(czech(line)).toBe(line);
   });

@@ -85,12 +85,12 @@ function moveInWord(source: string, followsChord: boolean, czech: boolean): stri
 export function moveChordsToSyllables(chordpro: string, songLanguage?: string): string {
   const language = !songLanguage || songLanguage === "other" ? guessLanguage(chordpro) : songLanguage;
   const czech = language === "czech" || language === "slovak";
-  let isSungPart = true;
+  let inBlock = false;
   return chordpro.split("\n").map((line) => {
-    // Interludes contain strumming patterns, not words.
-    if (/^\s*\{start_of_(?:tab|interlude)\b/.test(line)) isSungPart = false;
-    if (/^\s*\{end_of_(?:tab|interlude)\b/.test(line)) isSungPart = true;
-    if (!isSungPart) return line;
+    // Nothing is sung in these.
+    if (/^\s*\{start_of_(?:tab|strumming)\b/.test(line)) inBlock = true;
+    if (/^\s*\{end_of_(?:tab|strumming)\b/.test(line)) inBlock = false;
+    if (inBlock) return line;
     return line
       // "my[C] dear": between two words, the chord belongs to the second one
       .replace(/(?<=[^\s\]])((?:\[[^\]]*\])+) (?=[^\s[𝄇])/gu, " $1")

@@ -307,7 +307,7 @@
     white-space: pre;
 }
 
-/* --- STRUMMING PATTERNS (interlude lines, built by postProcessing) ---
+/* --- STRUMMING PATTERNS (strumming blocks, built by postProcessing) ---
    Consecutive lines share one grid, so the same beat is at the same place in
    all of them. Lines and measures have no box of their own: their cells follow
    one another on the grid, and a line starts in the first column again.
@@ -371,6 +371,11 @@
     height: var(--strum-chord-line);
     line-height: var(--strum-chord-line);
     padding-inline-end: 0.25em;
+}
+
+/* no line for chords above a pattern that has none */
+.strum-grid:not(:has(.chord:not(:empty))) .strum-slot > .chord {
+    display: none;
 }
 
 /* keeps superscripts from growing the line box, which would push such
@@ -495,6 +500,12 @@
     font-size: var(--section-letter-size);
     font-weight: 800;
     line-height: 0.95;
+}
+
+/* before the pattern, outside interludes */
+.strum-row > .strum-time {
+    align-self: center;
+    margin-inline-end: 0.5em;
 }
 
 /* Under the section's name. Out of the flow, so that it does not change how
@@ -633,11 +644,31 @@
 
 /* --- INTERLUDES --- */
 /* Hidden via the explicit toggle, and also whenever chords are hidden —
-   an interlude is instrumental (chords only), so without chords it would
+   an interlude is mostly instrumental, so without chords and lyrics it would
    render as just an empty title. */
 .interludes-hidden .paragraph.interlude,
-.chords-hidden .paragraph.interlude {
+.chords-hidden .paragraph.interlude:not(.sung) {
     display: none !important;
+}
+
+/* --- STRUMMING --- */
+/* Hidden via its own toggle and together with chords. The name of a section
+   stands in its first line: if that is the strumming, the name has to stay. */
+:is(.strumming-hidden, .chords-hidden) :is(
+    .strum-grid,
+    .strum-time,
+    .strum-row:not(:has(.section-title)),
+    .paragraph.strumming,
+    .paragraph.strumming-only
+) {
+    display: none;
+}
+
+@supports (top: anchor(top)) and (anchor-scope: --section-marker) {
+    /* A letter in the bar takes up no room: put it beside the next line. */
+    :is(.strumming-hidden, .chords-hidden) .strum-row:has(.section-marker--single) {
+        block-size: 0;
+    }
 }
 
 /* --- REPEATED PARTS TOGGLES --- */
@@ -649,7 +680,7 @@
     display: none;
 }
 
-.repeated-chords-hidden .repeated-chords .chord {
+.repeated-chords-hidden .repeated-chords .chord:not(.strum-slot > .chord) {
     display: none;
 }
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   beatCountLabel,
-  parseInterludeLine,
+  parseStrumLine,
   parseTimeSignature,
   type StrumItem,
 } from "./strumPattern";
@@ -39,9 +39,9 @@ describe("parseTimeSignature", () => {
   });
 });
 
-describe("parseInterludeLine", () => {
+describe("parseStrumLine", () => {
   it("splits each beat evenly between its strokes", () => {
-    const line = parseInterludeLine("d du udu");
+    const line = parseStrumLine("d du udu");
     expect(line.kind).toBe("strum");
     const beats = line.items.flatMap((item) =>
       item.type === "beat" ? [item.beat.slots.map((s) => [s.start, s.duration])] : [],
@@ -55,14 +55,14 @@ describe("parseInterludeLine", () => {
   });
 
   it("parses muted and accented strokes", () => {
-    expect(summary(parseInterludeLine("Dw mU").items)).toEqual([
+    expect(summary(parseStrumLine("Dw mU").items)).toEqual([
       "down! mutedDown",
       "mutedUp up!",
     ]);
   });
 
   it("attaches chords to the stroke after them", () => {
-    expect(summary(parseInterludeLine("[C]d d[G]u [Am] du [F]").items)).toEqual([
+    expect(summary(parseStrumLine("[C]d d[G]u [Am] du [F]").items)).toEqual([
       "down@C",
       "down up@G",
       "down@Am up",
@@ -71,11 +71,11 @@ describe("parseInterludeLine", () => {
   });
 
   it("treats a dash inside a group as a silent slot", () => {
-    expect(summary(parseInterludeLine("-u").items)).toEqual(["rest up"]);
+    expect(summary(parseStrumLine("-u").items)).toEqual(["rest up"]);
   });
 
   it("parses x as a mute, accented when upper-case", () => {
-    expect(summary(parseInterludeLine("x X -x").items)).toEqual([
+    expect(summary(parseStrumLine("x X -x").items)).toEqual([
       "mute",
       "mute!",
       "rest mute",
@@ -83,7 +83,7 @@ describe("parseInterludeLine", () => {
   });
 
   it("merges x after d or u into one stopped stroke", () => {
-    expect(summary(parseInterludeLine("ux dux DX uX w[C]x").items)).toEqual([
+    expect(summary(parseStrumLine("ux dux DX uX w[C]x").items)).toEqual([
       "stoppedUp",
       "down stoppedUp",
       "stoppedDown!",
@@ -91,11 +91,11 @@ describe("parseInterludeLine", () => {
       // a chord in between keeps them apart
       "mutedDown mute@C",
     ]);
-    expect(parseInterludeLine("ux dux").measures).toEqual([2]);
+    expect(parseStrumLine("ux dux").measures).toEqual([2]);
   });
 
   it("gives standalone rests a halving length", () => {
-    const line = parseInterludeLine("- -- --- du");
+    const line = parseStrumLine("- -- --- du");
     const beats = line.items.flatMap((item) =>
       item.type === "beat" ? [[item.beat.duration, item.beat.slots[0].start]] : [],
     );
@@ -108,7 +108,7 @@ describe("parseInterludeLine", () => {
   });
 
   it("ends measures at bar lines and repeat signs", () => {
-    const line = parseInterludeLine("𝄆 d du | u 𝄇 (2x) |: d :| x4");
+    const line = parseStrumLine("𝄆 d du | u 𝄇 (2x) |: d :| x4");
     expect(summary(line.items)).toEqual([
       "repeatStart",
       "down",
@@ -126,7 +126,7 @@ describe("parseInterludeLine", () => {
   });
 
   it("checks measure lengths against the time signature", () => {
-    const line = parseInterludeLine("d du u | d -- u | d d d d", {
+    const line = parseStrumLine("d du u | d -- u | d d d d", {
       beats: 4,
       unit: 4,
     });
@@ -144,18 +144,18 @@ describe("parseInterludeLine", () => {
       "{comment: Riff (6x)}",
       "| [C] | [G] |",
     ]) {
-      expect(parseInterludeLine(line)).toMatchObject({ kind: "chords", issues: [] });
+      expect(parseStrumLine(line)).toMatchObject({ kind: "chords", issues: [] });
     }
   });
 
   it("flags anything else, such as lyrics", () => {
-    expect(parseInterludeLine("𝄆 [A][G] 𝄇 A. I. D. S.")).toMatchObject({
+    expect(parseStrumLine("𝄆 [A][G] 𝄇 A. I. D. S.")).toMatchObject({
       kind: "invalid",
     });
-    expect(parseInterludeLine("Riff [Am][G][E]").issues).toEqual([
+    expect(parseStrumLine("Riff [Am][G][E]").issues).toEqual([
       { type: "unknownText", text: "Riff" },
     ]);
-    expect(parseInterludeLine("d q").issues).toEqual([
+    expect(parseStrumLine("d q").issues).toEqual([
       { type: "unknownText", text: "q" },
     ]);
   });

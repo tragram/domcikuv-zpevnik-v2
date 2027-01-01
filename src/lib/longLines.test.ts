@@ -23,7 +23,8 @@ it.each(["verse", "variant: replace_last_line"])("counts no margin in {start_of_
 
 it.each([
   section("tab", `E|${"-".repeat(60)}|`),
-  section("interlude 4/4: Intro", "𝄆 [C]d du -u du | [G]d du -u du | [C]d du -u du | [G]d du -u du 𝄇"),
+  section("strumming 4/4", "𝄆 [C]d du -u du | [G]d du -u du | [C]d du -u du | [G]d du -u du 𝄇"),
+  section("interlude: Intro", `𝄆 ${"[Cmaj7]".repeat(12)} 𝄇 (4x)`),
   section("verse", "[Cmaj7]".repeat(12)),
   `{comment: ${words(60)}}`,
 ])("ignores what is not sung: %s", (sheet) => {

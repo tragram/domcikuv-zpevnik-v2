@@ -81,6 +81,14 @@ describe("normalizeWhitespace", () => {
     expect(normalizeWhitespace(content)).toBe(content);
   });
 
+  it.each(["tab", "strumming 4/4"])("keeps a {start_of_%s} inside a section as its part", (head) => {
+    const block = `{start_of_${head}}\nd du\n{end_of_${head.split(" ")[0]}}`;
+    const section = `{start_of_verse}\nline1\n${block}\n{comment: softly}\n\nline2\n{end_of_verse}`;
+    expect(normalizeWhitespace(section)).toBe(section);
+    // but not one that stands on its own
+    expect(normalizeWhitespace(`${block}\n${block}`)).toBe(`${block}\n\n${block}`);
+  });
+
   it("separates a top-level directive from the section before it", () => {
     expect(
       normalizeWhitespace("{start_of_verse}\nline\n{end_of_verse}\n{comment: Solo}"),

@@ -157,12 +157,30 @@ export function processSectionTitles(doc: Document): void {
   }
 }
 
+/**
+ * Marks interludes with lyrics, and their shorthand recalls. The others
+ * disappear together with the chords: only a name would be left of them.
+ */
+export function markSungInterludes(doc: Document): void {
+  for (const paragraph of Array.from(doc.querySelectorAll(".paragraph.interlude"))) {
+    const isSung = Array.from(paragraph.querySelectorAll(".lyrics")).some((lyrics) =>
+      /\p{L}/u.test(lyrics.textContent ?? ""));
+    if (!isSung) continue;
+    paragraph.classList.add("sung");
+    const twin = paragraph.nextElementSibling;
+    if (paragraph.matches(".expanded-section") && twin?.matches(".shorthand-section")) {
+      twin.classList.add("sung");
+    }
+  }
+}
+
 function getInlineMarkerRow(paragraph: Element, nameLength: number, markerOnlyRow?: Element | null): Element | undefined {
   if (paragraph.querySelector(".tab")) return;
   const rows = Array.from(paragraph.children).filter((row) =>
-    row.matches(".row") && Array.from(row.querySelectorAll(".lyrics, .chord")).some(
+    row.matches(".strum-row") || // also without chords
+    (row.matches(".row") && Array.from(row.querySelectorAll(".lyrics, .chord")).some(
       (cell) => cell.textContent?.trim(),
-    ),
+    )),
   );
   if (rows.length === 0) return markerOnlyRow ?? undefined;
   // Strumming lines share one row, but still count as lines. Even one is high

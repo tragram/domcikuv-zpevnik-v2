@@ -1307,6 +1307,10 @@ msgstr "Long lines: they make all the letters small on a phone"
 msgid "Long section: an empty line in the middle makes it easier to read"
 msgstr "Long section: an empty line in the middle makes it easier to read"
 
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "Looks like strumming: it is only drawn in a strumming block"
+msgstr "Looks like strumming: it is only drawn in a strumming block"
+
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "Lost connection to feed, reconnecting..."
 msgstr "Lost connection to feed, reconnecting..."
@@ -1318,6 +1322,10 @@ msgstr "Lower capo"
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "Lowest and highest sung notes with octave numbers, e.g. c1-g2. Used by the vocal range filter."
 msgstr "Lowest and highest sung notes with octave numbers, e.g. c1-g2. Used by the vocal range filter."
+
+#: src/web/features/Editor/components/SheetSuggestions.tsx
+msgid "Lyrics in an interlude: another type of section may fit better"
+msgstr "Lyrics in an interlude: another type of section may fit better"
 
 #: src/web/features/SongView/components/SongVersionBadge.tsx
 #: src/web/routes/(auth)/submissions.tsx
@@ -2190,6 +2198,10 @@ msgstr "Show Original Content"
 msgid "Show QR code"
 msgstr "Show QR code"
 
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Show strumming"
+msgstr "Show strumming"
+
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "Showing the current official version of this song."
 msgstr "Showing the current official version of this song."
@@ -2217,6 +2229,10 @@ msgstr "Shows instrumental interlude sections"
 #: src/web/features/SongView/settings/LayoutSettings.tsx
 msgid "Shows repeated sections (e.g. a second identical chorus) instead of referencing them"
 msgstr "Shows repeated sections (e.g. a second identical chorus) instead of referencing them"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Shows strumming patterns"
+msgstr "Shows strumming patterns"
 
 #: src/web/routes/(auth)/login.tsx
 #: src/web/routes/(auth)/signup.tsx
@@ -2349,6 +2365,10 @@ msgstr "Status:"
 #: src/web/features/SongView/components/TempoMeta.tsx
 msgid "Stop metronome"
 msgstr "Stop metronome"
+
+#: src/web/features/Editor/components/Snippets.tsx
+msgid "Strumming"
+msgstr "Strumming"
 
 #: src/web/routes/(auth)/route.tsx
 msgid "Submissions"

@@ -53,21 +53,21 @@ const replaceRepetitions = (content: string): string =>
 // Matches leading whitespace, directives {...}, chords [...], or musical repetition markers 𝄆 / 𝄇
 const LINE_PREFIX_PATTERN = /^((?:\s|\{[^}]*\}|\[[^\]]*\]|𝄆|𝄇)*)(.*)$/;
 
-// Interludes hold strumming patterns, where upper case means an accent, so
-// capitalizing "d du" would change the pattern.
-const INTERLUDE_START = /^\s*\{\s*(?:start_of_interlude|soi)\b[^}]*\}\s*$/i;
-const INTERLUDE_END = /^\s*\{\s*(?:end_of_interlude|eoi)\s*\}\s*$/i;
+// In strumming, upper case means an accent, so capitalizing "d du" would change
+// the pattern.
+const STRUMMING_START = /^\s*\{\s*start_of_strumming\b[^}]*\}\s*$/i;
+const SECTION_EDGE = /^\s*\{\s*(?:start|end)_of_/i;
 
 const capitalizeLyrics = (text: string): string => {
   let isStartOfParagraph = true;
-  let inInterlude = false;
+  let inStrumming = false;
 
   return text
     .split("\n")
     .map((line) => {
-      if (INTERLUDE_START.test(line)) inInterlude = true;
-      else if (INTERLUDE_END.test(line)) inInterlude = false;
-      else if (inInterlude) return line;
+      if (STRUMMING_START.test(line)) inStrumming = true;
+      else if (SECTION_EDGE.test(line)) inStrumming = false;
+      else if (inStrumming) return line;
 
       // An empty line resets the paragraph capitalization tracker
       if (line.trim() === "") {

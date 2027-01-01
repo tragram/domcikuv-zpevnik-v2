@@ -146,7 +146,7 @@ export function analyzeSongLayoutPressure(
   let hasVisibleRow = false;
   let pendingBlankSeparator = false;
   let activeSection: string | null = null;
-  let inTab = false;
+  let inUnfittedBlock = false;
   const measuredRows: MeasuredRow[] = [];
   const sourceLines = chordpro.split(/\r?\n/);
   let formattedLines = formatChordpro(chordpro).split(/\r?\n/);
@@ -180,12 +180,12 @@ export function analyzeSongLayoutPressure(
 
     const directive = parseDirective(line);
     if (directive) {
-      if (directive.name === "start_of_tab" || directive.name === "sot") {
-        inTab = true;
+      if (/^(?:start_of_(?:tab|strumming)\b|sot$)/.test(directive.name)) {
+        inUnfittedBlock = true;
         continue;
       }
-      if (directive.name === "end_of_tab" || directive.name === "eot") {
-        inTab = false;
+      if (/^(?:end_of_(?:tab|strumming)|eot)$/.test(directive.name)) {
+        inUnfittedBlock = false;
         continue;
       }
 
@@ -224,9 +224,9 @@ export function analyzeSongLayoutPressure(
     const content = stripInlineDirectives(line);
     if (!content) continue;
 
-    if (inTab) {
-      // Tabs scroll horizontally in SongView, so their width does not constrain
-      // the fitted font size. They still consume vertical space.
+    if (inUnfittedBlock) {
+      // Tabs scroll horizontally in SongView and strumming wraps, so their width
+      // does not constrain the fitted font size. They still consume vertical space.
       addRow(lineIndex, 0);
       continue;
     }
