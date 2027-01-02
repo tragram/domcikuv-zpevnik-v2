@@ -3,12 +3,11 @@ import memoizeOne from "memoize-one";
 import { useMemo } from "react";
 
 import { useFilterSettingsStore } from "~/features/SongView/hooks/filterSettingsStore";
-import { to_ascii } from "src/lib/song-ids";
 import type { SongData } from "src/lib/songData";
 import type { SongDB, SortSettings } from "~/types/types";
 import type { UserData } from "~/hooks/use-user-data";
 import { useQueryStore } from "./searchStore";
-import { CLOSE_MATCH_SCORE, songSearchKeys } from "./songSearch";
+import { CLOSE_MATCH_SCORE, searchSongs, songSearchKeys } from "./songSearch";
 import { useSortSettingsStore } from "./Toolbar/SortMenu";
 import { applyFilters, filterBrowseSongs, sortSongs, type AppliedFilters } from "./Toolbar/filters/songFilters";
 import { useBaseSongs } from "./useBaseSongs";
@@ -88,18 +87,16 @@ export function useDisplayedSongs(
 
   const results = useMemo(() => {
     if (!query) return null;
-    const text = to_ascii(query).toLowerCase();
-    const matches = fuse.search(text);
-    const allMatches = allFuse?.search(text) ?? matches;
-    const bestListed = matches[0]?.score ?? Infinity;
-    const bestLocalScore = Math.min(bestListed, allMatches[0]?.score ?? Infinity);
+    const listed = searchSongs(fuse, searchedSongs, query);
+    const all = allFuse ? searchSongs(allFuse, songDB.songs, query) : listed;
+    const bestLocalScore = Math.min(listed.bestScore, all.bestScore);
     return {
-      songs: matches.map((match) => match.item),
-      unfilteredCount: allMatches.length,
+      songs: listed.songs,
+      unfilteredCount: all.songs.length,
       bestLocalScore,
-      betterMatchHidden: bestListed > CLOSE_MATCH_SCORE && bestLocalScore < bestListed,
+      betterMatchHidden: listed.bestScore > CLOSE_MATCH_SCORE && bestLocalScore < listed.bestScore,
     };
-  }, [fuse, allFuse, query]);
+  }, [fuse, allFuse, query, searchedSongs, songDB.songs]);
 
   const songs = results?.songs ?? browseSongs(baseSongs, songDB, userData, filters, sort, scopedToSongbook);
   const filtersActive = searchedSongs !== songDB.songs;

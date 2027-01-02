@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { SongData } from "src/lib/songData";
 import { withI18n } from "~/lib/test-i18n";
+import { songsQueryOptions } from "~/hooks/use-songDB";
 import { useSongTranspose } from "../hooks/useSongTranspose";
 import { useViewSettingsStore } from "../hooks/viewSettingsStore";
 import SongHeading from "./SongHeading";
@@ -21,7 +22,6 @@ const song = new SongData({
   createdAt: "2026-01-01", updatedAt: "2026-01-01", externalSource: null,
   versionStatus: "published", publishedVersionIds: ["official"],
 });
-const { layout } = useViewSettingsStore.getState();
 
 let root: Root;
 let container: HTMLDivElement;
@@ -49,7 +49,7 @@ const capoButton = () =>
 
 function LoggedOutHeading() {
   const transpose = useSongTranspose(song, null);
-  return <SongHeading songData={song} layoutSettings={layout} transpose={transpose} />;
+  return <SongHeading songData={song} transpose={transpose} />;
 }
 
 it("lets someone without a login set a capo on a song that has none", async () => {
@@ -63,7 +63,7 @@ it("lets someone without a login set a capo on a song that has none", async () =
 });
 
 it("doesn't show a capo of 0 in the editor preview, where it can't be changed", async () => {
-  await render(<SongHeading songData={song} layoutSettings={layout} />);
+  await render(<SongHeading songData={song} />);
   expect(container.textContent).not.toContain("Capo");
 });
 
@@ -73,8 +73,37 @@ it("links the artist to a search in the song list", async () => {
   expect(artist?.textContent).toBe("Artist");
 });
 
+it("links every artist, tag, film and original to a search of its own, but not in the editor preview", async () => {
+  const tagged = new SongData({ ...song.toJSON(), artist: "Ježek; Werich", tags: "fairy-tale; folk", featuredIn: "Rebelové", originalSong: "Sugar Town" } as never);
+  const Heading = () => <SongHeading songData={tagged} transpose={useSongTranspose(tagged, null)} />;
+  await render(<Heading />);
+  const links = [...container.querySelectorAll("a")].map((link) => [link.textContent, new URL(link.href, "http://x").searchParams.get("search")]);
+  expect(links).toEqual([["Ježek", "Ježek"], ["Werich", "Werich"], ["fairy tale", "fairy tale"], ["folk", "folk"], ["Rebelové", "Rebelové"], ["Sugar Town", "Sugar Town"]]);
+
+  await render(<SongHeading songData={tagged} />);
+  expect(container.textContent).toContain("fairy tale");
+  expect(container.querySelector("a")).toBeNull();
+});
+
+it("shows the film only when another song comes from it", async () => {
+  const fromFilm = (id: string, featuredIn: string) => ({ ...song.toJSON(), id, featuredIn }) as never;
+  const shown = new SongData(fromFilm("song", "Ať žijí duchové!"));
+  const Heading = () => <SongHeading songData={shown} transpose={useSongTranspose(shown, null)} />;
+
+  cache.setQueryData(songsQueryOptions().queryKey, [fromFilm("song", "Ať žijí duchové!"), fromFilm("other", "Rebelové")]);
+  await render(<Heading />);
+  expect(container.textContent).not.toContain("duchové");
+
+  await act(async () => {
+    cache.setQueryData(songsQueryOptions().queryKey, [fromFilm("song", "Ať žijí duchové!"), fromFilm("other", "Ať žijí duchové!")]);
+    // the cache notifies its observers in the next task
+    await new Promise((resolve) => setTimeout(resolve));
+  });
+  expect(container.textContent).toContain("Ať žijí duchové!");
+});
+
 it("doesn't link the artist in the editor preview", async () => {
-  await render(<SongHeading songData={song} layoutSettings={layout} />);
+  await render(<SongHeading songData={song} />);
   expect(container.textContent).toContain("Artist");
   expect(container.querySelector("a")).toBeNull();
 });

@@ -84,6 +84,9 @@ export async function saveSongVersion(
   const content: SongRevisionContent = {
     title: input.title,
     artist: input.artist,
+    tags: input.tags === undefined ? (base?.tags ?? null) : input.tags,
+    featuredIn: input.featuredIn === undefined ? (base?.featuredIn ?? null) : input.featuredIn,
+    originalSong: input.originalSong === undefined ? (base?.originalSong ?? null) : input.originalSong,
     chordpro: input.chordpro,
     key: input.key,
     language: input.language,

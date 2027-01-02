@@ -52,7 +52,6 @@ export const SongContent = ({
       >
         <SongHeading
           songData={songData}
-          layoutSettings={layout}
           transpose={transpose}
           userData={userData}
           feedStatus={feedStatus}

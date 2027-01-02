@@ -94,6 +94,9 @@ export type SongDataApi = {
   makeOfficialOnPublish?: boolean;
   title: string;
   artist: string;
+  tags?: string;
+  featuredIn?: string;
+  originalSong?: string;
   key?: string;
   createdAt: Date | string;
   updatedAt: Date | string;
@@ -156,6 +159,9 @@ export type SongVersionApi = Omit<
   SongVersionDB,
   | "parentId"
   | "importId"
+  | "tags"
+  | "featuredIn"
+  | "originalSong"
   | "key"
   | "language"
   | "capo"
@@ -174,6 +180,9 @@ export type SongVersionApi = Omit<
   importSourceId?: SongImportDB["sourceId"] | null;
   parentId?: string | null;
   importId?: string | null;
+  tags?: string | null;
+  featuredIn?: string | null;
+  originalSong?: string | null;
   key?: string | null;
   language?: string | null;
   capo?: number | null;

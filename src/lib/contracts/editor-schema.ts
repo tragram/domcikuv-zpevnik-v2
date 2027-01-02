@@ -3,6 +3,7 @@
 import { Key } from "src/lib/musicTypes";
 import { z } from "zod";
 import { parseYoutubeId } from "src/lib/youtube";
+import { normalizeTags, unknownTags } from "src/lib/song-tags";
 import { normalizeTimeSignature } from "src/lib/time-signature";
 
 const shortText = (limit: number) =>
@@ -24,6 +25,17 @@ const shortText = (limit: number) =>
 export const editorSubmitSchema = z.object({
   title: z.string().min(1, "Title is required"),
   artist: z.string().min(1, "Artist is required"),
+  // A missing field keeps the saved tags: apps from before the tags don't send it.
+  tags: z
+    .string()
+    .nullable()
+    .refine((value) => !unknownTags(value ?? "").length, {
+      error: ({ input }) => `Unknown tag: ${unknownTags(String(input)).join(", ")}`,
+    })
+    .transform(normalizeTags)
+    .optional(),
+  featuredIn: shortText(100),
+  originalSong: shortText(100),
   language: z
     .string()
     .min(1, "Language is required")
@@ -132,6 +144,9 @@ const patchField = <T extends z.ZodType>(field: T) =>
 export const editorContentPatchSchema = z.object({
   title: patchField(editorSubmitSchema.shape.title),
   artist: patchField(editorSubmitSchema.shape.artist),
+  tags: patchField(editorSubmitSchema.shape.tags),
+  featuredIn: patchField(editorSubmitSchema.shape.featuredIn),
+  originalSong: patchField(editorSubmitSchema.shape.originalSong),
   chordpro: patchField(editorSubmitSchema.shape.chordpro),
   label: patchField(editorSubmitSchema.shape.label),
   description: patchField(editorSubmitSchema.shape.description),

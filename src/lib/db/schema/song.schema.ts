@@ -78,6 +78,13 @@ export const songVersion = sqliteTable("song_version", {
   tempo: text("tempo"),
   // Meter as "beats/unit", e.g. "3/4" or "6/8". See src/lib/time-signature.ts.
   timeSignature: text("time_signature"),
+  // Ids joined with "; ", e.g. "fairy-tale; musical", or null. See src/lib/song-tags.ts.
+  tags: text("tags"),
+  // Name of the film, show or game that the song is from, e.g. "Ať žijí duchové".
+  featuredIn: text("featured_in"),
+  // Title of the song that this one is a translation of, e.g. "Sugar Town". A name
+  // rather than a link: most originals aren't in the songbook.
+  originalSong: text("original_song"),
   // Canonical 11-char YouTube video id (no URL), or null. See src/lib/youtube.ts.
   youtubeId: text("youtube_id"),
 

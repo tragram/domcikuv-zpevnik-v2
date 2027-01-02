@@ -133,6 +133,10 @@ msgstr "Active versions and submissions"
 msgid "Add a new song"
 msgstr "Add a new song"
 
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Add another artist"
+msgstr "Add another artist"
+
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "Add new language"
 msgstr "Add new language"
@@ -204,6 +208,10 @@ msgstr "All the original words and chords are still in their places."
 msgid "Already have an account?"
 msgstr "Already have an account?"
 
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Another artist"
+msgstr "Another artist"
+
 #: src/web/components/CustomError.tsx
 msgid "Another songbook tab didn’t respond. Open it and retry. If it’s running an older version, finish your work there and close it."
 msgstr "Another songbook tab didn’t respond. Open it and retry. If it’s running an older version, finish your work there and close it."
@@ -245,11 +253,15 @@ msgstr "Archived"
 msgid "Archived versions"
 msgstr "Archived versions"
 
-#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/Editor/components/ArtistFields.tsx
 #: src/web/features/SongList/Toolbar/SortMenu.tsx
 #: src/web/lib/song-content-labels.ts
 msgid "Artist"
 msgstr "Artist"
+
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Artist {position}"
+msgstr "Artist {position}"
 
 #: src/web/features/Editor/components/use-editor-validation.ts
 msgid "Artist is required"
@@ -931,6 +943,10 @@ msgstr "Failed to start illustration generation: {message}"
 msgid "Failed to update profile"
 msgstr "Failed to update profile"
 
+#: src/web/lib/song-tag-labels.ts
+msgid "fairy tale"
+msgstr "fairy tale"
+
 #: src/web/features/SongList/Toolbar/filters/Filters.tsx
 msgid "Favorites only"
 msgstr "Favorites only"
@@ -946,6 +962,16 @@ msgstr "File size must be less than 5 MB"
 #: src/web/features/Editor/Editor.tsx
 msgid "Filling..."
 msgstr "Filling..."
+
+#: src/web/lib/song-tag-labels.ts
+msgid "film"
+msgstr "film"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongView/components/SongHeading.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Film or show"
+msgstr "Film or show"
 
 #: src/web/features/SongList/Toolbar/filters/SongbookFilter.tsx
 msgid "Filter by songbook"
@@ -986,6 +1012,10 @@ msgstr "Fits song to screen width"
 #: src/web/features/Editor/components/SheetSuggestions.tsx
 msgid "Fix"
 msgstr "Fix"
+
+#: src/web/lib/song-tag-labels.ts
+msgid "folk"
+msgstr "folk"
 
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "Following {host}'s feed"
@@ -1392,6 +1422,10 @@ msgstr "Move video with arrow keys"
 msgid "Multicolumn view"
 msgstr "Multicolumn view"
 
+#: src/web/lib/song-tag-labels.ts
+msgid "musical"
+msgstr "musical"
+
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "Musical details"
 msgstr "Musical details"
@@ -1631,6 +1665,12 @@ msgid "Original content"
 msgstr "Original content"
 
 #: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongView/components/SongHeading.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Original song"
+msgstr "Original song"
+
+#: src/web/features/Editor/MetadataEditor.tsx
 #: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
 msgid "Other"
 msgstr "Other"
@@ -1849,6 +1889,10 @@ msgstr "Reload song"
 msgid "Remove"
 msgstr "Remove"
 
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Remove {text}"
+msgstr "Remove {text}"
+
 #: src/web/components/FavoriteButton.tsx
 msgid "Remove from favorites"
 msgstr "Remove from favorites"
@@ -1856,6 +1900,10 @@ msgstr "Remove from favorites"
 #: src/web/routes/(auth)/login.tsx
 msgid "Remove it from this device"
 msgstr "Remove it from this device"
+
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Remove this artist"
+msgstr "Remove this artist"
 
 #: src/web/components/FavoriteButton.tsx
 msgid "Removed from your songbook"
@@ -2139,6 +2187,10 @@ msgstr "Set a nickname to share"
 msgid "Settings"
 msgstr "Settings"
 
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Several artists?"
+msgstr "Several artists?"
+
 #: src/web/features/SongView/components/ShareSongButton.tsx
 msgid "Share current song"
 msgstr "Share current song"
@@ -2338,6 +2390,10 @@ msgstr "Sorting method"
 msgid "Source:"
 msgstr "Source:"
 
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Split into {names}"
+msgstr "Split into {names}"
+
 #: src/web/features/SongView/settings/LayoutSettings.tsx
 msgid "Splits the song into two columns"
 msgstr "Splits the song into two columns"
@@ -2409,6 +2465,12 @@ msgstr "Switching to the compact layout also enters fullscreen"
 #: src/web/features/Editor/components/Snippets.tsx
 msgid "Tabs"
 msgstr "Tabs"
+
+#: src/web/features/Editor/components/TagsField.tsx
+#: src/web/features/SongView/components/SongHeading.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Tags"
+msgstr "Tags"
 
 #: src/web/features/Editor/components/TapTempo.tsx
 msgid "Tap here, or click and press any key, to the beat · Esc resets"
@@ -2488,6 +2550,10 @@ msgid "The key and capo of “{title}” will no longer sync between devices."
 msgstr "The key and capo of “{title}” will no longer sync between devices."
 
 #: src/web/features/Editor/MetadataEditor.tsx
+msgid "The name of the film, show or game that the song is from. Searching for it finds all its songs."
+msgstr "The name of the film, show or game that the song is from. Searching for it finds all its songs."
+
+#: src/web/features/Editor/MetadataEditor.tsx
 msgid "The opening notes in order, e.g. c# d e. This optional field has no fixed notation."
 msgstr "The opening notes in order, e.g. c# d e. This optional field has no fixed notation."
 
@@ -2511,6 +2577,10 @@ msgstr "The song with ID “{songId}” could not be found."
 msgid "The songbook you selected isn’t shared anymore. Showing all songs."
 msgstr "The songbook you selected isn’t shared anymore. Showing all songs."
 
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "The title of the song in its original language, without the artist. Searching for it finds the original and all its translations."
+msgstr "The title of the song in its original language, without the artist. Searching for it finds the original and all its translations."
+
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "The version saved in {owner}'s songbook could not be loaded."
 msgstr "The version saved in {owner}'s songbook could not be loaded."
@@ -2518,6 +2588,10 @@ msgstr "The version saved in {owner}'s songbook could not be loaded."
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "The version saved in the owner's songbook could not be loaded."
 msgstr "The version saved in the owner's songbook could not be loaded."
+
+#: src/web/lib/song-tag-labels.ts
+msgid "theme"
+msgstr "theme"
 
 #: src/web/features/Editor/Editor.tsx
 msgid "There is no B chord, or the sheet already uses H."
@@ -2592,6 +2666,10 @@ msgstr "Title is required"
 #: src/web/features/SongList/Toolbar/SortMenu.tsx
 msgid "Toggle direction"
 msgstr "Toggle direction"
+
+#: src/web/lib/song-tag-labels.ts
+msgid "translation"
+msgstr "translation"
 
 #: src/web/features/Editor/components/TransposeControl.tsx
 msgid "Transpose Chords"

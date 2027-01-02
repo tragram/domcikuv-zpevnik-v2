@@ -1,3 +1,4 @@
+import { formatArtists } from "src/lib/artists";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Link,
@@ -138,6 +139,10 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
     const parsedState = {
       title: editorState.title,
       artist: editorState.artist,
+      // Always sent: a missing field would keep the saved value.
+      tags: editorState.tags ?? "",
+      featuredIn: editorState.featuredIn ?? "",
+      originalSong: editorState.originalSong ?? "",
       language: editorState.language,
       label: choice?.label ?? editorState.label,
       description: choice?.description ?? editorState.description,
@@ -402,7 +407,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
       {confirmation && songData && userData && <EditorSubmitDialog song={songData} state={editorState}
         actor={userData.profile} publishing={confirmation.publish} submitting={isSubmitting}
         onClose={() => setConfirmation(null)} onConfirm={(choice) => void handleSubmit(confirmation.publish, choice)} />}
-      {confirmation && !songData && userData && <NewSongDialog title={`${editorState.artist} – ${editorState.title}`}
+      {confirmation && !songData && userData && <NewSongDialog title={`${formatArtists(editorState.artist)} – ${editorState.title}`}
         submitting={isSubmitting} onClose={() => setConfirmation(null)}
         onConfirm={(choice) => void handleSubmit(confirmation.publish, choice)} />}
     </div>

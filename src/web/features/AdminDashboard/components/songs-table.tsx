@@ -1,3 +1,4 @@
+import { formatArtists } from "src/lib/artists";
 import { ApiException } from "src/lib/contracts/jsend";
 import { VersionActionButton } from "~/components/VersionActionButton";
 import { useQueryClient } from "@tanstack/react-query";
@@ -824,7 +825,7 @@ function SongTableRow({
           <TableCell
             className={`text-muted-foreground ${song.deleted ? "opacity-50" : ""}`}
           >
-            {song.artist}
+            {formatArtists(song.artist)}
           </TableCell>
         )}
         {isColumnVisible("status") && (

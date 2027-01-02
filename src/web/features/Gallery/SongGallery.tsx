@@ -1,3 +1,4 @@
+import { formatArtists } from "src/lib/artists";
 import { Link } from "@tanstack/react-router";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { CircleX } from "lucide-react";
@@ -56,7 +57,7 @@ function CardThatHides({ song }: { song: SongData }) {
               onClick={() => setOverlayOpacity(0)}
             />
             <h2 className="text-tiny font-bold uppercase text-shadow">
-              {song.artist}
+              {formatArtists(song.artist)}
             </h2>
             <h2 className="font-bold text-shadow">{song.title}</h2>
             <IllustrationPrompt

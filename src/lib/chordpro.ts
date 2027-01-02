@@ -1,4 +1,5 @@
 import type { EditorState } from "./song-types";
+import { joinList, splitList } from "./text-list";
 
 /**
  * Every metadata directive and the song field it fills, in the order they are
@@ -7,6 +8,9 @@ import type { EditorState } from "./song-types";
 export const metadataDirectives = {
   title: "title",
   artist: "artist",
+  tag: "tags", // the standard ChordPro name; one tag per line
+  featuredIn: "featuredIn",
+  originalSong: "originalSong",
   key: "key",
   capo: "capo",
   tempo: "tempo",
@@ -19,6 +23,10 @@ export const metadataDirectives = {
 type MetadataField =
   (typeof metadataDirectives)[keyof typeof metadataDirectives];
 
+/** Written as one line per value. */
+export const isRepeatedField = (field: MetadataField): field is "artist" | "tags" =>
+  field === "artist" || field === "tags";
+
 const fieldsByName = new Map<string, MetadataField>([
   ["t", "title"], // standard short form
   ...Object.entries(metadataDirectives).map(
@@ -29,8 +37,10 @@ const fieldsByName = new Map<string, MetadataField>([
 /** The accepted names in lower case; sheets may use any case. */
 export const metadataDirectiveNames = [...fieldsByName.keys()];
 
+const matchDirective = (line: string) => line.match(/^\s*\{([a-z]+):([^}]*)\}\s*$/i);
+
 function readMetadataLine(line: string) {
-  const match = line.match(/^\s*\{([a-z]+):([^}]*)\}\s*$/i);
+  const match = matchDirective(line);
   const field = match && fieldsByName.get(match[1].toLowerCase());
   return field ? { field, value: match[2].trim() } : undefined;
 }
@@ -46,6 +56,8 @@ export function parseMetadata(content: string): Partial<EditorState> {
       // metadata field doesn't flash "NaN".
       const capo = parseInt(value, 10);
       if (!Number.isNaN(capo)) metadata.capo = capo;
+    } else if (isRepeatedField(field)) {
+      metadata[field] = joinList([...splitList(metadata[field] ?? ""), value]);
     } else {
       metadata[field] = value;
     }

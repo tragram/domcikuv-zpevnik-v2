@@ -22,9 +22,18 @@ describe("parseMetadata", () => {
   });
 });
 
+it("reads and writes one line per artist and per tag", () => {
+  const sheet = "{title: Song}\n{artist: Ježek}\n{artist: Werich}\n{tag: musical}\n{tag: folk}\n\n[C]Text";
+  const { metadata, chordpro } = parseChordPro(sheet);
+  expect(metadata).toEqual({ title: "Song", artist: "Ježek; Werich", tags: "musical; folk" });
+  expect(chordpro).toBe("[C]Text");
+  const song = SongData.fromEditor({ ...metadata, title: "Song", artist: "Ježek; Werich", chordpro });
+  expect(song.toChordpro()).toContain("{artist: Ježek}\n{artist: Werich}\n{tag: musical}\n{tag: folk}\n");
+});
+
 it("reads back every metadata directive that a downloaded sheet contains", () => {
   const metadata = {
-    title: "Song", artist: "Artist", key: "Am", capo: 2, tempo: "90",
+    title: "Song", artist: "Artist", tags: "folk", featuredIn: "Rebelové", originalSong: "Sugar Town", key: "Am", capo: 2, tempo: "90",
     range: "c1-g2", language: "czech", startMelody: "c1 d1", timeSignature: "3/4",
   };
   expect(Object.keys(metadata).sort()).toEqual(Object.values(metadataDirectives).sort());

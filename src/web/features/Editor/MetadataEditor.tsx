@@ -13,6 +13,8 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import useLocalStorageState from "use-local-storage-state";
 
 import { UserData } from "src/web/hooks/use-user-data";
+import { formatArtists } from "src/lib/artists";
+import { FEATURED_IN_TAGS, normalizeTags, parseTags } from "src/lib/song-tags";
 import { parseYoutubeId } from "src/lib/youtube";
 import { SONG_LANGUAGES } from "src/lib/song-types";
 import { metronomeBeatNote } from "src/lib/time-signature";
@@ -23,9 +25,11 @@ import { useSongDB } from "~/hooks/use-songDB";
 import { songLanguageName } from "~/lib/i18n";
 import { EditorState } from "~/types/types";
 import { guessKey } from "../SongView/utils/guessKey";
+import { ArtistFields } from "./components/ArtistFields";
 import MetadataField from "./components/MetadataField";
 import { VersionDetailsFields } from "./components/VersionDetailsFields";
 import YoutubeField from "./components/YoutubeField";
+import { TagsField } from "./components/TagsField";
 import TapTempo from "./components/TapTempo";
 import TransposeControl from "./components/TransposeControl";
 import SmartFeatures from "./components/SmartFeatures";
@@ -36,6 +40,8 @@ import { indexEditorCatalog } from "./editor-catalog";
 // Playful Czech example values, deliberately the same in every UI language.
 const EXAMPLE_ARTIST = "František Omáčka";
 const EXAMPLE_TITLE = "Apassionata v F";
+const EXAMPLE_FILM = "Ať žijí duchové";
+const EXAMPLE_ORIGINAL = "Sugar Town";
 
 const KNOWN_LANGUAGES = SONG_LANGUAGES.filter((language) => language !== "all");
 
@@ -147,10 +153,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
   const { t, i18n } = useLingui();
   const { songDB, catalog } = useSongDB(userData);
   const catalogIndex = useMemo(() => indexEditorCatalog(catalog), [catalog]);
-  const artistSuggestions = useMemo(
-    () => catalogIndex.suggestArtists(metadata.artist),
-    [catalogIndex, metadata.artist],
-  );
+  const tags = parseTags(metadata.tags);
   const { matches: matchingSongs, versionTarget } = useMemo(
     () =>
       catalogIndex.findMatches(metadata.artist, metadata.title, editingSongId),
@@ -219,22 +222,22 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
         {...sectionProps("song")}
         title={t`Song details`}
         icon={Music2}
-        summary={[metadata.title, metadata.artist].filter(Boolean).join(" · ")}
-        error={fieldErrors.artist || fieldErrors.title || fieldErrors.language}
+        summary={[metadata.title, formatArtists(metadata.artist ?? "")].filter(Boolean).join(" – ")}
+        error={fieldErrors.artist || fieldErrors.title || fieldErrors.language || fieldErrors.tags ||
+          fieldErrors.featuredIn || fieldErrors.originalSong}
       >
-        <MetadataField
-          {...fieldProps("artist")}
-          label={t`Artist`}
-          placeholder={EXAMPLE_ARTIST}
-          required
-          suggestions={artistSuggestions}
-        />
         <MetadataField
           {...fieldProps("title")}
           label={t`Title`}
           placeholder={EXAMPLE_TITLE}
           required
           suggestions={titleSuggestions}
+        />
+        <ArtistFields
+          {...fieldProps("artist")}
+          value={metadata.artist ?? ""}
+          catalogIndex={catalogIndex}
+          placeholder={EXAMPLE_ARTIST}
         />
         <div role="status" className="empty:sr-only">
           {matchingSongs.length > 0 && (
@@ -254,7 +257,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
                       params={{ songId: song.id }}
                       className="text-primary underline underline-offset-2"
                     >
-                      {song.artist} — {song.title}
+                      {formatArtists(song.artist)} — {song.title}
                     </Link>
                     {song.id === versionTarget?.id && (
                       <p>
@@ -294,6 +297,31 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
             />
           )}
         />
+        <TagsField
+          {...fieldProps("tags")}
+          modified={normalizeTags(defaultMetadata.tags) !== normalizeTags(metadata.tags)}
+        />
+        {/* A name stays visible after its tag is turned off, so that it's never saved unseen. */}
+        {(metadata.featuredIn || tags.some((tag) => FEATURED_IN_TAGS.includes(tag))) && (
+          <MetadataField
+            {...fieldProps("featuredIn")}
+            modified={(defaultMetadata.featuredIn ?? "") !== (metadata.featuredIn ?? "")}
+            label={t`Film or show`}
+            description={t`The name of the film, show or game that the song is from. Searching for it finds all its songs.`}
+            placeholder={EXAMPLE_FILM}
+            suggestions={catalogIndex.suggestFeaturedIn(metadata.featuredIn ?? "")}
+          />
+        )}
+        {(metadata.originalSong || tags.includes("translation")) && (
+          <MetadataField
+            {...fieldProps("originalSong")}
+            modified={(defaultMetadata.originalSong ?? "") !== (metadata.originalSong ?? "")}
+            label={t`Original song`}
+            description={t`The title of the song in its original language, without the artist. Searching for it finds the original and all its translations.`}
+            placeholder={EXAMPLE_ORIGINAL}
+            suggestions={catalogIndex.suggestOriginalSongs(metadata.originalSong ?? "")}
+          />
+        )}
       </MetadataSection>
       <MetadataSection
         title={t`Musical details`}
@@ -401,7 +429,7 @@ const MetadataEditor: FC<MetadataEditorProps> = ({
           value={metadata.youtubeId}
           onChange={(value) => updateMetadata("youtubeId", value)}
           title={metadata.title}
-          artist={metadata.artist}
+          artist={metadata.artist ?? ""}
           modified={defaultMetadata.youtubeId !== metadata.youtubeId}
           error={fieldErrors.youtubeId}
         />

@@ -39,6 +39,15 @@ it("suggests artists despite typos and prioritizes literal matches", () => {
   expect(artists.suggestArtists("Beatls")).toEqual(["Beatls Tribute", "The Beatles"]);
 });
 
+it("suggests films in use, and originals in use or in the catalog", () => {
+  const { suggestFeaturedIn, suggestOriginalSongs } = indexEditorCatalog([
+    { id: "a", artist: "Norisová", title: "Š-Š-Šepotá", featuredIn: "Rebelové", originalSong: "Sugar Town" },
+    { id: "b", artist: "Archies", title: "Sugar, Sugar" },
+  ]);
+  expect(suggestFeaturedIn("rebel")).toEqual(["Rebelové"]);
+  expect(suggestOriginalSongs("sugar")).toEqual(["Sugar Town", "Sugar, Sugar"]);
+});
+
 it("requires both fields to match and excludes only the song being edited", () => {
   expect(catalog.findMatches("cechomor", " Mezi  Horami ").matches.map(({ id }) => id)).toEqual(["first"]);
   expect(catalog.findMatches("CECHOMOR", "Proměny").matches.map(({ id }) => id)).toEqual(["cechomor-promeny", "fourth"]);
@@ -61,4 +70,11 @@ it("identifies the create endpoint's destination independently of metadata match
   expect(catalog.findMatches("CECHOMOR", "Proměny...").matches.map(({ id }) => id)).toEqual(["cechomor-promeny"]);
   expect(catalog.findMatches("CECHOMOR", " Proměny ").versionTarget).toBeUndefined();
   expect(catalog.findMatches("CECHOMOR", "Proměny", "another-song").versionTarget).toBeUndefined();
+});
+
+it("suggests each of several artists and matches them in any order", () => {
+  const index = indexEditorCatalog([{ id: "mary", artist: "Ježek; Voskovec; Werich", title: "Babička Mary" }]);
+  expect(index.suggestArtists("Wer")).toEqual(["Werich"]);
+  expect(index.findMatches("Werich; Jezek; Voskovec", "Babička Mary").matches.map(({ id }) => id)).toEqual(["mary"]);
+  expect(index.findMatches("Werich", "Babička Mary").matches).toEqual([]);
 });

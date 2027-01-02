@@ -60,7 +60,7 @@ const Preview: React.FC<PreviewProps> = ({ editorState }) => {
           editorState.chordpro.length === 0 ? "editor-content-empty" : "",
         )}
       >
-        <SongHeading songData={songData} layoutSettings={layout} />
+        <SongHeading songData={songData} />
         <SongSheet html={renderedContent} />
       </div>
     </div>

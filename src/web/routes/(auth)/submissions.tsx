@@ -1,3 +1,4 @@
+import { formatArtists } from "src/lib/artists";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { needsRevisionToBecomeOfficial } from "src/lib/song-version-policy";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
@@ -104,7 +105,7 @@ function UserSubmissions() {
               params={{ songId: version.songId }}
               search={{ version: version.id }}
             >
-              {version.title} · {version.artist}
+              {version.title} – {formatArtists(version.artist)}
             </Link>
             <p>
               {versionLabel(version)}{" "}

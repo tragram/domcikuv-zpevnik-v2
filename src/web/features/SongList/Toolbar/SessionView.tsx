@@ -1,3 +1,4 @@
+import { formatArtists } from "src/lib/artists";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -164,7 +165,7 @@ const SessionView = ({ isOnline, songDB, userData }: SessionViewProps) => {
                       {session.song && (
                         <>
                           <div className="truncate">
-                            {session.song.artist}
+                            {formatArtists(session.song.artist)}
                           </div>
                           <div className="truncate">
                             {session.song.title}

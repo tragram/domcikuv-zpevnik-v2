@@ -97,7 +97,7 @@ function MetronomeIcon({
 }
 
 /**
- * "♩ = 96 · 3/4" in the song heading; the note is the beat the tempo counts
+ * "3/4 · ♩ = 96" in the song heading; the note is the beat the tempo counts
  * (a dotted quarter in 6/8). Clicking the tempo toggles a click
  * metronome at that tempo, accenting the first beat of each bar (with weak
  * clicks between the beats in 6/8, 2/2 and the like).
@@ -117,9 +117,9 @@ const TempoMeta: React.FC<TempoMetaProps> = ({ tempo, timeSignature, className }
   ) : null;
   const text = (
     <>
-      {bpmLabel}
-      {bpmLabel && timeSignature && <span aria-hidden>·</span>}
       {timeSignature && <span>{timeSignature}</span>}
+      {bpmLabel && timeSignature && <span aria-hidden>·</span>}
+      {bpmLabel}
     </>
   );
   if (!tempo || !metronome.playable) return <span className={cn("inline-flex items-center gap-[0.4em] text-nowrap", className)}>{text}</span>;

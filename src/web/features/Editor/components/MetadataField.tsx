@@ -13,6 +13,8 @@ type FieldControlProps = Pick<React.ComponentProps<"input">,
 
 interface MetadataFieldProps {
   label: string;
+  /** Keeps the label for screen readers only. */
+  labelHidden?: boolean;
   value?: string;
   placeholder?: string;
   description?: string;
@@ -26,6 +28,9 @@ interface MetadataFieldProps {
   /** Shown inside the input, before the value (e.g. "♩ ="). */
   prefix?: React.ReactNode;
   inputMode?: "numeric";
+  autoFocus?: boolean;
+  /** A button inside the input, after the value. */
+  endButton?: React.ReactNode;
   action?: React.ReactNode;
   disabled?: boolean;
   suggestions?: string[];
@@ -33,6 +38,7 @@ interface MetadataFieldProps {
 
 const MetadataField: React.FC<MetadataFieldProps> = ({
   label,
+  labelHidden = false,
   value,
   placeholder,
   description,
@@ -46,6 +52,8 @@ const MetadataField: React.FC<MetadataFieldProps> = ({
   unit,
   prefix,
   inputMode,
+  autoFocus,
+  endButton,
   disabled = false,
   suggestions = [],
 }) => {
@@ -77,16 +85,18 @@ const MetadataField: React.FC<MetadataFieldProps> = ({
           {...controlProps}
           type="text"
           inputMode={inputMode}
+          autoFocus={autoFocus}
           placeholder={value ? undefined : placeholder ?? label}
           onFocus={() => setSuggestionsDismissed(false)}
           onChange={(e) => {
             setSuggestionsDismissed(false);
             onChange(e.target.value);
           }}
-          className={cn("h-10 rounded-lg bg-card px-3 shadow-none hover:border-foreground/60 focus-visible:border-ring focus-visible:ring-2 dark:bg-card", unit ? "pr-10" : prefix == null && "@max-[12rem]:px-2", prefix != null && "pl-[2.4rem]")}
+          className={cn("h-10 rounded-lg bg-card px-3 shadow-none hover:border-foreground/60 focus-visible:border-ring focus-visible:ring-2 dark:bg-card", unit || endButton ? "pr-10" : prefix == null && "@max-[12rem]:px-2", prefix != null && "pl-[2.4rem]")}
         />
         {prefix != null && <span className="pointer-events-none absolute inset-y-0 left-2 flex items-center gap-1 text-sm text-muted-foreground">{prefix}</span>}
         {unit && <span className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-xs text-muted-foreground">{unit}</span>}
+        {endButton && <div className="absolute inset-y-0 right-1 flex items-center">{endButton}</div>}
       </div>
   );
 
@@ -101,12 +111,12 @@ const MetadataField: React.FC<MetadataFieldProps> = ({
         }
       }}
     >
-      <div className="flex min-h-6 flex-wrap items-center gap-x-1">
+      <div className={labelHidden ? "sr-only" : "flex min-h-6 flex-wrap items-center gap-x-1"}>
       <Label htmlFor={inputId} className={cn("gap-1.5 text-xs font-semibold tracking-wide", disabled && "opacity-70")}>
         {label}
         {modified && <span className="size-1.5 rounded-full bg-primary" title={t`Modified`}><span className="sr-only"><Trans>Modified</Trans></span></span>}
       </Label>
-      {(description || disabled) && <EditorInfo label={label}>
+      {(description || disabled) && !labelHidden && <EditorInfo label={label}>
         {disabled && <span className="block font-medium"><Trans>Edit the directive in the lyrics editor to change this value.</Trans></span>}
         {description}
       </EditorInfo>}

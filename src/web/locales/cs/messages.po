@@ -133,6 +133,10 @@ msgstr "Aktivní verze a příspěvky"
 msgid "Add a new song"
 msgstr "Přidat další píseň"
 
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Add another artist"
+msgstr "Přidat dalšího interpreta"
+
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "Add new language"
 msgstr "Přidat nový jazyk"
@@ -204,6 +208,10 @@ msgstr "Všechna původní slova i akordy zůstaly na svých místech."
 msgid "Already have an account?"
 msgstr "Už máš účet?"
 
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Another artist"
+msgstr "Další interpret"
+
 #: src/web/components/CustomError.tsx
 msgid "Another songbook tab didn’t respond. Open it and retry. If it’s running an older version, finish your work there and close it."
 msgstr "Jiná záložka se zpěvníkem neodpověděla. Otevři ji a zkus to znovu. Pokud v ní běží starší verze, dokonči tam rozdělanou práci a zavři ji."
@@ -245,11 +253,15 @@ msgstr "Archivováno"
 msgid "Archived versions"
 msgstr "Archivované verze"
 
-#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/Editor/components/ArtistFields.tsx
 #: src/web/features/SongList/Toolbar/SortMenu.tsx
 #: src/web/lib/song-content-labels.ts
 msgid "Artist"
 msgstr "Interpret"
+
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Artist {position}"
+msgstr "Interpret {position}"
 
 #: src/web/features/Editor/components/use-editor-validation.ts
 msgid "Artist is required"
@@ -931,6 +943,10 @@ msgstr "Vytváření ilustrace se nepodařilo spustit: {message}"
 msgid "Failed to update profile"
 msgstr "Profil se nepodařilo upravit"
 
+#: src/web/lib/song-tag-labels.ts
+msgid "fairy tale"
+msgstr "pohádka"
+
 #: src/web/features/SongList/Toolbar/filters/Filters.tsx
 msgid "Favorites only"
 msgstr "Jen oblíbené"
@@ -946,6 +962,16 @@ msgstr "Soubor musí mít méně než 5 MB"
 #: src/web/features/Editor/Editor.tsx
 msgid "Filling..."
 msgstr "Doplňuji..."
+
+#: src/web/lib/song-tag-labels.ts
+msgid "film"
+msgstr "film"
+
+#: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongView/components/SongHeading.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Film or show"
+msgstr "Z filmu / pořadu"
 
 #: src/web/features/SongList/Toolbar/filters/SongbookFilter.tsx
 msgid "Filter by songbook"
@@ -986,6 +1012,10 @@ msgstr "Přizpůsobí píseň šířce obrazovky"
 #: src/web/features/Editor/components/SheetSuggestions.tsx
 msgid "Fix"
 msgstr "Opravit"
+
+#: src/web/lib/song-tag-labels.ts
+msgid "folk"
+msgstr "lidová"
 
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "Following {host}'s feed"
@@ -1392,6 +1422,10 @@ msgstr "Video přesuneš šipkami"
 msgid "Multicolumn view"
 msgstr "Zobrazení ve sloupcích"
 
+#: src/web/lib/song-tag-labels.ts
+msgid "musical"
+msgstr "muzikál"
+
 #: src/web/features/Editor/MetadataEditor.tsx
 msgid "Musical details"
 msgstr "Hudební údaje"
@@ -1631,6 +1665,12 @@ msgid "Original content"
 msgstr "Původní obsah"
 
 #: src/web/features/Editor/MetadataEditor.tsx
+#: src/web/features/SongView/components/SongHeading.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Original song"
+msgstr "Původní píseň"
+
+#: src/web/features/Editor/MetadataEditor.tsx
 #: src/web/features/SongList/Toolbar/filters/LanguageFilter.tsx
 msgid "Other"
 msgstr "Ostatní"
@@ -1849,6 +1889,10 @@ msgstr "Znovu načíst píseň"
 msgid "Remove"
 msgstr "Odstranit"
 
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Remove {text}"
+msgstr "Odebrat {text}"
+
 #: src/web/components/FavoriteButton.tsx
 msgid "Remove from favorites"
 msgstr "Odebrat z oblíbených"
@@ -1856,6 +1900,10 @@ msgstr "Odebrat z oblíbených"
 #: src/web/routes/(auth)/login.tsx
 msgid "Remove it from this device"
 msgstr "Odebrat ho z tohoto zařízení"
+
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Remove this artist"
+msgstr "Odebrat tohoto interpreta"
 
 #: src/web/components/FavoriteButton.tsx
 msgid "Removed from your songbook"
@@ -2139,6 +2187,10 @@ msgstr "Pro sdílení si nastav přezdívku"
 msgid "Settings"
 msgstr "Nastavení"
 
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Several artists?"
+msgstr "Více interpretů?"
+
 #: src/web/features/SongView/components/ShareSongButton.tsx
 msgid "Share current song"
 msgstr "Sdílet aktuální píseň"
@@ -2338,6 +2390,10 @@ msgstr "Řadit podle"
 msgid "Source:"
 msgstr "Zdroj:"
 
+#: src/web/features/Editor/components/ArtistFields.tsx
+msgid "Split into {names}"
+msgstr "Rozdělit na {names}"
+
 #: src/web/features/SongView/settings/LayoutSettings.tsx
 msgid "Splits the song into two columns"
 msgstr "Rozdělí píseň do dvou sloupců"
@@ -2409,6 +2465,12 @@ msgstr "Při přepnutí na kompaktní rozložení se zapne i celá obrazovka"
 #: src/web/features/Editor/components/Snippets.tsx
 msgid "Tabs"
 msgstr "Taby"
+
+#: src/web/features/Editor/components/TagsField.tsx
+#: src/web/features/SongView/components/SongHeading.tsx
+#: src/web/lib/song-content-labels.ts
+msgid "Tags"
+msgstr "Štítky"
 
 #: src/web/features/Editor/components/TapTempo.tsx
 msgid "Tap here, or click and press any key, to the beat · Esc resets"
@@ -2488,6 +2550,10 @@ msgid "The key and capo of “{title}” will no longer sync between devices."
 msgstr "Tónina a kapo písně „{title}“ se už nebudou synchronizovat mezi zařízeními."
 
 #: src/web/features/Editor/MetadataEditor.tsx
+msgid "The name of the film, show or game that the song is from. Searching for it finds all its songs."
+msgstr "Název filmu, pořadu nebo hry, ze které píseň je. Vyhledáním názvu najdeš všechny její písně."
+
+#: src/web/features/Editor/MetadataEditor.tsx
 msgid "The opening notes in order, e.g. c# d e. This optional field has no fixed notation."
 msgstr "Úvodní tóny za sebou, např. c# d e. Toto nepovinné pole nemá pevně daný zápis."
 
@@ -2511,6 +2577,10 @@ msgstr "Píseň s ID „{songId}“ se nepodařilo najít."
 msgid "The songbook you selected isn’t shared anymore. Showing all songs."
 msgstr "Zvolený zpěvník už není sdílený. Zobrazují se všechny písně."
 
+#: src/web/features/Editor/MetadataEditor.tsx
+msgid "The title of the song in its original language, without the artist. Searching for it finds the original and all its translations."
+msgstr "Název písně v původním jazyce, bez interpreta. Vyhledáním názvu najdeš originál i všechny jeho překlady."
+
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "The version saved in {owner}'s songbook could not be loaded."
 msgstr "Verzi uloženou ve zpěvníku uživatele {owner} se nepodařilo načíst."
@@ -2518,6 +2588,10 @@ msgstr "Verzi uloženou ve zpěvníku uživatele {owner} se nepodařilo načíst
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "The version saved in the owner's songbook could not be loaded."
 msgstr "Verzi uloženou ve zpěvníku vlastníka se nepodařilo načíst."
+
+#: src/web/lib/song-tag-labels.ts
+msgid "theme"
+msgstr "znělka"
 
 #: src/web/features/Editor/Editor.tsx
 msgid "There is no B chord, or the sheet already uses H."
@@ -2592,6 +2666,10 @@ msgstr "Název je povinný"
 #: src/web/features/SongList/Toolbar/SortMenu.tsx
 msgid "Toggle direction"
 msgstr "Obrátit směr"
+
+#: src/web/lib/song-tag-labels.ts
+msgid "translation"
+msgstr "překlad"
 
 #: src/web/features/Editor/components/TransposeControl.tsx
 msgid "Transpose Chords"

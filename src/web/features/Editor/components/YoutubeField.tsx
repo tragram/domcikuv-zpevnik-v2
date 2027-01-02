@@ -1,3 +1,4 @@
+import { splitList } from "src/lib/text-list";
 import { ExternalLink, LoaderCircle, Play, Search } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -23,6 +24,7 @@ interface YoutubeFieldProps {
   onChange: (value: string) => void;
   /** Used to build the auto-search query. */
   title: string;
+  /** As stored: several names are separated, see src/lib/text-list.ts. */
   artist: string;
   modified: boolean;
   error?: string;
@@ -41,7 +43,7 @@ const YoutubeField: React.FC<YoutubeFieldProps> = ({
   // The video whose player is open; a new link shows its thumbnail again.
   const [playingId, setPlayingId] = useState<string>();
 
-  const query = `${artist} ${title}`.trim();
+  const query = [...splitList(artist), title].join(" ").trim();
   const canSearch = isOnline && query.length > 1 && !isSearching;
   const videoId = parseYoutubeId(value);
 

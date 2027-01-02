@@ -127,6 +127,20 @@
       "when": 1798117462027,
       "tag": "0019_songbook_changes",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1798832096348,
+      "tag": "0020_song_tags",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1798833279475,
+      "tag": "0021_song_origins",
+      "breakpoints": true
     }
   ]
 }

@@ -2,10 +2,10 @@
  * Writes sheets edited in songs/ to the REMOTE DB, so that the nightly sync
  * doesn't replace them with the old ones.
  *
- * Only the words and chords are written. The edits are everything in songs/
- * that differs from the last nightly export in git (or from --base). A sheet
- * that was edited in production since then is skipped and listed: merge it by
- * hand. Every write is a new revision, so the old sheet stays in the history.
+ * The words and chords, title, artists, tags, film and original are written,
+ * nothing else. The edits are everything in songs/ that differs from the last nightly export in git
+ * (or from --base). A sheet where the same field was edited in production since
+ * then is skipped and listed: merge it by hand. Every write is a new revision, so the old sheet stays in the history.
  *
  * Dry run by default; pass --apply to write. Safe to run again after a failure.
  *
@@ -26,6 +26,7 @@ import yaml from "js-yaml";
 
 import type { AppDatabase } from "../src/lib/db/database";
 import { song, songRevision, songVersion, user, type SongVersionDB } from "../src/lib/db/schema";
+import { normalizeTags, unknownTags } from "../src/lib/song-tags";
 import { renderWarnings } from "../src/web/features/Editor/sheet-review";
 import { isFirstImportedSheetEdit, reviseVersion } from "../src/worker/helpers/song-versions/revisions";
 import { parseSnapshotSheet, songManifestSchema } from "./shared/song-snapshot";
@@ -34,14 +35,16 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SYNC_COMMIT = "automated database and assets sync";
 const BATCH_SIZE = 50; // D1 limits bound parameters per statement
 
+type PushedContent = Pick<SongVersionDB, (typeof pushedFields)[number]>;
+const pushedFields = ["title", "artist", "tags", "featuredIn", "originalSong", "chordpro"] as const;
+
 export interface SheetEdit {
   file: string;
   versionId: string;
   /** Revision that the export contained. */
   revision: number;
-  /** Words and chords before and after the edit. */
-  before: string;
-  after: string;
+  /** Only the edited fields, with their new values. */
+  changes: Partial<PushedContent>;
 }
 
 export interface PushPlan {
@@ -56,7 +59,14 @@ export interface PushPlan {
 const git = (...args: string[]) =>
   execFileSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
 
-/** Edits since the base, problems that stop the run, and header edits, which aren't pushed. */
+const pushedContent = ({ metadata, chordpro }: ReturnType<typeof parseSnapshotSheet>): PushedContent =>
+  ({
+    title: metadata.title, artist: metadata.artist, tags: normalizeTags(metadata.tag),
+    featuredIn: metadata.featuredIn ?? null, originalSong: metadata.originalSong ?? null, chordpro,
+  });
+const changedFields = (edit: SheetEdit) => pushedFields.filter((field) => field in edit.changes);
+
+/** The edit, problems that stop the run, and edits of other headers, which aren't pushed. */
 export function readEdit(file: string, oldSheet: string, newSheet: string, oldManifest: string) {
   const manifest = songManifestSchema.parse(yaml.load(oldManifest));
   const entry = manifest.versions[path.basename(file, ".pro")];
@@ -64,10 +74,14 @@ export function readEdit(file: string, oldSheet: string, newSheet: string, oldMa
   const before = parseSnapshotSheet(oldSheet.replaceAll("\r\n", "\n"));
   const after = parseSnapshotSheet(newSheet.replaceAll("\r\n", "\n"));
   const known = renderWarnings(before.chordpro);
-  const ignored = new Set(["createdAt", "updatedAt", "illustrationId", "promptId"]);
+  const ignored = new Set(["createdAt", "updatedAt", "illustrationId", "promptId", "title", "artist", "tag", "featuredIn", "originalSong"]);
+  const [oldContent, newContent] = [pushedContent(before), pushedContent(after)];
+  const changes = Object.fromEntries(pushedFields
+    .filter((field) => oldContent[field] !== newContent[field]).map((field) => [field, newContent[field]]));
   return {
-    edit: { file, versionId: entry.id, revision: entry.revision, before: before.chordpro, after: after.chordpro } satisfies SheetEdit,
+    edit: { file, versionId: entry.id, revision: entry.revision, changes } satisfies SheetEdit,
     warnings: [
+      ...unknownTags(after.metadata.tag ?? "").map((tag) => `Unknown tag: ${tag}`),
       ...(after.chordpro ? [] : ["The sheet is empty"]),
       ...renderWarnings(after.chordpro).filter((warning) => !known.includes(warning)),
     ],
@@ -96,7 +110,7 @@ export function collectEdits(base: string) {
     );
     problems.push(...read.warnings.map((warning) => `${file}: ${warning}`));
     if (read.headers.length) headers.push(`${file}: ${read.headers.join(", ")}`);
-    if (read.edit.before !== read.edit.after) edits.push(read.edit);
+    if (changedFields(read.edit).length) edits.push(read.edit);
   }
   return { edits, problems, headers };
 }
@@ -117,14 +131,14 @@ export async function planPush(db: AppDatabase, edits: SheetEdit[]): Promise<Pus
   }
 
   // A higher revision alone is no conflict: maybe only the tempo was edited.
-  const exported = new Map<string, string>();
+  const exported = new Map<string, PushedContent>();
   const moved = edits.filter((edit) => (rows.get(edit.versionId)?.version.revision ?? edit.revision) !== edit.revision);
   for (const batch of batches(moved)) {
     const snapshots = await db
       .select({ id: songRevision.id, versionId: songRevision.versionId, number: songRevision.number, content: songRevision.content })
       .from(songRevision)
       .where(inArray(songRevision.versionId, batch.map((edit) => edit.versionId)));
-    for (const row of snapshots) exported.set(`${row.versionId}:${row.number}`, row.content.chordpro);
+    for (const row of snapshots) exported.set(`${row.versionId}:${row.number}`, row.content);
   }
 
   const suggestions = new Set((await db
@@ -134,13 +148,16 @@ export async function planPush(db: AppDatabase, edits: SheetEdit[]): Promise<Pus
 
   for (const edit of edits) {
     const row = rows.get(edit.versionId);
+    const original = exported.get(`${edit.versionId}:${edit.revision}`);
+    // Without what an earlier push already wrote.
+    const fields = changedFields(edit).filter((field) => row?.version[field] !== edit.changes[field]);
     const skip = (reason: string) => plan.skipped.push({ file: edit.file, reason });
     if (!row || row.deleted) skip("the song is no longer in the DB");
     else if (row.version.status !== "published" || row.version.mergedIntoVersionId) skip("this version is no longer published");
-    else if (row.version.chordpro === edit.after)
+    else if (!fields.length)
       plan.done.push({ edit, songId: row.version.songId, stale: row.songUpdatedAt < row.version.updatedAt });
     else if (row.version.revision !== edit.revision &&
-      exported.get(`${edit.versionId}:${edit.revision}`) !== row.version.chordpro) skip("edited in the DB since the export");
+      fields.some((field) => original?.[field] !== row.version[field])) skip("edited in the DB since the export");
     else {
       plan.writes.push({ edit, version: row.version });
       if (suggestions.has(edit.versionId)) plan.suggestions.push(edit.file);
@@ -155,12 +172,12 @@ export async function applyPush(db: AppDatabase, plan: PushPlan, editorId: strin
   for (const { songId, stale } of plan.done) if (stale) await announce(songId);
   let written = 0;
   for (const { edit, version } of plan.writes) {
-    const next = { ...version, chordpro: edit.after };
+    const next = { ...version, ...edit.changes };
     // As in the editor: whoever first edits an imported sheet becomes its author.
     const author = await isFirstImportedSheetEdit(db, version, next) ? { userId: editorId } : {};
     try {
       // Fails if the version was edited since the plan was made.
-      await reviseVersion(db, version, { chordpro: edit.after, ...author }, editorId);
+      await reviseVersion(db, version, { ...edit.changes, ...author }, editorId);
     } catch (error) {
       throw new Error(`${edit.file} could not be written (${written} sheets were). Run the preview again.`, { cause: error });
     }
@@ -189,10 +206,11 @@ async function run(db: AppDatabase, options: { apply?: boolean; base?: string; e
   if (!editor?.isAdmin) throw new Error("The editor is not an admin in this DB. Pass --editor <email>.");
 
   const plan = await planPush(db, edits);
-  list(options.apply ? "Writing" : "Would write", plan.writes.map(({ edit }) => edit.file));
+  list(options.apply ? "Writing" : "Would write", plan.writes.map(({ edit }) =>
+    `${edit.file}: ${changedFields(edit).map((field) => (field === "chordpro" ? "text" : field)).join(", ")}`));
   list("SKIPPED, merge by hand", plan.skipped.map(({ file, reason }) => `${file}: ${reason}`));
   list("Have open suggestions, which will be outdated", plan.suggestions);
-  list("Header edits, which are NOT pushed", headers);
+  list("Edits of other headers, which are NOT pushed", headers);
   console.log(`\nEdited sheets: ${edits.length}, to write: ${plan.writes.length}, skipped: ${plan.skipped.length}, already in the DB: ${plan.done.length}`);
 
   if (!options.apply) {

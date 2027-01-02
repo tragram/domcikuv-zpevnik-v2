@@ -57,7 +57,7 @@ const CapoControl: React.FC<CapoControlProps> = ({
       </PopoverTrigger>
       <PopoverContent
         side="bottom"
-        align="end"
+        align="start"
         sideOffset={12}
         className={cn(songPanelClassName, "w-fit p-3")}
       >

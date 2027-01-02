@@ -14,6 +14,7 @@ import {
   songImport,
 } from "../src/lib/db/schema/song.schema";
 import type { AppDatabase } from "../src/lib/db/database";
+import { normalizeTags } from "../src/lib/song-tags";
 import { syncSession, userFavoriteSongs } from "../src/lib/db/schema";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { config } from "dotenv";
@@ -195,7 +196,8 @@ export async function processAndMigrateSongs(
     for (const { id, metadata, chordpro, createdAt, updatedAt, label, description, youtubeId, revision } of versions) {
       await db.insert(songVersion).values({
         id, songId, chordpro, createdAt, updatedAt,
-        title: metadata.title, artist: metadata.artist,
+        title: metadata.title, artist: metadata.artist, tags: normalizeTags(metadata.tag),
+        featuredIn: metadata.featuredIn || null, originalSong: metadata.originalSong || null,
         key: metadata.key || null, language: metadata.language || "other",
         capo: parseInt(metadata.capo) || 0, tempo: metadata.tempo || null,
         timeSignature: metadata.time || null,

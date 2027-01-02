@@ -1,54 +1,47 @@
 import Fuse from "fuse.js";
-import { songBaseId, to_ascii } from "src/lib/song-ids";
+import { artistsKey, normalizeName as normalize } from "src/lib/artists";
+import { splitList } from "src/lib/text-list";
+import { songBaseId } from "src/lib/song-ids";
 import type { SongDataApi } from "src/lib/contracts/api-types";
 
-type CatalogSong = Pick<SongDataApi, "id" | "artist" | "title">;
+type CatalogSong = Pick<SongDataApi, "id" | "artist" | "title" | "featuredIn" | "originalSong">;
 
 // Fuse thresholds range from 0 (strict) to 1 (most permissive).
 const suggestionThresholds = {
-  artist: 0.4,
+  name: 0.4,
   title: 0.4,
 };
 const minFuzzyQueryLength = 2;
 const maxSuggestions = 5;
 
-function normalize(value: string) {
-  return to_ascii(value).toLowerCase().trim().replace(/\s+/g, " ");
-}
+export type EditorCatalogIndex = ReturnType<typeof indexEditorCatalog>;
 
-export function indexEditorCatalog(songs: readonly CatalogSong[]) {
-  const songsById = new Map(songs.map((song) => [song.id, song]));
-  const artists = new Map<string, { name: string; songs: CatalogSong[] }>();
-
-  for (const song of songs) {
-    const artist = normalize(song.artist);
-    if (!artist) continue;
-    const entry = artists.get(artist);
-    if (entry) {
-      entry.songs.push(song);
-    } else {
-      artists.set(artist, { name: song.artist.trim(), songs: [song] });
-    }
+/** Suggests existing names, those that contain the text before similar ones. */
+function indexNames(allNames: Iterable<string | undefined>) {
+  /** The first spelling of each name, by normalized name. */
+  const names = new Map<string, string>();
+  for (const name of allNames) {
+    if (name && !names.has(normalize(name))) names.set(normalize(name), name);
   }
-
-  const sortedArtists = [...artists]
-    .map(([key, { name }]) => ({ key, name }))
+  const sorted = [...names]
+    .map(([key, name]) => ({ key, name }))
     .sort((a, b) => a.name.localeCompare(b.name));
-  const artistSearch = new Fuse(sortedArtists, {
+  const fuzzySearch = new Fuse(sorted, {
     keys: ["key"],
     ignoreLocation: true,
-    threshold: suggestionThresholds.artist,
+    threshold: suggestionThresholds.name,
   });
-  const titleSearches = new Map<string, Fuse<CatalogSong>>();
 
   return {
-    suggestArtists(value: string) {
+    has: (name: string) => names.has(normalize(name)),
+
+    suggest(value: string) {
       const query = normalize(value);
-      if (!query || artists.has(query)) return [];
+      if (!query || names.has(query)) return [];
 
       const prefixes: string[] = [];
       const otherMatches: string[] = [];
-      for (const { key, name } of sortedArtists) {
+      for (const { key, name } of sorted) {
         if (key.startsWith(query)) prefixes.push(name);
         else if (key.includes(query)) otherMatches.push(name);
       }
@@ -57,15 +50,40 @@ export function indexEditorCatalog(songs: readonly CatalogSong[]) {
         return literalMatches.slice(0, maxSuggestions);
       }
 
-      const fuzzyMatches = artistSearch.search(query)
+      const fuzzyMatches = fuzzySearch.search(query)
         .filter(({ item }) => !item.key.includes(query))
         .map(({ item }) => item.name);
       return [...literalMatches, ...fuzzyMatches].slice(0, maxSuggestions);
     },
+  };
+}
+
+export function indexEditorCatalog(songs: readonly CatalogSong[]) {
+  const songsById = new Map(songs.map((song) => [song.id, song]));
+  const songsByArtists = new Map<string, CatalogSong[]>();
+
+  for (const song of songs) {
+    const key = artistsKey(song.artist);
+    if (!key) continue;
+    const sameArtists = songsByArtists.get(key);
+    if (sameArtists) sameArtists.push(song);
+    else songsByArtists.set(key, [song]);
+  }
+
+  const artists = indexNames(songs.flatMap((song) => splitList(song.artist)));
+  const films = indexNames(songs.map((song) => song.featuredIn));
+  const originals = indexNames(songs.flatMap((song) => [song.originalSong, song.title]));
+  const titleSearches = new Map<string, Fuse<CatalogSong>>();
+
+  return {
+    isKnownArtist: artists.has,
+    suggestArtists: artists.suggest,
+    suggestFeaturedIn: films.suggest,
+    suggestOriginalSongs: originals.suggest,
 
     suggestTitles(artist: string, value: string, editingSongId?: string) {
-      const artistKey = normalize(artist);
-      const artistSongs = artists.get(artistKey)?.songs;
+      const artistKey = artistsKey(artist);
+      const artistSongs = songsByArtists.get(artistKey);
       const titleKey = normalize(value);
       // A title with a trailing note like "(live)" can still match the base title.
       const query = titleKey.replace(/\s+\([^()]+\)$/, "");
@@ -95,10 +113,10 @@ export function indexEditorCatalog(songs: readonly CatalogSong[]) {
 
     findMatches(artist: string, title: string, editingSongId?: string) {
       const normalizedTitle = normalize(title);
-      const normalizedArtist = normalize(artist);
-      if (!normalizedTitle || !normalizedArtist) return { matches: [], versionTarget: undefined };
+      const artistKey = artistsKey(artist);
+      if (!normalizedTitle || !artistKey) return { matches: [], versionTarget: undefined };
 
-      const matches = (artists.get(normalizedArtist)?.songs ?? []).filter(
+      const matches = (songsByArtists.get(artistKey) ?? []).filter(
         (song) => song.id !== editingSongId && normalize(song.title) === normalizedTitle,
       );
       // The create endpoint uses the derived ID, which can differ from a metadata match.

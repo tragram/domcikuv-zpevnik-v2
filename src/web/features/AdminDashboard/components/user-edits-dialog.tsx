@@ -1,3 +1,4 @@
+import { formatArtists } from "src/lib/artists";
 import { useMemo } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Edit, ExternalLink, History } from "lucide-react";
@@ -125,7 +126,7 @@ export function UserEditsDialog({
                       <div className="flex flex-col">
                         <span className="font-semibold">{version.title}</span>
                         <span className="text-xs text-muted-foreground">
-                          {version.artist}
+                          {formatArtists(version.artist)}
                         </span>
                       </div>
                     </TableCell>

@@ -48,6 +48,7 @@ export function sameContent(a: SongRevisionContent, b: SongRevisionContent) {
   return songContentFields.every((key) => a[key] === b[key]);
 }
 
+// Without the tags, film and original: describing an imported song doesn't make someone its author.
 const sheetFields = [
   "title", "artist", "chordpro", "key", "language", "capo", "range", "startMelody", "tempo", "timeSignature",
 ] as const satisfies readonly (keyof SongRevisionContent)[];

@@ -45,6 +45,8 @@ beforeEach(async () => {
   sqlite.exec(readFileSync("drizzle/0012_unique_import_copies.sql", "utf8"));
   sqlite.exec(readFileSync("drizzle/0018_time_signature.sql", "utf8"));
   sqlite.exec(readFileSync("drizzle/0019_songbook_changes.sql", "utf8"));
+  sqlite.exec(readFileSync("drizzle/0020_song_tags.sql", "utf8"));
+  sqlite.exec(readFileSync("drizzle/0021_song_origins.sql", "utf8"));
   sqlite.exec("PRAGMA foreign_keys = ON");
   const proxy = drizzle(
     async (query, params, method) => {
@@ -120,6 +122,16 @@ async function edit(
 }
 
 describe("submitted revision history", () => {
+  it("keeps tags per version, and keeps them when an older app doesn't send them", async () => {
+    const first = await saveSongVersion(db, { ...input(), tags: "fairy-tale; folk", featuredIn: "Rebelové", originalSong: "Sugar Town" }, "song", "owner");
+    const other = await edit(first.id, "[C]Other", "owner", "new-version");
+    expect(other.id).not.toBe(first.id);
+    await saveSongVersion(db, { ...input("[C]Other"), tags: null, baseVersionId: other.id, expectedRevision: other.revision, saveMode: "correction" }, "song", "owner");
+    expect((await loadVersion(db, "song", other.id)).tags).toBeNull();
+
+    const corrected = await edit(first.id, "[C]Corrected");
+    expect(corrected).toMatchObject({ id: first.id, tags: "fairy-tale; folk", featuredIn: "Rebelové", originalSong: "Sugar Town" });
+  });
   it("requires migration classification before approving incomplete submissions", async () => {
     const target = await initial();
     const proposal = await edit(target.id, "Reviewed correction", "untrusted");
@@ -865,7 +877,7 @@ describe("submitted revision history", () => {
       legacy.close();
     }
   });
-  it("gives older snapshots an explicit null time signature and records it in new ones", () => {
+  it("gives older snapshots an explicit null time signature and tags and records them in new ones", () => {
     const legacy = new DatabaseSync(":memory:");
     try {
       legacy.exec(versionHistoryFixture);
@@ -874,13 +886,15 @@ describe("submitted revision history", () => {
         INSERT INTO song_version (id,song_id,status,title,artist,user_id,created_at,updated_at,chordpro) VALUES ('legacy-version','legacy-song','published','Legacy song','Artist','legacy',1,2,'Legacy sheet');`);
       legacy.exec(readFileSync("drizzle/0008_sturdy_morgan_stark.sql", "utf8"));
       legacy.exec(readFileSync("drizzle/0018_time_signature.sql", "utf8"));
+      legacy.exec(readFileSync("drizzle/0020_song_tags.sql", "utf8"));
+      legacy.exec(readFileSync("drizzle/0021_song_origins.sql", "utf8"));
       const contentOfRevision = (number: number) =>
         JSON.parse(
           (legacy.prepare("SELECT content FROM song_revision WHERE number = ?").get(number) as { content: string }).content,
         );
-      expect(contentOfRevision(1)).toHaveProperty("timeSignature", null);
-      legacy.exec("UPDATE song_version SET time_signature = '3/4', revision = 2");
-      expect(contentOfRevision(2)).toMatchObject({ timeSignature: "3/4", chordpro: "Legacy sheet" });
+      expect(contentOfRevision(1)).toMatchObject({ timeSignature: null, tags: null, featuredIn: null, originalSong: null });
+      legacy.exec("UPDATE song_version SET time_signature = '3/4', tags = 'folk', featured_in = 'Film', original_song = 'Song', revision = 2");
+      expect(contentOfRevision(2)).toMatchObject({ timeSignature: "3/4", tags: "folk", featuredIn: "Film", originalSong: "Song", chordpro: "Legacy sheet" });
       expect(() => legacy.exec("UPDATE song_revision SET status = 'x'")).toThrow(/immutable/);
     } finally {
       legacy.close();

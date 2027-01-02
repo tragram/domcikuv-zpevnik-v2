@@ -1,4 +1,4 @@
-import { i18n } from "@lingui/core";
+import { i18n, setupI18n, type MessageDescriptor } from "@lingui/core";
 // Both catalogs are bundled (they're small), so the UI is translated offline and
 // on the first render, without waiting for a catalog download.
 import { messages as csMessages } from "~/locales/cs/messages.po";
@@ -95,7 +95,13 @@ export function monthName(month: number, locale: string = i18n.locale): string {
   return names[month - 1];
 }
 
-i18n.load({ en: enMessages, cs: csMessages });
+const catalogs: Record<Locale, typeof enMessages> = { en: enMessages, cs: csMessages };
+
+/** The text in every UI language, whichever one is active. */
+export const translations = (message: MessageDescriptor): string[] =>
+  supportedLocales.map((locale) => setupI18n({ locale, messages: { [locale]: catalogs[locale] } })._(message));
+
+i18n.load(catalogs);
 activateLocale(detectLocale());
 
 export { i18n };

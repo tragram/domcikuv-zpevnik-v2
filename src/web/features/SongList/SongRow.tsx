@@ -1,3 +1,4 @@
+import { formatArtists, formatSurnames } from "src/lib/artists";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { Check, VideoOff } from "lucide-react";
@@ -20,14 +21,22 @@ interface SongInfoProps {
   className?: string;
 }
 
-const SongInfo = memo(({ title, artist, className = "" }: SongInfoProps) => (
-  <div className={cn("min-w-36 flex-col content-center text-left", className)}>
-    <h2 className="song-title truncate text-sm font-bold">{title}</h2>
-    <h3 className="song-artist truncate text-sm text-muted-foreground">
-      {artist}
-    </h3>
-  </div>
-));
+const SongInfo = memo(({ title, artist, className = "" }: SongInfoProps) => {
+  const surnames = formatSurnames(artist);
+  return (
+    <div className={cn("min-w-36 flex-col content-center text-left", className)}>
+      <h2 className="song-title truncate text-sm font-bold">{title}</h2>
+      <h3 className={cn("song-artist truncate text-sm text-muted-foreground", surnames && "@container")}>
+        {surnames ? (
+          <>
+            <span className="@min-[21rem]:hidden">{surnames}</span>
+            <span className="hidden @min-[21rem]:inline">{formatArtists(artist)}</span>
+          </>
+        ) : formatArtists(artist)}
+      </h3>
+    </div>
+  );
+});
 
 interface DateDisplayProps {
   month?: number;

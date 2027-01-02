@@ -6,7 +6,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { Description } from "~/components/ui/description";
-import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover";
 import { Separator } from "~/components/ui/separator";
@@ -106,16 +105,14 @@ export function SongVersionBadge({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Badge
-          asChild
-          variant="outline"
-          className="max-w-full gap-[0.4em] rounded-full border-transparent bg-card/50 px-[0.65em] py-[0.3em] text-[0.55em] leading-normal text-primary [&>svg]:size-[1em] cursor-pointer hover:bg-accent data-[state=open]:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+        <button
+          type="button"
+          aria-label={t`Version details: ${displayLabel}`}
+          className="relative flex min-w-0 cursor-pointer items-center gap-[0.2em] underline-offset-2 hover:underline before:absolute before:-inset-x-1 before:top-0 before:-bottom-3"
         >
-          <button type="button" aria-label={t`Version details: ${displayLabel}`}>
-            <span className="min-w-0 whitespace-normal break-words text-left" title={displayLabel}>{displayLabel}</span>
-            <ChevronDown aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`} />
-          </button>
-        </Badge>
+          <span className="min-w-0 break-words text-left" title={displayLabel}>{displayLabel}</span>
+          <ChevronDown aria-hidden="true" className={`size-[1.1em] shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+        </button>
       </PopoverTrigger>
       <PopoverContent
         container={typeof document === "undefined" ? undefined : document.fullscreenElement}

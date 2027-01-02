@@ -137,6 +137,47 @@ it.each(["bile klavesy vypsana fixa", "Vypsaná fixa Bílé klávesy"])("finds a
   expect((await displayed(catalog, query)).titles).toEqual(["Bílé klávesy"]);
 });
 
+it("lists the songs of a tag by its name in any language, then those with the word in the title", async () => {
+  const catalog = [
+    sheet("a", "Statistika", "Zdeněk Svěrák; Jaroslav Uhlíř", { tags: "fairy-tale" }),
+    sheet("b", "Hádej", "Ondřej Ruml", { tags: "fairy-tale; musical", language: "czech" }),
+    sheet("c", "Pohádka o konci", "Někdo"),
+    sheet("d", "Pohoda", "Kabát"),
+  ];
+  const tagged = ["Hádej", "Statistika", "Pohádka o konci"];
+  expect((await displayed(catalog, "pohádka")).titles).toEqual(tagged);
+  expect((await displayed(catalog, "pohadky")).titles).toEqual(["Hádej", "Statistika"]);
+  expect((await displayed(catalog, "fairy tale")).titles).toEqual(["Hádej", "Statistika"]);
+  expect((await displayed(catalog, "Svěrák Uhlíř")).titles).toEqual(["Statistika"]);
+  // Nobody uses this tag, so it's an ordinary search.
+  expect((await displayed([sheet("a", "Folklor", "Někdo")], "folk")).titles).toEqual(["Folklor"]);
+  try {
+    state.language = "czech";
+    expect(await displayed(catalog, "pohádka")).toMatchObject({ titles: ["Hádej"], hiddenCount: 2, betterMatchHidden: false });
+  } finally {
+    state.language = "all";
+  }
+});
+
+it("lists the songs of a film and the versions of a song by name", async () => {
+  const catalog = [
+    sheet("a", "Hajný je lesa pán", "Zdeněk Svěrák", { featuredIn: "Ať žijí duchové!" }),
+    sheet("b", "Pramen zdraví", "Zdeněk Svěrák", { featuredIn: "Ať žijí duchové!" }),
+    sheet("c", "Š-Š-Šepotá", "Zuzana Norisová", { featuredIn: "Rebelové", originalSong: "Sugar Town" }),
+    sheet("d", "Sugar Town", "Nancy Sinatra"),
+    sheet("e", "Duch doby", "Někdo"),
+    sheet("f", "We Are One", "Cam Clarke", { featuredIn: "The Lion King II" }),
+    sheet("g", "Can You Feel the Love Tonight", "Elton John", { featuredIn: "The Lion King" }),
+  ];
+  const film = ["Hajný je lesa pán", "Pramen zdraví"];
+  expect((await displayed(catalog, "Ať žijí duchové!")).titles).toEqual(film);
+  expect((await displayed(catalog, "at ziji duchove")).titles).toEqual(film);
+  expect((await displayed(catalog, "duchov")).titles).toEqual(expect.arrayContaining(film));
+  expect((await displayed(catalog, "The Lion King")).titles).toEqual(["Can You Feel the Love Tonight", "We Are One"]);
+  // The original comes first.
+  expect((await displayed(catalog, "Sugar Town")).titles).toEqual(["Sugar Town", "Š-Š-Šepotá"]);
+});
+
 it("lists our own songs before imported ones that match equally well", async () => {
   const imported: Partial<SongDataApi> = {
     externalSource: { sourceId: "cifraclub", originalContent: "", url: "https://example.com" },

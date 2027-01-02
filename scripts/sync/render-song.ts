@@ -3,7 +3,7 @@ import { formatChordpro } from "../../src/lib/formatChordpro";
 import { SongData } from "../../src/lib/songData";
 
 type SnapshotSheet = Pick<SongVersionDB,
-  "songId" | "title" | "artist" | "key" | "createdAt" | "updatedAt" | "startMelody" |
+  "songId" | "title" | "artist" | "tags" | "featuredIn" | "originalSong" | "key" | "createdAt" | "updatedAt" | "startMelody" |
   "language" | "tempo" | "timeSignature" | "capo" | "range" | "chordpro"
 >;
 
@@ -15,6 +15,9 @@ export function renderSnapshotSheet(
     id: version.songId,
     title: version.title || "Unknown",
     artist: version.artist || "Unknown",
+    tags: version.tags || undefined,
+    featuredIn: version.featuredIn || undefined,
+    originalSong: version.originalSong || undefined,
     key: version.key || undefined,
     createdAt: version.createdAt,
     updatedAt: version.updatedAt,

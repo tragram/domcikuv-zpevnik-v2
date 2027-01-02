@@ -6,7 +6,8 @@ import type {
   SongDataApi,
 } from "src/lib/contracts/api-types";
 import type { ExternalSearchResult } from "src/lib/contracts/external-search-schema";
-import { metadataDirectives } from "src/lib/chordpro";
+import { isRepeatedField, metadataDirectives } from "src/lib/chordpro";
+import { splitList } from "src/lib/text-list";
 import { songBaseId, to_ascii } from "src/lib/song-ids";
 import type { SongSourceId } from "src/lib/contracts/song-sources";
 
@@ -75,7 +76,14 @@ export class SongData {
   archivePreviousOnPublish?: boolean;
   makeOfficialOnPublish?: boolean;
   title: string;
+  /** Several names are joined, see formatArtists. */
   artist: string;
+  /** Joined ids, see parseTags. */
+  tags?: string;
+  /** Name of the film, show or game that the song is from. */
+  featuredIn?: string;
+  /** Title of the song that this one is a translation of. */
+  originalSong?: string;
   key?: Key;
   createdAt: Date;
   updatedAt: Date;
@@ -132,6 +140,9 @@ export class SongData {
     this.makeOfficialOnPublish = songFromDB.makeOfficialOnPublish;
     this.title = songFromDB.title;
     this.artist = songFromDB.artist;
+    this.tags = songFromDB.tags || undefined;
+    this.featuredIn = songFromDB.featuredIn || undefined;
+    this.originalSong = songFromDB.originalSong || undefined;
     this.key = this.parseKey(songFromDB.key);
     this.createdAt = new Date(songFromDB.createdAt);
     this.updatedAt = new Date(songFromDB.updatedAt);
@@ -222,7 +233,7 @@ export class SongData {
   }
 
   get ascii_artist(): string {
-    return to_ascii(this.artist);
+    return to_ascii(splitList(this.artist).join(" "));
   }
 
   get title_for_search(): string {
@@ -334,6 +345,9 @@ export class SongData {
       makeOfficialOnPublish: this.makeOfficialOnPublish,
       title: this.title,
       artist: this.artist,
+      tags: this.tags,
+      featuredIn: this.featuredIn,
+      originalSong: this.originalSong,
       key: this.key?.toString(),
       createdAt: this.createdAt,
       updatedAt: this.updatedAt,
@@ -357,7 +371,8 @@ export class SongData {
 
   toChordpro(): string {
     const preamble = Object.entries(metadataDirectives)
-      .map(([name, field]) => [name, this[field]] as const)
+      .flatMap(([name, field]) =>
+        (isRepeatedField(field) ? splitList(this[field] ?? "") : [this[field]]).map((value) => [name, value] as const))
       .filter(([, value]) => value != null && value !== "")
       .map(([name, value]) => `{${name}: ${value}}`);
 

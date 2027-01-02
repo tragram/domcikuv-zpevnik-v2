@@ -62,7 +62,7 @@ import {
 
 /** What a person can edit; the rest of the state only describes the opened version. */
 const EDITED_FIELDS = [
-  "title", "artist", "language", "chordpro", "label", "description", "key", "capo",
+  "title", "artist", "tags", "featuredIn", "originalSong", "language", "chordpro", "label", "description", "key", "capo",
   "range", "startMelody", "tempo", "timeSignature", "youtubeId",
 ] as const satisfies readonly (keyof EditorState)[];
 

@@ -11,7 +11,7 @@ import { applyPush, planPush, readEdit } from "./push-sheets";
 
 const OLD = "[C]Hello world";
 const NEW = "[C]Hello\n[G]world";
-const edit = { file: "songs/song/v1.pro", versionId: "v", revision: 1, before: OLD, after: NEW };
+const edit = { file: "songs/song/v1.pro", versionId: "v", revision: 1, changes: { chordpro: NEW } };
 const past = new Date("2026-01-01T00:00:00Z");
 
 let sqlite: DatabaseSync;
@@ -22,7 +22,7 @@ beforeEach(async () => {
   sqlite = new DatabaseSync(":memory:");
   sqlite.exec(versionHistoryFixture);
   sqlite.exec(songIllustrationFixture);
-  for (const name of ["0008_sturdy_morgan_stark", "0009_living_snowbird", "0012_unique_import_copies", "0018_time_signature", "0019_songbook_changes"])
+  for (const name of ["0008_sturdy_morgan_stark", "0009_living_snowbird", "0012_unique_import_copies", "0018_time_signature", "0019_songbook_changes", "0020_song_tags", "0021_song_origins"])
     sqlite.exec(readFileSync(`drizzle/${name}.sql`, "utf8"));
   db = drizzle(async (query, params, method) => {
     const statement = sqlite.prepare(query);
@@ -41,9 +41,22 @@ describe("readEdit", () => {
   const manifest = "songId: song\nofficial: v1\nprompts: []\nversions:\n  v1:\n    id: v\n    createdAt: '2026-01-01T00:00:00.000Z'\n    updatedAt: '2026-01-01T00:00:00.000Z'\n    revision: 1\n";
   const header = (key: string) => `{title: Song}\n{artist: Artist}\n{key: ${key}}\n\n`;
 
-  it("takes only the words and chords, whatever the line endings", () => {
+  it("takes the words and chords, whatever the line endings, but not the other headers", () => {
     const read = readEdit(edit.file, header("C") + OLD, (header("G") + NEW).replaceAll("\n", "\r\n"), manifest);
     expect(read).toEqual({ edit, warnings: [], headers: ["key"] });
+  });
+
+  it("takes repeated artists, tags, the film and the original", () => {
+    const tagged = header("C").replace("{artist: Artist}", "{artist: Artist}\n{artist: Other}\n{tag: folk}\n{tag: musical}\n{featuredIn: Rebelové}\n{originalSong: Sugar Town}");
+    const read = readEdit(edit.file, header("C") + OLD, tagged + OLD, manifest);
+    expect(read).toEqual({
+      edit: { ...edit, changes: { artist: "Artist; Other", tags: "musical; folk", featuredIn: "Rebelové", originalSong: "Sugar Town" } }, warnings: [], headers: [],
+    });
+  });
+
+  it("reports an unknown tag", () => {
+    const tagged = header("C").replace("{key", "{tag: rock}\n{key");
+    expect(readEdit(edit.file, header("C") + OLD, tagged + OLD, manifest).warnings).toEqual(["Unknown tag: rock"]);
   });
 
   it("reports an empty sheet", () => {
@@ -75,6 +88,23 @@ describe("pushing sheets", () => {
     expect((await planPush(db, [edit])).writes).toHaveLength(1);
     await reviseVersion(db, await version(), { chordpro: "[D]Edited" }, "owner");
     expect(await planPush(db, [edit])).toMatchObject({ writes: [], skipped: [{ reason: "edited in the DB since the export" }] });
+  });
+
+  it("writes artists and tags, and skips only edits of the same field", async () => {
+    const tagged = { ...edit, changes: { artist: "Artist; Other", tags: "folk" } };
+    await reviseVersion(db, await version(), { chordpro: "[D]Edited" }, "owner");
+    expect(await applyPush(db, await planPush(db, [tagged]), "admin")).toBe(1);
+    expect(await version()).toMatchObject({ artist: "Artist; Other", tags: "folk", chordpro: "[D]Edited", revision: 3 });
+    expect((await planPush(db, [tagged])).done).toHaveLength(1);
+    await reviseVersion(db, await version(), { tags: "musical" }, "owner");
+    expect((await planPush(db, [tagged])).skipped).toHaveLength(1);
+  });
+
+  it("adds tags to a sheet whose words were pushed earlier", async () => {
+    await applyPush(db, await planPush(db, [edit]), "admin");
+    const tagged = { ...edit, changes: { chordpro: NEW, tags: "folk" } };
+    expect(await applyPush(db, await planPush(db, [tagged]), "admin")).toBe(1);
+    expect(await version()).toMatchObject({ chordpro: NEW, tags: "folk", revision: 3 });
   });
 
   it("stops if the sheet is edited after the plan was made", async () => {

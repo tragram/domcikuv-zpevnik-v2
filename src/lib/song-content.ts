@@ -1,6 +1,9 @@
 export const songContentFields = [
   "title",
   "artist",
+  "tags",
+  "featuredIn",
+  "originalSong",
   "chordpro",
   "key",
   "language",
@@ -20,6 +23,9 @@ export const songContentLabels: Record<
 > = {
   title: "Title",
   artist: "Artist",
+  tags: "Tags",
+  featuredIn: "Film or show",
+  originalSong: "Original song",
   chordpro: "Sheet",
   key: "Key",
   language: "Language",

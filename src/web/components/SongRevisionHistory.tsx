@@ -23,7 +23,7 @@ import {
 } from "~/services/version-service";
 import { songContentFields } from "src/lib/song-content";
 import { errorMessage } from "~/lib/error-message";
-import { songContentLabelMessages } from "~/lib/song-content-labels";
+import { formatSongContent, songContentLabelMessages } from "~/lib/song-content-labels";
 import { versionStatusLabel } from "~/features/SongView/utils/versionDetails";
 import type { SongData } from "src/lib/songData";
 
@@ -178,11 +178,11 @@ export function SongRevisionHistory({
                                 </dt>
                                 <dd>
                                   <del className="text-destructive">
-                                    {String(previous[key] ?? t`Empty`)}
+                                    {formatSongContent(key, previous[key]) ?? t`Empty`}
                                   </del>
                                   {" → "}
                                   <ins className="text-success no-underline">
-                                    {String(revision.content[key] ?? t`Empty`)}
+                                    {formatSongContent(key, revision.content[key]) ?? t`Empty`}
                                   </ins>
                                 </dd>
                               </div>
@@ -207,7 +207,7 @@ export function SongRevisionHistory({
                               <dt className="text-muted-foreground">
                                 {i18n._(songContentLabelMessages[key])}
                               </dt>
-                              <dd>{String(revision.content[key] ?? "—")}</dd>
+                              <dd>{formatSongContent(key, revision.content[key]) ?? "—"}</dd>
                             </div>
                           ))}
                       </dl>

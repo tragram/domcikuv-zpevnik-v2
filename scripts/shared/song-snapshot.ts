@@ -1,4 +1,5 @@
-import { metadataDirectives } from "../../src/lib/chordpro";
+import { isRepeatedField, metadataDirectives } from "../../src/lib/chordpro";
+import { joinList } from "../../src/lib/text-list";
 import { isValidYoutubeId } from "../../src/lib/youtube";
 import { z } from "zod";
 
@@ -87,6 +88,9 @@ export function assignSnapshotVersions(versions: SnapshotVersion[], previous: Re
   return { versions: active, reserved: Object.keys(reserved).length ? reserved : undefined };
 }
 
+/** Headers with one line per value, joined as in the database. */
+const repeatable = new Set(Object.entries(metadataDirectives)
+  .filter(([, field]) => isRepeatedField(field)).map(([name]) => name));
 const headers = new Set([...Object.keys(metadataDirectives),
   "createdAt", "updatedAt", "illustrationId", "promptId"]);
 export function parseSnapshotSheet(content: string) {
@@ -98,7 +102,8 @@ export function parseSnapshotSheet(content: string) {
     if (!trimmed) { bodyStart++; continue; }
     const match = trimmed.match(/^\{([^:]+):\s*(.+)\}$/);
     if (!match || !headers.has(match[1])) break;
-    metadata[match[1]] = match[2].trim();
+    const [, name, value] = match;
+    metadata[name] = repeatable.has(name) ? joinList([metadata[name] ?? "", value]) : value.trim();
     bodyStart++;
   }
   if (!metadata.title || !metadata.artist) throw new Error("Missing title or artist");

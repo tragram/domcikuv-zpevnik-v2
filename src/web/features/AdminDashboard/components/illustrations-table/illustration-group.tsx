@@ -1,3 +1,4 @@
+import { formatArtists } from "src/lib/artists";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouteContext } from "@tanstack/react-router";
 import { ChevronDown, ChevronRight, Plus } from "lucide-react";
@@ -145,9 +146,9 @@ export function SongIllustrationsGroup({
               </div>
               <p
                 className="text-sm text-muted-foreground truncate"
-                title={song.artist}
+                title={formatArtists(song.artist)}
               >
-                {song.artist}
+                {formatArtists(song.artist)}
               </p>
             </div>
 
