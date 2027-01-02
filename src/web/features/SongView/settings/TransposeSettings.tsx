@@ -39,11 +39,11 @@ export const KeyRow: React.FC<KeyProps> = ({
   const keyNames = useKeyNames(effectiveKey);
   return (
     <FancySwitch
-      options={keyNames.map((label, value) => ({ label, value }))}
+      options={keyNames.map((label, value) => ({ label, value, icon: <span className="size-9"><KeyIcon name={label} /></span> }))}
       selectedOption={soundingKeyIndex}
       setSelectedOption={setSoundingKeyIndex}
-      // The names of minor keys are longer, and the row should fit in the same space.
-      optionClassName={effectiveKey?.mode === KeyMode.Minor ? "px-2" : undefined}
+      labelClassName="hidden"
+      optionClassName="px-0.5"
     >
       <SwitchAction
         onClick={resetKeyAndCapo}
