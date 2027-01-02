@@ -137,6 +137,25 @@ it.each(["bile klavesy vypsana fixa", "Vypsaná fixa Bílé klávesy"])("finds a
   expect((await displayed(catalog, query)).titles).toEqual(["Bílé klávesy"]);
 });
 
+it("lists our own songs before imported ones that match equally well", async () => {
+  const imported: Partial<SongDataApi> = {
+    externalSource: { sourceId: "cifraclub", originalContent: "", url: "https://example.com" },
+  };
+  const catalog = [
+    sheet("a", "Sametová", "Žlutý pes", imported),
+    sheet("b", "Náhodou vlastní píseň s dlouhým názvem", "Žlutý pes; Někdo"),
+    sheet("c", "Hallelujah", "Jeff Buckley", imported),
+    sheet("d", "Hallelujah", "Leonard Cohen"),
+    sheet("e", "Hallelujah I Love Her So", "Ray Charles"),
+    sheet("f", "Akvarel", "Někdo", { ...imported, tags: "fairy-tale" }),
+    sheet("g", "Zvonky", "Někdo", { tags: "fairy-tale" }),
+  ];
+  expect((await displayed(catalog, "Žlutý pes")).titles).toEqual(["Náhodou vlastní píseň s dlouhým názvem", "Sametová"]);
+  // An imported song with exactly this title is still a better match than a longer title.
+  expect((await displayed(catalog, "hallelujah")).songs.map((song) => song.id)).toEqual(["d", "c", "e"]);
+  expect((await displayed(catalog, "pohádka")).titles).toEqual(["Zvonky", "Akvarel"]);
+});
+
 it("counts the songs that would be listed without the filters", async () => {
   const catalog = [
     sheet("a", "Wonderwall", "Žlutý pes", { language: "english" }),
