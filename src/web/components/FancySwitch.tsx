@@ -20,7 +20,16 @@ interface FancySwitchProps<T extends string | number> {
 }
 
 const EASING = "cubic-bezier(0.23, 1, 0.32, 1)";
-const afterSlide = cn("before:transition-[left,right,border-radius] before:duration-0 before:delay-500");
+// The background is cut at the end where the pill is, once the pill has arrived. Each end
+// delays only its own edge: the one that the pill leaves has to be whole again at once.
+const cutLeft = cn(
+  "before:left-5 before:rounded-l-none starting:before:left-0 starting:before:rounded-full",
+  "before:transition-[left,border-top-left-radius,border-bottom-left-radius] before:duration-0 before:delay-500",
+);
+const cutRight = cn(
+  "before:right-5 before:rounded-r-none starting:before:right-0 starting:before:rounded-full",
+  "before:transition-[right,border-top-right-radius,border-bottom-right-radius] before:duration-0 before:delay-500",
+);
 
 /** Slides the pill to its place from `left`, where it had `width`. */
 function slidePill(pill: HTMLElement, left: number, width: number) {
@@ -96,10 +105,10 @@ export default function FancySwitch<T extends string | number>({
       className={cn(
         "relative isolate flex h-10 w-fit select-none rounded-full text-sm font-bold text-control-foreground",
         // The background. Not under a pill at the end, where it would show as a thin line
-        // along the curve; the delay keeps it there until the pill has arrived.
+        // along the curve.
         "before:absolute before:inset-0 before:-z-10 before:rounded-full before:bg-control",
-        selectedOption === options[0]?.value && cn("before:left-5 before:rounded-l-none starting:before:left-0 starting:before:rounded-full", afterSlide),
-        !children && selectedOption === options[options.length - 1]?.value && cn("before:right-5 before:rounded-r-none starting:before:right-0 starting:before:rounded-full", afterSlide),
+        selectedOption === options[0]?.value && cutLeft,
+        !children && selectedOption === options[options.length - 1]?.value && cutRight,
         controlFrame,
       )}
       onClickCapture={() => {
