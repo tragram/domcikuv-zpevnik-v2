@@ -16,7 +16,7 @@ jak má správně [Ami]vypadat,
 [D]že má malý prsa, krátký vlasy,
 [D7]prostě že nic není [G]akorát,
 
-do výšky jí chybí osm čísel
+Do výšky jí chybí osm čísel
 a pět kolem [G7]pasu přebý[C]vá,
 [D]v katalogu plavek ať se na bikiny
 [D7]radši vůbec [G]nedívá.
@@ -49,7 +49,7 @@ který jednomu z nich [Ami]nepatřil,
 [D]neudělal dvě stě třicet,
 [D7]i kdybys mu šlapal na krk ze všech [G]sil,
 
-obyčejná městská linka
+Obyčejná městská linka
 od dvou kafí přes kino na plovárnu,
 ona by prý chtěla synka,
 on že za komančů sloužil v Komárnu.
@@ -61,7 +61,7 @@ a přišel večer, ruce se jim [Ami]potkaly
 [D]a zapomněli na kila a na mejkap,
 [D7]na poršata a na [G]svaly,
 
-jak to potom bylo dál,
+Jak to potom bylo dál,
 to v žádném magazínu už se nepíše,
 on ji nejspíš miloval
 a jeli spolu na výlet do Dobříše.

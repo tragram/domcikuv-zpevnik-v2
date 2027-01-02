@@ -18,7 +18,7 @@ a [F]taky v něm hraje muž s [D]tamburínou
 [Am]nějak se [C]roze[G]hrál
 a [F]vyčaroval klauna s [D]trampolínou
 
-[Am]dal mi [C]kočičí [G]oči
+[Am]Dal mi [C]kočičí [G]oči
 a [F]po stole se roztekly [D]ciferníky
 [F]nemohlo to jen tak [D]skončit
 [F]nemohlo to jen tak skončit asi [G]ne
@@ -31,7 +31,7 @@ a [F]málokdo to [Am]chápe
 že je [C]někde něco [G]nade mnou
 a [F]klaun pro to [Am]skáče
 
-zařvat, [C]běžet, letět, [G]obejmout
+Zařvat, [C]běžet, letět, [G]obejmout
 a [F]málokdo to [Am]chápe
 že je [C]někde něco [G]nade mnou
 {end_of_chorus}
@@ -49,7 +49,7 @@ a [F]taky v něm hraje muž s [D]tamburínou
 [Am]zahání [C]cizí [G]hlas
 [F]co říkal z kouta [D]jsem u tebe doma
 
-[Am]dal mi [C]kočičí [G]oči
+[Am]Dal mi [C]kočičí [G]oči
 a [F]po stole se roztekly [D]ciferníky
 [F]nemohlo to jen tak [D]skončit
 [F]nemohlo to jen tak skončit asi [G]ne
@@ -62,7 +62,7 @@ a [F]málokdo to [Am]chápe
 že je [C]někde něco [G]nade mnou
 a [F]klaun pro to [Am]skáče
 
-zařvat, [C]běžet, letět, [G]obejmout
+Zařvat, [C]běžet, letět, [G]obejmout
 a [F]málokdo to [Am]chápe
 že je [C]někde něco [G]nade mnou
 a [F]klaun pro to [Am]skáče.[C]

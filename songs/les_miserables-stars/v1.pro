@@ -1,8 +1,5 @@
 {title: Stars}
 {artist: Philip Quast}
-{tag: musical}
-{tag: film}
-{featuredIn: Les Misérables}
 {key: C}
 {capo: 0}
 {tempo: 63}

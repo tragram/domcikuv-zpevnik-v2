@@ -1,8 +1,5 @@
 {title: Ferda Mravenec}
 {artist: Večerníček}
-{tag: fairy-tale}
-{tag: theme-tune}
-{featuredIn: Ferda Mravenec}
 {key: G}
 {capo: 0}
 {tempo: 124}

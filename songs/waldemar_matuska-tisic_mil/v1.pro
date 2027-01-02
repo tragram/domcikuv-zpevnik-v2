@@ -1,7 +1,5 @@
 {title: Tisíc mil}
 {artist: Waldemar Matuška}
-{tag: translation}
-{originalSong: 500 Miles}
 {key: G}
 {capo: 0}
 {tempo: 117}

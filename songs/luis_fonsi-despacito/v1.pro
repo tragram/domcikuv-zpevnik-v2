@@ -1,6 +1,5 @@
 {title: Despacito}
-{artist: Luis Fonsi}
-{artist: Daddy Yankee}
+{artist: Luis Fonsi; Daddy Yankee}
 {key: Em}
 {capo: 0}
 {tempo: 89}

@@ -4,8 +4,8 @@ versions:
   v1:
     id: vypsana_fixa-trampolina_1783702804403
     createdAt: '2026-07-10T17:00:04.000Z'
-    updatedAt: '2026-12-23T14:12:17.000Z'
-    revision: 5
+    updatedAt: '2027-01-01T16:30:35.000Z'
+    revision: 6
     youtubeId: JEDx2dCSMro
 prompts:
   - id: vypsana_fixa-trampolina_gpt-5.4-mini_v7

@@ -4,15 +4,15 @@ versions:
   v1:
     id: simon_garfunkel-scarborough_fair_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:02:07.000Z'
-    revision: 2
+    updatedAt: '2027-01-02T10:19:59.000Z'
+    revision: 3
     youtubeId: '-Jj4s9I-53g'
   v2:
     id: simon_garfunkel-scarborough_fair_ver.2_1790887167566
     label: buržoázní
     createdAt: '2026-10-01T20:39:27.000Z'
-    updatedAt: '2026-12-14T01:47:21.000Z'
-    revision: 5
+    updatedAt: '2027-01-02T10:20:00.000Z'
+    revision: 7
     youtubeId: '-Jj4s9I-53g'
 prompts:
   - id: simon_garfunkel-scarborough_fair_gpt-4o-mini_v1

@@ -4,8 +4,8 @@ versions:
   v1:
     id: ivan_mladek-zkratky_1744581600000
     createdAt: '2025-04-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:30.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:29:51.000Z'
+    revision: 3
     youtubeId: q9cpNIiGVSk
 prompts:
   - id: ivan_mladek-zkratky_gpt-4o-mini_v2

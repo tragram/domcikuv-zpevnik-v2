@@ -1,9 +1,5 @@
 {title: Statistika}
-{artist: Zdeněk Svěrák}
-{artist: Jaroslav Uhlíř}
-{tag: fairy-tale}
-{tag: film}
-{featuredIn: Princové jsou na draka}
+{artist: Zdeněk Svěrák; Jaroslav Uhlíř}
 {key: C}
 {capo: 0}
 {tempo: 91}

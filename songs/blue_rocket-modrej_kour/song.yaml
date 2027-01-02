@@ -4,8 +4,8 @@ versions:
   v1:
     id: blue_rocket-modrej_kour_1785403706309
     createdAt: '2026-07-30T09:28:26.000Z'
-    updatedAt: '2026-12-26T13:45:06.000Z'
-    revision: 4
+    updatedAt: '2027-01-01T16:29:38.000Z'
+    revision: 5
     youtubeId: jpIyaxY1WZc
 prompts:
   - id: blue_rocket-modrej_kour_gpt-5.4-mini_v7

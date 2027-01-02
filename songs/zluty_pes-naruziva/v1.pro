@@ -9,10 +9,8 @@
 {illustrationId: zluty_pes-naruziva_gemini-3.5-flash-lite_v9_nano-banana-2}
 {promptId: zluty_pes-naruziva_gemini-3.5-flash-lite_v9}
 
-{start_of_interlude}
-{start_of_strumming 4/4}
-𝄆 [Ab]d [A]u d u 𝄇 (3x) [A]
-{end_of_strumming}
+{start_of_interlude 4/4}
+𝄆 [D]D u d u 𝄇
 {end_of_interlude}
 
 {start_of_verse}
@@ -34,7 +32,9 @@ a [G]nekouká, co kolem [D]lítá,
 [G]tak, jak to umí a jak se jí to líbí. [A]
 {end_of_chorus}
 
-{interlude}
+{start_of_interlude 4/4}
+𝄆 [Ab]D [A]u d u 𝄇 (3x) [A]
+{end_of_interlude}
 
 {start_of_verse}
 [D]Vo jiný věci už nemám zá[G]jem,
@@ -50,7 +50,9 @@ vo[G]na to vidí taky [A]tak.
 
 {chorus}
 
-{interlude}
+{start_of_interlude 4/4}
+𝄆 [Ab]D [A]u d u 𝄇 (3x) [A]
+{end_of_interlude}
 
 {start_of_interlude}
 [D]

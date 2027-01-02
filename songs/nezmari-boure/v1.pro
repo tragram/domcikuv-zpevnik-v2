@@ -67,7 +67,7 @@ maják [Bb7maj]bílým světlem varuje
 já [Dmi]mám [B]přečkat bouře [Ami]čas
 ano Pane
 
-já [Dmi]chci v [B]bouři vytr[Ami]vat
+Já [Dmi]chci v [B]bouři vytr[Ami]vat
 s tebou Pane
 já [Dmi]chci v [B]bouři vytr[Ami]vat
 s tebou vytr[Dmi]vat.

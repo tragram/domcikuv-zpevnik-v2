@@ -1,9 +1,5 @@
 {title: Královské reggae}
-{artist: Iva Janžurová}
-{artist: Jan Čenský}
-{artist: Jiří Krampol}
-{tag: fairy-tale}
-{tag: film}
+{artist: Iva Janžurová; Jan Čenský; Jiří Krampol}
 {key: D}
 {capo: 0}
 {tempo: 80}

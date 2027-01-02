@@ -4,8 +4,8 @@ versions:
   v1:
     id: jaromir_nohavica-jdou_po_mne_jdou_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:32.000Z'
-    revision: 4
+    updatedAt: '2027-01-01T16:29:53.000Z'
+    revision: 5
     youtubeId: lkAHxN4VUuI
 prompts:
   - id: jaromir_nohavica-jdou_po_mne_jdou_gpt-4o-mini_v1

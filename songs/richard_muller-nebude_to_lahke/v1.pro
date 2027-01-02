@@ -53,7 +53,7 @@ a [Am]márne sa [G]snažím zachovať [Fmaj7]kľud.
 {end_of_verse}
 
 {start_of_variant: replace_last_n_lines: 2}
-[G]nemožeš ma [F]vymeniť ako [G]rúž.
+[G]Nemožeš ma [F]vymeniť ako [G]rúž.
 {end_of_variant}
 
 {chorus}
@@ -69,7 +69,7 @@ a [Am]márne sa [G]snažím zachovať [Fmaj7]kľud.
 {end_of_bridge}
 
 {start_of_variant: replace_last_n_lines: 2}
-[G]nemožeš ma [F]vymeniť ako [G]rúž.
+[G]Nemožeš ma [F]vymeniť ako [G]rúž.
 {end_of_variant}
 
 {chorus}

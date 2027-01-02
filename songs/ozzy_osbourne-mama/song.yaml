@@ -4,8 +4,8 @@ versions:
   v1:
     id: ozzy_osbourne-mama_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:02:00.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:30:19.000Z'
+    revision: 3
     youtubeId: K0siYUjV9UM
 prompts:
   - id: ozzy_osbourne-mama_gpt-4o-mini_v1

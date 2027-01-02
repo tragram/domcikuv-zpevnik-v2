@@ -4,8 +4,8 @@ versions:
   v1:
     id: johnny_cashnin-hurt_1520982000000
     createdAt: '2018-03-13T23:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:38.000Z'
-    revision: 2
+    updatedAt: '2027-01-02T10:19:54.000Z'
+    revision: 3
     youtubeId: 8AHCfZTRGiI
 prompts:
   - id: johnny_cashnin-hurt_gpt-4o-mini_v1

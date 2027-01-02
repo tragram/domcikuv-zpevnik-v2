@@ -1,6 +1,5 @@
 {title: Lajla Tóv}
-{artist: Zuzana Navarová}
-{artist: KOA}
+{artist: Zuzana Navarová; KOA}
 {key: D}
 {capo: 0}
 {tempo: 125}

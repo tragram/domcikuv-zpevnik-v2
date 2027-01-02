@@ -1,6 +1,5 @@
 {title: Jolene}
-{artist: Dolly Parton}
-{artist: Miley Cyrus}
+{artist: Dolly Parton; Miley Cyrus}
 {key: Dm}
 {capo: 0}
 {tempo: 106}
@@ -62,7 +61,7 @@ Jo[Dm]lene
 {end_of_verse}
 
 {start_of_variant: replace_last_line}
-[Am]even though you [Dm]can
+[Am]Even though you [Dm]can
 {end_of_variant}
 
 {chorus}

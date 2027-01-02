@@ -1,7 +1,5 @@
 {title: Život je krásný}
 {artist: Kryštof}
-{tag: film}
-{featuredIn: Gump – jsme dvojka}
 {capo: 0}
 {tempo: 156}
 {language: czech}

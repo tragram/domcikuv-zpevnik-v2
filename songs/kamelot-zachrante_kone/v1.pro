@@ -15,7 +15,7 @@
 když hořela stáj, [Ami7]příteli,
 [C]věř mi, koně [D]pláčou, poví[G]dám, [C7][H7]
 
-[Emi]to byla půlnoc,
+[Emi]To byla půlnoc,
 v tom křik o pomoc, už [Ami7]letěly
 [C]hejna kohou[H7]tů, a bůhví [Emi]kam
 {end_of_verse}
@@ -26,7 +26,7 @@ v tom křik o pomoc, už [Ami7]letěly
 [G]žil jsem jen pro ně,
 [Hmi]bránil je nejvíc[C]krát,
 
-než přišla [Ami]chvíle,
+Než přišla [Ami]chvíle,
 kdy hřívy [C]bílé
 pročesal [Ami]plamen,
 spálil na [H7]troud [D7]
@@ -37,7 +37,7 @@ spálil na [H7]troud [D7]
 a v plamenech kraj už [Ami7]nedýchal,
 já [C]viděl, jak to [D]hříbě [G]umírá, [C7][H7]
 
-[Emi]klisna u něj
+[Emi]Klisna u něj
 a smuteční děj se [Ami7]odbývá,
 [C]jak tiše pláče, [H7]oči při[Emi]vírá
 {end_of_verse}

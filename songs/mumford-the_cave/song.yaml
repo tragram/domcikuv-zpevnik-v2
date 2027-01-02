@@ -4,8 +4,8 @@ versions:
   v1:
     id: 1a36a596-c905-4936-aecc-6a01ff53f466
     createdAt: '2026-12-13T23:52:58.000Z'
-    updatedAt: '2026-12-30T15:24:51.000Z'
-    revision: 2
+    updatedAt: '2027-01-02T10:19:58.000Z'
+    revision: 4
     youtubeId: fNy8llTLvuA
 prompts:
   - id: mumford-the_cave_gemini-3.5-flash-lite_v9

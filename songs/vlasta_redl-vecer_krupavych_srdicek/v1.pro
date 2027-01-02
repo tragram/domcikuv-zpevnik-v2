@@ -16,7 +16,7 @@ na [D9]talířku [H7]křupky,
 [Em]musel jsem se zasmát tomu,
 [Gm6]co má [Asus4]být [A7]dál,[A]
 
-[D]ta křupavá srdíčka
+[D]Ta křupavá srdíčka
 a [D9]zapálená [H7]svíčka
 mi [Em]prozradily, že zas nejde o víc
 než o [Asus4]zaběhaný [A]ri[D]tuál.
@@ -28,7 +28,7 @@ a sklenku [C]vína na dobrou [D]noc,
 k tomu pár [G]vět o tom,
 jak [Cmaj7]vzácný jsem host[D],
 
-tak to má [G]být,
+Tak to má [G]být,
 když tma [Cmaj7]nad městem
 převezme [Cm]moc
 a chce se [Hm]žít,
@@ -41,7 +41,7 @@ a [D9]pytlík na [H7]tabák,
 [Em]dopil jsem a vstal,
 že bude [Gm6]líp to dnes [Asus4]vzdát,[A7][A]
 
-a tys' mi [D]sáhla dlaní na čelo,
+A tys' mi [D]sáhla dlaní na čelo,
 v tu chvíli [D9]moc ti to [H7]slušelo
 a na[Em]víc venku trochu pršelo,
 a tak jsem [A7]zůstal, a [D]rád.
@@ -53,7 +53,7 @@ chtít [C]víc, než dá se [D]dát,
 to není [G]fér,
 hrát podle [Cmaj7]vlastních pravi[D]del,
 
-to není [G]fér,
+To není [G]fér,
 chtít jít, [Cmaj7]když je čas [Cm]spát
 a chce se [Hm]létat,
 [Em]létat [Am]i [D7]bez kří[G]del.
@@ -65,7 +65,7 @@ a chce se [Hm]létat,
 [Em]hle, nekonečno ze dvou malých
 [Gm6]vypečených [Asus4]nul,[A7][A]
 
-a ty jsi [D]bez váhání sáhla jen
+A ty jsi [D]bez váhání sáhla jen
 a špičku [D9]dovnitř [H7]otočila ven
 a vzniklo [Em]srdce z malých srdíček,
 a já [A7]ho rychle [D]propíchnul.

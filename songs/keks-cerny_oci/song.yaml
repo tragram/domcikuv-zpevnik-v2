@@ -4,8 +4,8 @@ versions:
   v1:
     id: d829933a-85be-47d8-8bf4-174b961df608
     createdAt: '2026-12-22T14:17:19.000Z'
-    updatedAt: '2026-12-24T14:43:18.000Z'
-    revision: 4
+    updatedAt: '2027-01-01T16:30:05.000Z'
+    revision: 5
     youtubeId: 3OdGWaiCbMo
 prompts:
   - id: keks-cerny_oci_gemini-3.5-flash-lite_v9

@@ -4,8 +4,8 @@ versions:
   v1:
     id: a754030b-71b1-4d70-972e-1dc3d18d7018
     createdAt: '2026-12-29T11:57:55.000Z'
-    updatedAt: '2026-12-29T11:59:54.000Z'
-    revision: 2
+    updatedAt: '2027-01-02T10:19:52.000Z'
+    revision: 4
     youtubeId: l_1xi_znRak
 prompts:
   - id: jelen_jiri_pavlica_hradistan-miluji_te_gemini-3.5-flash-lite_v9

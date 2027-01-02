@@ -4,8 +4,8 @@ versions:
   v1:
     id: sum_41-pieces_1778852497000
     createdAt: '2026-05-15T13:41:37.000Z'
-    updatedAt: '2026-12-23T12:02:26.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:30:27.000Z'
+    revision: 3
     youtubeId: By7ctqcWxyM
 prompts:
   - id: sum_41-pieces_gpt-5.4-mini_v7

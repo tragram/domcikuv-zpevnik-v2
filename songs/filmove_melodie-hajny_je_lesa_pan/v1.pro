@@ -1,9 +1,5 @@
 {title: Hajný je lesa pán}
-{artist: Zdeněk Svěrák}
-{artist: Jaroslav Uhlíř}
-{tag: film}
-{tag: fairy-tale}
-{featuredIn: Ať žijí duchové!}
+{artist: Zdeněk Svěrák; Jaroslav Uhlíř}
 {key: D}
 {capo: 2}
 {tempo: 141}

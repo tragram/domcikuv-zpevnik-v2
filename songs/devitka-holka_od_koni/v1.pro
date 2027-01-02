@@ -16,7 +16,7 @@ svobodu [A]větru na tvá[C]řích,
 možná jsem [Ami]zapomněla něco ti [Hmi]říct,
 a najednou je [Emi]pozdě,
 
-pro lásku koní, krásu všedních dnů
+Pro lásku koní, krásu všedních dnů
 na kontě [A]mám zase jeden [C]hřích,
 pozdě se [G]omlouvat, že ublížit
 [C]nechci ani jednomu z [Hmi]nás. [H7]
@@ -28,7 +28,7 @@ chci [D]dohonit slunce, když [C]zapadá,
 písničku [Ami]kolejí, který se tam
 [D/F#]někde v dálce snad setka[G]jí, [H7]
 
-chci tiše [Emi]zpívat a hrát
+Chci tiše [Emi]zpívat a hrát
 jenom [D]pro ně,
 než prach na ni [C]napadá
 a [Hmi]zapomenout,
@@ -48,7 +48,7 @@ a do těch [A]snů se mi připlé[C]tá
 i vůně [Ami]potu a zkosenejch [Hmi]trav,
 a pak se tiše vytrá[Emi]cíš,
 
-stejně po dnech krátkejch vteřin štěstí,
+Stejně po dnech krátkejch vteřin štěstí,
 po nocích [A]hlídám tele[C]fon,
 a krabice na [G]sny pro hloupý
 [C]holky ne[Hmi]zvoní. [H7]

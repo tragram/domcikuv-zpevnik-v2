@@ -4,8 +4,8 @@ versions:
   v1:
     id: jezek_voskovec_werich-stene_1481670000000
     createdAt: '2016-12-13T23:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:36.000Z'
-    revision: 2
+    updatedAt: '2027-01-02T10:19:53.000Z'
+    revision: 4
     youtubeId: 3C4c8l0RjCU
 prompts:
   - id: jezek_voskovec_werich-stene_gpt-4o-mini_v1

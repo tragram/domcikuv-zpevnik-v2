@@ -1,6 +1,5 @@
 {title: Cesta}
-{artist: Kryštof}
-{artist: Tomáš Klus}
+{artist: Kryštof; Tomáš Klus}
 {key: C}
 {capo: 5}
 {tempo: 57}

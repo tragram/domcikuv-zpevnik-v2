@@ -4,8 +4,8 @@ versions:
   v1:
     id: noah_and_the_whale-2_atoms_in_a_molecule_1581634800000
     createdAt: '2020-02-13T23:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:58.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:30:18.000Z'
+    revision: 3
     youtubeId: BF-F_lrMUJ8
 prompts:
   - id: noah_and_the_whale-2_atoms_in_a_molecule_gpt-4o-mini_v1

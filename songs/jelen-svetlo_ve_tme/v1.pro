@@ -18,7 +18,7 @@ budou myslet, že jsem [G]chcíp.
 Utečeme [C]spolu někam,
 kde nám bude [G]líp,
 
-utečeme [C]spolu někam,
+Utečeme [C]spolu někam,
 kde nás nechaj [G]žít. [D]
 Jak budem [Am]chtít.
 {end_of_verse}
@@ -29,7 +29,7 @@ vždyť já jenom tvrdě [G]spal,
 Přece bych tě [C]tady
 samotnou nene[G]chal,
 
-přece bych tě [C]tady
+Přece bych tě [C]tady
 nenechal samot[G]nou, [D]
 toulat se [Am]tmou
 {end_of_verse}
@@ -62,7 +62,7 @@ kvůli otis[G]kům,
 na pobřeží [C]ve Francii
 koupíme si [G]dům,
 
-na pobřeží [C]ve Francii
+Na pobřeží [C]ve Francii
 koupíme si [G]hrad, [D]
 a půjdeme [Am]spát
 {end_of_verse}

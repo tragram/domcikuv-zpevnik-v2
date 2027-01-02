@@ -1,0 +1,28 @@
+songId: keks-vis
+official: v1
+versions:
+  v1:
+    id: f7b5e9c7-c976-4273-9b0b-1b4f40d556df
+    createdAt: '2026-12-22T17:11:52.000Z'
+    updatedAt: '2027-01-01T14:22:09.000Z'
+    revision: 3
+    youtubeId: 8eAwWpW4exg
+prompts:
+  - id: keks-vis_gemini-3.5-flash-lite_v9
+    songId: keks-vis
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      A bittersweet indie-pop album cover illustration featuring a young
+      bohemian couple walking hand-in-hand down a dusty Czech village path at
+      golden hour. The girl wears simple worn-out canvas shoes and a rustic
+      dress, looking up dreamily. Warm, nostalgic cinematic lighting with lens
+      flare. Medium: Textured gouache and digital illustration, cozy and
+      intimate mood, legible at thumbnail size, no text.
+    createdAt: 2027-01-01T14:22:12.000Z
+    updatedAt: 2027-01-01T14:22:12.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798813340000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

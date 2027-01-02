@@ -1,9 +1,5 @@
 {title: I'll Make a Man out of You}
 {artist: Donny Osmond}
-{tag: fairy-tale}
-{tag: musical}
-{tag: film}
-{featuredIn: Mulan}
 {key: C}
 {capo: 3}
 {tempo: 119}

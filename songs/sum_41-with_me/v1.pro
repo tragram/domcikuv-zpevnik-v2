@@ -99,7 +99,7 @@ with[C#m]out [A]you
 {chorus}
 
 {start_of_variant: replace_last_line}
-that I [A]won't let go[E]...
+That I [A]won't let go[E]...
 {end_of_variant}
 
 {chorus}

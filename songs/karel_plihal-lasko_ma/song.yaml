@@ -4,8 +4,8 @@ versions:
   v1:
     id: karel_plihal-lasko_ma_1774986742814
     createdAt: '2026-03-31T19:52:22.000Z'
-    updatedAt: '2026-12-23T12:02:25.000Z'
-    revision: 6
+    updatedAt: '2027-01-02T10:19:54.000Z'
+    revision: 8
     youtubeId: EJlY1M65Xao
 prompts:
   - id: karel_plihal-lasko_ma_gpt-5-mini_v4

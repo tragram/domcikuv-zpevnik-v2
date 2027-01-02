@@ -119,12 +119,12 @@ ve [H]sbírce zvadlejch [A]růží,
 Bože [G]zastav čas,
 ráno [F]začíná,
 
-marně [G]vzpomínáš,
+Marně [G]vzpomínáš,
 chtělas [E]na pár chvil
 vzít [H]do nebe a [A]dál,
 v růžích [G]usínáš,
 
-jsem [F]noční duch, ne [D]král,
+Jsem [F]noční duch, ne [D]král,
 jsem [G]noční duch, ne [D]král,
 jsem [F]noční duch a [G]netopír,
 ne [D]král-la-la-la-lau.

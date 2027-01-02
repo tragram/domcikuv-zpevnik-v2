@@ -14,7 +14,7 @@
 jako skříň, co naplat,
 když [Ami]k tomu ráda jím,
 
-ráda jím, co naplat,
+Ráda jím, co naplat,
 o [D]liposukci vím,
 dobře vím, však za plat,
 [G]si život osladím, osladím.
@@ -26,7 +26,7 @@ no to je síla,
 [Am]prý zase přibírám,
 málo se hlídám,
 
-[D]prostě si trsám, trsám,
+[D]Prostě si trsám, trsám,
 až vzduchem lítaj prsa,
 [G]kašlu vám na půst,
 vždyť ženský má být kus.
@@ -38,7 +38,7 @@ labyrintem Tesca,
 [Am]hledám svý XXL,
 všude jen S-ka,
 
-[D]a míjím tyčky, tyčky,
+[D]A míjím tyčky, tyčky,
 samý bulimičky,
 [G]zhubněte si na kost,
 ale já mám toho dost.

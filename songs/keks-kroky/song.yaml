@@ -1,0 +1,30 @@
+songId: keks-kroky
+official: v1
+versions:
+  v1:
+    id: d4697084-b85e-4fab-b446-35b6b68ea5dd
+    createdAt: '2026-12-13T11:17:29.000Z'
+    updatedAt: '2027-01-01T15:18:35.000Z'
+    revision: 4
+    youtubeId: E4rwS9zlHOk
+prompts:
+  - id: keks-kroky_gemini-3.5-flash-lite_v9
+    songId: keks-kroky
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Cinematic dark fantasy 3D render. A solitary, slightly comical cloaked
+      figure walking down a narrow, mysterious cobblestone alley at night. Eerie
+      long shadows are cast along the glowing brick walls by a single, distant
+      flickering streetlamp. Wisps of fog curl around the figure's feet, and
+      faint, translucent footsteps glow faintly on the ground ahead, symbolizing
+      unseen watchers. Moody, atmospheric lighting with deep blues and
+      contrasting warm amber glow, capturing a mix of suspense and whimsical
+      mystery. Clean composition, legible at small sizes.
+    createdAt: 2027-01-01T15:18:37.000Z
+    updatedAt: 2027-01-01T15:18:37.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798816726000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

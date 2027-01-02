@@ -1,7 +1,5 @@
 {title: Vinaři}
 {artist: Chinaski}
-{tag: theme-tune}
-{featuredIn: Vinaři}
 {key: A}
 {capo: 0}
 {tempo: 130}

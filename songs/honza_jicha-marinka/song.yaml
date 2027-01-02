@@ -4,8 +4,8 @@ versions:
   v1:
     id: honza_jicha-marinka_1531519200000
     createdAt: '2018-07-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:27.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:29:50.000Z'
+    revision: 3
     youtubeId: bYMLvprxYEA
 prompts:
   - id: honza_jicha-marinka_gpt-4o-mini_v1

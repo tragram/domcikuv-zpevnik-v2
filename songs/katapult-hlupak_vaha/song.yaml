@@ -4,8 +4,8 @@ versions:
   v1:
     id: 03d30e25-89f5-4b87-b810-496db97a4655
     createdAt: '2026-12-21T14:09:25.000Z'
-    updatedAt: '2026-12-24T13:54:34.000Z'
-    revision: 3
+    updatedAt: '2027-01-01T17:19:58.000Z'
+    revision: 4
     youtubeId: P3QOEGvUIqo
 prompts:
   - id: katapult-hlupak_vaha_gemini-3.5-flash-lite_v9

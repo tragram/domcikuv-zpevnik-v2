@@ -1,7 +1,5 @@
 {title: Miluji tě}
-{artist: Jelen}
-{artist: Jiří Pavlica}
-{artist: Hradišťan}
+{artist: Jelen; Jiří Pavlica; Hradišťan}
 {key: F}
 {capo: 0}
 {tempo: 68}
@@ -38,7 +36,7 @@ a tak [Dm]na křídlech holu[B]bic
 [F]posílám k nebi [C]přání,
 co ti [Dm]sám nemůžu [B]říct,
 
-než [F]můj zvon dovyzvá[C]ní,
+Než [F]můj zvon dovyzvá[C]ní,
 [Dm]ať tě tam [B]svatí,
 [Dm]ať tě tam [C]svatí
 [F]než přijdu [B]za tebou
@@ -71,7 +69,7 @@ a tak [Dm]na křídlech holu[B]bic
 [F]posílám k nebi [C]přání,
 co ti [Dm]sám nemůžu [B]říct, 𝄇
 
-než [F]můj zvon dovyzvá[C]ní,
+Než [F]můj zvon dovyzvá[C]ní,
 [Dm]ať tě tam [B]svatí,
 [Dm]ať tě tam [C]svatí
 [F]než přijdu [B]za tebou

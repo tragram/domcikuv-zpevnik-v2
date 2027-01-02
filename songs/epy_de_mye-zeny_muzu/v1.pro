@@ -83,7 +83,7 @@ a [D]nadávat už i [A]na sebe
 co [Hmi]ještě [F#mi]všechno
 [G]musí [F#mi]snést ...
 
-[D]ženy mužů [G]létavých
+[D]Ženy mužů [G]létavých
 [D]ženy mužů [A]lezoucích
 [D]ženy mužů [G]statečných
 [D]ženy mužů [A]domácích. [D]

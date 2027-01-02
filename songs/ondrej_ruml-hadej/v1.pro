@@ -1,8 +1,5 @@
 {title: Hádej}
 {artist: Ondřej Ruml}
-{tag: fairy-tale}
-{tag: film}
-{featuredIn: Dvanáct měsíčků}
 {key: C}
 {capo: 0}
 {tempo: 70}

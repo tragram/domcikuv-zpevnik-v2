@@ -58,7 +58,7 @@ prdět si ve [E]vaně
 Kvůli tvé [Hm]pověsti
 porvat [D]se v hospodě
 
-nosit ti [A]lekníny,
+Nosit ti [A]lekníny,
 vrtat ti [E]police.
 Jsme časem [Hm]kalený
 šrouby a [D]matice

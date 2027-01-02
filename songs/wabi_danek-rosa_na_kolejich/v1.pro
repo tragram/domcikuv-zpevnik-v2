@@ -26,7 +26,7 @@ ať [G6]vidíš kousek [C]světa,
 vzít do dlaně [F6]dálku
 [G6]zase jednou [C]zkus,
 
-telegrafní [F6]dráty
+Telegrafní [F6]dráty
 [G6]hrajou ti už [C]léta
 to nekonečně [F6]dlou[F#6]hý
 [G6]mono[F#6]tón[F6]ní [C]blues

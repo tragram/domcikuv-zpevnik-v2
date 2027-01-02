@@ -4,8 +4,8 @@ versions:
   v1:
     id: divokej_bill-jaro_1783876535834
     createdAt: '2026-07-12T17:15:35.000Z'
-    updatedAt: '2026-12-23T14:12:21.000Z'
-    revision: 3
+    updatedAt: '2027-01-01T16:29:43.000Z'
+    revision: 4
     youtubeId: aOjvh3f4wew
 prompts:
   - id: divokej_bill-jaro_gpt-5.4-mini_v7

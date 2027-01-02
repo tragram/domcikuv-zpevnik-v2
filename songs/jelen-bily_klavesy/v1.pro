@@ -50,7 +50,7 @@ na čem tu zále[F#m]ží [E]
 {end_of_bridge}
 
 {start_of_variant: replace_last_line}
-že život nás [A]neděsí! (áá-[D]áá)
+Že život nás [A]neděsí! (áá-[D]áá)
 {end_of_variant}
 
 {chorus}

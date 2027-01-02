@@ -4,8 +4,8 @@ versions:
   v1:
     id: mulan-ill_make_a_man_out_of_you_1439503200000
     createdAt: '2015-08-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:55.000Z'
-    revision: 2
+    updatedAt: '2027-01-02T10:19:58.000Z'
+    revision: 4
     youtubeId: vGfJeW_CcFY
 prompts:
   - id: mulan-ill_make_a_man_out_of_you_gpt-4o-mini_v1

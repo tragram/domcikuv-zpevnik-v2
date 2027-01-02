@@ -4,8 +4,8 @@ versions:
   v1:
     id: honza_jicha-dezinfekce_1520982000000
     createdAt: '2018-03-13T23:00:00.000Z'
-    updatedAt: '2026-12-26T13:45:02.000Z'
-    revision: 3
+    updatedAt: '2027-01-01T16:29:49.000Z'
+    revision: 4
     youtubeId: 1ZkeYmTXTsM
 prompts:
   - id: honza_jicha-dezinfekce_gpt-4o-mini_v1

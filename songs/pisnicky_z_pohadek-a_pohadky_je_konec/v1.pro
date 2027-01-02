@@ -1,7 +1,5 @@
 {title: A pohádky je konec}
-{artist: Lucie Bílá}
-{artist: Kamil Střihavka}
-{tag: fairy-tale}
+{artist: Lucie Bílá; Kamil Střihavka}
 {key: A}
 {capo: 0}
 {tempo: 69}

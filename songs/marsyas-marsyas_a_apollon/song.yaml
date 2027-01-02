@@ -4,8 +4,8 @@ versions:
   v1:
     id: marsyas-marsyas_a_apollon_1783535257029
     createdAt: '2026-07-08T18:27:37.000Z'
-    updatedAt: '2026-12-23T14:12:16.000Z'
-    revision: 5
+    updatedAt: '2027-01-01T16:30:11.000Z'
+    revision: 6
     youtubeId: RYoVp8mV_8E
 prompts:
   - id: marsyas-marsyas_a_apollon_gpt-5.4-mini_v7

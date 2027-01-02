@@ -30,7 +30,7 @@
 [Ami]tvé oči jsou tak blízko,
 [Emi]já ti nabízím,
 
-nabí[F]zím toulá[G]ní,
+Nabí[F]zím toulá[G]ní,
 poslou[F]chej volá[G]ní.
 Tohle je [C]ráj, tohle je [Ami]ráj,
 tohle je [F]ráj, tohle je [G]rá-á-áj.

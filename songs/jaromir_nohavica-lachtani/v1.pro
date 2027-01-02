@@ -21,7 +21,7 @@
 jeli [C]vlakem, metrem, lodí a pak [F]tramvají [C]
 a teď [Ami]u kina Vesmír [G]lachtají, [C]
 
-[G]lachtaní úspory [C]dali dohro[G]mady,
+[G]Lachtaní úspory [C]dali dohro[G]mady,
 [G]koupili si lístky [C]do první [G]řady,
 [C]táta lachtan řekl: "Nebudem [F]třít [C]bídu"
 a [Ami]pro každého koupil pytlík [G]arašidů. [C]
@@ -35,7 +35,7 @@ a [Ami]pro každého koupil pytlík [G]arašidů. [C]
 jeli [C]těšili se, jak bude [F]veselo, [C]
 když [Ami]zazněl gong a v sále se [G]setmělo, [C]
 
-[G]co to ale vidí jejich [C]lachtaní zraky:
+[G]Co to ale vidí jejich [C]lachtaní zraky:
 [G]sníh a mráz a [C]sněhové [G]mraky,
 [C]pro veliký úspěch změna [F]progra[C]mu,
 dnes [Ami]dáváme film ze života [G]lachtanů, [C]ó.
@@ -49,7 +49,7 @@ dnes [Ami]dáváme film ze života [G]lachtanů, [C]ó.
 "Proto [C]jsem se netrmácel [F]přes celý [C]svět,
 abych [Ami]tady v kině mrznul jako [G]turecký [C]med,
 
-[G]tady zima, doma zima, [C]všude jen chlad,
+[G]Tady zima, doma zima, [C]všude jen chlad,
 [G]kde má chudák lachtan [C]relaxo[G]vat?"
 [C]Nedivte se té lachtaní [F]rodi[C]ně,
 že pak [Ami]rozšlapala arašidy [G]po kině, [C]jé.

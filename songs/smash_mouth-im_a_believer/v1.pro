@@ -1,7 +1,5 @@
 {title: I'm A Believer}
 {artist: Smash Mouth}
-{tag: film}
-{featuredIn: Shrek}
 {key: G}
 {capo: 11}
 {tempo: 83}

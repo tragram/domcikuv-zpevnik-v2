@@ -4,8 +4,8 @@ versions:
   v1:
     id: nightwork-maja_1442181600000
     createdAt: '2015-09-13T22:00:00.000Z'
-    updatedAt: '2026-12-26T13:45:05.000Z'
-    revision: 5
+    updatedAt: '2027-01-01T16:30:18.000Z'
+    revision: 6
     youtubeId: G9-mYBYBrXE
 prompts:
   - id: nightwork-maja_gpt-4o-mini_v1

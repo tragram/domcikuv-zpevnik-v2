@@ -81,6 +81,6 @@ máš [G]těžký srdce a mokrý řasy
 [Em]když vycházíš ze dveří
 tak [D]sama tomu nevěříš
 
-𝄆 [G]ó-ó-ó-nenech se! [Em]ó-ó-óó[D] 𝄇
+𝄆 [G]Ó-ó-ó-nenech se! [Em]ó-ó-óó[D] 𝄇
 [G][C][G][C][G]
 {end_of_chorus}

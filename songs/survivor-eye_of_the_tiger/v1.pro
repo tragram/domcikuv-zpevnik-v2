@@ -1,7 +1,5 @@
 {title: Eye Of The Tiger}
 {artist: Survivor}
-{tag: film}
-{featuredIn: Rocky III}
 {key: Hm}
 {capo: 0}
 {tempo: 109}

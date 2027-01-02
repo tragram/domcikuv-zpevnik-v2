@@ -1,6 +1,5 @@
 {title: Gorale}
 {artist: Čechomor}
-{tag: folk}
 {key: D}
 {capo: 0}
 {tempo: 192}

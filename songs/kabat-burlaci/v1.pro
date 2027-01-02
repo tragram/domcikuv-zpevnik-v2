@@ -36,7 +36,7 @@ Nebe je [D]temný a mnohem [Emi]níž,
 jen vlků [C]dávnej chorál z [G]hor,
 a já tu [D]marně hledám [Emi]skrýš,
 
-když cesta [C]rovná se nám [G]ztrácí,
+Když cesta [C]rovná se nám [G]ztrácí,
 lidi jsou [D]andělé a nebo [Emi]draci
 a každej [C]dobrej skutek sílu [G]vrací,
 no tak jen [D]otoč se a podí[Emi]vej,

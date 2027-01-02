@@ -1,7 +1,5 @@
 {title: Ještě jedno kafe}
 {artist: Druhá tráva}
-{tag: translation}
-{originalSong: One More Cup of Coffee}
 {key: Am}
 {capo: 0}
 {tempo: 81}

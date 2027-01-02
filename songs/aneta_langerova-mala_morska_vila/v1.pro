@@ -27,7 +27,7 @@ celá se [Emi7]proměním, celá se [Gmaj7]proměním
 [D]odpouš[Emi]tím ti [G]zas
 jsem dotyk [A]mořských [Hmi]řas [A]
 
-co [G]před bouří tě [A]ochrání
+Co [G]před bouří tě [A]ochrání
 [D]do snů ti [F#mi]tiše zpívám
 [G]jak sama [A]často [Hmi]usí[A]nám [Gmaj7]
 [Gmaj7]neslyšíš moje přání [Hm][D][Hm]
@@ -48,7 +48,7 @@ celá se [Emi7]proměním celá se [Gmaj7]proměním
 [D]odpouš[Emi]tím ti [G]zas
 jsem dotyk [A]mořských [Hmi]řas [A]
 
-co [G]před bouří tě [A]ochrání
+Co [G]před bouří tě [A]ochrání
 [D]do snů ti [F#mi]tiše zpívám
 [G]jak sama [A]často [Hmi]usí[A]nám [Gmaj7]jééé[A]
 [D]odpouš[Emi]tím ti [G]zas [A]jéé[Hmi]é [A][Gmaj7]jééé [A]

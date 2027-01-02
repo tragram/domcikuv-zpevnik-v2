@@ -1,7 +1,5 @@
 {title: Štěně}
-{artist: Jaroslav Ježek}
-{artist: Jiří Voskovec}
-{artist: Jan Werich}
+{artist: Jaroslav Ježek; Jiří Voskovec; Jan Werich}
 {key: C}
 {capo: 0}
 {tempo: 115}

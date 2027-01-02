@@ -4,8 +4,8 @@ versions:
   v1:
     id: jeff_dunham-jingle_bombs_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:35.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:29:56.000Z'
+    revision: 3
     youtubeId: pH1Zaef7XXA
 prompts:
   - id: jeff_dunham-jingle_bombs_gpt-4o-mini_v1

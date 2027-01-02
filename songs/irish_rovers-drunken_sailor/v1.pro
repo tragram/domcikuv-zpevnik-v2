@@ -1,6 +1,5 @@
 {title: Drunken Sailor}
 {artist: Irish Rovers}
-{tag: folk}
 {key: Dm}
 {capo: 0}
 {tempo: 121}

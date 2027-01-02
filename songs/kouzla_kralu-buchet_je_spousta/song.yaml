@@ -4,8 +4,8 @@ versions:
   v1:
     id: kouzla_kralu-buchet_je_spousta_1744581600000
     createdAt: '2025-04-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:47.000Z'
-    revision: 3
+    updatedAt: '2027-01-02T10:19:55.000Z'
+    revision: 5
     youtubeId: 0yZVeKRTg50
 prompts:
   - id: kouzla_kralu-buchet_je_spousta_gpt-4o-mini_v2

@@ -4,8 +4,8 @@ versions:
   v1:
     id: 8a1768a6-af91-4f4a-99d3-94b18e459f8a
     createdAt: '2026-12-29T15:53:59.000Z'
-    updatedAt: '2026-12-29T17:18:16.000Z'
-    revision: 3
+    updatedAt: '2027-01-02T10:19:54.000Z'
+    revision: 5
     youtubeId: 43Lw_QlsfBg
 prompts:
   - id: katerina_marie_ticha-tancime_spolu_gemini-3.5-flash-lite_v9

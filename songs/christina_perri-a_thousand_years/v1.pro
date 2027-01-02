@@ -1,7 +1,5 @@
 {title: A Thousand Years}
 {artist: Christina Perri}
-{tag: film}
-{featuredIn: Twilight}
 {key: G}
 {capo: 3}
 {tempo: 139}

@@ -1,8 +1,5 @@
 {title: Jednou mi fotr povídá}
 {artist: Jan Kalousek}
-{tag: musical}
-{tag: film}
-{featuredIn: Šakalí léta}
 {key: A}
 {capo: 0}
 {tempo: 94}
@@ -31,7 +28,7 @@ Já [E7]šel, šel dál, baby,
 já [E7]šel, šel dál, baby,
 a [D7]furt jen tancoval,
 
-na [A7]každý divný hranici,
+Na [A7]každý divný hranici,
 na [D7]policejní stanici
 [E7]hrál jsem jenom
 rock'n'roll for [A7]you.
@@ -70,7 +67,7 @@ a [E7]do mě vždycky pustí silnej [A7]proud.
 {end_of_verse}
 
 {start_of_variant: append_content}
-[E7]hrál jsem jenom
+[E7]Hrál jsem jenom
 rock'n'roll for [A7]you.
 {end_of_variant}
 

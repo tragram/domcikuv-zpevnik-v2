@@ -1,0 +1,28 @@
+songId: michal_prokop_framus-bitva_o_karluv_most
+official: v1
+versions:
+  v1:
+    id: 53cd5629-1036-443a-9400-bed02f67c109
+    createdAt: '2026-12-12T16:48:38.000Z'
+    updatedAt: '2027-01-01T16:23:47.000Z'
+    revision: 3
+    youtubeId: IBYd9B4rBNo
+prompts:
+  - id: michal_prokop_framus-bitva_o_karluv_most_gemini-3.5-flash-lite_v9
+    songId: michal_prokop_framus-bitva_o_karluv_most
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Stylized anime illustration. A bohemian hippie girl with very long blonde
+      hair down to her waist stands on the historic Charles Bridge in Prague
+      during a bright summer day. Around her, baroque stone statues watch over.
+      She has a playful, seductive expression, holding a golden key, while
+      tourists mill about in the background. Cinematic warm sunlight casting
+      long shadows, vibrant colors, detailed line art with expressive textures.
+    createdAt: 2027-01-01T16:23:51.000Z
+    updatedAt: 2027-01-01T16:23:51.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798820639000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

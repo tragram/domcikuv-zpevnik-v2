@@ -1,9 +1,5 @@
 {title: Let It Go}
 {artist: Idina Menzel}
-{tag: fairy-tale}
-{tag: musical}
-{tag: film}
-{featuredIn: Frozen}
 {key: Em}
 {capo: 3}
 {tempo: 137}

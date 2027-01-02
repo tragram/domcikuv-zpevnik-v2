@@ -19,7 +19,7 @@ bílá sluneční [Am]záře,
 horko a sváteční [E7]šaty,
 vřava a zpocený [Am]tváře,
 
-vím, co se bude [E7]dít,
+Vím, co se bude [E7]dít,
 býk už se v ohradě [Am]vzpíná,
 kdo chce, ten může [E7]jít,
 já si dám sklenici [Am]vína.
@@ -41,7 +41,7 @@ mnohá se ve mně [Am]zhlídla,
 oči jako dvě [E7]studny,
 vlasy jak havraní [Am]křídla,
 
-dobře vím, co zname[E7]ná
+Dobře vím, co zname[E7]ná
 pád do nástrah dívčího [Am]klína,
 někdo má pletky [E7]rád,
 já si dám sklenici [Am]vína.
@@ -55,7 +55,7 @@ já si dám sklenici [Am]vína.
 mantily, sváteční [E7]šaty,
 oči jako dvě [Am]studny,
 
-zmoudřel jsem stranou od [E7]lidí,
+Zmoudřel jsem stranou od [E7]lidí,
 jsem jak ta zahrada [Am]stinná
 kdo chce, ať mi závi[E7]dí,
 já si dám sklenici [Am]vína.

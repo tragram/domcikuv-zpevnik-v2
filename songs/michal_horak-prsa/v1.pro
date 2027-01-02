@@ -112,7 +112,7 @@ ale [E7]vždy, když to zkusím, [A7]pohled se stočí.
 [G]Odpověď daj, [Gdim7]proč muži maj,
 [D]zrovna takhle [H7]velké dlaně,
 
-[G]jenom mezi [Gm]druhým
+[G]Jenom mezi [Gm]druhým
 a [D]dvanáctým [H7]rokem,
 [E7]jdou v životě [A7]chlapa prsa trochu bokem.
 [G]Není [Gdim]žádná [D/A]lest,

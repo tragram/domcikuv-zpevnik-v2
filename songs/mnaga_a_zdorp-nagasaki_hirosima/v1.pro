@@ -16,7 +16,7 @@
 [G]z takový [D]lásky -
 [C]většinou [D]nezbyde [Emi]nic,
 
-[C]z takový [G]lásky -
+[C]Z takový [G]lásky -
 [C]jsou kruhy [G]pod oči[D]ma
 a dvě - [G]spálený [D]srdce –
 [C]Nagasaki, [D]Hirošima. [G][D][C][D]
@@ -28,7 +28,7 @@ a dvě - [G]spálený [D]srdce –
 [G]tam, kde je [D]láska,
 [C]tam je všechno [D]dovole[Emi]né,
 
-[C]a tam, kde [G]není,
+[C]A tam, kde [G]není,
 [C]tam mě to [G]nezají[D]má,
 jó, dvě [G]spálený [D]srdce –
 [C]Nagasaki, [D]Hirošima. [G][D][C][D]
@@ -40,7 +40,7 @@ jó, dvě [G]spálený [D]srdce –
 [G]jablka z [D]ráje
 [C]bejvala [D]jedovatá, [Emi]
 
-jenže! - [C]hezky jsi [G]hřála,
+Jenže! - [C]hezky jsi [G]hřála,
 [C]když mi někdy [G]byla zi[D]ma,
 jó, dvě [G]spálený [D]srdce –
 [C]Nagasaki, [D]Hirošima. [G][D][C][D]

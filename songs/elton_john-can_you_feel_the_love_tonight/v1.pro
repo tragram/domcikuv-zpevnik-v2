@@ -1,9 +1,5 @@
 {title: Can You Feel The Love Tonight}
 {artist: Elton John}
-{tag: musical}
-{tag: fairy-tale}
-{tag: film}
-{featuredIn: The Lion King}
 {key: G}
 {capo: 0}
 {tempo: 65}

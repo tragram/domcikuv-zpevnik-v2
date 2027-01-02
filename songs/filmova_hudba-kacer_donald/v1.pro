@@ -1,10 +1,5 @@
 {title: Kačer Donald}
-{artist: Vilém Čok}
-{artist: Ota Balage}
-{artist: Kamil Střihavka}
-{tag: theme-tune}
-{tag: fairy-tale}
-{featuredIn: Kačeří příběhy}
+{artist: Vilém Čok; Ota Balage; Kamil Střihavka}
 {key: D}
 {capo: 7}
 {tempo: 88}
@@ -44,6 +39,6 @@ z [G]téhlete [A]říše
 [E]Kačer, úú,
 [C]přináší sem [D]kouzelnou zem
 [E]Kačer, úú,
-[C]Na tváře smích ti [D]právě vpích 
+[C]Na tváře smích ti [D]právě vpích
 pan [E]Kačer, uú.
 {end_of_chorus}

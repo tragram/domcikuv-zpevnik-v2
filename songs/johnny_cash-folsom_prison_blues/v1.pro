@@ -28,7 +28,7 @@ my mama told me son
 always be a good boy
 [E7]don't ever play with gun
 
-but I [A7]shot a man in Reno
+But I [A7]shot a man in Reno
 just to watch him [E]die
 when I [H7]hear that whistle blowing
 I hang my head and [E]cry.
@@ -40,7 +40,7 @@ from a fancy dining car
 they're prob'ly drinkin' coffee
 [E7]and smoking big cigars
 
-well I [A7]know I had it comin'
+Well I [A7]know I had it comin'
 I know I can't be [E]free
 but those [H7]people keep a movin'
 and that's what tortures [E]me.

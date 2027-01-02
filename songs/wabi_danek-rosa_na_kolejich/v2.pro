@@ -29,7 +29,7 @@ Telegrafní [Dmi]dráty,
 to nekonečně [Dmi]dlou[Ebm]hý
 [Em]mono[Ebm]tón[Dm]ní [C]blues,
 
-[C]je ráno, je ráno, nohama [Dmi]stí[Ebm]ráš
+[C]Je ráno, je ráno, nohama [Dmi]stí[Ebm]ráš
 [Em]rosu na [Ebm]ko[Dm]le[C]jích.
 {end_of_chorus}
 

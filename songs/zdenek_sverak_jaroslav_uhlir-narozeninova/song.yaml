@@ -4,8 +4,8 @@ versions:
   v1:
     id: e708f781-ea01-42b6-8f13-873634b1c290
     createdAt: '2026-12-22T18:16:04.000Z'
-    updatedAt: '2026-12-24T13:43:55.000Z'
-    revision: 4
+    updatedAt: '2027-01-02T10:20:04.000Z'
+    revision: 5
     youtubeId: qyeIi_yNKyU
 prompts:
   - id: zdenek_sverak_jaroslav_uhlir-narozeninova_gemini-3.5-flash-lite_v9

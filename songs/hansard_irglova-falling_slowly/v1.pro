@@ -1,9 +1,5 @@
 {title: Falling Slowly}
-{artist: Glen Hansard}
-{artist: Markéta Irglová}
-{tag: musical}
-{tag: film}
-{featuredIn: Once}
+{artist: Glen Hansard; Markéta Irglová}
 {key: C}
 {capo: 3}
 {tempo: 70}

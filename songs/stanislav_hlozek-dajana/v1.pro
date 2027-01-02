@@ -1,7 +1,5 @@
 {title: Dajána}
 {artist: Stanislav Hložek}
-{tag: translation}
-{originalSong: Diana}
 {key: G}
 {capo: 3}
 {tempo: 142}

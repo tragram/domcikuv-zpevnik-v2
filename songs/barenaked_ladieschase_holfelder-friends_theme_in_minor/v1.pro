@@ -1,8 +1,5 @@
 {title: Friends Theme in Minor}
-{artist: The Rembrandts}
-{artist: Chase Holfelder}
-{tag: theme-tune}
-{featuredIn: Friends}
+{artist: The Rembrandts; Chase Holfelder}
 {key: Em}
 {capo: 0}
 {tempo: 67}

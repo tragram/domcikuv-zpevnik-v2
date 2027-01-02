@@ -4,14 +4,14 @@ versions:
   v1:
     id: smash_mouth-im_a_believer_1774993727077
     createdAt: '2026-03-31T21:48:47.000Z'
-    updatedAt: '2026-12-23T12:02:25.000Z'
-    revision: 4
+    updatedAt: '2027-01-02T10:20:00.000Z'
+    revision: 6
     youtubeId: 0mYBSayCsH0
   v2:
     id: smash_mouth-im_a_believer_1775507223747
     createdAt: '2026-04-06T20:27:03.000Z'
-    updatedAt: '2026-11-25T19:35:14.000Z'
-    revision: 2
+    updatedAt: '2027-01-02T10:20:00.000Z'
+    revision: 4
 prompts:
   - id: smash_mouth-im_a_believer_gpt-5-mini_v5
     songId: smash_mouth-im_a_believer

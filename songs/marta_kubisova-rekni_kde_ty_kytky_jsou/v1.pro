@@ -1,7 +1,5 @@
 {title: Řekni, kde ty kytky jsou}
 {artist: Marta Kubišová}
-{tag: translation}
-{originalSong: Where Have All the Flowers Gone}
 {key: G}
 {capo: 0}
 {tempo: 124}

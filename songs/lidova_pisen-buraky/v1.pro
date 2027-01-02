@@ -1,8 +1,5 @@
 {title: Buráky}
 {artist: Lidová píseň}
-{tag: folk}
-{tag: translation}
-{originalSong: Goober Peas}
 {key: D}
 {capo: 7}
 {tempo: 98}
@@ -19,17 +16,17 @@ a [C]zem jde do vál[G]ky
 v polích místo bavlny
 teď [A]rostou bodlá[D7]ky
 
-já [G]viděl v stínu u silnice
+Já [G]viděl v stínu u silnice
 [C]z jihu vojá[G]ky
 jak válejí se líně
 a [D7]louskaj´ burá[G]ky.
 {end_of_verse}
 
 {start_of_chorus}
-|: [G]Hej hou, hej hou, 
+𝄆 [G]Hej hou, hej hou,
 nač [C]chodit do [G]války
-je lepší doma sedět 
-a [A]louskat bu[D7]ráky :|
+je lepší doma sedět
+a [A]louskat bu[D7]ráky 𝄇
 {end_of_chorus}
 
 {start_of_verse}

@@ -1,7 +1,5 @@
 {title: Půlnoční}
 {artist: Václav Neckář}
-{tag: film}
-{featuredIn: Alois Nebel}
 {key: D}
 {capo: 3}
 {tempo: 90}
@@ -18,7 +16,7 @@ jedu přes [G]kopce, [A]
 [D]za okny padá, padá sníh,
 budou [G]Vánoce, [A]
 
-[D]chmury, trable, starosti,
+[D]Chmury, trable, starosti,
 nechal jsem ve [G]městě, [A]
 už [D]slyším lidi na půlnoční
 zpívat v kostele, [A]

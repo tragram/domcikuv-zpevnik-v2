@@ -1,9 +1,5 @@
 {title: Pramen zdraví}
-{artist: Zdeněk Svěrák}
-{artist: Jaroslav Uhlíř}
-{tag: film}
-{tag: fairy-tale}
-{featuredIn: Ať žijí duchové!}
+{artist: Zdeněk Svěrák; Jaroslav Uhlíř}
 {key: G}
 {capo: 5}
 {tempo: 108}

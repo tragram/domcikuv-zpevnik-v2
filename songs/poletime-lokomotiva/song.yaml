@@ -4,8 +4,8 @@ versions:
   v1:
     id: poletime-lokomotiva_1726264800000
     createdAt: '2024-09-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:02:04.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:30:23.000Z'
+    revision: 3
     youtubeId: iKpdb2ffNHE
 prompts:
   - id: poletime-lokomotiva_gpt-4o-mini_v1

@@ -4,8 +4,8 @@ versions:
   v1:
     id: stanislav_hlozek-dajana_1284415200000
     createdAt: '2010-09-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:02:08.000Z'
-    revision: 2
+    updatedAt: '2027-01-02T10:20:00.000Z'
+    revision: 4
     youtubeId: ncjbKb36_uQ
 prompts:
   - id: stanislav_hlozek-dajana_gpt-4o-mini_v1

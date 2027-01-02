@@ -15,7 +15,7 @@
 [Emi]stává se pro mě honey,
 když [Cadd9]dračí drápy tnou,
 
-[G]temnice tmavá vříská, [G/F#]bleskne tmou,
+[G]Temnice tmavá vříská, [G/F#]bleskne tmou,
 [Emi]mý vlasy loučí víská
 a [Cadd9]letí nad vodou
 {end_of_verse}
@@ -26,12 +26,12 @@ a [Cadd9]letí nad vodou
 [D]tvý voči v hlavě vídám,
 [Ami]je to všechno jedna velká síla,
 
-[Emi]jestli se vážně hodíš,
+[Emi]Jestli se vážně hodíš,
 [C]nevím nejdu spát,
 [D]na kolej kluky vodíš
 a [C]ráno se chceš brát,
 
-[Emi]jestli se ke mně hodíš,
+[Emi]Jestli se ke mně hodíš,
 [C]snad jdu k tobě spát,
 [D]s láskou se vůní brodíme,
 [C]postelový království
@@ -55,7 +55,7 @@ a [C]ráno se chceš brát,
 [Emi]až naše hvězda zhasne,
 [Cadd9]haudy haudy hej,
 
-[G]štěstím se lůza brodí [G/F#]neříkám,
+[G]Štěstím se lůza brodí [G/F#]neříkám,
 [Emi]hledá, pravdu rodí,
 [Cadd9]neví, nesvlíká se lásko
 {end_of_verse}

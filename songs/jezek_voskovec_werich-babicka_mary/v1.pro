@@ -1,7 +1,5 @@
 {title: Babička Mary}
-{artist: Jaroslav Ježek}
-{artist: Jiří Voskovec}
-{artist: Jan Werich}
+{artist: Jaroslav Ježek; Jiří Voskovec; Jan Werich}
 {key: Am}
 {capo: 4}
 {tempo: 71}

@@ -1,7 +1,5 @@
 {title: Perfect Day}
 {artist: Lou Reed}
-{tag: film}
-{featuredIn: Trainspotting}
 {key: Am}
 {capo: 2}
 {tempo: 150}

@@ -1,7 +1,5 @@
 {title: Dívka s perlami ve vlasech}
 {artist: Aleš Brichta}
-{tag: translation}
-{originalSong: Gyöngyhajú lány}
 {key: Am}
 {capo: 6}
 {tempo: 138}

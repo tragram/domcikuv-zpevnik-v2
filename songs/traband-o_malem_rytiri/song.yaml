@@ -4,8 +4,8 @@ versions:
   v1:
     id: traband-o_malem_rytiri_1780778229520
     createdAt: '2026-06-06T20:37:09.000Z'
-    updatedAt: '2026-12-23T14:12:16.000Z'
-    revision: 5
+    updatedAt: '2027-01-01T16:30:31.000Z'
+    revision: 6
     youtubeId: RIkyrvmWZtI
 prompts:
   - id: traband-o_malem_rytiri_gpt-5.4-mini_v7

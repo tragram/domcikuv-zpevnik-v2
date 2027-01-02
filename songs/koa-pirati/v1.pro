@@ -1,6 +1,5 @@
 {title: Piráti}
-{artist: Zuzana Navarová}
-{artist: KOA}
+{artist: Zuzana Navarová; KOA}
 {key: A}
 {capo: 0}
 {tempo: 188}

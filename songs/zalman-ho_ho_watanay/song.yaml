@@ -4,8 +4,8 @@ versions:
   v1:
     id: zalman-ho_ho_watanay_1775865538648
     createdAt: '2026-04-10T23:58:58.000Z'
-    updatedAt: '2026-12-23T14:12:14.000Z'
-    revision: 8
+    updatedAt: '2027-01-02T10:20:03.000Z'
+    revision: 9
     youtubeId: RDM6BuIssTo
 prompts:
   - id: zalman-ho_ho_watanay_gpt-5.4-mini_v7

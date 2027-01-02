@@ -50,7 +50,7 @@ a já to [C#m7]udělám,
 ty jsi můj snílek [F#mi]
 a život [D]flám
 
-ve[A]likej (velikej),
+Ve[A]likej (velikej),
 kde všechno mů[C#m7]žem mít,
 nic víc nemu[F#mi]síme,
 akorát [D]žít!!!
@@ -85,7 +85,7 @@ a já to [A]udělám,
 ty jsi můj [E]snílek
 a život [Hmi]flám
 
-velikej(veli[F#mi]kej),
+Velikej(veli[F#mi]kej),
 kde všechno mů[A]žem mít,
 nic víc nemu[E]síme,
 akorát [Hmi]žít!
@@ -97,7 +97,7 @@ a já to udě[C#m7]lám,
 ty jsi můj sní[F#mi]lek
 a život [D]flám
 
-ve[A]likej (velikej),
+Ve[A]likej (velikej),
 kde všechno mů[C#m7]žem mít,
 nic víc nemusí[F#mi]me,
 akorát [D]žít!!!

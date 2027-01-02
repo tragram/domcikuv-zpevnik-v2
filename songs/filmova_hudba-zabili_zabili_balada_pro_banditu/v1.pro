@@ -1,10 +1,5 @@
 {title: Zabili, zabili, balada pro banditu}
-{artist: Iva Bittová}
-{artist: Miroslav Donutil}
-{artist: Jan Svoboda}
-{tag: musical}
-{tag: film}
-{featuredIn: Balada pro banditu}
+{artist: Iva Bittová; Miroslav Donutil; Jan Svoboda}
 {key: D}
 {capo: 0}
 {tempo: 67}

@@ -18,7 +18,7 @@
 a [Dm7]ani dnes [F]nespočinu,
 [C][Emi][Dm7][G]
 
-[F]svatý [G]Medard, můj [C]patron,
+[F]Svatý [G]Medard, můj [C]patron,
 ťuká si na [Ami]če[G]lo,
 ale [F]dokud se [G]zpívá,
 [F]ještě se [G]neumřelo.
@@ -33,7 +33,7 @@ ale [F]dokud se [G]zpívá,
 [Dm7]a hlavu [F]pro písnič[C]ky,
 [Emi][Dm7][G]
 
-[F]ze školy [G]dobře vím,
+[F]Ze školy [G]dobře vím,
 [C]co by se dělat [Ami]mě[G]lo,
 ale [F]dokud se [G]zpívá,
 [F]ještě se [G]neumřelo.
@@ -48,7 +48,7 @@ ale [F]dokud se [G]zpívá,
 [Dm7]konec je v [F]nedohlednu,
 [C][Emi][Dm7][G]
 
-[F]za oknem [G]míhá se
+[F]Za oknem [G]míhá se
 [C]život jak lepo[Ami]re[G]lo,
 ale [F]dokud se [G]zpívá,
 [F]ještě se [G]neumřelo.
@@ -63,7 +63,7 @@ a [Dm7]stokrát [F]platil dra[C]ze,
 [Dm7]na housen[F]kové drá[C]ze,
 [Emi][Dm7][G]
 
-[F]i kdyby [G]supi se
+[F]I kdyby [G]supi se
 [C]slítali na mé [Ami]tě[G]lo,
 tak [F]dokud se [G]zpívá,
 [F]ještě se [G]neumřelo

@@ -1,7 +1,5 @@
 {title: Rains of Castamere}
 {artist: The National}
-{tag: film}
-{featuredIn: Game of Thrones}
 {key: Am}
 {capo: 0}
 {tempo: 95}

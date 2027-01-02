@@ -47,7 +47,7 @@ jenže ty [Emi]neposloucháš, [C]
 snad ani [G]nevidíš, [D]
 nebo spíš [Emi]nechceš vidět[C]
 
-a druhejm [G]závidíš [D]
+A druhejm [G]závidíš [D]
 a v očích [Emi]kapky slaný vody [C]
 zkus změnu, [G]uvidíš. [D]
 Pak [Emi]vítej do svobody[C]

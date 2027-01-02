@@ -1,7 +1,5 @@
 {title: Míle (Vítr to ví)}
 {artist: Waldemar Matuška}
-{tag: translation}
-{originalSong: Blowin' in the Wind}
 {key: G}
 {capo: 7}
 {tempo: 122}

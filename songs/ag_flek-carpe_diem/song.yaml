@@ -4,8 +4,8 @@ versions:
   v1:
     id: ag_flek-carpe_diem_1423868400000
     createdAt: '2015-02-13T23:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:11.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:29:36.000Z'
+    revision: 3
     youtubeId: gZHZOl8NCr4
 prompts:
   - id: ag_flek-carpe_diem_gpt-4o-mini_v1

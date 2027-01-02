@@ -16,7 +16,7 @@ V [D]botičkách z kozinky
 [D]vybírám zběsile
 [Hmi]pro tebe, Vasile, [G]miláčku, [A]
 
-[D]šičky už došily
+[D]Šičky už došily
 [Hmi]svatební košili z [G]batistu, [A]
 [Hmi]krmení zvěře je, když vrznou veřeje
 [Emi]a tys [F#]tu, a tys [Hmi]tu. [A7]
@@ -28,7 +28,7 @@ V [D]botičkách z kozinky
 [D]neseš mi křepelky,
 [Hmi]v botičkách Popelky, k [G]tobě jdu, [A]
 
-[D]na mojí košilce
+[D]Na mojí košilce
 [Hmi]šič z Košic vyšil "C" [G]zdvojené, [A]
 [Hmi]že nejsem komtesou, starosti moje jsou,
 [Emi]tvoje [F#]ne, tvoje [Hmi]ne. [A7]
@@ -40,7 +40,7 @@ V [D]botičkách z kozinky
 [D]proti tvé nechuti
 [Hmi]na tácku nesu ti [G]misku thé, [A]
 
-[D]v čaji jsem zkvasila
+[D]V čaji jsem zkvasila
 [Hmi]dva vlasy Vasila-[G]hippieho, [A]
 [Hmi]jsou v něm i nějaká afrodiziaka,
 [Emi]vypij [F#]ho, vypij [Hmi]ho! [A7]
@@ -52,7 +52,7 @@ V [D]botičkách z kozinky
 [D]tisícem kilowatt
 [Hmi]budem se milovat, [G]šohaji, [A]
 
-[D]v milostném zátiší
+[D]V milostném zátiší
 [Hmi]vášeň pak nejvyšší [G]vybuchne [A]
 [Hmi]tiše a všestranně tvá láska ke straně!
 [Emi]"Probůh, [F#]ne! Probůh, [Hmi]ne!" [A7]

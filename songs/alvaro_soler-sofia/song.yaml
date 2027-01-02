@@ -4,8 +4,8 @@ versions:
   v1:
     id: alvaro_soler-sofia_1481670000000
     createdAt: '2016-12-13T23:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:11.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:29:37.000Z'
+    revision: 3
     youtubeId: qaZ0oAh4evU
 prompts:
   - id: alvaro_soler-sofia_gpt-4o-mini_v1

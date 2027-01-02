@@ -4,8 +4,8 @@ versions:
   v1:
     id: cerni_andele-lucie_1734130800000
     createdAt: '2024-12-13T23:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:15.000Z'
-    revision: 4
+    updatedAt: '2027-01-01T16:29:40.000Z'
+    revision: 5
     youtubeId: vaEERbPpIX0
 prompts:
   - id: cerni_andele-lucie_gpt-4o-mini_v1

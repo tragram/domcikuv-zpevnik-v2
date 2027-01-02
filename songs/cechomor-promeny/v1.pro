@@ -1,6 +1,5 @@
 {title: Proměny}
 {artist: Čechomor}
-{tag: folk}
 {key: Am}
 {capo: 0}
 {tempo: 130}

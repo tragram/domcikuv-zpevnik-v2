@@ -59,12 +59,12 @@ a zřejmý věci, ty se ztrácí
 nebudu ti vyprávět jak to chodí
 je to totiž pořád stejný
 
-musíme teď prostě vstát
+Musíme teď prostě vstát
 o všechno se postarat
 všechno kolem nás letí dál
 už dávno nejseš času král
 
-no tak, brácho, jako za mlada
+No tak, brácho, jako za mlada
 naber sílu, jako za mlada
 víš moc dobře že to ještě může jít
 no tak doma přestaň hnít

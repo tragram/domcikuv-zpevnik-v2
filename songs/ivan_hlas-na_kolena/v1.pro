@@ -1,8 +1,5 @@
 {title: Na kolena}
 {artist: Ivan Hlas}
-{tag: musical}
-{tag: film}
-{featuredIn: Šakalí léta}
 {key: C}
 {capo: 0}
 {tempo: 112}

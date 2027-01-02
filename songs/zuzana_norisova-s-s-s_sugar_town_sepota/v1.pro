@@ -1,10 +1,5 @@
 {title: Š-Š-Šepotá}
 {artist: Zuzana Norisová}
-{tag: musical}
-{tag: film}
-{tag: translation}
-{featuredIn: Rebelové}
-{originalSong: Sugar Town}
 {key: G}
 {capo: 0}
 {tempo: 106}
@@ -16,9 +11,7 @@
 {promptId: zuzana_norisova-s-s-s_sugar_town_sepota_gemini-3.5-flash-lite_v9}
 
 {start_of_interlude}
-{start_of_strumming}
-𝄆 [G]d u d u | [Am]d u d u | [C]d u d u |[Hm]d u - dud| 𝄇 (2x)
-{end_of_strumming}
+𝄆 [G]D u d u | [Am]d u d u | [C]d u d u |[Hm]d u - dud| 𝄇 (2x)
 {end_of_interlude}
 
 {start_of_verse}

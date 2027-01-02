@@ -1,6 +1,5 @@
 {title: Mezi horami}
 {artist: Čechomor}
-{tag: folk}
 {key: Am}
 {capo: 4}
 {tempo: 121}

@@ -4,8 +4,8 @@ versions:
   v1:
     id: vladimir_misik-slunecny_hrob_1776286178266
     createdAt: '2026-04-15T20:49:38.000Z'
-    updatedAt: '2026-12-23T14:12:15.000Z'
-    revision: 5
+    updatedAt: '2027-01-01T16:30:33.000Z'
+    revision: 6
     youtubeId: ckNMjjxNWGk
 prompts:
   - id: vladimir_misik-slunecny_hrob_gpt-5.4-mini_v7

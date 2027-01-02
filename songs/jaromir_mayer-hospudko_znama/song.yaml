@@ -1,0 +1,28 @@
+songId: jaromir_mayer-hospudko_znama
+official: v1
+versions:
+  v1:
+    id: 995ee5a9-5515-4abb-8fe2-a3fdf4cc24e0
+    createdAt: '2026-12-21T10:54:02.000Z'
+    updatedAt: '2027-01-01T14:35:05.000Z'
+    revision: 3
+    youtubeId: vyWewUXZruE
+prompts:
+  - id: jaromir_mayer-hospudko_znama_gemini-3.5-flash-lite_v9
+    songId: jaromir_mayer-hospudko_znama
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      A nostalgic cinematic film still of a lonely traveler looking out a tall
+      apartment window in a bustling foreign city at dusk, watching neon signs
+      glow in the street below. In the reflection of the glass, a faint,
+      warm-toned memory of a cozy Czech village pub with wooden beams and a
+      glowing accordion hovers. Melancholic atmosphere, moody twilight blue and
+      warm amber lighting, emotional storytelling, highly detailed.
+    createdAt: 2027-01-01T14:35:07.000Z
+    updatedAt: 2027-01-01T14:35:07.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798814116000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

@@ -1,7 +1,5 @@
 {title: Ezop a brabenec}
-{artist: Jaroslav Ježek}
-{artist: Jiří Voskovec}
-{artist: Jan Werich}
+{artist: Jaroslav Ježek; Jiří Voskovec; Jan Werich}
 {key: C}
 {capo: 4}
 {tempo: 74}

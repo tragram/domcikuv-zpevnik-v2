@@ -36,7 +36,7 @@ jak měl jsem tě [D]rád,
 a nevzal si tě [A]za ženu,
 [C]každý ráno [G]budu se proklí[D]nat,
 
-já vůl, [A]já blázen,
+Já vůl, [A]já blázen,
 [C]kdo postaví [G]mé nohy na zem,
 [D]kdo to [A]pro mě kromě
 [C]tebe udě[G]lá?
@@ -76,7 +76,7 @@ příběhu [D]starýho blázna,
 ať chceš nebo ne já [A]najdu tě,
 [C]a zvednu a [G]rozsvítím tvůj draho[D]kam,
 
-já vůl [A]já blázen,
+Já vůl [A]já blázen,
 [C]kdo postaví [G]mé nohy na zem.
 𝄆 [D]Kdo to [A]pro mě kromě [C]tebe [G]udělá? 𝄇
 {end_of_chorus}

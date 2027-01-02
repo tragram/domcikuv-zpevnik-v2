@@ -25,7 +25,7 @@ sejdeme se [C]po setmě[G]ní,
 sejdeme se v [Ami]pánu,
 kdo měl život [D]rád,
 
-a komu se [Ami]zdává,
+A komu se [Ami]zdává,
 že se dočká [G]rozednění,
 ten si ve snu [Ami]dává
 [D]o naději [Emi]hrát. [C][D]
@@ -37,7 +37,7 @@ ten si ve snu [Ami]dává
 [Emi]anděl nám včera v nebi [A]sbalil
 dva bágly [C]na dvě lidský po[G]stavy,
 
-nejsem [Hmi]hrdina ani blázen,
+Nejsem [Hmi]hrdina ani blázen,
 raděj [Ami]padejme zpátky na zem,
 než nám v [Hmi]té výšce udělí
 [C]páni vyzname[D]nání, [Hmi]
@@ -53,7 +53,7 @@ ukládám [C]do košíku [G]pro tebe,
 [Emi]abys pod peřinou v zimě [A]ožil,
 až povedou tě [C]rájem do ne[G]be,
 
-nejsi [Hmi]hrdina ani blázen,
+Nejsi [Hmi]hrdina ani blázen,
 raděj [Ami]vrať se mi zpátky na zem,
 jsem tu bez [Hmi]tebe Dívčí kámen
 na holé [C]pláni, [D][Hmi]

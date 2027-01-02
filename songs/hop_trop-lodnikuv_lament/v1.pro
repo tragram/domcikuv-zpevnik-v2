@@ -29,7 +29,7 @@ a [D]táta na mě dřel,
 já moh' jsem jít hned študovat,
 kdy[G]bych jen [D]trochu [G]chtěl,
 
-voženit se, vzít si ňákou [D]trajdu copatou
+Voženit se, vzít si ňákou [D]trajdu copatou
 a za její lásku platit
 [G]celou vej[D]pla[G]tou, [D]hó [Em]hou.
 {end_of_chorus}

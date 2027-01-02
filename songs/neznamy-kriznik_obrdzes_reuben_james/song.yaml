@@ -4,8 +4,8 @@ versions:
   v1:
     id: neznamy-kriznik_obrdzes_reuben_james_1747173600000
     createdAt: '2025-05-13T22:00:00.000Z'
-    updatedAt: '2026-12-26T13:45:05.000Z'
-    revision: 2
+    updatedAt: '2027-01-02T10:19:58.000Z'
+    revision: 4
 prompts:
   - id: neznamy-kriznik_obrdzes_reuben_james_gpt-4o-mini_v2
     songId: neznamy-kriznik_obrdzes_reuben_james

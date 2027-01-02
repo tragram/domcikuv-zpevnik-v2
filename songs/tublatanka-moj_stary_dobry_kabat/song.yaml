@@ -1,0 +1,29 @@
+songId: tublatanka-moj_stary_dobry_kabat
+official: v1
+versions:
+  v1:
+    id: 7c86df60-e4af-412f-9ce5-defcb503e5c4
+    createdAt: '2026-12-12T18:02:55.000Z'
+    updatedAt: '2027-01-01T15:46:16.000Z'
+    revision: 3
+    youtubeId: jVdlCQm-Uis
+prompts:
+  - id: tublatanka-moj_stary_dobry_kabat_gemini-3.5-flash-lite_v9
+    songId: tublatanka-moj_stary_dobry_kabat
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      A melancholic yet heartwarming watercolor painting of a solitary man
+      walking against a strong wind down an old cobblestone European street,
+      wearing a vintage, threadbare winter coat with only a single prominent
+      button left on it. The color palette consists of muted blues, sepia, and
+      warm amber tones for the hazy streetlamps. Soft, diffused twilight
+      lighting casts long shadows, capturing a mood of loyal endurance and
+      nostalgia.
+    createdAt: 2027-01-01T15:46:19.000Z
+    updatedAt: 2027-01-01T15:46:19.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798818389000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

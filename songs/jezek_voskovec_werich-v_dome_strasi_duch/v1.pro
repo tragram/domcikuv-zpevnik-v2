@@ -1,7 +1,5 @@
 {title: V domě straší duch}
-{artist: Jaroslav Ježek}
-{artist: Jiří Voskovec}
-{artist: Jan Werich}
+{artist: Jaroslav Ježek; Jiří Voskovec; Jan Werich}
 {key: Dm}
 {capo: 0}
 {tempo: 101}

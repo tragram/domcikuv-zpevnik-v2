@@ -1,7 +1,5 @@
 {title: New Divide}
 {artist: Linkin Park}
-{tag: film}
-{featuredIn: Transformers 2}
 {key: Em}
 {capo: 5}
 {tempo: 118}

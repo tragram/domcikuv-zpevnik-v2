@@ -1,9 +1,5 @@
 {title: Lásko má, já stůňu}
 {artist: Karel Svoboda}
-{tag: musical}
-{tag: film}
-{tag: fairy-tale}
-{featuredIn: Noc na Karlštejně}
 {key: Hm}
 {capo: 1}
 {tempo: 104}

@@ -1,8 +1,5 @@
 {title: Vojáček z Moorlough Shore}
 {artist: Žalman & Spol.}
-{tag: folk}
-{tag: translation}
-{originalSong: The Moorlough Shore}
 {key: Hm}
 {capo: 0}
 {tempo: 127}
@@ -29,7 +26,7 @@ sladká [A]písni z irských blat
 jenom [Hmi]o nás mluví
 [A]vlny moře [Gmaj7]Maine
 
-sám [Hmi]bůh skryl svou [Emi]tvář
+Sám [Hmi]bůh skryl svou [Emi]tvář
 kam[A]si za [F#mi]obzor
 dal nám [G]celou krásnou
 [Emi]zemi Moorlough [Hmi]Shore
@@ -51,7 +48,7 @@ sladký [A]irský vojáčku
 kam mi [Hmi]odplouváš
 po [A]vlnách moře [Gmaj7]Maine
 
-z tvých [Hmi]slov, cos chtěl [Emi]říct,
+Z tvých [Hmi]slov, cos chtěl [Emi]říct,
 srou[A]bím pevný [F#mi]vor
 co nás [G]donese
 do [Emi]země Moorlough [Hmi]Shore
@@ -73,7 +70,7 @@ sladký [H]irský vojáčku
 ať si [C#mi]běží černé
 [H]vody moře [A]Maine
 
-já tvůj [C#mi]stín věrný druh
+Já tvůj [C#mi]stín věrný druh
 volám z [H]výšky [G#mi]hor
 vrať se [A]domů ke své [F#mi]lásce
 z Moorlough [Hmi]Shore
@@ -95,7 +92,7 @@ sladkých [A]březích moře Maine
 budu [Hmi]čekat sedm
 [A]dlouhých pustých [Gmaj7]let
 
-ne můj [Hmi]stín, lásko
+Ne můj [Hmi]stín, lásko
 [Emi]já vo[A]lám z výšky [F#mi]hor
 pošli [G]smrt i pro mě
 [Emi]sem do Moorlough [Hmi]Shore

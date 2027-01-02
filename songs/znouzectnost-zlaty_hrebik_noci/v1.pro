@@ -14,7 +14,7 @@
 [Emi]ihned, jak se [C]setmí, [G]fanfáry [D]zazní
 [Emi]a panstvo se [C]chopí [G]pohá[D]rů,
 
-[Emi]panáček v [C]livreji [G]na spinet [D]hraje,
+[Emi]Panáček v [C]livreji [G]na spinet [D]hraje,
 [Emi]pod tíhou [C]jídel [G]praskají [D]stoly,
 [Emi]tisíce [C]svíček [G]na bráně [D]do ráje,
 [Emi]sloužící [C]nesou [G]pečený [D]voly.

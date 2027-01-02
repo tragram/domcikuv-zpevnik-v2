@@ -1,6 +1,5 @@
 {title: Čo bolí, to prebolí}
-{artist: Miro Žbirka}
-{artist: Martha}
+{artist: Miro Žbirka; Martha}
 {key: Dm}
 {capo: 0}
 {tempo: 109}

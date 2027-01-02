@@ -4,8 +4,8 @@ versions:
   v1:
     id: michal_david-nonstop_1481670000000
     createdAt: '2016-12-13T23:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:52.000Z'
-    revision: 2
+    updatedAt: '2027-01-02T10:19:57.000Z'
+    revision: 4
     youtubeId: g3peTPD7aZI
 prompts:
   - id: michal_david-nonstop_gpt-4o-mini_v1

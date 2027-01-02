@@ -4,8 +4,8 @@ versions:
   v1:
     id: zalman_spol-sejdeme_se_v_panu_1492120800000
     createdAt: '2017-04-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:02:20.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:30:39.000Z'
+    revision: 3
     youtubeId: LwoA4DpaMNM
 prompts:
   - id: zalman_spol-sejdeme_se_v_panu_gpt-4o-mini_v1

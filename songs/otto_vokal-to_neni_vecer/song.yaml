@@ -4,8 +4,8 @@ versions:
   v1:
     id: otto_vokal-to_neni_vecer_1439503200000
     createdAt: '2015-08-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:02:00.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:30:19.000Z'
+    revision: 3
 prompts:
   - id: otto_vokal-to_neni_vecer_gpt-4o-mini_v1
     songId: otto_vokal-to_neni_vecer

@@ -1,7 +1,5 @@
 {title: Nonstop}
 {artist: Michal David}
-{tag: film}
-{featuredIn: Vítr v kapse}
 {key: D}
 {capo: 0}
 {tempo: 153}

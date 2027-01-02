@@ -4,8 +4,8 @@ versions:
   v1:
     id: znouzectnost-zlaty_hrebik_noci_1747173600000
     createdAt: '2025-05-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:02:22.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:30:40.000Z'
+    revision: 3
     youtubeId: GIVZHdgDAhQ
 prompts:
   - id: znouzectnost-zlaty_hrebik_noci_gpt-4o-mini_v2

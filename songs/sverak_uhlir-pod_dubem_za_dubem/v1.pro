@@ -1,9 +1,5 @@
 {title: Pod dubem, za dubem}
-{artist: Zdeněk Svěrák}
-{artist: Jaroslav Uhlíř}
-{tag: fairy-tale}
-{tag: film}
-{featuredIn: Lotrando a Zubejda}
+{artist: Zdeněk Svěrák; Jaroslav Uhlíř}
 {key: Am}
 {capo: 3}
 {tempo: 71}

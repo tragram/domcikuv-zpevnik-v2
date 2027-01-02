@@ -4,8 +4,8 @@ versions:
   v1:
     id: stephen_lynch-special_ed_1499983200000
     createdAt: '2017-07-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:02:09.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:30:26.000Z'
+    revision: 3
     youtubeId: lM5ptMHXlIw
 prompts:
   - id: stephen_lynch-special_ed_gpt-4o-mini_v1

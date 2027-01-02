@@ -1,6 +1,5 @@
 {title: To ta Heľpa}
 {artist: Lidová píseň}
-{tag: folk}
 {key: Dm}
 {capo: 0}
 {tempo: 81}

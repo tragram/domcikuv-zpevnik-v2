@@ -54,7 +54,7 @@ a [Ami]vlasy, vlasy kratší,
 
 {start_of_variant: replace_last_n_lines: 2}
 {comment: můj nejlepší příteli}
-[Cmaj7]sám, [Cadd9]sám, [C]sám,
+[Cmaj7]Sám, [Cadd9]sám, [C]sám,
 peru se teď [G]sám. [D]
 {end_of_variant}
 
@@ -78,7 +78,7 @@ a [Ami]byla velká voda,
 
 {start_of_variant: replace_last_n_lines: 2}
 {comment: můj nejlepší příteli}
-[Cmaj7]sám, [Cadd9]sám,
+[Cmaj7]Sám, [Cadd9]sám,
 [C]sám, zpívám tady [G]sám. [D/F#]
 {end_of_variant}
 
@@ -106,7 +106,7 @@ a [Ami]přesto líto je mi,
 
 {start_of_variant: replace_last_n_lines: 2}
 {comment: můj ztracený příteli}
-[Cmaj7]sám, [Cadd9]sám,
+[Cmaj7]Sám, [Cadd9]sám,
 [C]sám, dýchám tady [G]sám.
 {end_of_variant}
 

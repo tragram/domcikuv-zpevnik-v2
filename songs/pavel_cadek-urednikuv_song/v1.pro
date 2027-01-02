@@ -30,7 +30,7 @@ mám v ruce štempl
 a ty jsi [F]tady ten, co platí,
 slovo [Gmi]jen a život ti převrátím
 
-[Dmi]vejpůl a celkem v tempu.
+[Dmi]Vejpůl a celkem v tempu.
 Má máma [F]byla ke mně němá,
 otec [Gmi]přes koleno bral a teď mám
 [Dmi]Štempl. [Gmi][A7]

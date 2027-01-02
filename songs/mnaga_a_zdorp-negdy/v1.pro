@@ -40,7 +40,7 @@ jak by jsem rád jednou vylez - taky tak.
 mě ale teďka spíš
 ruce v kapsách zebou
 
-a nenapadá mě nic,
+A nenapadá mě nic,
 žádný věty žádný slova,
 co se dá dělat lepšího
 než každý ráno zkoušet to znova a znova.

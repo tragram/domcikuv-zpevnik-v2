@@ -30,7 +30,7 @@
 [G]z nabídky jídel [D]Petr Novák
 právě [A]dlouze vybírá
 
-[G]u kasy Mejla se [D]cvičně snaží
+[G]U kasy Mejla se [D]cvičně snaží
 sbalit [A]novou pokladní
 [Hmi]Zuzana N. jak [A]na jmenovce stojí
 [E]je tu jen pár dní

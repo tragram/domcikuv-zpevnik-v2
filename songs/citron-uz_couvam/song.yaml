@@ -4,8 +4,8 @@ versions:
   v1:
     id: 0a6ba3c6-5704-4d14-939f-6be7fcd4dda1
     createdAt: '2026-12-22T16:31:56.000Z'
-    updatedAt: '2026-12-25T10:59:32.000Z'
-    revision: 3
+    updatedAt: '2027-01-01T16:29:42.000Z'
+    revision: 4
     youtubeId: VWay4B3Tuz0
 prompts:
   - id: citron-uz_couvam_gemini-3.5-flash-lite_v9

@@ -14,7 +14,7 @@ u[D]psali duši [A]ďáblu
 [D]lejstra [A]krvavý
 [E]dokázat to [A]můžou
 
-[A]rej jejich [E]těl
+[A]Rej jejich [E]těl
 [D]ochabnul a [A]slábnul
 [D]ale už si
 [A]bohužel [E]nepomů[A]žou
@@ -30,7 +30,7 @@ usmál [D]se a krátce [A]řek'
 [D]kosu mám to [A]proto
 že jsem [E]řezník [A]sám
 
-[A]chtěl mít svý [E]jistý
+[A]Chtěl mít svý [E]jistý
 já [D]svědomí mám [A]čistý
 já je[D]dinou jistotu [A]mám totiž
 že [E]ke dnu nepůjdu [A]sám
@@ -44,7 +44,7 @@ to se [D]přece může [A]stát
 [D]kolikrát je člověk [A]pomalej
 a [E]nechce se mu [A]vstát
 
-pak [A]potřebuješ [E]přes vodu
+Pak [A]potřebuješ [E]přes vodu
 na [D]cestě dale[A]ký
 [D]usneš chla[A]pík vyskočí
 a [E]jsi tu na vě[A]ky

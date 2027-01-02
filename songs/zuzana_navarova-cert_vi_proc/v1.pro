@@ -1,8 +1,5 @@
 {title: Čert ví proč}
 {artist: Zuzana Navarová}
-{tag: fairy-tale}
-{tag: film}
-{featuredIn: Čert ví proč}
 {key: C}
 {capo: 0}
 {tempo: 120}

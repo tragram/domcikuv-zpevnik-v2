@@ -1,0 +1,28 @@
+songId: katapult-ja_nesnidam_sam
+official: v1
+versions:
+  v1:
+    id: e798a222-0fdd-49b0-96be-dd4eca56d43e
+    createdAt: '2026-12-22T11:30:19.000Z'
+    updatedAt: '2027-01-01T14:29:40.000Z'
+    revision: 3
+    youtubeId: M_eWEx75XTY
+prompts:
+  - id: katapult-ja_nesnidam_sam_gemini-3.5-flash-lite_v9
+    songId: katapult-ja_nesnidam_sam
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      A warm, romantic impressionistic oil painting of a cozy breakfast table
+      for two next to a sunlit window. Golden morning light illuminates a
+      steaming cup of fresh coffee, a glass vase filled with fresh red roses,
+      and a scattering of rye-colored hair on a soft white pillow in the
+      background. Gentle pastel tones, tender and intimate mood, capturing a
+      serene and joyful morning after falling in love.
+    createdAt: 2027-01-01T14:29:46.000Z
+    updatedAt: 2027-01-01T14:29:46.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798813794000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

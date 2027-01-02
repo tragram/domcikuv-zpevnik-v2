@@ -16,7 +16,7 @@
 [Emi]a když jsem přemejšlel, co cítím,
 [C]tak mě napadlo
 
-jestli [G]nechceš svýho osla
+Jestli [G]nechceš svýho osla
 vedle [D]mýho osla hnát,
 jestli [Emi]nechceš se mnou tahat
 ze ze[C]mě rezavej drát.
@@ -35,7 +35,7 @@ no co [D]koukáš, to se má
 [Emi]je to koruna žvejkačkou
 ke [C]špejli přilepená,
 
-a dva [G]kelímky vod jogurtu,
+A dva [G]kelímky vod jogurtu,
 co je [D]mezi nima niť,
 [Emi]můžeme si takhle vždycky volat,
 [C]když budeme chtít.
@@ -49,7 +49,7 @@ co je [D]mezi nima niť,
 [Emi]nám to bude navždy dojit
 [C]všude, kam se podíváš,
 
-naše [G]kachny budou zlato nosit
+Naše [G]kachny budou zlato nosit
 a [D]krmit se popcornem,
 já to [Emi]každej večer spláchnu
 půl[C]nočním expresem.
@@ -63,7 +63,7 @@ půl[C]nočním expresem.
 ve [Emi]stopadesáti letech
 ho budu [C]mít stále jako slon,
 
-a ty [G]neztratíš svoji krásu,
+A ty [G]neztratíš svoji krásu,
 stále [D]štíhlá kolem pasu,
 stále [Emi]dokážeš mě chytit lasem
 [C]a přitáhnout na terasu.

@@ -1,6 +1,5 @@
 {title: Alkoholická}
-{artist: Skety}
-{artist: Vojtěch Dyk}
+{artist: Skety; Vojtěch Dyk}
 {key: Am}
 {capo: 0}
 {tempo: 158}
@@ -17,7 +16,7 @@
 [Am]Malibu, Metaxa, [E7]tequila,
 whisky, gin a Beche[Am]rovka
 
-[Am]koňak a slivo[E7]vička
+[Am]Koňak a slivo[E7]vička
 [E7]Myslivec, Boro[Am]vička
 [Am]Martini, Cinzano, [E7]šampáňo,
 punč a grog a pivo a [Am]rum
@@ -29,7 +28,7 @@ punč a grog a pivo a [Am]rum
 [Am]není s nima žádná [E7]hlína
 [E7]radši si dám flašku [Am]vína
 
-[Am]a deset tupláků [E7]píva
+[Am]A deset tupláků [E7]píva
 [E7]po něm se tak dobře [Am]zpívá
 [Am]ruma a dvojitou [E7]vodku
 [E7]na shledanou na zá[Am]chodku
@@ -43,7 +42,7 @@ punč a grog a pivo a [Am]rum
 [Am]radši dám všechny svý [E7]zisky
 [E7]za jednu dvojitou [Am]whisky
 
-[Am]radší dám celej svůj [E7]dům
+[Am]Radší dám celej svůj [E7]dům
 [E7]za jeden trojitej [Am]rum
 [Am]pak prodám použitý [E7]zátky
 [E7]koupím si slivku na [Am]splátky
@@ -55,7 +54,7 @@ punč a grog a pivo a [Am]rum
 [Am]a když se mi zachce [E7]více
 [E7]jistí to klášterní [Am]svíce
 
-[Am]pak pudu do ulic [E7]zpívat
+[Am]Pak pudu do ulic [E7]zpívat
 [E7]ženám se pod sukně [Am]dívat
 [Am]fízlovi nabídnu [E7]kytku
 [E7]vodvezou mě na zá[Am]chytku
@@ -77,7 +76,7 @@ do putyky, do putyky, do putyky jdu
 [Am]ve svý hospodě v [E7]koutku
 [E7]přisátej na hrdlo [Am]soudku
 
-[Am]alkohol, to je to [E7]pravý
+[Am]Alkohol, to je to [E7]pravý
 [E7]pro naše komplexní [Am]zdraví
 [Am]a ten, kdo po tom moc [E7]pátrá
 [E7]tomu to vodnesou... [Am6]hlava

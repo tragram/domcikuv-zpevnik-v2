@@ -4,8 +4,8 @@ versions:
   v1:
     id: michal_hruza-zakazane_uvolneni_1731538800000
     createdAt: '2024-11-13T23:00:00.000Z'
-    updatedAt: '2026-12-26T13:45:04.000Z'
-    revision: 3
+    updatedAt: '2027-01-01T16:30:12.000Z'
+    revision: 4
     youtubeId: Cr7gT64eZGc
 prompts:
   - id: michal_hruza-zakazane_uvolneni_gpt-4o-mini_v1

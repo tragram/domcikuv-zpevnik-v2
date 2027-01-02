@@ -16,7 +16,7 @@
 [D5]mraky místo ptáků
 [C5]krouží nad Závistí[D5],
 
-[D5]kdyby jsi se někdy
+[D5]Kdyby jsi se někdy
 [C5]ke mně chtěla vrátit[D5],
 [D5]nesměla bys, lásko,
 [C5]moje srdce ztratit[G5].

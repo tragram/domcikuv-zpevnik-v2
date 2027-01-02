@@ -4,8 +4,8 @@ versions:
   v1:
     id: milan_prouza-ari_song_1534197600000
     createdAt: '2018-08-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:54.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:30:14.000Z'
+    revision: 3
     youtubeId: 5gDfQK7dD7c
 prompts:
   - id: milan_prouza-ari_song_gpt-4o-mini_v1

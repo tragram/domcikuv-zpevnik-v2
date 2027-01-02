@@ -33,7 +33,7 @@ aby dívky neřekly: „ten má zas ránu“
 a [F]chlapcům co jsou nezvladatelní,
 [C]věnuji péči individuelní
 
-[G]mám rád žáky i žákyně a vždy po hodině
+[G]Mám rád žáky i žákyně a vždy po hodině
 [F]se ještě dobrovolně ptají
 [C]vyháním je kolem [Ami]desáté,
 co ještě čeká[F]te? [G]

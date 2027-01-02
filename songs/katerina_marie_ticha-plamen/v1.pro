@@ -1,6 +1,5 @@
 {title: Plamen}
-{artist: Kateřina Marie Tichá}
-{artist: Bandjeez}
+{artist: Kateřina Marie Tichá; Bandjeez}
 {key: H}
 {capo: 0}
 {tempo: 81}

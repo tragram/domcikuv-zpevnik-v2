@@ -1,6 +1,5 @@
 {title: I.S.S Is Somebody Singing}
-{artist: Barenaked Ladies}
-{artist: Chris Hadfield}
+{artist: Barenaked Ladies; Chris Hadfield}
 {key: D}
 {capo: 0}
 {tempo: 145}

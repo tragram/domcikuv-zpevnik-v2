@@ -28,7 +28,7 @@ u šicího stro[G]je
 [C]a myslí si, [C/H]že se někde
 [Ami]věnuju svý prá[G]ci,
 
-[F]a já přitom nejsem schopnej
+[F]A já přitom nejsem schopnej
 vyhrabat se z hno[G]je
 a [C]jen já dobře [C/H]vím, kam se nám
 [Ami]všecky prachy ztrá[G]cí.[F][G][E]
@@ -40,7 +40,7 @@ a [C]jen já dobře [C/H]vím, kam se nám
 [Ami]ptal jsem se, [Ami/G]jestli by ho
 [D7/F#]nezařídil [E]i pro mě,
 
-[Ami]on dal ale [Ami/G]místo toho
+[Ami]On dal ale [Ami/G]místo toho
 [D7/F#]svojí zlobě [E]průchod
 [Ami]a hrubými [Ami/G]urážkami
 [D7/F#]pustil se tam [E]do mě

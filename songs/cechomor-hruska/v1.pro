@@ -1,6 +1,5 @@
 {title: Hruška}
 {artist: Čechomor}
-{tag: folk}
 {key: D}
 {capo: 0}
 {tempo: 201}

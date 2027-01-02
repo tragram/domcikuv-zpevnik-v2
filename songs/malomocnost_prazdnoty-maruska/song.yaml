@@ -4,8 +4,8 @@ versions:
   v1:
     id: malomocnost_prazdnoty-maruska_1376431200000
     createdAt: '2013-08-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:01:51.000Z'
-    revision: 2
+    updatedAt: '2027-01-01T16:30:10.000Z'
+    revision: 3
     youtubeId: 3Nprr9O6fGY
 prompts:
   - id: malomocnost_prazdnoty-maruska_gpt-4o-mini_v1

@@ -1,0 +1,30 @@
+songId: turbo-chtel_jsem_mit
+official: v1
+versions:
+  v1:
+    id: a52bc022-306c-451b-ac12-be9d42c7c41b
+    createdAt: '2026-12-22T14:35:59.000Z'
+    updatedAt: '2027-01-01T14:27:08.000Z'
+    revision: 3
+    youtubeId: XgxDxSbhReM
+prompts:
+  - id: turbo-chtel_jsem_mit_gemini-3.5-flash-lite_v9
+    songId: turbo-chtel_jsem_mit
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      An evocative watercolor and ink illustration of a lonely, melancholic folk
+      musician sitting on the porch of a large, beautiful white wooden house at
+      twilight. He is holding an acoustic guitar, staring into the distance. The
+      lighting is soft and golden from the setting sun, casting long shadows. A
+      single warm light glows from a window in the otherwise empty, quiet house.
+      The atmosphere is bittersweet and nostalgic, capturing the essence of a
+      wandering troubadour who achieved his dream home but lost the family he
+      desired.
+    createdAt: 2027-01-01T14:27:11.000Z
+    updatedAt: 2027-01-01T14:27:11.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798813640000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

@@ -1,8 +1,5 @@
 {title: Když se načančám}
 {artist: Heidi Janků}
-{tag: fairy-tale}
-{tag: film}
-{featuredIn: Což takhle svatba, princi?}
 {key: A}
 {capo: 4}
 {tempo: 130}
@@ -51,7 +48,7 @@ o mě tu [A]kráčí,
 [E]jen já, jen [D]já
 jsem princezna [A]tvá,
 
-ta která udělá [D]hačí
+Ta která udělá [D]hačí
 a k [E]vladaření ji [A]stačí,
 [A]když se načan[D]čá,
 když se načan[E7]čá,

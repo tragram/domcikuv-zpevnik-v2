@@ -4,8 +4,8 @@ versions:
   v1:
     id: sverak_uhlir-barbora_pise_z_tabora_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-12-23T12:02:09.000Z'
-    revision: 2
+    updatedAt: '2027-01-02T10:20:00.000Z'
+    revision: 4
     youtubeId: 5lUGCg6Q6ms
 prompts:
   - id: sverak_uhlir-barbora_pise_z_tabora_gpt-4o-mini_v1

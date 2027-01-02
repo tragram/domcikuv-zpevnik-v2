@@ -1,0 +1,29 @@
+songId: jdi_spat-garaz
+official: v1
+versions:
+  v1:
+    id: 8f58c86c-9499-4f91-894a-a15446969790
+    createdAt: '2026-12-17T15:10:31.000Z'
+    updatedAt: '2027-01-01T16:28:25.000Z'
+    revision: 3
+    youtubeId: nTRWQ3FoWJc
+prompts:
+  - id: jdi_spat-garaz_gemini-3.5-flash-lite_v9
+    songId: jdi_spat-garaz
+    summaryPromptVersion: v9
+    summaryModel: gemini-3.5-flash-lite
+    text: >-
+      Surrealist collage art style with whimsical, dreamlike absurdism. A person
+      lies comfortably upside down on a bed mounted directly onto a ceiling,
+      looking down at a room where a painting hangs on the floor. Outside the
+      window, vibrant green trees glow with soft internal light like
+      streetlamps, while a lemon glows brightly next to a pair of ice skates.
+      Warm, surreal twilight lighting with pastel hues. Simple, legible
+      composition capturing a bizarre, cozy nighttime reverie.
+    createdAt: 2027-01-01T16:28:28.000Z
+    updatedAt: 2027-01-01T16:28:28.000Z
+    deleted: false
+    illustrations:
+      - createdAt: 1798820916000
+        imageModel: nano-banana-2
+        filename: nano-banana-2.webp

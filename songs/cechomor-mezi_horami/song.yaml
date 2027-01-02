@@ -4,8 +4,8 @@ versions:
   v1:
     id: cechomor-mezi_horami_1436824800000
     createdAt: '2015-07-13T22:00:00.000Z'
-    updatedAt: '2026-12-26T13:45:01.000Z'
-    revision: 3
+    updatedAt: '2027-01-02T10:19:48.000Z'
+    revision: 4
     youtubeId: w5C1V1v1nUg
 prompts:
   - id: cechomor-mezi_horami_gpt-4o-mini_v1

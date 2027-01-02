@@ -18,7 +18,7 @@ a [Dmi]jako malej kluk
 a [Dmi]byl to Toma vnuk,
 [Ami]na plácku rád [G]košíkovou [Ami]hrál,
 
-[C]křídou kreslil po ohradách
+[C]Křídou kreslil po ohradách
 [F]plány dětskejch snů,
 [Dmi]až mu jednou ze tmy řekli:
 [E]konec je tvejch dnů,
@@ -43,7 +43,7 @@ v kapse nosil kudlu
 a [Dmi]knoflíkovej pluk,
 [Ami]uměl se i [G]policajtům [Ami]smát,
 
-[C]odmalička dobře věděl,
+[C]Odmalička dobře věděl,
 [F]kam se nesmí jít,
 [Dmi]který věci jinejm patří
 [E]a co sám může mít,
@@ -63,7 +63,7 @@ chlapec jménem Charlie
 [Dmi]snad došel cesty kus,
 [Ami]jako slepý [G]na kolejích [Ami]stál,
 
-[C]nepochopí jeho oči,
+[C]Nepochopí jeho oči,
 [F]jak se může stát,
 [Dmi]jeden že má ležet v blátě,
 [E]druhej klidně spát,
