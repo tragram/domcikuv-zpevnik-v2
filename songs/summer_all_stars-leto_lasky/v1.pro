@@ -1,5 +1,10 @@
 {title: Léto lásky}
 {artist: Summer All Stars}
+{artist: Chinaski}
+{artist: Xindl X}
+{artist: Slza}
+{artist: Miro Žbirka}
+{artist: Jelen}
 {key: F}
 {capo: 0}
 {tempo: 115}

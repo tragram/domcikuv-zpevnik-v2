@@ -1,4 +1,5 @@
 {title: Piráti}
+{artist: Zuzana Navarová}
 {artist: KOA}
 {key: A}
 {capo: 0}

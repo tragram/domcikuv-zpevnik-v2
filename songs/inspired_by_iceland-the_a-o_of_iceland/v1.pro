@@ -1,5 +1,5 @@
 {title: The A-Ö of Iceland}
-{artist: Inspired By Iceland}
+{artist: Steindi Jr.}
 {key: G}
 {capo: 0}
 {tempo: 136}

@@ -1,5 +1,7 @@
 {title: I'm Still Here}
-{artist: Treasure Planet}
+{artist: John Rzeznik}
+{tag: film}
+{featuredIn: Treasure Planet}
 {key: G}
 {capo: 0}
 {tempo: 74}

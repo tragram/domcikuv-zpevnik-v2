@@ -1,5 +1,8 @@
 {title: Dům u vycházejícího slunce}
-{artist: The Animals}
+{artist: Jaromír Mayer}
+{tag: folk}
+{tag: translation}
+{originalSong: The House of the Rising Sun}
 {key: Am}
 {capo: 5}
 {tempo: 67}

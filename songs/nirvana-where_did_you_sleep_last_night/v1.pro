@@ -1,5 +1,6 @@
 {title: Where Did You Sleep Last Night}
 {artist: Nirvana}
+{tag: folk}
 {key: E}
 {capo: 0}
 {tempo: 109}

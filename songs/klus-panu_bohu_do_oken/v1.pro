@@ -1,5 +1,5 @@
 {title: Pánu Bohu do oken}
-{artist: Klus}
+{artist: Tomáš Klus}
 {key: G}
 {capo: 4}
 {tempo: 88}

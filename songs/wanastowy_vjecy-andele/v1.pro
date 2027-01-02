@@ -1,5 +1,5 @@
 {title: Andělé}
-{artist: Wanastowy Vjecy}
+{artist: Wanastowi Vjecy}
 {key: H}
 {capo: 0}
 {tempo: 122}

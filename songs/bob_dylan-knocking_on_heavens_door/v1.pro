@@ -1,5 +1,7 @@
 {title: Knocking On Heaven's Door}
 {artist: Bob Dylan}
+{tag: film}
+{featuredIn: Pat Garrett & Billy the Kid}
 {key: G}
 {capo: 3}
 {tempo: 70}

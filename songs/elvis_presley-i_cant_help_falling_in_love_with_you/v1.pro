@@ -1,5 +1,7 @@
 {title: I Can't Help Falling In Love With You}
 {artist: Elvis Presley}
+{tag: film}
+{featuredIn: Blue Hawaii}
 {key: Cm}
 {capo: 2}
 {tempo: 67}

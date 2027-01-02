@@ -1,5 +1,7 @@
 {title: Lásko, voníš deštěm}
 {artist: Marie Rottrová}
+{tag: translation}
+{originalSong: She's Gone}
 {key: E}
 {capo: 0}
 {tempo: 95}

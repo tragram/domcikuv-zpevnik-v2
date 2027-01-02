@@ -1,5 +1,6 @@
 {title: Scarborough Fair}
 {artist: Simon & Garfunkel}
+{tag: folk}
 {key: Am}
 {capo: 4}
 {language: english}

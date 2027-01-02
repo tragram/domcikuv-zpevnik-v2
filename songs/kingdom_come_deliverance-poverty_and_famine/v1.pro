@@ -1,5 +1,8 @@
 {title: Poverty And Famine}
-{artist: Kingdom Come Deliverance}
+{artist: Jan Valta}
+{artist: Adam Sporka}
+{tag: film}
+{featuredIn: Kingdom Come: Deliverance}
 {key: G}
 {capo: 0}
 {tempo: 60}

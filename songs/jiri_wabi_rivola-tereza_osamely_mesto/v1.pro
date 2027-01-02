@@ -1,5 +1,5 @@
 {title: Tereza (Osamělý město)}
-{artist: Jiří Wabi Rivola}
+{artist: Jiří Wabi Ryvola}
 {key: C}
 {capo: 2}
 {tempo: 157}

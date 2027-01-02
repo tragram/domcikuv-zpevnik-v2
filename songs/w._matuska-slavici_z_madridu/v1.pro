@@ -1,5 +1,5 @@
 {title: Slavíci z madridu}
-{artist: W. Matuška}
+{artist: Waldemar Matuška}
 {key: Dm}
 {capo: 0}
 {tempo: 79}

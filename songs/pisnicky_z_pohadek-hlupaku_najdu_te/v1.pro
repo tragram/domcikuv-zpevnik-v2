@@ -1,5 +1,8 @@
 {title: Hlupáku najdu tě}
-{artist: písničky z pohádek}
+{artist: Jan Čenský}
+{tag: fairy-tale}
+{tag: film}
+{featuredIn: Princové jsou na draka}
 {key: F}
 {capo: 0}
 {tempo: 138}

@@ -1,5 +1,7 @@
 {title: Kdo vchází do tvých snů}
 {artist: Václav Neckář}
+{tag: translation}
+{originalSong: Where Do You Go To (My Lovely)}
 {key: C}
 {capo: 0}
 {tempo: 163}

@@ -1,5 +1,6 @@
 {title: Hurt}
-{artist: Johnny Cash/NIN}
+{artist: Johnny Cash}
+{artist: Nine Inch Nails}
 {key: Am}
 {capo: 0}
 {tempo: 91}

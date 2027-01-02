@@ -1,5 +1,10 @@
 {title: Š-Š-Šepotá}
 {artist: Zuzana Norisová}
+{tag: musical}
+{tag: film}
+{tag: translation}
+{featuredIn: Rebelové}
+{originalSong: Sugar Town}
 {key: G}
 {capo: 0}
 {tempo: 106}

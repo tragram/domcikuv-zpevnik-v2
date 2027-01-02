@@ -1,5 +1,7 @@
 {title: Miluji tě}
-{artist: Jelen, Jiří Pavlica & Hradišťan}
+{artist: Jelen}
+{artist: Jiří Pavlica}
+{artist: Hradišťan}
 {key: F}
 {capo: 0}
 {tempo: 68}

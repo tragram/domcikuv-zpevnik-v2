@@ -1,5 +1,8 @@
 {title: Tři oříšky}
 {artist: Iveta Bartošová}
+{tag: fairy-tale}
+{tag: film}
+{featuredIn: Tři oříšky pro Popelku}
 {key: G}
 {capo: 3}
 {tempo: 136}

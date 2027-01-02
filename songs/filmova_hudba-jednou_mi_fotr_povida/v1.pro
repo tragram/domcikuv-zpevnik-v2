@@ -1,5 +1,8 @@
 {title: Jednou mi fotr povídá}
-{artist: Filmová hudba}
+{artist: Jan Kalousek}
+{tag: musical}
+{tag: film}
+{featuredIn: Šakalí léta}
 {key: A}
 {capo: 0}
 {tempo: 94}

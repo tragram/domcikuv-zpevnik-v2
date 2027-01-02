@@ -1,5 +1,5 @@
 {title: Nahá}
-{artist: Wanastowy Vjecy}
+{artist: Wanastowi Vjecy}
 {key: D}
 {capo: 0}
 {tempo: 120}

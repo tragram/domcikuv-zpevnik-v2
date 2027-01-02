@@ -1,5 +1,10 @@
 {title: We Are One}
-{artist: Lion King}
+{artist: Cam Clarke}
+{artist: Charity Sanoy}
+{tag: fairy-tale}
+{tag: musical}
+{tag: film}
+{featuredIn: The Lion King II}
 {key: G}
 {capo: 0}
 {tempo: 80}

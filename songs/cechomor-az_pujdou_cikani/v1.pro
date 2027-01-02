@@ -1,5 +1,6 @@
 {title: Až půjdou cikáni}
 {artist: Čechomor}
+{tag: folk}
 {key: G}
 {capo: 3}
 {tempo: 175}

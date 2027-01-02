@@ -1,5 +1,6 @@
 {title: Jolene}
-{artist: Dolly Parton/Miley Cyrus}
+{artist: Dolly Parton}
+{artist: Miley Cyrus}
 {key: Dm}
 {capo: 0}
 {tempo: 106}

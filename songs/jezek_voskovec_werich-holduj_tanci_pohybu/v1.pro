@@ -1,5 +1,7 @@
 {title: Holduj tanci, pohybu}
-{artist: Ježek + Voskovec + Werich}
+{artist: Jaroslav Ježek}
+{artist: Jiří Voskovec}
+{artist: Jan Werich}
 {key: G}
 {capo: 0}
 {tempo: 115}

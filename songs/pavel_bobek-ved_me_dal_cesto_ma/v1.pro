@@ -1,5 +1,7 @@
 {title: Veď mě dál cesto má}
 {artist: Pavel Bobek}
+{tag: translation}
+{originalSong: Take Me Home, Country Roads}
 {key: C}
 {capo: 5}
 {tempo: 96}

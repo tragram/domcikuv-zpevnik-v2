@@ -1,5 +1,7 @@
 {title: Red Dwarf Theme}
 {artist: Howard Goodall}
+{tag: theme-tune}
+{featuredIn: Red Dwarf}
 {key: C}
 {capo: 0}
 {tempo: 72}

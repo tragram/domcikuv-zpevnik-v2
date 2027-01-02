@@ -1,5 +1,6 @@
 {title: Co bylo dál?}
 {artist: Jelen}
+{artist: Jana Kirschner}
 {capo: 0}
 {tempo: 120}
 {language: czech}

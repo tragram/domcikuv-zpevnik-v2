@@ -1,5 +1,8 @@
 {title: Kdyby se v komnatách}
-{artist: Filmová hudba}
+{artist: Ivana Andrlová}
+{tag: fairy-tale}
+{tag: film}
+{featuredIn: Princové jsou na draka}
 {key: G}
 {capo: 4}
 {tempo: 147}

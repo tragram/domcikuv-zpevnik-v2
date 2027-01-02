@@ -1,5 +1,5 @@
 {title: Tři Králové}
-{artist: Epy De Mye}
+{artist: Epy de Mye}
 {key: Hm}
 {capo: 2}
 {tempo: 125}

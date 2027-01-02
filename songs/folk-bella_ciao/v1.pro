@@ -1,5 +1,6 @@
 {title: Bella Ciao}
-{artist: Folk}
+{artist: Lidová píseň}
+{tag: folk}
 {key: Am}
 {capo: 3}
 {tempo: 115}

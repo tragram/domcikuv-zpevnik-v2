@@ -1,5 +1,5 @@
 {title: Nejlíp jim bylo}
-{artist: Mňága & Žďorp}
+{artist: Mňága a Žďorp}
 {key: C}
 {capo: 3}
 {tempo: 131}

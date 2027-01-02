@@ -1,5 +1,6 @@
 {title: Säkkijärven Polkka}
-{artist: Folk}
+{artist: Lidová píseň}
+{tag: folk}
 {key: Am}
 {capo: 0}
 {tempo: 116}

@@ -1,5 +1,5 @@
 {title: Otevřená zlomenina srdečního svalu}
-{artist: Wanastowy Vjecy}
+{artist: Wanastowi Vjecy}
 {key: G}
 {capo: 0}
 {tempo: 113}

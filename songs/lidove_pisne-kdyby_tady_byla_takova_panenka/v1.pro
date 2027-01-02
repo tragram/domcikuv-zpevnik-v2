@@ -1,5 +1,6 @@
 {title: Kdyby tady byla taková panenka}
-{artist: lidové písně}
+{artist: Lidová píseň}
+{tag: folk}
 {key: D}
 {capo: 0}
 {tempo: 111}

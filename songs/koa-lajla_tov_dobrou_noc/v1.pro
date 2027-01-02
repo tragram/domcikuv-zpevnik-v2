@@ -1,4 +1,5 @@
 {title: Lajla Tóv}
+{artist: Zuzana Navarová}
 {artist: KOA}
 {key: D}
 {capo: 0}

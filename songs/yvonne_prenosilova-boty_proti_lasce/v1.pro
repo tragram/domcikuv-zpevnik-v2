@@ -1,5 +1,7 @@
 {title: Boty proti lásce}
 {artist: Yvonne Přenosilová}
+{tag: translation}
+{originalSong: These Boots Are Made for Walkin'}
 {key: E}
 {capo: 0}
 {tempo: 172}

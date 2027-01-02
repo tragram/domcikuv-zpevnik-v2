@@ -1,5 +1,8 @@
 {title: Friends Theme in Minor}
-{artist: Barenaked Ladies/Chase Holfelder}
+{artist: The Rembrandts}
+{artist: Chase Holfelder}
+{tag: theme-tune}
+{featuredIn: Friends}
 {key: Em}
 {capo: 0}
 {tempo: 67}

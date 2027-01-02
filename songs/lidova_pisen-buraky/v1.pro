@@ -1,5 +1,8 @@
 {title: Buráky}
 {artist: Lidová píseň}
+{tag: folk}
+{tag: translation}
+{originalSong: Goober Peas}
 {key: D}
 {capo: 7}
 {tempo: 98}

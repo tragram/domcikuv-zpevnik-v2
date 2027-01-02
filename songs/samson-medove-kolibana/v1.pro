@@ -1,5 +1,5 @@
 {title: Méďové-Kolíbaná}
-{artist: Samson}
+{artist: Jaroslav Samson Lenk}
 {key: C}
 {capo: 3}
 {tempo: 167}

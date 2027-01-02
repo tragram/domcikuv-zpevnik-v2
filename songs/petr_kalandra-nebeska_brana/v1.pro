@@ -1,5 +1,7 @@
 {title: Nebeská brána}
 {artist: Petr Kalandra}
+{tag: translation}
+{originalSong: Knocking on Heaven's Door}
 {key: G}
 {capo: 0}
 {tempo: 66}

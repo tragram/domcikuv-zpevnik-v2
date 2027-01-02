@@ -1,5 +1,7 @@
 {title: I'm A Believer}
 {artist: The Monkees }
+{tag: film}
+{featuredIn: Shrek}
 {capo: 0}
 {language: english}
 

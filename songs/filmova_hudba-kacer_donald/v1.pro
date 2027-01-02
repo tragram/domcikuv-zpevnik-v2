@@ -1,5 +1,10 @@
 {title: Kačer Donald}
-{artist: Filmová Hudba}
+{artist: Vilém Čok}
+{artist: Ota Balage}
+{artist: Kamil Střihavka}
+{tag: theme-tune}
+{tag: fairy-tale}
+{featuredIn: Kačeří příběhy}
 {key: D}
 {capo: 7}
 {tempo: 88}

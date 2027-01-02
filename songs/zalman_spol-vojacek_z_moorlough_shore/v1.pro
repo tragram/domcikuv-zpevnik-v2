@@ -1,5 +1,8 @@
 {title: Vojáček z Moorlough Shore}
 {artist: Žalman & Spol.}
+{tag: folk}
+{tag: translation}
+{originalSong: The Moorlough Shore}
 {key: Hm}
 {capo: 0}
 {tempo: 127}

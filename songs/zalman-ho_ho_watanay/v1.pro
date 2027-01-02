@@ -1,5 +1,6 @@
 {title: Ho ho Watanay}
-{artist: Žalman}
+{artist: Žalman & Spol.}
+{tag: folk}
 {capo: 0}
 {tempo: 81}
 {language: czech}

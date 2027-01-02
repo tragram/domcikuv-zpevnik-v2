@@ -1,5 +1,9 @@
 {title: Statistika}
-{artist: písničky z pohádek}
+{artist: Zdeněk Svěrák}
+{artist: Jaroslav Uhlíř}
+{tag: fairy-tale}
+{tag: film}
+{featuredIn: Princové jsou na draka}
 {key: C}
 {capo: 0}
 {tempo: 91}

@@ -1,5 +1,8 @@
 {title: Severní vítr}
-{artist: Zdeněk Svěrák, Jaroslav Uhlíř}
+{artist: Zdeněk Svěrák}
+{artist: Jaroslav Uhlíř}
+{tag: film}
+{featuredIn: Vrchní, prchni!}
 {key: C}
 {capo: 0}
 {tempo: 130}

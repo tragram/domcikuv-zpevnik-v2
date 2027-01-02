@@ -1,5 +1,7 @@
 {title: Křižník Obrdžes (Reuben James)}
 {artist: Neznámý}
+{tag: translation}
+{originalSong: Reuben James}
 {key: D}
 {capo: 0}
 {tempo: 115}

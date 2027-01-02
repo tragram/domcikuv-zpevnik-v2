@@ -1,5 +1,7 @@
 {title: A pohádky je konec}
-{artist: písničky z pohádek}
+{artist: Lucie Bílá}
+{artist: Kamil Střihavka}
+{tag: fairy-tale}
 {key: A}
 {capo: 0}
 {tempo: 69}

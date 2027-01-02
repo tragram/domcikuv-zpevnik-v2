@@ -1,5 +1,7 @@
 {title: Prodavač}
 {artist: Michal Tučný}
+{tag: translation}
+{originalSong: The Auctioneer}
 {key: G}
 {capo: 0}
 {tempo: 125}

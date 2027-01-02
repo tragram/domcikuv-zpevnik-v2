@@ -1,5 +1,6 @@
 {title: Hej sokoły}
-{artist: Folk}
+{artist: Lidová píseň}
+{tag: folk}
 {key: Am}
 {capo: 0}
 {tempo: 84}

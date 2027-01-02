@@ -1,5 +1,6 @@
 {title: Tančíme spolu}
-{artist: Kateřina Marie Tichá, Jelen}
+{artist: Kateřina Marie Tichá}
+{artist: Jelen}
 {key: G}
 {capo: 2}
 {tempo: 63}

@@ -1,5 +1,8 @@
 {title: Buchet je spousta}
 {artist: Kouzla králů}
+{tag: fairy-tale}
+{tag: film}
+{featuredIn: Kouzla králů}
 {key: C}
 {capo: 2}
 {tempo: 138}

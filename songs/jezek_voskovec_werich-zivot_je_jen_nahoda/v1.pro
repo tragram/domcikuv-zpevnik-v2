@@ -1,5 +1,9 @@
 {title: Život je jen náhoda}
-{artist: Ježek + Voskovec + Werich}
+{artist: Jaroslav Ježek}
+{artist: Jiří Voskovec}
+{artist: Jan Werich}
+{tag: film}
+{featuredIn: Peníze nebo život}
 {key: G}
 {capo: 0}
 {tempo: 106}

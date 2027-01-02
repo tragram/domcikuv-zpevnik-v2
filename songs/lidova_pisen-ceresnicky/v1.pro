@@ -1,5 +1,6 @@
 {title: Čerešničky}
 {artist: Lidová píseň}
+{tag: folk}
 {key: G}
 {capo: 3}
 {tempo: 137}

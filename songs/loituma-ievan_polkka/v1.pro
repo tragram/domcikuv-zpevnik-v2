@@ -1,5 +1,6 @@
 {title: Ievan Polkka}
 {artist: Loituma}
+{tag: folk}
 {key: Dm}
 {capo: 3}
 {tempo: 114}

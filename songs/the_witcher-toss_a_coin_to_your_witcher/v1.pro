@@ -1,5 +1,7 @@
 {title: Toss a Coin to Your Witcher}
-{artist: The Witcher}
+{artist: Joey Batey}
+{tag: film}
+{featuredIn: The Witcher}
 {key: Em}
 {capo: 0}
 {tempo: 104}

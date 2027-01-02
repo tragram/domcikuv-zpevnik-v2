@@ -1,5 +1,5 @@
 {title: Holubí dům}
-{artist: Jiří Schlinger}
+{artist: Jiří Schelinger}
 {key: Hm}
 {capo: 3}
 {tempo: 85}

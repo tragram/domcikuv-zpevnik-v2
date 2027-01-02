@@ -1,5 +1,8 @@
 {title: Die Biene Maja}
 {artist: Karel Gott}
+{tag: theme-tune}
+{tag: fairy-tale}
+{featuredIn: Včelka Mája}
 {key: D}
 {capo: 0}
 {tempo: 105}

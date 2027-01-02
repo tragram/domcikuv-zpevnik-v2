@@ -1,5 +1,7 @@
 {title: Gotta Catch 'em all!}
-{artist: Pokémon}
+{artist: Jason Paige}
+{tag: theme-tune}
+{featuredIn: Pokémon}
 {key: Am}
 {capo: 0}
 {tempo: 145}

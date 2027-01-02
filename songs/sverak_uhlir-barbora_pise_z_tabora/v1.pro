@@ -1,5 +1,6 @@
 {title: Barbora píše z tábora}
-{artist: Svěrák & Uhlíř}
+{artist: Zdeněk Svěrák}
+{artist: Jaroslav Uhlíř}
 {key: D}
 {capo: 0}
 {tempo: 110}

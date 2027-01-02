@@ -1,4 +1,5 @@
 {title: Alkoholická}
+{artist: Skety}
 {artist: Vojtěch Dyk}
 {key: Am}
 {capo: 0}

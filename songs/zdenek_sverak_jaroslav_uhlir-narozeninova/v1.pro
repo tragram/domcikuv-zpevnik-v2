@@ -1,5 +1,6 @@
 {title: Narozeninová}
-{artist: Svěrák & Uhlíř}
+{artist: Zdeněk Svěrák}
+{artist: Jaroslav Uhlíř}
 {key: C}
 {capo: 0}
 {tempo: 104}

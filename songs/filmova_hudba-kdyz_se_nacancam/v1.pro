@@ -1,5 +1,8 @@
 {title: Když se načančám}
-{artist: Filmová hudba}
+{artist: Heidi Janků}
+{tag: fairy-tale}
+{tag: film}
+{featuredIn: Což takhle svatba, princi?}
 {key: A}
 {capo: 4}
 {tempo: 130}

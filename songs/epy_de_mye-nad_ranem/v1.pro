@@ -1,5 +1,5 @@
 {title: Nad ránem}
-{artist: Epy De Mye}
+{artist: Epy de Mye}
 {key: Em}
 {capo: 0}
 {tempo: 102}

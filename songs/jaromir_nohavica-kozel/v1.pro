@@ -1,5 +1,6 @@
 {title: Kozel}
 {artist: Jaromír Nohavica}
+{tag: folk}
 {key: G}
 {capo: 0}
 {tempo: 95}

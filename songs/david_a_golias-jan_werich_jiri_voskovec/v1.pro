@@ -1,5 +1,7 @@
-{title: Jan Werich, Jiří Voskovec}
-{artist: David a Goliáš}
+{title: David a Goliáš}
+{artist: Jaroslav Ježek}
+{artist: Jiří Voskovec}
+{artist: Jan Werich}
 {key: C}
 {capo: 0}
 {tempo: 87}

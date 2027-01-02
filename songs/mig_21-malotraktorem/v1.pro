@@ -1,5 +1,5 @@
 {title: Malotraktorem}
-{artist: MIG 21}
+{artist: Mig 21}
 {key: C}
 {capo: 2}
 {tempo: 100}

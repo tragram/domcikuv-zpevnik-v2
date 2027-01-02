@@ -1,5 +1,5 @@
 {title: Pumpa}
-{artist: Tři Sestry}
+{artist: Tři sestry}
 {key: Hm}
 {capo: 3}
 {tempo: 140}

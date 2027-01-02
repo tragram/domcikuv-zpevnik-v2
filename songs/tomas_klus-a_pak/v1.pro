@@ -1,5 +1,6 @@
 {title: A Pak}
 {artist: Tomáš Klus}
+{artist: Tamara Klusová}
 {key: A}
 {capo: 0}
 {tempo: 98}

@@ -1,5 +1,8 @@
 {title: Divokej horskej tymián}
 {artist: Žalman & Spol.}
+{tag: folk}
+{tag: translation}
+{originalSong: Wild Mountain Thyme}
 {key: D}
 {capo: 0}
 {tempo: 102}

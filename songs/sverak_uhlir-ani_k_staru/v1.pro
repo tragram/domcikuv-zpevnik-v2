@@ -1,5 +1,8 @@
 {title: Ani k stáru}
-{artist: Svěrák & Uhlíř}
+{artist: Zdeněk Svěrák}
+{artist: Jaroslav Uhlíř}
+{tag: film}
+{featuredIn: Vratné lahve}
 {key: C}
 {capo: 0}
 {tempo: 72}
