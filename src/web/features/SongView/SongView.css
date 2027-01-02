@@ -71,6 +71,12 @@
 }
 
 #song-content-wrapper {
+    --section-bar-width: 1.6em;
+    /* How far a pill sticks out above and below its line (1em high). */
+    --section-overhang: calc((var(--section-bar-width) - 1em) / 2);
+
+    /* takes the sections' padding out again at the top and bottom of the song */
+    margin-block: calc(-1 * var(--section-overhang));
     column-gap: 1rem;
     /* max-width: 100%; */
 }
@@ -107,7 +113,7 @@
    2. CHORDSHEETJS BASE STRUCTURE
    ========================================================================== */
 
-/* A registered length, so that its em is always the font size of .chord-sheet,
+/* Registered lengths, so that their em is always the font size of .chord-sheet,
    also when used on children with a smaller font (.literal). */
 @property --paragraph-gap {
     syntax: "<length>";
@@ -115,9 +121,14 @@
     initial-value: 0px;
 }
 
+@property --section-overhang {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
 .chord-sheet {
     /* Shared controls for the section bars and name badges. */
-    --section-bar-width: 1.6em;
     --section-bar-radius: calc(var(--section-bar-width) / 2);
     --section-bar-color: var(--brand);
     --section-bar-opacity: 55%;
@@ -129,19 +140,24 @@
     --section-bar-fill: color-mix(in srgb, var(--section-bar-color) var(--section-bar-opacity), transparent);
     /* Space between a comment and the section it introduces. */
     --note-gap: 0.35em;
+    /* Between the lines of two sections, including the padding of both. */
     --paragraph-gap: 1em;
+    --section-margin: calc(var(--paragraph-gap) - 2 * var(--section-overhang));
 
     line-height: 1;
     white-space: nowrap;
     height: fit-content;
     /* Cancels the first visible section's margin (they collapse together). */
-    margin-top: calc(-1 * var(--paragraph-gap));
+    margin-top: calc(-1 * var(--section-margin));
 }
 
 /* Block layout with margins, not a flexbox with a gap: Safari ignores
-   break-inside on flex items and cuts lines in half between the columns. */
+   break-inside on flex items and cuts lines in half between the columns.
+   The padding keeps pills inside their section: what sticks out of a section
+   at the top of a column is cut off and drawn at the end of the previous one. */
 .chord-sheet > * {
-    margin-top: var(--paragraph-gap);
+    margin-top: var(--section-margin);
+    padding-block: var(--section-overhang);
 }
 
 .dark .chord-sheet {
@@ -179,7 +195,7 @@
 
 .paragraph.note:last-child {
     margin-bottom: 0;
-    margin-top: var(--note-gap);
+    margin-top: calc(var(--note-gap) - 2 * var(--section-overhang));
 }
 
 /* An inline section badge is taller than its line: keep a comment below it
@@ -708,13 +724,13 @@
         anchor-scope: --section-marker;
         border-left: 0;
         padding-left: var(--section-gutter);
-        min-block-size: var(--section-bar-width);
+        min-block-size: calc(var(--section-bar-width) + 2 * var(--section-overhang));
 
         &::after {
             content: "";
             position: absolute;
             left: 0;
-            bottom: 0;
+            bottom: var(--section-overhang);
             top: calc(anchor(--section-marker top, 100%) + (1lh - var(--section-bar-width)) / 2);
             inline-size: var(--section-bar-width);
             min-block-size: var(--section-bar-width);
@@ -856,7 +872,6 @@
         margin-inline-end: auto;
     }
 
-    /* Declared on .chord-sheet, where --section-bar-width is defined. */
     [data-fit-limit="width"] #song-content-wrapper:not([style*="column-count: 2"], [style*="column-count: 3"], [style*="column-count: 4"]) .chord-sheet {
         --section-bleed: 1rem;
         /* The lyric gap is kept even when the bar is narrower than the bleed. */
@@ -964,7 +979,7 @@
 
     /* a single line of strumming is a little too low for name, count and time */
     .paragraph:has(.section-marker--single + .repetition-count):has(.strum-time) {
-        min-block-size: 4.2em;
+        min-block-size: calc(4.2em + 2 * var(--section-overhang));
     }
 }
 

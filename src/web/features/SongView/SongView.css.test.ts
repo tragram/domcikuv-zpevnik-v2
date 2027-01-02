@@ -65,6 +65,14 @@ describe("SongView columns", () => {
     expect(declarationsFor(".paragraph")["break-inside"]).toBe("avoid-column");
     expect(declarationsFor(".row")["break-inside"]).toBe("avoid-column");
   });
+
+  it("keeps pills inside their section, because what sticks out at the top of a column is drawn in the previous one", () => {
+    expect(declarationsFor(".chord-sheet > *")["padding-block"]).toBe("var(--section-overhang)");
+    // and the song takes up no more room for it
+    expect(declarationsFor("#song-content-wrapper")["margin-block"]).toBe(
+      "calc(-1 * var(--section-overhang))",
+    );
+  });
 });
 
 describe("SongView strumming", () => {
