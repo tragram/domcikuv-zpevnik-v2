@@ -28,10 +28,6 @@ msgstr "{APP_NAME} login"
 msgid "{badgeLabel} · Official version available"
 msgstr "{badgeLabel} · Official version available"
 
-#: src/web/components/RandomSong.tsx
-msgid "{bannedCount}/{songCount} songs marked seen"
-msgstr "{bannedCount}/{songCount} songs marked seen"
-
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "{count, plural, one {# connected} other {# connected}}"
 msgstr "{count, plural, one {# connected} other {# connected}}"
@@ -68,6 +64,10 @@ msgstr "{masterName} is looking for a song to play..."
 msgid "{masterNickname} stopped sharing."
 msgstr "{masterNickname} stopped sharing."
 
+#: src/web/components/ToolbarSettings.tsx
+msgid "{pageTitle}, back to menu"
+msgstr "{pageTitle}, back to menu"
+
 #: src/web/features/SongList/Toolbar/SessionView.tsx
 msgid "{since}<0/>ago"
 msgstr "{since}<0/>ago"
@@ -87,14 +87,6 @@ msgstr "<0>Check carefully:</0> AI occasionally rewrites a word or moves a chord
 #: src/web/features/SongView/components/ShareSongButton.tsx
 msgid "<0>Log in</0> to enable this feature"
 msgstr "<0>Log in</0> to enable this feature"
-
-#: src/web/features/SongList/Toolbar/SessionView.tsx
-msgid "<0>Log in</0> to share your session!"
-msgstr "<0>Log in</0> to share your session!"
-
-#: src/web/features/SongList/Toolbar/SessionView.tsx
-msgid "<0>Set a nickname</0> to share your session."
-msgstr "<0>Set a nickname</0> to share your session."
 
 #: src/web/components/NoteGlyph.tsx
 msgid "1/{value} note"
@@ -221,6 +213,10 @@ msgid "Another tab couldn’t restart. Open it and retry."
 msgstr "Another tab couldn’t restart. Open it and retry."
 
 #: src/web/components/ToolbarSettings.tsx
+msgid "App"
+msgstr "App"
+
+#: src/web/components/ToolbarSettings.tsx
 msgid "App settings"
 msgstr "App settings"
 
@@ -274,6 +270,10 @@ msgstr "Ascending"
 #: src/web/features/SongView/components/SongVersionBadge.tsx
 msgid "Author:"
 msgstr "Author:"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Auto"
+msgstr "Auto"
 
 #: src/web/features/SongView/settings/LayoutSettings.tsx
 msgid "Auto fullscreen in compact view"
@@ -352,10 +352,6 @@ msgstr "Back to songs"
 msgid "Ban seen songs from random"
 msgstr "Ban seen songs from random"
 
-#: src/web/components/RandomSong.tsx
-msgid "Bans reset at 3 AM"
-msgstr "Bans reset at 3 AM"
-
 #: src/web/routes/(auth)/profile.tsx
 msgid "Basic Information"
 msgstr "Basic Information"
@@ -400,13 +396,9 @@ msgstr "Capo must be a valid whole number"
 msgid "Capo: {capo}"
 msgstr "Capo: {capo}"
 
-#: src/web/features/SongList/Toolbar/SessionView.tsx
+#: src/web/features/SongView/components/ShareSongButton.tsx
 msgid "change"
 msgstr "change"
-
-#: src/web/features/SongView/settings/Toolbar.tsx
-msgid "Change sharing nickname"
-msgstr "Change sharing nickname"
 
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Change your nickname"
@@ -445,21 +437,21 @@ msgstr "Choose how to save this edit before submitting."
 msgid "Choose Picture"
 msgstr "Choose Picture"
 
-#: src/web/features/SongView/settings/TransposeSettings.tsx
-msgid "Choose song key"
-msgstr "Choose song key"
-
 #: src/web/features/Editor/components/Snippets.tsx
 msgid "Chord"
 msgstr "Chord"
 
-#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+#: src/web/features/Editor/components/SettingsDropdown.tsx
 msgid "Chord settings"
 msgstr "Chord settings"
 
 #: src/web/features/Editor/components/use-editor-validation.ts
 msgid "ChordPro content is required"
 msgstr "ChordPro content is required"
+
+#: src/web/features/SongView/settings/songSettings.tsx
+msgid "Chords"
+msgstr "Chords"
 
 #: src/web/features/SongView/settings/ChordSettingsMenu.tsx
 msgid "Chords inline"
@@ -511,13 +503,17 @@ msgstr "Close full screen image"
 msgid "Close picture-in-picture"
 msgstr "Close picture-in-picture"
 
-#: src/web/features/SongList/Toolbar/SearchBar.tsx
-msgid "Close search"
-msgstr "Close search"
-
 #: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
 msgid "Close video"
 msgstr "Close video"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Columns"
+msgstr "Columns"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Columns: {selectedLabel}"
+msgstr "Columns: {selectedLabel}"
 
 #: src/web/components/ui/command.tsx
 msgid "Command Palette"
@@ -878,7 +874,6 @@ msgstr "English sheets write B for our H and Bb for our B. This renames the chor
 msgid "Enter a title and artist first."
 msgstr "Enter a title and artist first."
 
-#: src/web/features/SongView/settings/LayoutSettings.tsx
 #: src/web/features/SongView/settings/Toolbar.tsx
 msgid "Enter fullscreen"
 msgstr "Enter fullscreen"
@@ -993,10 +988,6 @@ msgstr "Find or add language"
 msgid "Find the first matching video on YouTube"
 msgstr "Find the first matching video on YouTube"
 
-#: src/web/features/SongView/settings/LayoutSettings.tsx
-msgid "Finds optimum number of columns to maximize font size while fitting the whole song on screen"
-msgstr "Finds optimum number of columns to maximize font size while fitting the whole song on screen"
-
 #: src/web/components/SongRevisionHistory.tsx
 msgid "First saved revision."
 msgstr "First saved revision."
@@ -1040,6 +1031,10 @@ msgstr "Following the version selected by the host."
 #: src/web/features/SongView/settings/LayoutSettings.tsx
 msgid "Font size"
 msgstr "Font size"
+
+#: src/web/features/SongView/settings/songSettings.tsx
+msgid "Font size, columns, repeated sections"
+msgstr "Font size, columns, repeated sections"
 
 #: src/web/features/Editor/Editor.tsx
 msgid "For best results:"
@@ -1242,6 +1237,10 @@ msgstr "Language is required"
 msgid "Languages"
 msgstr "Languages"
 
+#: src/web/features/SongView/settings/songSettings.tsx
+msgid "Layout"
+msgstr "Layout"
+
 #: src/web/features/Editor/components/VersionDetailsFields.tsx
 msgid "Leave blank for the usual arrangement. Name a version to distinguish it from others."
 msgstr "Leave blank for the usual arrangement. Name a version to distinguish it from others."
@@ -1261,6 +1260,10 @@ msgstr "Link copied to clipboard"
 #: src/web/features/Editor/components/YoutubeField.tsx
 msgid "Link to a YouTube video. Use Auto-search to find it from the title and artist. The video should match the song, including its key and capo."
 msgstr "Link to a YouTube video. Use Auto-search to find it from the title and artist. The video should match the song, including its key and capo."
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Live sharing"
+msgstr "Live sharing"
 
 #: src/web/features/Editor/Editor.tsx
 msgid "Loaded your unsaved draft. Use “Reload song” to load the current version."
@@ -1418,10 +1421,6 @@ msgstr "Move all chords down or up one semitone per press."
 msgid "Move video with arrow keys"
 msgstr "Move video with arrow keys"
 
-#: src/web/features/SongView/settings/LayoutSettings.tsx
-msgid "Multicolumn view"
-msgstr "Multicolumn view"
-
 #: src/web/lib/song-tag-labels.ts
 msgid "musical"
 msgstr "musical"
@@ -1578,6 +1577,10 @@ msgstr "Not approved"
 msgid "Not downloaded"
 msgstr "Not downloaded"
 
+#: src/web/features/SongView/settings/songSettings.tsx
+msgid "Notation, inline chords, strumming"
+msgstr "Notation, inline chords, strumming"
+
 #: src/web/features/SongView/components/SongVersionBadge.tsx
 msgid "Notes"
 msgstr "Notes"
@@ -1647,10 +1650,6 @@ msgstr "Open on YouTube"
 #: src/web/features/SongList/useYoutubeExport.ts
 msgid "Open playlist"
 msgstr "Open playlist"
-
-#: src/web/features/SongList/Toolbar/SearchBar.tsx
-msgid "Open search"
-msgstr "Open search"
 
 #: src/web/features/Editor/Editor.tsx
 msgid "Open the song"
@@ -1933,6 +1932,10 @@ msgstr "Repairing…"
 msgid "Repeat sections"
 msgstr "Repeat sections"
 
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Repeated chords"
+msgstr "Repeated chords"
+
 #: src/web/features/Editor/components/SheetSuggestions.tsx
 msgid "Repeats written without the signs 𝄆 𝄇"
 msgstr "Repeats written without the signs 𝄆 𝄇"
@@ -1941,9 +1944,14 @@ msgstr "Repeats written without the signs 𝄆 𝄇"
 msgid "Repetition"
 msgstr "Repetition"
 
+#: src/web/components/RandomSong.tsx
+msgid "reset"
+msgstr "reset"
+
 #: src/web/features/Editor/components/AiReviewPanel.tsx
 #: src/web/features/SongList/Toolbar/filters/Filters.tsx
 #: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+#: src/web/features/SongView/settings/TransposeSettings.tsx
 msgid "Reset"
 msgstr "Reset"
 
@@ -1954,10 +1962,6 @@ msgstr "Reset all filters"
 #: src/web/features/SongList/SongList.tsx
 msgid "Reset all filters?"
 msgstr "Reset all filters?"
-
-#: src/web/components/RandomSong.tsx
-msgid "Reset ban list"
-msgstr "Reset ban list"
 
 #: src/web/components/RandomSong.tsx
 msgid "Reset bans"
@@ -2138,6 +2142,10 @@ msgstr "Searching external sources…"
 msgid "Section labels that are not needed"
 msgstr "Section labels that are not needed"
 
+#: src/web/components/RandomSong.tsx
+msgid "Seen today: {bannedCount}/{songCount}"
+msgstr "Seen today: {bannedCount}/{songCount}"
+
 #: src/web/components/SelectOrEditList.tsx
 msgid "Select an option..."
 msgstr "Select an option..."
@@ -2170,15 +2178,11 @@ msgstr "Semitones"
 msgid "Set a nickname"
 msgstr "Set a nickname"
 
-#: src/web/features/SongView/components/ShareSongButton.tsx
-msgid "Set a nickname (in your profile) to share your session"
-msgstr "Set a nickname (in your profile) to share your session"
-
 #: src/web/routes/(auth)/profile.tsx
 msgid "Set a nickname above and save to get a shareable link."
 msgstr "Set a nickname above and save to get a shareable link."
 
-#: src/web/features/SongView/settings/Toolbar.tsx
+#: src/web/features/SongView/components/ShareSongButton.tsx
 msgid "Set a nickname to share"
 msgstr "Set a nickname to share"
 
@@ -2196,20 +2200,8 @@ msgid "Share current song"
 msgstr "Share current song"
 
 #: src/web/features/SongView/components/ShareSongButton.tsx
-msgid "Share your page with others - live"
-msgstr "Share your page with others - live"
-
-#: src/web/features/SongList/Toolbar/SessionView.tsx
 msgid "Share your session"
 msgstr "Share your session"
-
-#: src/web/features/SongView/settings/Toolbar.tsx
-msgid "Sharing as {nickname}"
-msgstr "Sharing as {nickname}"
-
-#: src/web/features/SongList/Toolbar/SessionView.tsx
-msgid "Sharing as <0>{nickname}</0>"
-msgstr "Sharing as <0>{nickname}</0>"
 
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "Sharing session"
@@ -2226,10 +2218,6 @@ msgstr "Show"
 #: src/web/features/SongView/settings/ChordSettingsMenu.tsx
 msgid "Show chords"
 msgstr "Show chords"
-
-#: src/web/features/SongView/settings/LayoutSettings.tsx
-msgid "Show chords in repeated sections"
-msgstr "Show chords in repeated sections"
 
 #: src/web/features/SongView/settings/ChordSettingsMenu.tsx
 msgid "Show interludes"
@@ -2272,6 +2260,10 @@ msgid "Shown because"
 msgstr "Shown because"
 
 #: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Shows chords even if an earlier section has the same ones"
+msgstr "Shows chords even if an earlier section has the same ones"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
 msgid "Shows instrumental interlude sections"
 msgstr "Shows instrumental interlude sections"
 
@@ -2308,10 +2300,6 @@ msgstr "Signing up..."
 #: src/web/routes/(auth)/route.tsx
 msgid "Site navigation"
 msgstr "Site navigation"
-
-#: src/web/features/SongView/settings/LayoutSettings.tsx
-msgid "Smart columns"
-msgstr "Smart columns"
 
 #: src/web/lib/songbook-changes.ts
 msgid "Some changes to your songbook couldn’t be saved, because the song or version doesn’t exist anymore."
@@ -2354,6 +2342,10 @@ msgstr "Song illustration thumbnail"
 msgid "Song key"
 msgstr "Song key"
 
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Song key: {key}"
+msgstr "Song key: {key}"
+
 #: src/web/services/song-loader.tsx
 msgid "Song not found"
 msgstr "Song not found"
@@ -2393,10 +2385,6 @@ msgstr "Source:"
 #: src/web/features/Editor/components/ArtistFields.tsx
 msgid "Split into {names}"
 msgstr "Split into {names}"
-
-#: src/web/features/SongView/settings/LayoutSettings.tsx
-msgid "Splits the song into two columns"
-msgstr "Splits the song into two columns"
 
 #: src/web/features/Editor/MetadataEditor.tsx
 #: src/web/lib/song-content-labels.ts
@@ -2592,6 +2580,10 @@ msgstr "The version saved in the owner's songbook could not be loaded."
 #: src/web/lib/song-tag-labels.ts
 msgid "theme"
 msgstr "theme"
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "Theme, language, updates"
+msgstr "Theme, language, updates"
 
 #: src/web/features/Editor/Editor.tsx
 msgid "There is no B chord, or the sheet already uses H."
@@ -3036,21 +3028,13 @@ msgstr "Your login has expired. The songbook of {expiredName} is still on this d
 msgid "Your nickname is the link others use to watch your live session:"
 msgstr "Your nickname is the link others use to watch your live session:"
 
-#: src/web/features/SongView/settings/Toolbar.tsx
+#: src/web/features/SongView/components/ShareSongButton.tsx
 msgid "Your nickname: {nickname}"
 msgstr "Your nickname: {nickname}"
-
-#: src/web/features/SongList/Toolbar/SessionView.tsx
-msgid "Your nickname: <0>{nickname}</0>"
-msgstr "Your nickname: <0>{nickname}</0>"
 
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "Your saved version could not be loaded."
 msgstr "Your saved version could not be loaded."
-
-#: src/web/features/SongView/components/ShareSongButton.tsx
-msgid "Your session can be viewed at {feedUrl}"
-msgstr "Your session can be viewed at {feedUrl}"
 
 #: src/web/components/FavoriteButton.tsx
 msgid "Your songbook has a different version of this song."

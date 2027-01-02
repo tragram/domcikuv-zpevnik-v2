@@ -1,47 +1,80 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Coffee, Contrast, RefreshCw, Settings2 } from "lucide-react";
-import { useEffect, type ReactNode } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Coffee,
+  Contrast,
+  RefreshCw,
+  Settings,
+  Settings2,
+} from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useWakeLock } from "react-screen-wake-lock";
 import useLocalStorageState from "use-local-storage-state";
-import {
-  songPanelClassName,
-  toolbarPanelPlacement,
-} from "~/features/SongView/components/songPanel";
 import { useViewSettingsStore } from "~/features/SongView/hooks/viewSettingsStore";
-import { ChordSettingsDropdownMenu } from "~/features/SongView/settings/ChordSettingsMenu";
-import { LayoutSettingsDropdownSection } from "~/features/SongView/settings/LayoutSettings";
+import { songSettings, type SongSettingsGroup } from "~/features/SongView/settings/songSettings";
 import { DevToolsMenuItem } from "~/features/DevTools/DevToolsMenuItem";
 import { useIsOnline } from "~/hooks/use-is-online";
 import { runUpdateAction, updateLabels, useAppUpdate } from "~/services/app-updates";
 import type { SongData } from "src/lib/songData";
-import { ResetBanListDropdownItems } from "./RandomSong";
+import { SeenSongsDropdownItem } from "./RandomSong";
 import { DropdownLanguageToggle } from "./LanguageToggle";
-import { CompactItem } from "./RichDropdown";
+import { CheckboxRow, CompactItem } from "./RichDropdown";
 import { DropdownThemeToggle } from "./ThemeToggle";
-import { Button } from "./ui/button";
+import { ToolbarMenu } from "./ToolbarMenu";
 import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
-  DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import usePWAInstall from "./usePWAInstall";
 
 interface ToolbarSettingsProps {
   songs: SongData[];
-  compactMenuItems?: ReactNode;
-  keepSongScreenAwake?: boolean;
-  appSettingsLast?: boolean;
+  /** Keeps the screen on, and adds pages with the settings of the song. */
+  isSongOpen?: boolean;
+  /** For a toolbar with buttons for the rest: no pages, only the app settings directly in the menu. */
+  appSettingsInline?: boolean;
+  /** Actions at the top of the menu. */
   children?: ReactNode;
+}
+
+type SettingsPage = SongSettingsGroup | "app";
+
+const songSettingsGroups = Object.keys(songSettings) as SongSettingsGroup[];
+
+/** A row of the first page that opens a page of settings. */
+function SettingsPageRow({ page, icon, title, subtitle, onOpen }: {
+  page: SettingsPage;
+  icon: ReactNode;
+  title: string;
+  subtitle: string;
+  onOpen: (page: SettingsPage) => void;
+}) {
+  return (
+    <DropdownMenuItem
+      data-settings-page={page}
+      className="cursor-pointer"
+      onSelect={(event) => {
+        event.preventDefault();
+        onOpen(page);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight") onOpen(page);
+      }}
+    >
+      <CompactItem.Shell>
+        <CompactItem.Icon>{icon}</CompactItem.Icon>
+        <CompactItem.Body title={title} subtitle={subtitle} />
+        <ChevronRight aria-hidden />
+      </CompactItem.Shell>
+    </DropdownMenuItem>
+  );
 }
 
 export function ToolbarSettings({
   songs,
-  compactMenuItems,
-  keepSongScreenAwake = false,
-  appSettingsLast = false,
+  isSongOpen = false,
+  appSettingsInline = false,
   children,
 }: ToolbarSettingsProps) {
   const { t, i18n } = useLingui();
@@ -55,7 +88,7 @@ export function ToolbarSettings({
     "wakeLockEnabled",
     { defaultValue: true },
   );
-  const shouldKeepScreenAwake = keepSongScreenAwake && wakeLockEnabled;
+  const shouldKeepScreenAwake = isSongOpen && wakeLockEnabled;
   const { request, release, isSupported } = useWakeLock({
     reacquireOnPageVisible: shouldKeepScreenAwake,
   });
@@ -68,35 +101,51 @@ export function ToolbarSettings({
     };
   }, [isSupported, shouldKeepScreenAwake, request, release]);
 
+  const [page, setPage] = useState<SettingsPage | null>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  // The focused row disappears with its page, so the next page has to take the focus.
+  const focusNext = useRef<string | null>(null);
+
+  const openPage = (next: SettingsPage) => {
+    focusNext.current = "[data-settings-back]";
+    setPage(next);
+  };
+  const closePage = () => {
+    focusNext.current = `[data-settings-page="${page}"]`;
+    setPage(null);
+  };
+
+  useLayoutEffect(() => {
+    const content = contentRef.current;
+    if (!focusNext.current || !content) return;
+    content.scrollTop = 0;
+    content.querySelector<HTMLElement>(focusNext.current)?.focus();
+    focusNext.current = null;
+  }, [page]);
+
+  const pageTitle = !page ? "" : page === "app" ? t`App` : i18n._(songSettings[page].title);
+  const SongSettings = page && page !== "app" ? songSettings[page].Content : null;
+
   const appSettings = (
     <>
-      <CompactItem.Header><Trans>App settings</Trans></CompactItem.Header>
-      <DropdownMenuSeparator />
       <DropdownThemeToggle size={6} />
       <DropdownLanguageToggle />
-      <DropdownMenuCheckboxItem
-        onSelect={(event) => event.preventDefault()}
+      <CheckboxRow
+        icon={<Contrast />}
+        title={t`High contrast`}
         checked={highContrast}
         onCheckedChange={(checked) => setLayoutSettings({ highContrast: checked })}
-      >
-        <CompactItem.Shell>
-          <CompactItem.Icon><Contrast /></CompactItem.Icon>
-          <CompactItem.Body title={t`High contrast`} />
-        </CompactItem.Shell>
-      </DropdownMenuCheckboxItem>
+      />
       {isSupported && (
-        <DropdownMenuCheckboxItem
-          onSelect={(event) => event.preventDefault()}
+        <CheckboxRow
+          icon={<Coffee />}
+          title={t`Keep screen on`}
+          subtitle={t`While a song is open`}
           checked={wakeLockEnabled}
           onCheckedChange={setWakeLockEnabled}
-        >
-          <CompactItem.Shell>
-            <CompactItem.Icon><Coffee /></CompactItem.Icon>
-            <CompactItem.Body title={t`Keep screen on`} subtitle={t`While a song is open`} />
-          </CompactItem.Shell>
-        </DropdownMenuCheckboxItem>
+        />
       )}
-      <ResetBanListDropdownItems songs={songs} />
+      <SeenSongsDropdownItem songs={songs} />
       {installItem}
       {import.meta.env.DEV && <DevToolsMenuItem />}
       <DropdownMenuItem
@@ -121,27 +170,73 @@ export function ToolbarSettings({
   );
 
   return (
-    <DropdownMenu modal={!!compactMenuItems}>
-      <DropdownMenuTrigger asChild>
-        <Button
-          size="icon"
-          variant="circular"
-          aria-label={compactMenuItems ? t`Menu and settings` : t`Settings`}
+    <ToolbarMenu
+      icon={<Settings2 />}
+      label={children ? t`Menu and settings` : t`Settings`}
+      contentRef={contentRef}
+      modal={!isSongOpen && !!children}
+      onOpenChange={(open) => {
+        // Not on closing: the content would change during the animation.
+        if (open) setPage(null);
+      }}
+    >
+      {appSettingsInline ? (
+        <>
+          {children}
+          <CompactItem.Header><Trans>App settings</Trans></CompactItem.Header>
+          <DropdownMenuSeparator />
+          {appSettings}
+        </>
+      ) : page ? (
+        <div
+          key={page}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") closePage();
+          }}
         >
-          <Settings2 />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        {...toolbarPanelPlacement}
-        className={`${songPanelClassName} w-80 max-w-[calc(100vw-2rem)] max-h-[min(85dvh,var(--radix-dropdown-menu-content-available-height))] overscroll-y-contain`}
-      >
-        {compactMenuItems}
-        {!appSettingsLast && appSettings}
-        <LayoutSettingsDropdownSection />
-        <ChordSettingsDropdownMenu />
-        {children}
-        {appSettingsLast && appSettings}
-      </DropdownMenuContent>
-    </DropdownMenu>
+          <DropdownMenuItem
+            data-settings-back
+            className="cursor-pointer text-xs font-semibold uppercase tracking-wider text-primary"
+            aria-label={t`${pageTitle}, back to menu`}
+            onSelect={(event) => {
+              event.preventDefault();
+              closePage();
+            }}
+          >
+            <ChevronLeft className="text-primary" aria-hidden />
+            {pageTitle}
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          {SongSettings ? <SongSettings /> : appSettings}
+        </div>
+      ) : (
+        <>
+          {children}
+          <CompactItem.Header><Trans>Settings</Trans></CompactItem.Header>
+          <DropdownMenuSeparator />
+          {isSongOpen && songSettingsGroups.map((group) => (
+            <SettingsPageRow
+              key={group}
+              page={group}
+              icon={songSettings[group].icon}
+              title={i18n._(songSettings[group].title)}
+              subtitle={i18n._(songSettings[group].subtitle)}
+              onOpen={openPage}
+            />
+          ))}
+          <SettingsPageRow
+            page="app"
+            icon={<Settings />}
+            title={t`App`}
+            subtitle={
+              update === "ready" || update === "otherTabs"
+                ? i18n._(updateLabels[update])
+                : t`Theme, language, updates`
+            }
+            onOpen={openPage}
+          />
+        </>
+      )}
+    </ToolbarMenu>
   );
 }

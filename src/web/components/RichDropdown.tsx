@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
 import { Description } from "./ui/description";
-import { DropdownMenuLabel } from "./ui/dropdown-menu";
+import { DropdownMenuCheckboxItem, DropdownMenuLabel } from "./ui/dropdown-menu";
 import { cn } from "~/lib/utils";
 import { AvatarWithFallback } from "~/components/ui/avatar";
 
@@ -114,6 +114,48 @@ const Trailing = ({
   </div>
 );
 
+/**
+ * A subtitle with a small link at its end, for a rare action that belongs to the
+ * row. Always one line. By keyboard, the right arrow goes to the link (focusRowAction).
+ */
+export function SubtitleWithAction({ children, action, onAction }: {
+  children: ReactNode;
+  action: ReactNode;
+  onAction: () => void;
+}) {
+  const focusRow = (link: HTMLElement) => link.closest<HTMLElement>('[role^="menuitem"]')?.focus();
+  return (
+    <span className="flex gap-1">
+      <span className="truncate">{children}</span>
+      <span aria-hidden>·</span>
+      <button
+        type="button"
+        tabIndex={-1}
+        data-row-action
+        className="shrink-0 cursor-pointer underline"
+        onClick={(event) => {
+          event.stopPropagation();
+          focusRow(event.currentTarget);
+          onAction();
+        }}
+        onKeyDown={(event) => {
+          // Otherwise the row would be selected, or the page of the menu closed.
+          if (["Enter", " ", "ArrowLeft"].includes(event.key)) event.stopPropagation();
+          if (["ArrowLeft", "ArrowUp", "ArrowDown"].includes(event.key)) focusRow(event.currentTarget);
+        }}
+      >
+        {action}
+      </button>
+    </span>
+  );
+}
+
+/** For the menu's onKeyDown. */
+export function focusRowAction(event: KeyboardEvent<HTMLElement>) {
+  if (event.key !== "ArrowRight" || !(event.target instanceof HTMLElement)) return;
+  event.target.querySelector<HTMLElement>("[data-row-action]")?.focus();
+}
+
 // 6. Standard Export
 export const RichItem = {
   Header,
@@ -184,3 +226,20 @@ export const CompactItem = {
   ),
   Trailing,
 };
+
+interface CheckboxRowProps
+  extends Pick<ComponentProps<typeof DropdownMenuCheckboxItem>, "checked" | "disabled" | "onCheckedChange"> {
+  icon: ReactNode;
+  title: ReactNode;
+  subtitle?: ReactNode;
+}
+
+/** A setting that is on or off. The menu stays open after a change. */
+export const CheckboxRow = ({ icon, title, subtitle, ...props }: CheckboxRowProps) => (
+  <DropdownMenuCheckboxItem onSelect={(event) => event.preventDefault()} {...props}>
+    <CompactItem.Shell>
+      <CompactItem.Icon>{icon}</CompactItem.Icon>
+      <CompactItem.Body title={title} subtitle={subtitle} />
+    </CompactItem.Shell>
+  </DropdownMenuCheckboxItem>
+);

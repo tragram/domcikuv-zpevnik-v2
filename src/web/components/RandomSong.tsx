@@ -1,5 +1,5 @@
 import { Link, linkOptions, useNavigate } from "@tanstack/react-router";
-import { Dices, ListRestart } from "lucide-react";
+import { Dices } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import useLocalStorageState from "use-local-storage-state";
 import {
@@ -24,9 +24,8 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { getLocalStorageItem, setLocalStorageItem } from "~/lib/utils";
 import { SongData } from "src/lib/songData";
 import type { SongDB } from "~/types/types";
-import { CompactItem } from "./RichDropdown";
+import { CheckboxRow, SubtitleWithAction } from "./RichDropdown";
 import { Button } from "./ui/button";
-import { DropdownMenuCheckboxItem, DropdownMenuItem } from "./ui/dropdown-menu";
 import {
   Tooltip,
   TooltipContent,
@@ -42,10 +41,10 @@ export const resetBanList = () => {
   setLocalStorageItem("lastBanListResetDate", Date.now());
 };
 
-export function ResetBanListDropdownItems({ songs }: { songs: SongData[] }) {
+export function SeenSongsDropdownItem({ songs }: { songs: SongData[] }) {
   const { t } = useLingui();
   const [bannedSongs, setBannedSongs] = useLocalStorageState<string[]>(
-    "songsBannedFromRandom",
+    BAN_LIST_KEY,
     { defaultValue: [] },
   );
   const [ignoreSeenSongs, setIgnoreSeenSongs] = useLocalStorageState<boolean>(
@@ -54,39 +53,17 @@ export function ResetBanListDropdownItems({ songs }: { songs: SongData[] }) {
   );
   const bannedCount = bannedSongs.length;
   const songCount = songs.length;
+  const seen = t`Seen today: ${bannedCount}/${songCount}`;
   return (
-    <>
-      <DropdownMenuCheckboxItem
-        onSelect={(e) => e.preventDefault()}
-        checked={ignoreSeenSongs}
-        onCheckedChange={() => setIgnoreSeenSongs(!ignoreSeenSongs)}
-      >
-        <CompactItem.Shell>
-          <CompactItem.Icon>
-            <Dices />
-          </CompactItem.Icon>
-          <CompactItem.Body
-            title={t`Ban seen songs from random`}
-            subtitle={t`Bans reset at 3 AM`}
-          />
-        </CompactItem.Shell>
-      </DropdownMenuCheckboxItem>
-
-      <DropdownMenuItem
-        onClick={() => setBannedSongs([])}
-        onSelect={(e) => e.preventDefault()}
-      >
-        <CompactItem.Shell>
-          <CompactItem.Icon>
-            <ListRestart />
-          </CompactItem.Icon>
-          <CompactItem.Body
-            title={t`Reset ban list`}
-            subtitle={t`${bannedCount}/${songCount} songs marked seen`}
-          />
-        </CompactItem.Shell>
-      </DropdownMenuItem>
-    </>
+    <CheckboxRow
+      icon={<Dices />}
+      title={t`Ban seen songs from random`}
+      subtitle={bannedCount > 0 ? (
+        <SubtitleWithAction action={<Trans>reset</Trans>} onAction={() => setBannedSongs([])}>{seen}</SubtitleWithAction>
+      ) : seen}
+      checked={ignoreSeenSongs}
+      onCheckedChange={setIgnoreSeenSongs}
+    />
   );
 }
 

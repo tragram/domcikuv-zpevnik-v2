@@ -15,6 +15,8 @@ interface FancySwitchProps<T extends string | number> {
   setSelectedOption: (value: T) => void;
   /** For options with an icon: hides the labels where there is no room for them. */
   labelClassName?: string;
+  /** Such as less padding for many options. */
+  optionClassName?: string;
   /** Buttons after the options (SwitchAction). */
   children?: ReactNode;
 }
@@ -68,6 +70,7 @@ export default function FancySwitch<T extends string | number>({
   selectedOption,
   setSelectedOption,
   labelClassName,
+  optionClassName,
   children,
 }: FancySwitchProps<T>) {
   const pill = useRef<HTMLSpanElement>(null);
@@ -126,7 +129,7 @@ export default function FancySwitch<T extends string | number>({
             aria-pressed={isSelected}
             title={icon ? label : undefined}
             onClick={() => setSelectedOption(value)}
-            className={cn(buttonClassName, "px-4", isSelected && "text-foreground dark:text-background hc:text-primary-foreground")}
+            className={cn(buttonClassName, "px-4 max-[350px]:px-3", optionClassName, isSelected && "text-foreground dark:text-background hc:text-primary-foreground")}
           >
             {/* The colors of a button that is on (button.tsx). In light high contrast it joins the frame, which has the same color. */}
             {isSelected && <span ref={pill} aria-hidden="true" className="absolute inset-0 rounded-full bg-brand hc:-inset-px hc:bg-primary dark:hc:inset-0" />}

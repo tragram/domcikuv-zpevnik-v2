@@ -29,7 +29,7 @@ const CHORDPRO = `{start_of_verse}
 const ILLUSTRATION =
   "radial-gradient(circle at 20% 30%, #e0794a 0, transparent 45%), radial-gradient(circle at 75% 60%, #3d6fa8 0, transparent 50%), radial-gradient(circle at 50% 90%, #5f9a5a 0, transparent 40%), #c9b48a";
 
-const KEYS = ["C", "C#", "D", "Es", "E", "F", "F#", "G", "As", "A", "B", "H"];
+const KEYS = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "B", "H"];
 
 export default function SongViewSample() {
   const [illustration, setIllustration] = useState(true);

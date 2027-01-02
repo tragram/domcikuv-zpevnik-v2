@@ -175,10 +175,7 @@ function Toolbar({
   };
 
   return (
-    <ToolbarBase
-      isVisible={isVisible}
-      childContainerClassName="max-sm:justify-between"
-    >
+    <ToolbarBase isVisible={isVisible}>
       <TooltipProvider delayDuration={300}>
         <SortMenu />
         <Separator orientation="vertical" className="hidden min-[1400px]:flex h-6" />
@@ -316,15 +313,6 @@ function Toolbar({
             </TooltipContent>
           </Tooltip>
         )}
-        <Separator
-          orientation="vertical"
-          className="hidden min-[1400px]:flex h-6"
-        />
-
-        <SessionView isOnline={isOnline} songDB={songDB} userData={userData} />
-
-        <RandomSong songDB={songDB} userData={userData} />
-
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -343,10 +331,18 @@ function Toolbar({
           </TooltipContent>
         </Tooltip>
 
-        <ToolbarSettings
-          songs={songDB.songs}
-          compactMenuItems={
-            !isWideToolbar && (
+        <Separator
+          orientation="vertical"
+          className="hidden min-[1400px]:flex h-6"
+        />
+
+        <SessionView isOnline={isOnline} songDB={songDB} userData={userData} />
+
+        {/* Together and last, as on the page of a song, so that they stay in place. */}
+        <div className="flex gap-2">
+          <RandomSong songDB={songDB} userData={userData} />
+          <ToolbarSettings songs={songDB.songs} appSettingsInline={isWideToolbar}>
+            {!isWideToolbar && (
               <CompactMenuItems
                 isOnline={isOnline}
                 profileAvailable={profileAvailable}
@@ -355,9 +351,9 @@ function Toolbar({
                 onTogglePlaylistMode={onTogglePlaylistMode}
                 onRefresh={onRefresh}
               />
-            )
-          }
-        />
+            )}
+          </ToolbarSettings>
+        </div>
       </TooltipProvider>
     </ToolbarBase>
   );

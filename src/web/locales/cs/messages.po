@@ -28,10 +28,6 @@ msgstr "Přihlášení do {APP_NAME}"
 msgid "{badgeLabel} · Official version available"
 msgstr "{badgeLabel} · Oficiální verze k dispozici"
 
-#: src/web/components/RandomSong.tsx
-msgid "{bannedCount}/{songCount} songs marked seen"
-msgstr "Zobrazeno {bannedCount}/{songCount} písní"
-
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "{count, plural, one {# connected} other {# connected}}"
 msgstr "{count, plural, one {# připojený} few {# připojení} many {# připojených} other {# připojených}}"
@@ -68,6 +64,10 @@ msgstr "{masterName} vybírá píseň..."
 msgid "{masterNickname} stopped sharing."
 msgstr "Živé sdílení uživatele {masterNickname} skončilo."
 
+#: src/web/components/ToolbarSettings.tsx
+msgid "{pageTitle}, back to menu"
+msgstr "{pageTitle}, zpět do menu"
+
 #: src/web/features/SongList/Toolbar/SessionView.tsx
 msgid "{since}<0/>ago"
 msgstr "před<0/>{since}"
@@ -87,14 +87,6 @@ msgstr "<0>Pečlivě zkontroluj:</0> AI občas přepíše slovo nebo posune akor
 #: src/web/features/SongView/components/ShareSongButton.tsx
 msgid "<0>Log in</0> to enable this feature"
 msgstr "<0>Přihlas se</0> a tato funkce bude dostupná"
-
-#: src/web/features/SongList/Toolbar/SessionView.tsx
-msgid "<0>Log in</0> to share your session!"
-msgstr "<0>Přihlas se</0> a sdílej živě!"
-
-#: src/web/features/SongList/Toolbar/SessionView.tsx
-msgid "<0>Set a nickname</0> to share your session."
-msgstr "<0>Nastav si přezdívku</0> a sdílej živě."
 
 #: src/web/components/NoteGlyph.tsx
 msgid "1/{value} note"
@@ -221,6 +213,10 @@ msgid "Another tab couldn’t restart. Open it and retry."
 msgstr "Jinou záložku se nepodařilo restartovat. Otevři ji a zkus to znovu."
 
 #: src/web/components/ToolbarSettings.tsx
+msgid "App"
+msgstr "Aplikace"
+
+#: src/web/components/ToolbarSettings.tsx
 msgid "App settings"
 msgstr "Nastavení aplikace"
 
@@ -274,6 +270,10 @@ msgstr "Vzestupně"
 #: src/web/features/SongView/components/SongVersionBadge.tsx
 msgid "Author:"
 msgstr "Autor:"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Auto"
+msgstr "Auto"
 
 #: src/web/features/SongView/settings/LayoutSettings.tsx
 msgid "Auto fullscreen in compact view"
@@ -352,10 +352,6 @@ msgstr "Zpět na písně"
 msgid "Ban seen songs from random"
 msgstr "Nenabízet již zobrazené písně"
 
-#: src/web/components/RandomSong.tsx
-msgid "Bans reset at 3 AM"
-msgstr "Seznam se vynuluje ve 3 ráno"
-
 #: src/web/routes/(auth)/profile.tsx
 msgid "Basic Information"
 msgstr "Základní údaje"
@@ -400,13 +396,9 @@ msgstr "Kapo musí být celé číslo"
 msgid "Capo: {capo}"
 msgstr "Kapo: {capo}"
 
-#: src/web/features/SongList/Toolbar/SessionView.tsx
+#: src/web/features/SongView/components/ShareSongButton.tsx
 msgid "change"
 msgstr "změnit"
-
-#: src/web/features/SongView/settings/Toolbar.tsx
-msgid "Change sharing nickname"
-msgstr "Změnit přezdívku pro sdílení"
 
 #: src/web/features/SongView/components/SetNicknameDialog.tsx
 msgid "Change your nickname"
@@ -445,21 +437,21 @@ msgstr "Před odesláním zvol, jak tuto úpravu uložit."
 msgid "Choose Picture"
 msgstr "Zvolit obrázek"
 
-#: src/web/features/SongView/settings/TransposeSettings.tsx
-msgid "Choose song key"
-msgstr "Zvolit tóninu písně"
-
 #: src/web/features/Editor/components/Snippets.tsx
 msgid "Chord"
 msgstr "Akord"
 
-#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+#: src/web/features/Editor/components/SettingsDropdown.tsx
 msgid "Chord settings"
 msgstr "Nastavení akordů"
 
 #: src/web/features/Editor/components/use-editor-validation.ts
 msgid "ChordPro content is required"
 msgstr "Obsah ve formátu ChordPro je povinný"
+
+#: src/web/features/SongView/settings/songSettings.tsx
+msgid "Chords"
+msgstr "Akordy"
 
 #: src/web/features/SongView/settings/ChordSettingsMenu.tsx
 msgid "Chords inline"
@@ -511,13 +503,17 @@ msgstr "Zavřít obrázek na celou obrazovku"
 msgid "Close picture-in-picture"
 msgstr "Zavřít obraz v obraze"
 
-#: src/web/features/SongList/Toolbar/SearchBar.tsx
-msgid "Close search"
-msgstr "Zavřít hledání"
-
 #: src/web/features/SongView/components/YoutubeMiniPlayer.tsx
 msgid "Close video"
 msgstr "Zavřít video"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Columns"
+msgstr "Sloupce"
+
+#: src/web/features/SongView/settings/LayoutSettings.tsx
+msgid "Columns: {selectedLabel}"
+msgstr "Sloupce: {selectedLabel}"
 
 #: src/web/components/ui/command.tsx
 msgid "Command Palette"
@@ -878,7 +874,6 @@ msgstr "Anglické akordy píšou B místo našeho H a Bb místo našeho B. Tohle
 msgid "Enter a title and artist first."
 msgstr "Nejdřív vyplň název a interpreta."
 
-#: src/web/features/SongView/settings/LayoutSettings.tsx
 #: src/web/features/SongView/settings/Toolbar.tsx
 msgid "Enter fullscreen"
 msgstr "Na celou obrazovku"
@@ -993,10 +988,6 @@ msgstr "Najdi nebo přidej jazyk"
 msgid "Find the first matching video on YouTube"
 msgstr "Najde první odpovídající video na YouTube"
 
-#: src/web/features/SongView/settings/LayoutSettings.tsx
-msgid "Finds optimum number of columns to maximize font size while fitting the whole song on screen"
-msgstr "Najde ideální počet sloupců, aby bylo písmo co největší a celá píseň se vešla na obrazovku"
-
 #: src/web/components/SongRevisionHistory.tsx
 msgid "First saved revision."
 msgstr "První uložená revize."
@@ -1040,6 +1031,10 @@ msgstr "Zobrazuje se verze, kterou určuje správce."
 #: src/web/features/SongView/settings/LayoutSettings.tsx
 msgid "Font size"
 msgstr "Velikost písma"
+
+#: src/web/features/SongView/settings/songSettings.tsx
+msgid "Font size, columns, repeated sections"
+msgstr "Velikost písma, sloupce, opakování sekcí"
 
 #: src/web/features/Editor/Editor.tsx
 msgid "For best results:"
@@ -1242,6 +1237,10 @@ msgstr "Jazyk je povinný"
 msgid "Languages"
 msgstr "Jazyky"
 
+#: src/web/features/SongView/settings/songSettings.tsx
+msgid "Layout"
+msgstr "Rozvržení"
+
 #: src/web/features/Editor/components/VersionDetailsFields.tsx
 msgid "Leave blank for the usual arrangement. Name a version to distinguish it from others."
 msgstr "U běžného aranžmá nech prázdné. Pojmenovaná verze se odliší od ostatních."
@@ -1261,6 +1260,10 @@ msgstr "Odkaz zkopírován do schránky"
 #: src/web/features/Editor/components/YoutubeField.tsx
 msgid "Link to a YouTube video. Use Auto-search to find it from the title and artist. The video should match the song, including its key and capo."
 msgstr "Odkaz na video na YouTube. Tlačítkem Vyhledat ho najdeš podle názvu a interpreta. Video by mělo odpovídat písni, včetně tóniny a kapa."
+
+#: src/web/features/SongList/Toolbar/SessionView.tsx
+msgid "Live sharing"
+msgstr "Živé sdílení"
 
 #: src/web/features/Editor/Editor.tsx
 msgid "Loaded your unsaved draft. Use “Reload song” to load the current version."
@@ -1418,10 +1421,6 @@ msgstr "Každé stisknutí posune všechny akordy o půltón dolů nebo nahoru."
 msgid "Move video with arrow keys"
 msgstr "Video přesuneš šipkami"
 
-#: src/web/features/SongView/settings/LayoutSettings.tsx
-msgid "Multicolumn view"
-msgstr "Zobrazení ve sloupcích"
-
 #: src/web/lib/song-tag-labels.ts
 msgid "musical"
 msgstr "muzikál"
@@ -1578,6 +1577,10 @@ msgstr "Neschváleno"
 msgid "Not downloaded"
 msgstr "Nestaženo"
 
+#: src/web/features/SongView/settings/songSettings.tsx
+msgid "Notation, inline chords, strumming"
+msgstr "Značení, akordy v textu, rytmus"
+
 #: src/web/features/SongView/components/SongVersionBadge.tsx
 msgid "Notes"
 msgstr "Poznámky"
@@ -1647,10 +1650,6 @@ msgstr "Otevřít na YouTube"
 #: src/web/features/SongList/useYoutubeExport.ts
 msgid "Open playlist"
 msgstr "Otevřít playlist"
-
-#: src/web/features/SongList/Toolbar/SearchBar.tsx
-msgid "Open search"
-msgstr "Otevřít hledání"
 
 #: src/web/features/Editor/Editor.tsx
 msgid "Open the song"
@@ -1933,6 +1932,10 @@ msgstr "Opravuji…"
 msgid "Repeat sections"
 msgstr "Opakovat sekce"
 
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Repeated chords"
+msgstr "Opakované akordy"
+
 #: src/web/features/Editor/components/SheetSuggestions.tsx
 msgid "Repeats written without the signs 𝄆 𝄇"
 msgstr "Opakování zapsané bez značek 𝄆 𝄇"
@@ -1941,9 +1944,14 @@ msgstr "Opakování zapsané bez značek 𝄆 𝄇"
 msgid "Repetition"
 msgstr "Repetice"
 
+#: src/web/components/RandomSong.tsx
+msgid "reset"
+msgstr "vynulovat"
+
 #: src/web/features/Editor/components/AiReviewPanel.tsx
 #: src/web/features/SongList/Toolbar/filters/Filters.tsx
 #: src/web/features/SongList/Toolbar/filters/VocalRangeFilter.tsx
+#: src/web/features/SongView/settings/TransposeSettings.tsx
 msgid "Reset"
 msgstr "Obnovit"
 
@@ -1954,10 +1962,6 @@ msgstr "Zrušit všechny filtry"
 #: src/web/features/SongList/SongList.tsx
 msgid "Reset all filters?"
 msgstr "Zrušit všechny filtry?"
-
-#: src/web/components/RandomSong.tsx
-msgid "Reset ban list"
-msgstr "Vynulovat seznam zobrazených"
 
 #: src/web/components/RandomSong.tsx
 msgid "Reset bans"
@@ -2138,6 +2142,10 @@ msgstr "Hledám v externích zdrojích…"
 msgid "Section labels that are not needed"
 msgstr "Zbytečné názvy sekcí"
 
+#: src/web/components/RandomSong.tsx
+msgid "Seen today: {bannedCount}/{songCount}"
+msgstr "Dnes zobrazeno: {bannedCount}/{songCount}"
+
 #: src/web/components/SelectOrEditList.tsx
 msgid "Select an option..."
 msgstr "Zvol možnost..."
@@ -2170,15 +2178,11 @@ msgstr "Půltóny"
 msgid "Set a nickname"
 msgstr "Nastav si přezdívku"
 
-#: src/web/features/SongView/components/ShareSongButton.tsx
-msgid "Set a nickname (in your profile) to share your session"
-msgstr "Pro živé sdílení si (v profilu) nastav přezdívku"
-
 #: src/web/routes/(auth)/profile.tsx
 msgid "Set a nickname above and save to get a shareable link."
 msgstr "Nastav si výše přezdívku a ulož ji — získáš odkaz ke sdílení."
 
-#: src/web/features/SongView/settings/Toolbar.tsx
+#: src/web/features/SongView/components/ShareSongButton.tsx
 msgid "Set a nickname to share"
 msgstr "Pro sdílení si nastav přezdívku"
 
@@ -2196,20 +2200,8 @@ msgid "Share current song"
 msgstr "Sdílet aktuální píseň"
 
 #: src/web/features/SongView/components/ShareSongButton.tsx
-msgid "Share your page with others - live"
-msgstr "Sdílej svou stránku s ostatními – živě"
-
-#: src/web/features/SongList/Toolbar/SessionView.tsx
 msgid "Share your session"
 msgstr "Sdílet živě"
-
-#: src/web/features/SongView/settings/Toolbar.tsx
-msgid "Sharing as {nickname}"
-msgstr "Sdílíš jako {nickname}"
-
-#: src/web/features/SongList/Toolbar/SessionView.tsx
-msgid "Sharing as <0>{nickname}</0>"
-msgstr "Sdílíš jako <0>{nickname}</0>"
 
 #: src/web/features/SongView/components/FeedStatusBar.tsx
 msgid "Sharing session"
@@ -2226,10 +2218,6 @@ msgstr "Zobrazit"
 #: src/web/features/SongView/settings/ChordSettingsMenu.tsx
 msgid "Show chords"
 msgstr "Zobrazit akordy"
-
-#: src/web/features/SongView/settings/LayoutSettings.tsx
-msgid "Show chords in repeated sections"
-msgstr "Akordy v opakovaných částech"
 
 #: src/web/features/SongView/settings/ChordSettingsMenu.tsx
 msgid "Show interludes"
@@ -2272,6 +2260,10 @@ msgid "Shown because"
 msgstr "Zobrazeno, protože"
 
 #: src/web/features/SongView/settings/ChordSettingsMenu.tsx
+msgid "Shows chords even if an earlier section has the same ones"
+msgstr "Ukáže akordy, i když je má stejné už dřívější část"
+
+#: src/web/features/SongView/settings/ChordSettingsMenu.tsx
 msgid "Shows instrumental interlude sections"
 msgstr "Zobrazí instrumentální mezihry"
 
@@ -2308,10 +2300,6 @@ msgstr "Registruji..."
 #: src/web/routes/(auth)/route.tsx
 msgid "Site navigation"
 msgstr "Navigace webu"
-
-#: src/web/features/SongView/settings/LayoutSettings.tsx
-msgid "Smart columns"
-msgstr "Chytré sloupce"
 
 #: src/web/lib/songbook-changes.ts
 msgid "Some changes to your songbook couldn’t be saved, because the song or version doesn’t exist anymore."
@@ -2354,6 +2342,10 @@ msgstr "Náhled ilustrace písně"
 msgid "Song key"
 msgstr "Tónina písně"
 
+#: src/web/features/SongView/settings/TransposeSettings.tsx
+msgid "Song key: {key}"
+msgstr "Tónina písně: {key}"
+
 #: src/web/services/song-loader.tsx
 msgid "Song not found"
 msgstr "Píseň nenalezena"
@@ -2393,10 +2385,6 @@ msgstr "Zdroj:"
 #: src/web/features/Editor/components/ArtistFields.tsx
 msgid "Split into {names}"
 msgstr "Rozdělit na {names}"
-
-#: src/web/features/SongView/settings/LayoutSettings.tsx
-msgid "Splits the song into two columns"
-msgstr "Rozdělí píseň do dvou sloupců"
 
 #: src/web/features/Editor/MetadataEditor.tsx
 #: src/web/lib/song-content-labels.ts
@@ -2592,6 +2580,10 @@ msgstr "Verzi uloženou ve zpěvníku vlastníka se nepodařilo načíst."
 #: src/web/lib/song-tag-labels.ts
 msgid "theme"
 msgstr "znělka"
+
+#: src/web/components/ToolbarSettings.tsx
+msgid "Theme, language, updates"
+msgstr "Motiv, jazyk, aktualizace"
 
 #: src/web/features/Editor/Editor.tsx
 msgid "There is no B chord, or the sheet already uses H."
@@ -3036,21 +3028,13 @@ msgstr "Tvoje přihlášení vypršelo. V tomto zařízení je pořád uložený
 msgid "Your nickname is the link others use to watch your live session:"
 msgstr "Tvoje přezdívka je odkaz, přes který ostatní sledují tvoje živé sdílení:"
 
-#: src/web/features/SongView/settings/Toolbar.tsx
+#: src/web/features/SongView/components/ShareSongButton.tsx
 msgid "Your nickname: {nickname}"
 msgstr "Tvoje přezdívka: {nickname}"
-
-#: src/web/features/SongList/Toolbar/SessionView.tsx
-msgid "Your nickname: <0>{nickname}</0>"
-msgstr "Tvoje přezdívka: <0>{nickname}</0>"
 
 #: src/web/features/SongView/utils/versionDetails.ts
 msgid "Your saved version could not be loaded."
 msgstr "Tvou uloženou verzi se nepodařilo načíst."
-
-#: src/web/features/SongView/components/ShareSongButton.tsx
-msgid "Your session can be viewed at {feedUrl}"
-msgstr "Tvoje živé sdílení lze sledovat na {feedUrl}"
 
 #: src/web/components/FavoriteButton.tsx
 msgid "Your songbook has a different version of this song."

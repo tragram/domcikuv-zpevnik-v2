@@ -1,15 +1,11 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
-import { Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
 import React from "react";
 import { Guitar, Piano, ArrowDownUp, ChevronsLeftRightEllipsis, Music4 } from "lucide-react";
-import { Button } from "~/components/ui/button";
-import {
-  DropdownMenuCheckboxItem,
-  DropdownMenuSeparator,
-} from "~/components/ui/dropdown-menu";
+import { LoopNoteIcon } from "~/components/ui/loop-note-icon";
 import { useViewSettingsStore } from "../hooks/viewSettingsStore";
-import { CompactItem } from "~/components/RichDropdown";
+import { CheckboxRow } from "~/components/RichDropdown";
 
 export interface ChordSettings {
   showChords: boolean;
@@ -18,14 +14,6 @@ export interface ChordSettings {
   showInterludes: boolean;
   showStrumming: boolean;
 }
-
-const chordSettingsNames = [
-  "showChords",
-  "czechChordNames",
-  "inlineChords",
-  "showInterludes",
-  "showStrumming",
-];
 
 const chordSettingsValues: Record<
   keyof ChordSettings,
@@ -62,74 +50,46 @@ export const chordSettingsClassNames = (chords: ChordSettings) => {
   ];
 };
 
-export const ChordSettingsDropdownMenu: React.FC = () => {
-  const { i18n } = useLingui();
-  const { chords: chordSettings, actions } = useViewSettingsStore();
-
-  const toggleSetting = (key: keyof ChordSettings) => {
-    actions.setChordSettings({ [key]: !chordSettings[key] });
-  };
-
+/** Belongs to the layout, whose presets set it, but it is about chords. */
+const RepeatedChordsItem: React.FC = () => {
+  const { t } = useLingui();
+  const { layout, chords, actions } = useViewSettingsStore();
   return (
-    <>
-      <CompactItem.Header><Trans>Chord settings</Trans></CompactItem.Header>
-      <DropdownMenuSeparator />
-      {chordSettingsNames.map((k) => {
-        const setting =
-          chordSettingsValues[k as keyof typeof chordSettingsValues];
-        return (
-          <DropdownMenuCheckboxItem
-            key={k}
-            checked={chordSettings[k as keyof ChordSettings]}
-            disabled={k !== "showChords" && !chordSettings.showChords}
-            onCheckedChange={() => toggleSetting(k as keyof ChordSettings)}
-            onSelect={(e) => e.preventDefault()}
-          >
-            <CompactItem.Shell>
-              <CompactItem.Icon>{setting.icon}</CompactItem.Icon>
-              <CompactItem.Body
-                title={i18n._(setting.label)}
-                subtitle={setting.description && i18n._(setting.description)}
-              />
-            </CompactItem.Shell>
-          </DropdownMenuCheckboxItem>
-        );
-      })}
-    </>
+    <CheckboxRow
+      icon={<LoopNoteIcon />}
+      title={t`Repeated chords`}
+      subtitle={t`Shows chords even if an earlier section has the same ones`}
+      checked={layout.repeatPartsChords}
+      disabled={!chords.showChords}
+      onCheckedChange={(repeatPartsChords) => {
+        actions.setLayoutSettings({ repeatPartsChords });
+        actions.setCustomLayoutPreset({ repeatPartsChords });
+      }}
+    />
   );
 };
 
-export const ChordSettingsButtons: React.FC = () => {
+export const ChordSettingsDropdownMenu: React.FC = () => {
   const { i18n } = useLingui();
-  const { chords: chordSettings, actions } = useViewSettingsStore();
-
-  const toggleSetting = (key: keyof ChordSettings) => {
-    actions.setChordSettings({ [key]: !chordSettings[key] });
-  };
+  const { chords, actions } = useViewSettingsStore();
 
   return (
     <>
-      <Button
-        size="icon"
-        variant="circular"
-        isActive={chordSettings.showChords}
-        className="hidden sm:flex"
-        aria-label={i18n._(chordSettingsValues.showChords.label)}
-        onClick={() => toggleSetting("showChords")}
-      >
-        {chordSettingsValues.showChords.icon}
-      </Button>
-      <Button
-        size="icon"
-        variant="circular"
-        className="max-[620px]:hidden"
-        isActive={chordSettings.inlineChords}
-        disabled={!chordSettings.showChords}
-        aria-label={i18n._(chordSettingsValues.inlineChords.label)}
-        onClick={() => toggleSetting("inlineChords")}
-      >
-        {chordSettingsValues.inlineChords.icon}
-      </Button>
+      {(Object.keys(chordSettingsValues) as (keyof ChordSettings)[]).map((key) => {
+        const { icon, label, description } = chordSettingsValues[key];
+        return (
+          <CheckboxRow
+            key={key}
+            icon={icon}
+            title={i18n._(label)}
+            subtitle={description && i18n._(description)}
+            checked={chords[key]}
+            disabled={key !== "showChords" && !chords.showChords}
+            onCheckedChange={(checked) => actions.setChordSettings({ [key]: checked })}
+          />
+        );
+      })}
+      <RepeatedChordsItem />
     </>
   );
 };

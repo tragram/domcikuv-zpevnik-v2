@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import {
-  AtSign,
   CloudOff,
   Fullscreen,
   Heart,
@@ -11,6 +10,7 @@ import {
 } from "lucide-react";
 import { useState, type FC } from "react";
 import type { FullScreenHandle } from "react-full-screen";
+import { useMediaQuery } from "usehooks-ts";
 
 import RandomSong from "~/components/RandomSong";
 import { CompactItem } from "~/components/RichDropdown";
@@ -20,6 +20,8 @@ import { AvatarWithFallback } from "~/components/ui/avatar";
 import { Button } from "~/components/ui/button";
 import { DropdownMenuItem, DropdownMenuSeparator } from "~/components/ui/dropdown-menu";
 import { useToggleFavorite } from "~/components/FavoriteButton";
+import SessionView from "~/features/SongList/Toolbar/SessionView";
+import { useIsOnline } from "~/hooks/use-is-online";
 import { useSongDB } from "~/hooks/use-songDB";
 import { youtubeWatchUrl } from "src/lib/youtube";
 import { SongData } from "src/lib/songData";
@@ -29,9 +31,9 @@ import { YoutubeMiniPlayer } from "../components/YoutubeMiniPlayer";
 import { useScrollHandler } from "../hooks/useScrollHandler";
 import { FeedStatus } from "../hooks/useSessionSync";
 import { useViewSettingsStore } from "../hooks/viewSettingsStore";
-import { ChordSettingsButtons } from "./ChordSettingsMenu";
-import { LayoutSettingsToolbar } from "./LayoutSettings";
-import TransposeSettings from "./TransposeSettings";
+import { LayoutPresetSwitch } from "./LayoutSettings";
+import { SongSettingsMenu } from "./songSettings";
+import { KeyMenu, KeyRow } from "./TransposeSettings";
 import { UserData } from "src/web/hooks/use-user-data";
 import { SongTranspose } from "../hooks/songTransposeMath";
 
@@ -43,6 +45,11 @@ interface ToolbarProps {
   fullScreenHandle: FullScreenHandle;
 }
 
+// Room for the buttons with menus. Below it, the same things are in the settings menu.
+const MENU_BUTTONS_QUERY = "(min-width: 640px)";
+// Room for all keys at once. Below it, they are in a menu.
+const KEY_ROW_QUERY = "(min-width: 1200px)";
+
 export const Toolbar: FC<ToolbarProps> = ({
   songData,
   userData,
@@ -51,17 +58,13 @@ export const Toolbar: FC<ToolbarProps> = ({
   fullScreenHandle,
 }) => {
   const { t } = useLingui();
-  const {
-    soundingKeyIndex,
-    setSoundingKeyIndex,
-    songbookPersonalization,
-    resetKeyAndCapo,
-    canResetKeyAndCapo,
-  } = transpose;
+  const isOnline = useIsOnline();
+  const hasMenuButtons = useMediaQuery(MENU_BUTTONS_QUERY);
+  const hasKeyRow = useMediaQuery(KEY_ROW_QUERY);
   const { isFavorite, toggle: toggleFavorite } = useToggleFavorite(
     songData,
     userData?.profile.id ?? "",
-    songbookPersonalization,
+    transpose.songbookPersonalization,
   );
   const [isYoutubeMiniPlayerOpen, setIsYoutubeMiniPlayerOpen] =
     useState(false);
@@ -74,8 +77,6 @@ export const Toolbar: FC<ToolbarProps> = ({
   const { isToolbarVisible } = useScrollHandler(fitScreenMode);
   const { songDB } = useSongDB(userData);
   const [nicknameDialogOpen, setNicknameDialogOpen] = useState(false);
-  const nickname = userData?.profile.nickname ?? null;
-  const shareSession = useViewSettingsStore((state) => state.shareSession);
 
   return (
     <div className="absolute top-0 w-full">
@@ -86,14 +87,16 @@ export const Toolbar: FC<ToolbarProps> = ({
           </Link>
         </Button>
 
-        <ChordSettingsButtons />
-        <LayoutSettingsToolbar fullScreenHandle={fullScreenHandle} />
-        <TransposeSettings
-          soundingKeyIndex={soundingKeyIndex}
-          setSoundingKeyIndex={setSoundingKeyIndex}
-          canResetKeyAndCapo={canResetKeyAndCapo}
-          resetKeyAndCapo={resetKeyAndCapo}
-        />
+        {hasMenuButtons && (
+          <>
+            <SongSettingsMenu group="layout" />
+            {!hasKeyRow && <KeyMenu {...transpose} />}
+            <SongSettingsMenu group="chords" />
+          </>
+        )}
+        <LayoutPresetSwitch fullScreenHandle={fullScreenHandle} />
+        {hasKeyRow && <KeyRow {...transpose} />}
+        {!hasMenuButtons && <KeyMenu {...transpose} />}
 
         <Button
           size="icon"
@@ -108,6 +111,28 @@ export const Toolbar: FC<ToolbarProps> = ({
           <Play />
         </Button>
 
+        {hasMenuButtons && (
+          <>
+            <Button
+              size="icon"
+              variant="circular"
+              aria-label={t`Enter fullscreen`}
+              title={t`Enter fullscreen`}
+              onClick={fullScreenHandle.enter}
+            >
+              <Fullscreen />
+            </Button>
+            <SessionView
+              isOnline={isOnline}
+              songDB={songDB}
+              userData={userData}
+              songId={songData.id}
+              feedStatus={feedStatus}
+            />
+          </>
+        )}
+
+        {/* Random and settings are the last two on the song list too, so that they stay in place. */}
         {!feedStatus || !feedStatus.enabled || feedStatus.isMaster ? (
           <RandomSong
             songDB={songDB}
@@ -133,21 +158,34 @@ export const Toolbar: FC<ToolbarProps> = ({
           </Button>
         )}
 
-        <ToolbarSettings songs={songDB.songs} keepSongScreenAwake appSettingsLast>
+        <ToolbarSettings
+          songs={songDB.songs}
+          isSongOpen
+          appSettingsInline={hasMenuButtons}
+        >
           <CompactItem.Header>{t`Song actions`}</CompactItem.Header>
           <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={() => {
-              fullScreenHandle.enter();
-            }}
-          >
-            <CompactItem.Shell>
-              <CompactItem.Icon>
-                <Fullscreen />
-              </CompactItem.Icon>
-              <CompactItem.Body title={t`Enter fullscreen`} />
-            </CompactItem.Shell>
-          </DropdownMenuItem>
+          {!hasMenuButtons && (
+            <>
+              <ShareSongButton
+                feedStatus={feedStatus}
+                userData={userData}
+                songId={songData.id}
+                onEditNickname={() => setNicknameDialogOpen(true)}
+              />
+
+              <DropdownMenuItem
+                onClick={fullScreenHandle.enter}
+              >
+                <CompactItem.Shell>
+                  <CompactItem.Icon>
+                    <Fullscreen />
+                  </CompactItem.Icon>
+                  <CompactItem.Body title={t`Enter fullscreen`} />
+                </CompactItem.Shell>
+              </DropdownMenuItem>
+            </>
+          )}
 
           <DropdownMenuItem
             className="lg:hidden"
@@ -177,41 +215,6 @@ export const Toolbar: FC<ToolbarProps> = ({
               </CompactItem.Shell>
             )}
           </DropdownMenuItem>
-
-          <ShareSongButton
-            feedStatus={feedStatus}
-            userData={userData}
-            songId={songData.id}
-          />
-
-          {userData && (
-            <DropdownMenuItem
-              onSelect={(e) => {
-                e.preventDefault();
-                setNicknameDialogOpen(true);
-              }}
-            >
-              <CompactItem.Shell>
-                <CompactItem.Icon>
-                  <AtSign />
-                </CompactItem.Icon>
-                <CompactItem.Body
-                  title={
-                    nickname
-                      ? t`Change sharing nickname`
-                      : t`Set a nickname to share`
-                  }
-                  subtitle={
-                    !nickname
-                      ? undefined
-                      : shareSession
-                        ? t`Sharing as ${nickname}`
-                        : t`Your nickname: ${nickname}`
-                  }
-                />
-              </CompactItem.Shell>
-            </DropdownMenuItem>
-          )}
 
           {userData && (
             <DropdownMenuItem
